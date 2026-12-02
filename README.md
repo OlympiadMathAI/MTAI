@@ -1,11 +1,26 @@
 # Math Core Solver
 
+**Current base model:** [Qwen/Qwen2.5-Math-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct),
+an instruction-tuned math model with approximately **1.5 billion parameters**.
+Our local solver uses this base together with our **Soup-trained LoRA adapter**.
+
 Fine-tune an open math model on public Hugging Face data, save your adapter, and
 run locally without a Gemini API key. This is fine-tuning an existing Qwen model,
 not training a foundation model from scratch. Fine-tuning does not guarantee
 better mathematical accuracy; compare held-out outputs and review proofs.
 
 ## Current model and results
+
+| Component | Current configuration |
+|---|---|
+| Model family | Qwen2.5-Math |
+| Exact base model | `Qwen/Qwen2.5-Math-1.5B-Instruct` |
+| Pinned base revision | [`aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/tree/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35) |
+| Customization | LoRA fine-tuning with Soup 0.78.0 |
+| Saved adapter | `outputs/math-soup/` in the local workspace |
+
+The adapter contains our learned updates; local inference also loads the pinned
+Qwen base weights. This model path operates without the Gemini API.
 
 The first Soup run selected 500 NuminaMath examples: 405 were used for optimizer
 training, 45 for Soup's internal validation and 50 were held out. On the first
