@@ -43,7 +43,9 @@ def read_problem(args: argparse.Namespace) -> str:
     return problem.strip()
 
 
-def generate(args: argparse.Namespace, problem: str) -> str:
+def generate(args: argparse.Namespace, problem: str, *,
+             messages: list[dict[str, str]] | None = None) -> str:
+    """Generate using the training chat format, or an explicit workflow prompt."""
     import torch
     from peft import PeftConfig, PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -87,7 +89,8 @@ def generate(args: argparse.Namespace, problem: str) -> str:
     model.eval()
 
     inputs = tokenizer.apply_chat_template(
-        format_messages(problem), tokenize=True, add_generation_prompt=True,
+        format_messages(problem) if messages is None else messages,
+        tokenize=True, add_generation_prompt=True,
         return_tensors="pt", return_dict=True,
     ).to(device)
     prompt_length = inputs["input_ids"].shape[-1]

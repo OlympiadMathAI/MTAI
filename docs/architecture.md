@@ -1,0 +1,98 @@
+# MTAI architecture
+
+MTAI combines three different tools in one math workflow: Gemini can suggest an
+approach, the locally fine-tuned Qwen model generates a candidate, and Lean 4
+checks a formal proof against an explicit theorem statement.
+
+The stages have different responsibilities. A fluent answer is a candidate;
+only a successful Lean check can establish the supplied formal theorem.
+
+```mermaid
+flowchart LR
+    P[Problem] --> Q[Qwen: candidate solution]
+    P --> G[Gemini: optional ideas]
+    G --> Q
+    Q --> F[Candidate Lean proof]
+    S[User-reviewed Lean statement] --> F
+    S --> L[Lean 4 checker]
+    F --> L
+    L --> R[Formal status and diagnostics]
+```
+
+## Components
+
+| Component | Input | Output | Role |
+|---|---|---|---|
+| Gemini | Problem, when explicitly enabled | Suggested approach | Optional external API assistance; does not certify correctness. |
+| Qwen | Problem and any supplied ideas | Candidate solution and, when requested, a candidate Lean proof | Local generation with the saved adapter; works without Gemini. |
+| Lean 4 | Reviewed formal statement and proof body | Formal result, diagnostics, and reported assumptions | Check the exact formal theorem in a controlled Lean environment. |
+
+The current local model is
+[`Qwen/Qwen2.5-Math-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct)
+at revision `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`, with a Soup-trained
+rank-16 LoRA adapter. The adapter contains learned updates and still requires the
+base weights. The existing training and standalone inference commands remain
+available alongside the combined workflow.
+
+## What a checked proof means
+
+The formal statement is a separate input. A person must check that its variables,
+domains, assumptions, and conclusion express the intended problem. For example,
+changing a quantified integer problem into a natural-number theorem can change
+what is proved.
+
+The verifier checks the submitted proof against that statement. It does not
+establish that an English explanation matches the theorem, and it does not
+automatically certify every claim in Qwen's solution. An automatically proposed
+translation should remain a proposal until reviewed.
+
+The initial checker uses Lean's standard distribution and a restricted proof
+interface. It rejects placeholders and unsupported executable constructs, audits
+the target theorem's axioms, and bounds execution. See the
+[verifier guide](lean-verifier.md) for the supported syntax, setup, and trust
+assumptions. This restricted local interface is not a public code-execution
+sandbox.
+
+## Run modes
+
+- **Local solving:** generate a candidate with Qwen. Gemini is optional, and no
+  formal correctness claim is made when no theorem is supplied.
+- **Combined solving:** request ideas from Gemini, generate with Qwen, and check
+  a proof for a reviewed formal statement. Each stage retains its own outcome.
+- **Proof checking:** supply the formal statement and proof directly. This does
+  not require model weights or a Gemini key.
+- **Replay:** inspect a saved candidate and proof without treating stored text as
+  fresh model output.
+
+A missing Lean installation, timeout, rejected proof, or service error cannot
+become a verified result. An unsuccessful proof attempt also does not establish
+that the theorem is false: the proof, syntax, available library, or resource
+budget may be insufficient.
+
+The combined solver records `unverified`, `formal_statement_verified`,
+`verification_failed`, or `error`. A successful formal check has the scope
+`supplied_formal_statement_only`; `original_problem_verified` remains false.
+This makes the distinction available to other software as well as to a reader.
+
+## Evidence and storage
+
+Keep the problem, generated text, exact formal statement, submitted proof, and
+verifier diagnostics together in each run's output directory. These artifacts
+make failures inspectable and keep model generation distinct from proof checking.
+API credentials are configuration, never run artifacts.
+
+Each run receives a unique directory under `outputs/mtai/` by default. It contains
+`result.json` and the applicable `problem.txt`, `ideas.txt`, `solution.txt`,
+`statement.lean.txt`, and `proof.lean.txt`, plus the checker artifacts. Passing
+`--solution-file` replays a saved candidate; it does not claim a new generation.
+The `--offline` solve mode excludes Gemini and uses only local model files or
+cached weights.
+
+Source and concise evaluation summaries are public. Local weights, downloaded
+data, run logs, and full report archives remain excluded from Git. New evaluation
+reports preserve the earlier snapshots rather than replacing them.
+
+The first model diagnostic remains [Report 001](evaluations/report-001.md): 3/8
+complete solutions for the adapter versus 2/8 for the base, with 0/2 complete
+proofs for both. Adding the verifier does not retroactively turn those responses
+into formally checked proofs or demonstrate improved model accuracy.

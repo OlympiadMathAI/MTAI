@@ -6,7 +6,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
-    "README.md", "prepare_data.py", "prepare_soup.py", "solver_prompt.py",
+    "README.md", "docs/training.md", "prepare_data.py", "prepare_soup.py", "solver_prompt.py",
     "train.py", "solve_local.py", "export_model.py", "soup.yaml",
     "requirements-soup.txt", "requirements-inference.txt",
 )

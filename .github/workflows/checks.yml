@@ -1,0 +1,37 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ELAN_HOME: ${{ github.workspace }}/.cache/elan
+      MTAI_RUN_LEAN_INTEGRATION: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Install checksum-pinned Lean 4.36.0
+        shell: bash
+        run: |
+          mkdir -p .cache/lean
+          curl --fail --location --retry 2 --max-time 300 \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
+            --output .cache/lean/lean.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  .cache/lean/lean.tar.zst' | sha256sum --check
+          tar --zstd -xf .cache/lean/lean.tar.zst -C .cache/lean
+          echo "MTAI_LEAN=$GITHUB_WORKSPACE/.cache/lean/lean-4.36.0-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Unit and real-Lean integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Notebook and source syntax
+        run: python scripts/check_source.py
