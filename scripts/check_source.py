@@ -52,6 +52,34 @@ def main() -> None:
             if archive.read(name) != (ROOT / name).read_bytes():
                 raise ValueError(f"Stale notebook source: {name}; rebuild the Kaggle notebook")
     print(f"Embedded bundle OK: {len(FILES)} files exactly match source.")
+    run002_path = ROOT / "notebooks/train_soup_kaggle_run002.ipynb"
+    if run002_path.exists():
+        from build_run002_notebook import SOURCE_FILES
+
+        notebook = json.loads(run002_path.read_text(encoding="utf-8"))
+        tree = ast.parse("\n".join("".join(cell["source"]) for cell in notebook["cells"]
+                                   if cell["cell_type"] == "code"))
+        embedded = {}
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Call):
+                continue
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id in {"source", "request"}:
+                    embedded[target.id] = ast.literal_eval(node.value.args[0])
+        bundle = base64.b64decode(embedded["source"], validate=True)
+        request = json.loads(embedded["request"])
+        if hashlib.sha256(bundle).hexdigest() != request["source_zip_sha256"]:
+            raise ValueError("Run 002 embedded source checksum differs")
+        with zipfile.ZipFile(io.BytesIO(bundle)) as archive:
+            if sorted(archive.namelist()) != sorted(SOURCE_FILES):
+                raise ValueError("Run 002 embedded source allowlist differs")
+            for name in SOURCE_FILES:
+                content = archive.read(name)
+                if content != (ROOT / name).read_bytes():
+                    raise ValueError(f"Stale Run 002 source: {name}; rebuild its notebook")
+                if hashlib.sha256(content).hexdigest() != request["source_files"][name]:
+                    raise ValueError(f"Run 002 source checksum differs: {name}")
+        print(f"Run 002 embedded bundle OK: {len(SOURCE_FILES)} files exactly match source.")
 
 
 if __name__ == "__main__":

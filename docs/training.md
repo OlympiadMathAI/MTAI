@@ -60,6 +60,10 @@ choose `D:\MTAI\math-core-solver` as the local save/extraction location.
 
 ## Free Kaggle GPU + Soup
 
+For the larger 10,125-problem experiment, use the separate
+[Run 002 workflow](training-run-002.md) and `train_soup_kaggle_run002.ipynb`.
+The instructions below describe the original 500-example workflow.
+
 1. Open a [new Kaggle notebook](https://www.kaggle.com/code/new) after signing in.
 2. Choose **File > Import Notebook** and upload `notebooks/train_soup_kaggle.ipynb`.
    It already contains the project source bundle; no separate ZIP upload is needed.
