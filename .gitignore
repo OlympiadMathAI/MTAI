@@ -239,3 +239,9 @@ debug_local_response.txt
 !.env.example
 kaggle.json
 .kaggle/
+
+# Lean build products (source examples and the pinned toolchain stay tracked)
+.lake/
+*.olean
+*.ilean
+*.c.hash
