@@ -29,6 +29,8 @@ def build_parser() -> argparse.ArgumentParser:
     solve.add_argument("--gemini-model", help="Available model ID, or set GEMINI_MODEL")
     solve.add_argument("--gemini-max-tokens", type=int, default=768)
     solve.add_argument("--solution-file", type=Path, help="Replay an existing informal candidate instead of generating one")
+    solve.add_argument("--proof-repair-attempts", type=int, default=0,
+                       help="Additional Qwen proof attempts after Lean rejection (0-3; default 0)")
     verify = commands.add_parser("verify", help="Check supplied Lean statement and proof without model/API use")
     for command in (solve, verify):
         command.add_argument("--statement-file", type=Path, required=command is verify,
@@ -69,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
                 gemini_max_tokens=args.gemini_max_tokens, statement=statement, proof=proof,
                 solution=_read(args.solution_file), lean_command=command,
                 timeout_seconds=args.lean_timeout,
+                proof_repair_attempts=args.proof_repair_attempts,
             ))
     except (ValueError, OSError) as error:
         print(f"ERROR: {error}", file=sys.stderr)

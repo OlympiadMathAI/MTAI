@@ -68,14 +68,19 @@ preparing or distributing artifacts.
 
 ## Later formal-math work
 
+The [Report 002 protocol](evaluations/report-002.md) now freezes a 160-question
+three-model comparison. The [bounded repair loop](lean-verifier.md#bounded-proof-repair)
+is implemented with an immutable theorem and retained attempts. These are
+evaluation and software capabilities; model improvement remains unmeasured.
+
 - Build a separate suite of reviewed Lean statements covering progressively
   harder arithmetic, algebra, and proof tasks.
 - Measure formalization correctness separately from proof success. Record
   rejected, timed-out, and unsupported attempts in the denominator.
 - Evaluate a pinned mathlib integration before expanding beyond the initial
   standard-library checker.
-- Explore bounded proof repair from Lean diagnostics and dedicated formal-proof
-  training data only after a reproducible baseline exists.
+- Measure the implemented bounded proof repair against a fixed formal suite
+  before choosing dedicated formal-proof training data.
 
 No date or accuracy target is promised for these research steps. More data and
 more components must demonstrate their value in held-out evaluation.

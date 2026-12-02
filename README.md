@@ -83,6 +83,9 @@ To request a formal proof, add `--statement-file` with a reviewed Lean propositi
 To check an existing proof alongside a solution, also add `--proof-file`.
 Generated proof attempts can fail: the current Qwen adapter was trained on
 natural-language mathematics, not Lean proof data.
+Add `--proof-repair-attempts 2` to let Qwen revise rejected proofs using Lean's
+diagnostics while keeping the supplied theorem unchanged. Repairs are disabled
+by default; see the [bounded repair guide](docs/lean-verifier.md#bounded-proof-repair).
 
 ### 3. Add Gemini ideas
 

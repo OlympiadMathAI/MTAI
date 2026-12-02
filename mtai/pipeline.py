@@ -11,7 +11,7 @@ import re
 import tempfile
 from typing import Callable
 
-from mtai.providers import ProviderError, generate_ideas, generate_qwen
+from mtai.providers import MAX_REPAIR_DIAGNOSTIC_CHARS, ProviderError, generate_ideas, generate_qwen
 
 
 @dataclass(frozen=True)
@@ -33,6 +33,7 @@ class SolveConfig:
     solution: str | None = None
     lean_command: list[str] | None = None
     timeout_seconds: float = 30
+    proof_repair_attempts: int = 0
 
 
 def _redact(text: str) -> str:
@@ -88,6 +89,11 @@ def _validate(config: SolveConfig) -> None:
         raise ValueError("The device must be auto, cpu, or cuda.")
     if config.use_gemini and config.solution is not None:
         raise ValueError("Gemini ideas are not used when replaying --solution-file; omit --gemini.")
+    if (isinstance(config.proof_repair_attempts, bool) or not isinstance(config.proof_repair_attempts, int)
+            or not 0 <= config.proof_repair_attempts <= 3):
+        raise ValueError("--proof-repair-attempts must be an integer between 0 and 3.")
+    if config.proof_repair_attempts and config.statement is None:
+        raise ValueError("Proof repair requires a reviewed formal statement (--statement-file).")
 
 
 def _model_metadata(config: SolveConfig) -> dict:
@@ -135,6 +141,122 @@ def _verify(statement: str, proof: str, *, directory: Path, lean_command: list[s
                     timeout_seconds=timeout_seconds, work_dir=directory / "lean")
 
 
+def _run_proof_attempts(config: SolveConfig, *, directory: Path, result: dict,
+                        solution: str, qwen_kwargs: dict, qwen_generator: Callable,
+                        verifier: Callable | None) -> None:
+    """Keep the theorem fixed and retain every bounded attempt before moving on."""
+    statement = config.statement
+    statement_hash = hashlib.sha256(statement.encode("utf-8")).hexdigest()
+    result["statement_sha256"] = statement_hash
+    repair = result["proof_repair"]
+    attempts = result["proof_attempts"]
+    seen = set()
+    previous_proof, feedback = None, None
+    for index in range(config.proof_repair_attempts + 1):
+        attempt_id = f"attempt-{index + 1:03d}"
+        relative = Path("proof-attempts") / attempt_id
+        attempt_dir = directory / relative
+        attempt_dir.mkdir(parents=True)
+        source = "supplied" if index == 0 and config.proof is not None else "qwen"
+        attempt = {"attempt_id": attempt_id, "repair_index": index, "source": source,
+                   "statement_sha256": statement_hash, "status": "generating",
+                   "artifacts": {"directory": relative.as_posix()}}
+        attempts.append(attempt)
+        _save_result(attempt_dir, attempt)
+        _save_result(directory, result)
+        try:
+            if index:
+                repair["attempts_used"] = index
+                result["qwen"]["proof_repair"] = _model_metadata(config)
+                _save_text(attempt_dir, "feedback.txt", feedback)
+                attempt["artifacts"]["feedback"] = "feedback.txt"
+                proof_raw = qwen_generator(config.problem, statement=statement,
+                                           previous_proof=previous_proof, diagnostics=feedback,
+                                           **qwen_kwargs)
+            elif config.proof is not None:
+                proof_raw = config.proof
+            else:
+                proof_raw = qwen_generator(config.problem, statement=statement, solution=solution,
+                                           **qwen_kwargs)
+        except Exception as error:
+            attempt["status"] = "generation_error"
+            attempt["error"] = {"type": type(error).__name__, "message": str(error)
+                                if isinstance(error, ProviderError) else "Qwen proof generation failed."}
+            repair["stop_reason"] = "generation_error"
+            _save_result(attempt_dir, attempt)
+            result["status"] = "error"
+            result["error"] = {"stage": "proof_repair" if index else "formalization", **attempt["error"]}
+            return
+
+        # Provider output is data: no generated theorem or compiler command is used.
+        if not isinstance(proof_raw, str):
+            attempt["status"] = "invalid_output"
+            attempt["output_type"] = type(proof_raw).__name__
+            verification = {"status": "invalid_output", "diagnostics": "Expected a nonempty Lean proof body as text."}
+            proof_raw = ""
+            proof = None
+        else:
+            _save_text(attempt_dir, "proof.raw.txt", proof_raw)
+            attempt["artifacts"]["proof_raw"] = "proof.raw.txt"
+            try:
+                proof = extract_proof_body(proof_raw)
+            except ValueError as error:
+                proof = None
+                verification = {"status": "invalid_output", "diagnostics": str(error)}
+        proposal = proof if proof is not None else proof_raw.strip()
+        identity = hashlib.sha256(proposal.replace("\r\n", "\n").encode("utf-8")).hexdigest()
+        attempt["proposal_sha256"] = identity
+        attempt["proof_extracted"] = proof is not None
+        if proof is not None:
+            _save_text(attempt_dir, "proof.lean.txt", proof)
+            attempt["artifacts"]["proof"] = "proof.lean.txt"
+        if identity in seen:
+            verification = {"status": "repeated_proposal",
+                            "diagnostics": "Qwen repeated an earlier proposal; no additional Lean check was run."}
+            repair["stop_reason"] = "repeated_proposal"
+        else:
+            seen.add(identity)
+            if proof is not None:
+                try:
+                    verification = _verify(statement, proof, directory=attempt_dir,
+                                           lean_command=config.lean_command,
+                                           timeout_seconds=config.timeout_seconds, verifier=verifier)
+                except Exception as error:
+                    verification = {"status": "error", "diagnostics": "The local verifier failed.",
+                                    "error_type": type(error).__name__}
+        attempt["status"] = verification.get("status", "error")
+        attempt["verification"] = verification
+        _save_result(attempt_dir, attempt)
+        result["formal_verification"] = verification
+        result["proof_source"] = source
+        # Compatibility aliases always identify the most recent proposal. The
+        # immutable per-attempt files retain earlier proofs, feedback, and output.
+        _save_text(directory, "proof.raw.txt", proof_raw)
+        result["artifacts"]["proof_raw"] = "proof.raw.txt"
+        if proof is not None:
+            _save_text(directory, "proof.lean.txt", proof)
+            result["artifacts"]["proof"] = "proof.lean.txt"
+        else:
+            result["artifacts"].pop("proof", None)
+            (directory / "proof.lean.txt").unlink(missing_ok=True)
+        result["status"] = ("formal_statement_verified" if attempt["status"] == "verified"
+                            else "verification_failed")
+        if attempt["status"] == "verified":
+            repair["stop_reason"] = "verified"
+        elif attempt["status"] not in ("rejected", "invalid_output"):
+            repair["stop_reason"] = attempt["status"]
+        elif index == config.proof_repair_attempts:
+            repair["stop_reason"] = "budget_exhausted" if config.proof_repair_attempts else "disabled"
+        _save_result(directory, result)
+        if repair["stop_reason"] is not None:
+            break
+        previous_proof = proof if proof is not None else proof_raw
+        feedback = _redact(str(verification.get("diagnostics", "Lean rejected the proof.")))
+        if len(feedback) > MAX_REPAIR_DIAGNOSTIC_CHARS:
+            marker = "\n[Diagnostic feedback truncated]"
+            feedback = feedback[:MAX_REPAIR_DIAGNOSTIC_CHARS - len(marker)] + marker
+
+
 def run_solve(config: SolveConfig, *, idea_generator: Callable = generate_ideas,
               qwen_generator: Callable = generate_qwen, verifier: Callable | None = None) -> dict:
     """Run optional ideas, a local/saved candidate, and optional formal checking."""
@@ -153,8 +275,13 @@ def run_solve(config: SolveConfig, *, idea_generator: Callable = generate_ideas,
                       "model": model_metadata if candidate_generated else None,
                       "provenance": "configured_local_model" if candidate_generated else "unknown"},
         "qwen": {"candidate_generation": model_metadata if candidate_generated else None,
-                 "proof_generation": model_metadata if proof_generated else None},
+                 "proof_generation": model_metadata if proof_generated else None,
+                 "proof_repair": None},
         "formal_verification": {"status": "not_requested"},
+        "proof_repair": {"enabled": bool(config.proof_repair_attempts),
+                         "max_additional_attempts": config.proof_repair_attempts,
+                         "attempts_used": 0, "stop_reason": None},
+        "proof_attempts": [],
         "artifacts": {"problem": "problem.txt"},
     }
     _save_text(directory, "problem.txt", config.problem)
@@ -185,22 +312,9 @@ def run_solve(config: SolveConfig, *, idea_generator: Callable = generate_ideas,
         result["status"] = "unverified"
         if config.statement is not None:
             stage = "formalization"
-            proof_raw = config.proof if config.proof is not None else qwen_generator(
-                config.problem, statement=config.statement, solution=solution, **qwen_kwargs,
-            )
-            _save_text(directory, "proof.raw.txt", proof_raw)
-            result["artifacts"]["proof_raw"] = "proof.raw.txt"
-            proof = extract_proof_body(proof_raw)
-            _save_text(directory, "proof.lean.txt", proof)
-            result["artifacts"]["proof"] = "proof.lean.txt"
-            result["proof_source"] = "supplied" if config.proof is not None else "qwen"
-            stage = "verification"
-            verification = _verify(config.statement, proof, directory=directory,
-                                   lean_command=config.lean_command,
-                                   timeout_seconds=config.timeout_seconds, verifier=verifier)
-            result["formal_verification"] = verification
-            result["status"] = ("formal_statement_verified" if verification.get("status") == "verified"
-                                else "verification_failed")
+            _run_proof_attempts(config, directory=directory, result=result, solution=solution,
+                                qwen_kwargs=qwen_kwargs, qwen_generator=qwen_generator,
+                                verifier=verifier)
     except Exception as error:
         result["status"] = "error"
         # Only ProviderError messages are explicitly written for safe display.

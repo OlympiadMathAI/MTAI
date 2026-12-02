@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "suite_id": "mtai-report002-20261202-v1",
+  "status": "prepared_not_evaluated",
+  "frozen_at_utc": "2026-12-02T12:35:59.594329+00:00",
+  "files": {
+    "questions.jsonl": {
+      "sha256": "2dd9e35064422edf2e601d1405c8ea9ed95cc8fa790dc27ca592ca9af23a3691",
+      "bytes": 68790,
+      "rows": 160
+    },
+    "references.jsonl": {
+      "sha256": "912fea324511694c3780007ae63169e8b5ab6b2b876c1357479475cd569b8452",
+      "bytes": 189179,
+      "rows": 160
+    },
+    "excluded-question-hashes.txt": {
+      "sha256": "4d04707b7724cb62336d731a2071490476e602586be201db5b41a0ce7b7626ae",
+      "bytes": 846300,
+      "rows": 13020
+    },
+    "UPSTREAM_LICENSE.txt": {
+      "sha256": "22d61a2226e035da51c56149c3358c36d1f61716435866bc6e6fe0e54c7270db",
+      "bytes": 1062
+    },
+    "proof-reference-review.json": {
+      "sha256": "9b895a8127be605d47cceb545b0b33b3f5953c53e8307e35e5b6d7a293896f51",
+      "bytes": 1077
+    }
+  },
+  "counts": {
+    "total": 160,
+    "by_type": {
+      "exact_answer": 140,
+      "proof": 20
+    },
+    "by_topic": {
+      "Intermediate Algebra": 20,
+      "Precalculus": 20,
+      "Geometry": 20,
+      "Number Theory": 26,
+      "Counting & Probability": 20,
+      "Algebra": 25,
+      "Prealgebra": 20,
+      "Inequalities": 4,
+      "Combinatorics": 5
+    }
+  },
+  "selection": {
+    "seed": "mtai-report002-20261202-v1",
+    "math_rule": "20 per MATH subject; levels 3-5; text-only problem; lowest seeded normalized-question hashes",
+    "math_count": 140,
+    "proof_count": 20,
+    "filtered_counts": {
+      "source_rows": 500,
+      "difficulty_below_3": 133,
+      "image_or_figure_context": 32
+    },
+    "eligible_by_topic": {
+      "Algebra": 86,
+      "Counting & Probability": 25,
+      "Geometry": 21,
+      "Intermediate Algebra": 76,
+      "Number Theory": 47,
+      "Prealgebra": 46,
+      "Precalculus": 34
+    },
+    "selected_by_topic": {
+      "Intermediate Algebra": 20,
+      "Precalculus": 20,
+      "Geometry": 20,
+      "Number Theory": 20,
+      "Counting & Probability": 20,
+      "Algebra": 20,
+      "Prealgebra": 20
+    },
+    "selected_by_difficulty": {
+      "5": 51,
+      "3": 42,
+      "4": 47
+    },
+    "proof_cases_source": "evaluation/proof_cases_v1.json",
+    "proof_cases_sha256": "6e7de04a3349d4d42015fd3b01b9d114cd82f4a517d6fd559e1454861cda7196"
+  },
+  "provenance": {
+    "dataset": "openai/prm800k",
+    "revision": "7ecc794703b2877f63226f2477a49b34f9b25163",
+    "split": "MATH-500 test",
+    "license_declared_by_source": "MIT",
+    "source_files": {
+      "test.jsonl": {
+        "url": "https://media.githubusercontent.com/media/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/prm800k/math_splits/test.jsonl",
+        "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+        "bytes": 446564
+      },
+      "test.lfs": {
+        "url": "https://raw.githubusercontent.com/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/prm800k/math_splits/test.jsonl",
+        "sha256": "bf4bf2b73edea199aed01c5b3bdc90404d7f2419daf6931fc9a79622fcbf0cf2",
+        "bytes": 131
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/LICENSE",
+        "sha256": "22d61a2226e035da51c56149c3358c36d1f61716435866bc6e6fe0e54c7270db",
+        "bytes": 1062
+      },
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/README.md",
+        "sha256": "a721d8d35cd77c128352acb3378dd32c223a41b5d0f6ca2e8b85fb4bfe88b5fe",
+        "bytes": 11718
+      }
+    },
+    "upstream_math": "https://github.com/hendrycks/math",
+    "source_repository": "https://github.com/openai/prm800k"
+  },
+  "exclusions": {
+    "unique_normalized_ids": 13020,
+    "overlap_count": 0,
+    "sources": [
+      {
+        "path": "outputs/kaggle-run-20261123/extracted/data/math/train.jsonl",
+        "sha256": "2511e7366cf3e38c93416c853c82cd869dc46ccd69c2408c47a0e2133a3e86b3",
+        "rows": 450
+      },
+      {
+        "path": "outputs/kaggle-run-20261123/extracted/data/math/validation.jsonl",
+        "sha256": "231528749e07027ab0c55fa243995bbf9e23b8a9ee98ab3e12463da6bb6dd228",
+        "rows": 50
+      },
+      {
+        "path": "data/math-run-002-20261202/train.jsonl",
+        "sha256": "630a741eff6323c8d67362a2a8aa151f989e8d2103718a9ca63dd2b349748546",
+        "rows": 11250
+      },
+      {
+        "path": "data/math-run-002-20261202/validation.jsonl",
+        "sha256": "fd1ed5de9de5890ab372d9f174aba37d5b265359e24c53524e7cb882ebd84531",
+        "rows": 1250
+      },
+      {
+        "path": "reports/report-001-2026-11-30/problems.json",
+        "sha256": "9219000851520e68c73a72e8d753c0ef656f18ada76fd6eff6bb04a44a696f16",
+        "rows": 8
+      },
+      {
+        "path": "data/math-run-002-20261202/exclusions.sha256.txt",
+        "sha256": "01cb1257403a12e13e160f8169b37b0e5177b3e457e96d6446084fb8582ab48e",
+        "rows": 520
+      }
+    ],
+    "normalization": "NFKC and whitespace collapse; case-sensitive SHA256, matching prepare_data.problem_id"
+  },
+  "protocol": {
+    "questions_only_to_generator": true,
+    "references_never_to_generator": true,
+    "variants": [
+      "base",
+      "run001",
+      "run002"
+    ],
+    "sampling": "greedy; one first response per variant and case",
+    "answer_and_reasoning_separate": true,
+    "proofs_require_complete_valid_argument": true,
+    "no_accuracy_claim_until_generations_and_grades_complete": true
+  },
+  "proof_reference_review": {
+    "source_sha256": "6e7de04a3349d4d42015fd3b01b9d114cd82f4a517d6fd559e1454861cda7196",
+    "status": "independently_assistant_reviewed_not_formally_verified",
+    "date": "2026-12-02",
+    "reviewed_case_ids": [
+      "proof_01_fifth_power",
+      "proof_02_prime_square",
+      "proof_03_no_square_residue",
+      "proof_04_gcd_shift",
+      "proof_05_primes_three_mod_four",
+      "proof_06_descent_three",
+      "proof_07_monic_rational_root",
+      "proof_08_sum_cubes",
+      "proof_09_additive_integers",
+      "proof_10_radical_sum",
+      "proof_11_reciprocal_bound",
+      "proof_12_fixed_pair_sum",
+      "proof_13_nesbitt",
+      "proof_14_fourth_power_identity",
+      "proof_15_four_factor_product",
+      "proof_16_divisibility_pigeonhole",
+      "proof_17_ramsey_six",
+      "proof_18_tree_edges",
+      "proof_19_odd_degrees",
+      "proof_20_equal_subset_sums"
+    ],
+    "findings": "All20reference arguments reviewed; no substantive mathematical error found.",
+    "scope": "Independent second assistant mathematical review of reference arguments, not model outputs, human grading, or Lean certification."
+  },
+  "limitations": [
+    "Public MATH problems may have appeared in base pretraining or other training data; this is not a contamination-free benchmark.",
+    "Exact exclusions cover known local fine-tuning selections and Report001, not semantic paraphrases or unrecorded data.",
+    "Balanced harder-subset results are not comparable to standard full MATH-500 benchmark scores.",
+    "Upstream reference answers and solutions can contain errors; ambiguous cases require recorded adjudication, not silent deletion.",
+    "Locally authored proof cases use assistant-written references and are not automatically Lean-verified.",
+    "Any proof-case checks during preparation precede model generation; never revise questions based on model responses.",
+    "Automatic answer agreement is not proof correctness; grade reasoning and complete proofs independently."
+  ]
+}

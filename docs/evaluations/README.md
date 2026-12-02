@@ -10,3 +10,7 @@ comparisons retain the model version, questions, settings and grading method.
 These pages are concise public summaries. Full questions, raw responses, grades,
 logs and checksum manifests remain in the local `reports/` archives. The next
 completed evaluation will be Report 002.
+
+[Report 002's protocol and 160-question suite are prepared](report-002.md).
+Generation and grading remain pending; preparation does not add a new accuracy
+result to the table above.
