@@ -216,3 +216,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local math training data, model weights, and private run evidence
+/data/
+/outputs/
+/logs/
+/reports/
+debug_last_response.txt
+debug_local_response.txt
+.venv*/
+
+# Generated upload bundles and downloaded model exports
+*.zip
+*.safetensors
+*.gguf
+*.pt
+*.pth
+/runtime-constraints.txt
+
+# Local credentials (an example file may contain placeholders only)
+.env.*
+!.env.example
+kaggle.json
+.kaggle/

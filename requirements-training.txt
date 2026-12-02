@@ -1,0 +1,8 @@
+# PyTorch's CUDA wheel must match your GPU runtime; see README.md.
+torch>=2.6,<3
+transformers==4.57.1
+datasets==4.3.0
+peft==0.17.1
+accelerate==1.11.0
+huggingface-hub>=0.34,<1
+safetensors>=0.6,<1

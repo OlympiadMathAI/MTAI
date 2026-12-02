@@ -1,0 +1,2 @@
+# Keep source bytes stable across Windows and Unix checkouts for bundle hashes.
+* text=auto eol=lf

@@ -1,0 +1,9 @@
+# Install in a separate environment from requirements-training.txt.
+# Soup 0.78 uses Transformers 5 / PEFT >=0.20; the direct trainer uses v4.
+# Install the appropriate PyTorch wheel for the runtime before this file.
+soup-cli[train]==0.78.0
+# Keep the Parquet streaming shutdown fix from datasets PR #8176 active.
+# datasets 5.2.0 requires Arrow >=24; its cleanup workaround applies through 24.
+# https://github.com/huggingface/datasets/pull/8176
+datasets==5.2.0
+pyarrow==24.0.0
