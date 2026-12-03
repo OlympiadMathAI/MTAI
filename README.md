@@ -111,7 +111,7 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Revision | [`aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/tree/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35) |
 | Fine-tuning | Soup 0.78.0 · LoRA rank 16 · one epoch on a free Kaggle T4 |
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
-| Run 002 | [10,125 training problems on a free T4](docs/training-run-002.md); separate adapter, accuracy not yet evaluated |
+| Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, accuracy not yet evaluated |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.

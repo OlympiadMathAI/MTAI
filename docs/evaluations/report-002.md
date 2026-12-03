@@ -1,8 +1,9 @@
 # Report 002: frozen evaluation protocol
 
 **Status: prepared, not evaluated.** The suite was frozen on December 2, 2026,
-before any Report 002 model generations. It is ready for comparison once the
-Run 002 adapter has been downloaded and finalized. No accuracy result is claimed.
+before any Report 002 model generations. The [Run 002 adapter](../training-run-002.md)
+was downloaded and verified on December 4, 2026; both comparison adapters are
+available locally. Generation and grading remain pending. No accuracy result is claimed.
 [Report 001](report-001.md) remains unchanged.
 
 ## Questions and comparison

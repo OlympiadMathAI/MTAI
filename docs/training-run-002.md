@@ -1,10 +1,40 @@
 # Run 002: 10k+ math fine-tuning
 
-Run 002 trains a new LoRA adapter from
+Run 002 completed a new LoRA adapter from
 `Qwen/Qwen2.5-Math-1.5B-Instruct`, revision
 `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`.
 The first adapter and [Report 001](evaluations/report-001.md) remain unchanged.
 Training completion and mathematical accuracy are measured separately.
+
+## Completed run
+
+Training finished on December 3, 2026 at 23:50 Tashkent time. The result was
+downloaded and verified locally on December 4. The training observer, final
+Trainer state, and native Soup database agree: **10,125 optimizer examples,
+1,125 internal validation examples, 1,266 steps, and one epoch**.
+
+| Observed result | Value |
+|---|---|
+| Trainer runtime, including internal validation | 2 h 18 min 40 s |
+| Total Kaggle notebook runtime | 2 h 22 min 51 s |
+| Mean training loss | 0.717153 |
+| Final internal validation loss | 0.696969 |
+| Adapter | 4,358,144 parameters across 224 finite tensors |
+| Recovery checkpoints retained | Steps 1,100, 1,200, and 1,266 |
+| Run identity | `run_20261203_163018_95c91d45` |
+
+The archive is retained locally at
+`outputs/kaggle-run-002-20261204/mtai-run002-result.zip`, alongside extracted
+evidence and verification records. The final adapter is installed separately at
+`outputs/math-soup-run-002/`. It requires the pinned Qwen base weights for inference.
+The [result manifest](training-run-002-result.json) records its checksums and
+training measurements. Training loss and token prediction metrics are not
+problem-solving accuracy. [Report 002](evaluations/report-002.md) still requires
+generation and grading on its frozen 160-question suite.
+
+This run started from the pinned Qwen base, independently of Run 001. A future
+Run 003 can load this adapter and continue training, with a separate output
+directory and the frozen evaluation questions excluded.
 
 ## Training configuration
 
