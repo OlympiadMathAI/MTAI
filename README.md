@@ -111,21 +111,32 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Revision | [`aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/tree/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35) |
 | Fine-tuning | Soup 0.78.0 · LoRA rank 16 · one epoch on a free Kaggle T4 |
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
-| Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, accuracy not yet evaluated |
+| Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.
 
 ## Measured progress
 
-| Report 001 · eight-question diagnostic | Fine-tuned Qwen | Original base |
-|---|---:|---:|
-| Complete solutions | **3/8** | **2/8** |
-| Complete proofs | **0/2** | **0/2** |
+Report 002 compares all three variants on the same 160 questions with a fixed
+inference budget. These are assistant-graded English solutions, not Lean proofs.
 
-These assistant-reviewed results predate the Lean integration. They are a small
-diagnostic, not a general accuracy estimate or a formal verification benchmark.
-[Read the method, failures, and limitations →](docs/evaluations/report-001.md)
+| Report 002 · December 4, 2026 | Base Qwen | Run 001 · 405 examples | Run 002 · 10,125 examples |
+|---|---:|---:|---:|
+| Correct final answers | 85/140 (60.7%) | 89/140 (63.6%) | 64/140 (45.7%) |
+| Complete solutions | **87/160 (54.4%)** | **84/160 (52.5%)** | **61/160 (38.1%)** |
+| Valid complete proofs | 11/20 | 1/20 | 5/20 |
+
+**Run 002 regressed overall despite more training data.** It improved proof
+performance over Run 001 but remained below base Qwen. The two adapters were
+trained independently from the base. One missing-diagram item remains in the
+frozen denominators without credit; the report documents this and other grading
+limitations. [Read Report 002 →](docs/evaluations/report-002.md)
+
+[Report 001](docs/evaluations/report-001.md) is preserved separately: 3/8 complete
+solutions for Run 001 versus 2/8 for base on an earlier eight-question diagnostic.
+Its questions and inference settings differ, so the percentages are not directly
+comparable across reports.
 
 ## Explore the project
 

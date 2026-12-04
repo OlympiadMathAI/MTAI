@@ -68,11 +68,12 @@
     "offline_smoke": "passed: local CPU load and up to16 generated tokens; no mathematical grading",
     "report002_adapter_readiness": "both ready; no Report002 generation started"
   },
-  "accuracy_status": "not evaluated; Report002 generation and grading pending",
+  "accuracy_status": "Not assessed by training-completion checks; subsequent assistant-graded evaluation is recorded separately in Report002.",
   "limitations": [
     "Public training solutions received bounded review and may contain errors.",
     "Exact-match exclusions do not rule out equivalent questions or pretraining contamination.",
     "Training completion, loss, and the smoke test do not establish proof correctness or accuracy improvement."
   ],
-  "trainer_completed_at_utc": "2026-12-03T18:50:15.859148+00:00"
+  "trainer_completed_at_utc": "2026-12-03T18:50:15.859148+00:00",
+  "evaluation_report": "evaluations/report-002.md"
 }

@@ -30,12 +30,17 @@ See [architecture](architecture.md) and the [verifier guide](lean-verifier.md).
 Integration tests measure the software contract; they are not a benchmark of
 Qwen's ability to write Lean proofs.
 
-## Next training experiment: 10,000+ retained questions
+## Training experiments
 
 The first experiment selected 500 examples: 405 reached optimizer training,
 45 were used for Soup's internal validation, and 50 stayed externally held out.
-The next target is **at least 10,000 distinct optimizer-training questions after
-all filtering and validation splits**.
+[Run 002](training-run-002.md) completed 10,125 optimizer-training questions.
+[Report 002](evaluations/report-002.md) measured an overall regression: 61/160
+complete solutions, versus 87/160 for base and 84/160 for Run 001. The next
+experiment should investigate data quality, repetitive output, and training
+settings on a separate validation set before another large run. More examples
+alone are not an established improvement. The datasets below remain candidates
+for future controlled experiments.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|
@@ -51,7 +56,7 @@ preparing or distributing artifacts.
 1. Select a topic- and source-balanced candidate pool, initially around 15,000
    to 20,000 examples, with an explicit scan budget.
 2. Deduplicate questions before splitting. Exclude all saved evaluation
-   questions, including Report 001; inspect potential paraphrase overlap.
+   questions, including Reports 001 and 002; inspect potential paraphrase overlap.
 3. Review a sample of solutions independently. Validity labels alone do not
    guarantee a correct proof.
 4. Keep complete examples that fit the saved tokenizer's budget. The current
@@ -64,14 +69,15 @@ preparing or distributing artifacts.
    experiment. Quota, retained token count, and checkpoint recovery determine
    feasibility. No paid compute is part of this plan.
 7. Save to new data and model directories, retain the first adapter, and publish
-   a new comparison as Report 002.
+   a new comparison under its own report number. Once Report 002 failures guide
+   tuning, lock a fresh test set for an unbiased next comparison.
 
 ## Later formal-math work
 
-The [Report 002 protocol](evaluations/report-002.md) now freezes a 160-question
-three-model comparison. The [bounded repair loop](lean-verifier.md#bounded-proof-repair)
-is implemented with an immutable theorem and retained attempts. These are
-evaluation and software capabilities; model improvement remains unmeasured.
+The [Report 002 comparison](evaluations/report-002.md) is complete; it measures
+English solutions without Lean. The [bounded repair loop](lean-verifier.md#bounded-proof-repair)
+is implemented with an immutable theorem and retained attempts. Its effect on
+model-generated formal proofs remains unmeasured.
 
 - Build a separate suite of reviewed Lean statements covering progressively
   harder arithmetic, algebra, and proof tasks.

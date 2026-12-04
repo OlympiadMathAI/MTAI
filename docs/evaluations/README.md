@@ -1,16 +1,23 @@
 # Evaluation reports
 
-Each completed evaluation gets a new report number. Preserve earlier results so
-comparisons retain the model version, questions, settings and grading method.
+Each completed evaluation gets a new report number. Earlier results retain their
+model versions, questions, settings and grading method.
 
-| Report | Date | Scope | Fine-tuned | Base |
-|---|---|---|---:|---:|
-| [001](report-001.md) | 2026-11-30 | Eight-question harder-math diagnostic | 3/8 complete solutions | 2/8 complete solutions |
+| Report | Date | Scope | Base | Run 001 | Run 002 |
+|---|---|---|---:|---:|---:|
+| [001](report-001.md) | 2026-11-30 | Eight-question diagnostic | 2/8 | 3/8 | Not tested |
+| [002](report-002.md) | 2026-12-04 | 140 selected MATH questions + 20 proofs | **87/160** | **84/160** | **61/160** |
 
-These pages are concise public summaries. Full questions, raw responses, grades,
-logs and checksum manifests remain in the local `reports/` archives. The next
-completed evaluation will be Report 002.
+The table shows complete-solution counts. Report 002 also separates final-answer
+correctness, proof validity, truncation, formatting, and unassessable responses.
+The 10,125-example Run 002 adapter regressed overall relative to both comparisons.
 
-[Report 002's protocol and 160-question suite are prepared](report-002.md).
-Generation and grading remain pending; preparation does not add a new accuracy
-result to the table above.
+These are assistant-graded results, not human-certified or Lean-certified
+accuracy. Report 002 includes a retained missing-diagram question and documents
+reference and rubric ambiguities. Reports use different questions and inference
+settings; compare variants within each report.
+
+Full questions, raw responses, initial grades, adjudications, logs, and checksums
+remain in the local `reports/` and `outputs/` archives. Public pages are concise
+summaries; [Report 002's result manifest](report-002-results.json) records exact
+metrics and artifact hashes alongside its [frozen preparation manifest](report-002-manifest.json).

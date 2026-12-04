@@ -1,12 +1,134 @@
-# Report 002: frozen evaluation protocol
+# Report 002: three-model harder-math comparison
 
-**Status: generation running; grading pending.** The suite was frozen on
-December 2, 2026, before any Report 002 model generations. The
-[Run 002 adapter](../training-run-002.md) was downloaded and verified on December 4.
-The private Kaggle comparison was submitted that day as saved version
-`378097146` using a free T4; all three variants have begun generating responses.
-No completed accuracy result is claimed.
-[Report 001](report-001.md) remains unchanged.
+**Completed December 4, 2026.** The 10,125-example Run 002 adapter performed
+worse overall on this frozen suite: **61/160 complete solutions**, compared with
+**87/160 for base Qwen** and **84/160 for Run 001**. More training data did not
+produce a stronger solver in this experiment. These are assistant-graded results,
+not human-certified accuracy or Lean-verified proofs.
+
+## Results
+
+| Metric | Base Qwen | Run 001 · 405 training examples | Run 002 · 10,125 training examples |
+|---|---:|---:|---:|
+| Correct final answers | 85/140 (60.7%) | 89/140 (63.6%) | 64/140 (45.7%) |
+| Complete solutions, including proofs | **87/160 (54.4%)** | **84/160 (52.5%)** | **61/160 (38.1%)** |
+| Valid complete English proofs | 11/20 (55%) | 1/20 (5%) | 5/20 (25%) |
+| Token-limit endings | 5/160 | 33/160 | 21/160 |
+| Missing outputs / generation errors | 0 / 0 | 0 / 0 | 0 / 0 |
+| Unassessable final answers | 6/140 | 8/140 | 19/140 |
+| Strict solution-marker failures | 160/160 | 160/160 | 21/160 |
+
+A correct final answer can accompany incorrect or incomplete reasoning. The
+complete-solution score includes both the 140 answer questions and the 20 proofs.
+Formatting is scored independently and does not remove mathematical credit.
+The marker check requires `<<<BEGIN_SOLUTION>>>`, a later `<<<END_SOLUTION>>>`,
+and nonempty content between them, as implemented in [the output parser](../../solver_prompt.py).
+It does not check mathematical notation or correctness.
+A response ending at the token limit can still earn credit if its proof or solution
+was complete before the repeated or truncated tail.
+
+Run 002 lost 26 complete solutions relative to base (16.25 percentage points)
+and 23 relative to Run 001 (14.375 points). On paired questions, it solved seven
+that base did not, while base solved 33 that Run 002 did not. Compared with
+Run 001, the corresponding counts were eight and 31. Run 002 improved English
+proofs from 1/20 to 5/20 relative to Run 001, but base still scored 11/20.
+These observations concern this selected suite and inference budget; they do not
+identify the cause of the regression.
+
+Both adapters start independently from
+**`Qwen/Qwen2.5-Math-1.5B-Instruct`** at revision
+`aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`.
+Run 002 did **not** continue Run 001. See the [training record](../training-run-002.md)
+and [machine-readable results](report-002-results.json).
+[Report 001](report-001.md) remains unchanged and used different questions and settings.
+
+## Complete solutions by MATH subject
+
+Each cell is out of 20 answer questions; the separate proof set is excluded.
+
+| Subject | Base | Run 001 | Run 002 |
+|---|---:|---:|---:|
+| Algebra | 15 | 15 | 14 |
+| Counting & Probability | 12 | 12 | 7 |
+| Geometry | 11 | 11 | 9 |
+| Intermediate Algebra | 4 | 5 | 3 |
+| Number Theory | 11 | 17 | 8 |
+| Prealgebra | 17 | 16 | 13 |
+| Precalculus | 6 | 7 | 2 |
+
+For MATH levels 3, 4, and 5 respectively, complete-solution counts were
+33/42, 26/47, 17/51 for base; 35/42, 30/47, 18/51 for Run 001; and
+26/42, 21/47, 9/51 for Run 002. The counts are descriptive, with small topic samples.
+
+## Execution, review, and retained evidence
+
+The suite was frozen on December 2 before model generations. Private Kaggle saved
+version `378097146` completed all 480 attempts on a free T4 in **4 h 3 min 12 s**.
+All variants used FP16, greedy decoding, and 1,536 new tokens. The actual runtime
+used PyTorch 2.11.0+cu130, Transformers 5.20.2, PEFT 0.21.2, and Accelerate 1.15.0.
+Gemini, Lean, proof repair, and execution of code proposed in responses were disabled.
+Displayed Python outputs in a response are model-written text, not tool results.
+
+The downloaded archive passed ZIP integrity checks and **3,656 provenance checks**
+against the exact launch, source, suite, models, input-token identities, and
+480-record hash chain. Both original adapters and all 24 Report 001 artifacts
+were preserved.
+
+Three fresh-context assistant reviewers read all 480 full responses with model
+labels withheld and supplied individual rationales. A second review covered all
+60 proof responses and 24 selected answer responses. Four proof responses received
+a third review. Adjudication changed five grade classifications: three missing-diagram
+responses became unassessable, one previously incomplete proof received credit,
+and one previously credited answer solution became incomplete for an unjustified
+parallelogram pairing. The last two changes affected complete-solution credit.
+Initial grades, additional opinions, and final decisions are retained separately.
+
+Established standard facts and theorems are allowed. A complete valid argument
+already present can receive credit despite redundant erroneous calculations;
+those errors are recorded. A wrong contradictory final answer does not receive
+complete-solution credit. Missing required minimality, equality, negative-case,
+or nonemptiness arguments are not silently supplied by the reviewer.
+
+Local evidence is retained under `reports/report-002-20261204/` (grades, summary,
+adjudication and audit) and `outputs/kaggle-report002-20261204/` (original ZIP,
+extracted source, suite, logs, raw generations and verification). Exact hashes are
+in the [results manifest](report-002-results.json). No raw questions, model weights,
+or private cloud logs are published in Git.
+
+## Limitations and discovered defects
+
+- **Missing diagram:** `math500-370853d31f3eb781` says “as shown” without providing
+  the semicircle construction. All three attempts are unassessable and receive
+  no credit while remaining in the frozen denominators. As a supplementary
+  sensitivity calculation only, excluding it gives answer scores 85/139, 89/139,
+  64/139 and complete-solution scores 87/159, 84/159, 61/159. The ranking is unchanged.
+  The original question and suite bytes were not edited.
+- **Reference and wording issues:** the inverse-cotangent item leaves its branch
+  convention unspecified. All three responses incorrectly say no solutions under
+  either common convention, so this does not change their grades. One volume
+  question transposes “volume of the region”; it is assessed as requesting volume,
+  with the ambiguity retained. Reference derivations also contain a few harmless
+  display errors and omit a cubic-minimality justification. References were treated
+  as evidence to check, not infallible grading rules.
+- **Rubric sensitivity:** two radical proofs cite established irrationality of
+  square roots rather than re-proving it. Both were accepted after independent
+  adjudication. Requiring self-contained auxiliary proofs would instead reduce
+  base to 86/160 complete solutions and 10/20 proofs, and Run 002 to 60/160 and 4/20;
+  Run 001 is unchanged. It would not reverse the observed overall regression.
+- **Scope:** this is a selected 140-question MATH-500 subset plus 20 classical
+  proofs, not the full standard benchmark or an estimate of all olympiad performance.
+  The public source may have appeared in pretraining. Exact-match exclusions do
+  not detect every semantic overlap.
+- **Grading and generation:** assistant reviewers can share systematic errors,
+  and writing style can partly reveal identity despite hidden labels. Scores depend
+  on the fixed output budget and prompt. English proof grades are not Lean results.
+  Report 001 used different questions, CPU FP32 and a 1,024-token budget.
+
+Keep base and both adapters as comparison artifacts. Before another large run,
+investigate data correctness, repetitive output, and training settings through
+small controlled experiments and a separate validation set. Exclude this frozen
+evaluation suite from training; once its failures guide tuning, a fresh locked
+test set is needed for a new unbiased comparison.
 
 ## Questions and comparison
 
@@ -25,7 +147,9 @@ retained locally. This is a selected subset, not the full standard MATH-500 scor
 
 The subjects are Algebra, Counting & Probability, Geometry, Intermediate Algebra,
 Number Theory, Prealgebra, and Precalculus. There are 42 level-3, 47 level-4, and
-51 level-5 questions. Diagram-dependent questions were excluded. The 20 proof
+51 level-5 questions. Preparation attempted to exclude diagram-dependent questions,
+but one missing-diagram item was found during review; see
+[limitations and discovered defects](#limitations-and-discovered-defects). The 20 proof
 exercises cover number theory, algebra, inequalities, and combinatorics; their
 difficulty is uncalibrated and should be reported separately from the MATH levels.
 Their references received independent assistant review, not formal certification.
@@ -83,7 +207,7 @@ model and starts no hosted job:
 python scripts/evaluate_report002.py --suite data/evaluation/report-002-20261202 --check-only
 ```
 
-After the new adapter is available at `outputs/math-soup-run-002/`:
+For a reproduction with the adapter installed at `outputs/math-soup-run-002/`:
 
 ```sh
 python scripts/evaluate_report002.py --suite data/evaluation/report-002-20261202 --output reports/report-002-20261202/generation --device cpu

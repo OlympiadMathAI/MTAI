@@ -29,8 +29,10 @@ evidence and verification records. The final adapter is installed separately at
 `outputs/math-soup-run-002/`. It requires the pinned Qwen base weights for inference.
 The [result manifest](training-run-002-result.json) records its checksums and
 training measurements. Training loss and token prediction metrics are not
-problem-solving accuracy. [Report 002](evaluations/report-002.md) still requires
-generation and grading on its frozen 160-question suite.
+problem-solving accuracy. [Report 002](evaluations/report-002.md) subsequently
+completed the frozen 160-question comparison: Run 002 achieved 61/160 complete
+solutions, versus 87/160 for base and 84/160 for Run 001. These assistant-graded
+results show an overall regression, with limitations documented in the report.
 
 This run started from the pinned Qwen base, independently of Run 001. A future
 Run 003 can load this adapter and continue training, with a separate output
@@ -116,5 +118,6 @@ Resume requires explicit checkpoint recovery; the notebook refuses a duplicate
 fresh run over existing outputs.
 
 A saved adapter is accepted as complete only when both the observer and Soup's
-native run record confirm all 1,266 steps. A later accuracy evaluation will have
-its own report; Run 002 is not an accuracy result.
+native run record confirm all 1,266 steps. Accuracy is measured separately in
+[Report 002](evaluations/report-002.md): Run 002 completed 61/160 solutions,
+compared with 87/160 for the base model and 84/160 for Run 001.

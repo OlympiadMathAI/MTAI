@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "report": "002",
+  "evaluated_date": "2026-12-04",
+  "status": "graded",
+  "grading_method": "Assistant full-response assessment; model labels withheld during grading; not human-certified or Lean-certified",
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "additional_optimizer_examples": {
+    "base": 0,
+    "run001": 405,
+    "run002": 10125
+  },
+  "run002_continued_run001": false,
+  "adapter_sha256": {
+    "run001": "10f3cad08177d8130e4d3d6b13e6fd80fe677ce7e0c75197c9e68d156481e487",
+    "run002": "b7744c90382164d10718a5ef8241cecd6d7d6bbf6e6c99cfe2e3349ce53b6753"
+  },
+  "kaggle_saved_version": 378097146,
+  "free_gpu": "Tesla T4, device0 from T4x2 allocation",
+  "notebook_runtime_seconds": 14591.8,
+  "generation_settings": {
+    "dtype": "torch.float16",
+    "max_new_tokens": 1536,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 42,
+    "threads": 4,
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "accelerate": "1.15.0"
+    }
+  },
+  "attempts": 480,
+  "questions_per_variant": 160,
+  "answer_questions": 140,
+  "proof_questions": 20,
+  "gemini_used": false,
+  "lean_used": false,
+  "generation_errors": 0,
+  "verification_checks_passed": 3656,
+  "result_archive": {
+    "bytes": 818656,
+    "sha256": "272729257a17c43c83a366fd0a7583081a16c1386231d2e10a9b75cbf8221956"
+  },
+  "review": {
+    "primary_reviewers": 3,
+    "primary_responses": 480,
+    "secondary_distinct_responses": 84,
+    "proofs_second_reviewed": 60,
+    "answers_second_reviewed": 24,
+    "proofs_third_reviewed": 4,
+    "category_changes_after_primary": 5,
+    "correctness_credit_changes_after_primary": 2,
+    "standard_auxiliary_irrationality_facts_accepted": true
+  },
+  "variants": {
+    "base": {
+      "denominator": 160,
+      "missing": 0,
+      "generation_errors": 0,
+      "token_limit_outputs": 5,
+      "automatic_final_answer": {
+        "match": 67,
+        "review_required": 39,
+        "mismatch": 34,
+        "not_applicable": 20
+      },
+      "manually_graded": 160,
+      "answer_correct": 85,
+      "complete_solution_correct": 87,
+      "answer_denominator": 140,
+      "answer_manually_graded": 140,
+      "answer_accuracy": 0.6071428571428571,
+      "complete_solution_accuracy": 0.54375,
+      "answer_confirmed_correct_fraction": 0.6071428571428571,
+      "complete_solution_confirmed_correct_fraction": 0.54375,
+      "proof_denominator": 20,
+      "proof_graded": 20,
+      "proof_valid": 11,
+      "proof_accuracy": 0.55
+    },
+    "run001": {
+      "denominator": 160,
+      "missing": 0,
+      "generation_errors": 0,
+      "token_limit_outputs": 33,
+      "automatic_final_answer": {
+        "mismatch": 29,
+        "match": 67,
+        "review_required": 44,
+        "not_applicable": 20
+      },
+      "manually_graded": 160,
+      "answer_correct": 89,
+      "complete_solution_correct": 84,
+      "answer_denominator": 140,
+      "answer_manually_graded": 140,
+      "answer_accuracy": 0.6357142857142857,
+      "complete_solution_accuracy": 0.525,
+      "answer_confirmed_correct_fraction": 0.6357142857142857,
+      "complete_solution_confirmed_correct_fraction": 0.525,
+      "proof_denominator": 20,
+      "proof_graded": 20,
+      "proof_valid": 1,
+      "proof_accuracy": 0.05
+    },
+    "run002": {
+      "denominator": 160,
+      "missing": 0,
+      "generation_errors": 0,
+      "token_limit_outputs": 21,
+      "automatic_final_answer": {
+        "mismatch": 31,
+        "review_required": 75,
+        "match": 34,
+        "not_applicable": 20
+      },
+      "manually_graded": 160,
+      "answer_correct": 64,
+      "complete_solution_correct": 61,
+      "answer_denominator": 140,
+      "answer_manually_graded": 140,
+      "answer_accuracy": 0.45714285714285713,
+      "complete_solution_accuracy": 0.38125,
+      "answer_confirmed_correct_fraction": 0.45714285714285713,
+      "complete_solution_confirmed_correct_fraction": 0.38125,
+      "proof_denominator": 20,
+      "proof_graded": 20,
+      "proof_valid": 5,
+      "proof_accuracy": 0.25
+    }
+  },
+  "breakdowns": {
+    "base": {
+      "answer_grades": {
+        "correct": 85,
+        "unassessable": 6,
+        "incorrect": 49
+      },
+      "solution_grades": {
+        "correct": 87,
+        "incorrect": 66,
+        "incomplete": 6,
+        "unassessable": 1
+      },
+      "proof_grades": {
+        "invalid": 8,
+        "valid": 11,
+        "incomplete": 1
+      },
+      "strict_solution_marker_failures": 160,
+      "generation_seconds": 3584.648,
+      "generated_tokens": 102119,
+      "by_topic": {
+        "Algebra": {
+          "denominator": 20,
+          "answer_correct": 15,
+          "complete_solution_correct": 15
+        },
+        "Counting & Probability": {
+          "denominator": 20,
+          "answer_correct": 12,
+          "complete_solution_correct": 12
+        },
+        "Geometry": {
+          "denominator": 20,
+          "answer_correct": 12,
+          "complete_solution_correct": 11
+        },
+        "Intermediate Algebra": {
+          "denominator": 20,
+          "answer_correct": 8,
+          "complete_solution_correct": 4
+        },
+        "Number Theory": {
+          "denominator": 20,
+          "answer_correct": 12,
+          "complete_solution_correct": 11
+        },
+        "Prealgebra": {
+          "denominator": 20,
+          "answer_correct": 18,
+          "complete_solution_correct": 17
+        },
+        "Precalculus": {
+          "denominator": 20,
+          "answer_correct": 8,
+          "complete_solution_correct": 6
+        }
+      },
+      "by_difficulty": {
+        "3": {
+          "denominator": 42,
+          "answer_correct": 36,
+          "complete_solution_correct": 33
+        },
+        "4": {
+          "denominator": 47,
+          "answer_correct": 29,
+          "complete_solution_correct": 26
+        },
+        "5": {
+          "denominator": 51,
+          "answer_correct": 20,
+          "complete_solution_correct": 17
+        }
+      },
+      "supplementary_missing_diagram_exclusion": {
+        "answer_denominator": 139,
+        "solution_denominator": 159,
+        "answer_correct": 85,
+        "complete_solution_correct": 87
+      }
+    },
+    "run001": {
+      "answer_grades": {
+        "incorrect": 43,
+        "correct": 89,
+        "unassessable": 8
+      },
+      "solution_grades": {
+        "incorrect": 53,
+        "correct": 84,
+        "incomplete": 14,
+        "unassessable": 9
+      },
+      "proof_grades": {
+        "invalid": 7,
+        "unassessable": 7,
+        "incomplete": 5,
+        "valid": 1
+      },
+      "strict_solution_marker_failures": 160,
+      "generation_seconds": 6989.036,
+      "generated_tokens": 131595,
+      "by_topic": {
+        "Algebra": {
+          "denominator": 20,
+          "answer_correct": 16,
+          "complete_solution_correct": 15
+        },
+        "Counting & Probability": {
+          "denominator": 20,
+          "answer_correct": 13,
+          "complete_solution_correct": 12
+        },
+        "Geometry": {
+          "denominator": 20,
+          "answer_correct": 11,
+          "complete_solution_correct": 11
+        },
+        "Intermediate Algebra": {
+          "denominator": 20,
+          "answer_correct": 6,
+          "complete_solution_correct": 5
+        },
+        "Number Theory": {
+          "denominator": 20,
+          "answer_correct": 18,
+          "complete_solution_correct": 17
+        },
+        "Prealgebra": {
+          "denominator": 20,
+          "answer_correct": 17,
+          "complete_solution_correct": 16
+        },
+        "Precalculus": {
+          "denominator": 20,
+          "answer_correct": 8,
+          "complete_solution_correct": 7
+        }
+      },
+      "by_difficulty": {
+        "3": {
+          "denominator": 42,
+          "answer_correct": 38,
+          "complete_solution_correct": 35
+        },
+        "4": {
+          "denominator": 47,
+          "answer_correct": 31,
+          "complete_solution_correct": 30
+        },
+        "5": {
+          "denominator": 51,
+          "answer_correct": 20,
+          "complete_solution_correct": 18
+        }
+      },
+      "supplementary_missing_diagram_exclusion": {
+        "answer_denominator": 139,
+        "solution_denominator": 159,
+        "answer_correct": 89,
+        "complete_solution_correct": 84
+      }
+    },
+    "run002": {
+      "answer_grades": {
+        "incorrect": 57,
+        "unassessable": 19,
+        "correct": 64
+      },
+      "solution_grades": {
+        "incorrect": 90,
+        "correct": 61,
+        "incomplete": 8,
+        "unassessable": 1
+      },
+      "proof_grades": {
+        "invalid": 14,
+        "valid": 5,
+        "incomplete": 1
+      },
+      "strict_solution_marker_failures": 21,
+      "generation_seconds": 3931.896,
+      "generated_tokens": 73941,
+      "by_topic": {
+        "Algebra": {
+          "denominator": 20,
+          "answer_correct": 14,
+          "complete_solution_correct": 14
+        },
+        "Counting & Probability": {
+          "denominator": 20,
+          "answer_correct": 7,
+          "complete_solution_correct": 7
+        },
+        "Geometry": {
+          "denominator": 20,
+          "answer_correct": 9,
+          "complete_solution_correct": 9
+        },
+        "Intermediate Algebra": {
+          "denominator": 20,
+          "answer_correct": 4,
+          "complete_solution_correct": 3
+        },
+        "Number Theory": {
+          "denominator": 20,
+          "answer_correct": 8,
+          "complete_solution_correct": 8
+        },
+        "Prealgebra": {
+          "denominator": 20,
+          "answer_correct": 17,
+          "complete_solution_correct": 13
+        },
+        "Precalculus": {
+          "denominator": 20,
+          "answer_correct": 5,
+          "complete_solution_correct": 2
+        }
+      },
+      "by_difficulty": {
+        "3": {
+          "denominator": 42,
+          "answer_correct": 30,
+          "complete_solution_correct": 26
+        },
+        "4": {
+          "denominator": 47,
+          "answer_correct": 22,
+          "complete_solution_correct": 21
+        },
+        "5": {
+          "denominator": 51,
+          "answer_correct": 12,
+          "complete_solution_correct": 9
+        }
+      },
+      "supplementary_missing_diagram_exclusion": {
+        "answer_denominator": 139,
+        "solution_denominator": 159,
+        "answer_correct": 64,
+        "complete_solution_correct": 61
+      }
+    }
+  },
+  "paired_comparisons": {
+    "run002_vs_base": {
+      "answer": {
+        "denominator": 140,
+        "other_only": 31,
+        "neither_correct": 45,
+        "both_correct": 54,
+        "run002_only": 10
+      },
+      "solution": {
+        "denominator": 160,
+        "other_only": 33,
+        "neither_correct": 66,
+        "both_correct": 54,
+        "run002_only": 7
+      },
+      "proof": {
+        "denominator": 20,
+        "neither_correct": 9,
+        "both_correct": 5,
+        "other_only": 6
+      }
+    },
+    "run002_vs_run001": {
+      "answer": {
+        "denominator": 140,
+        "neither_correct": 44,
+        "other_only": 32,
+        "both_correct": 57,
+        "run002_only": 7
+      },
+      "solution": {
+        "denominator": 160,
+        "neither_correct": 68,
+        "other_only": 31,
+        "both_correct": 53,
+        "run002_only": 8
+      },
+      "proof": {
+        "denominator": 20,
+        "neither_correct": 15,
+        "run002_only": 4,
+        "both_correct": 1
+      }
+    }
+  },
+  "evidence_sha256": {
+    "reports/report-002-20261204/summary.json": "3310521a9838e0d041bebffa3b5c18c13639e46e668d6b93738bbb18c0043c0a",
+    "reports/report-002-20261204/review/review.jsonl": "71c8cc3b7c09662060443cdcce8fa3dcd3dac30abcdc6f80686fffdc7fddb0c9",
+    "reports/report-002-20261204/review/review-manifest.json": "47dab64816b0354290e2221e9e984d86a3fb63b799f2c7ae6a1f541c548661ca",
+    "reports/report-002-20261204/proof-second-review.jsonl": "2342905e3856cf3a66e4f070b59463f210b1e5b00587955bc2b52d712acd2b41",
+    "reports/report-002-20261204/answer-second-review.jsonl": "7e4474eaecb43858998767bcba466f6afb1648e3cffd8cf892777b95c3cf60ca",
+    "reports/report-002-20261204/adjudication.json": "38319f621a27ec68c80cb6c017f47a7f1db228ea74d614a9a222a7e3017fd56a",
+    "outputs/kaggle-report002-20261204/extracted/reports/report-002-20261204/generation/generations.jsonl": "801a054186d3225a41241a8efedb7c08484025d780ae35045fb15212036496c1",
+    "outputs/kaggle-report002-20261204/extracted/reports/report-002-20261204/generation/run-manifest.json": "4ad319b3d37ea1675dceab06007597f665b068685b1582952e859e84f70d20fb",
+    "outputs/kaggle-report002-20261204/evidence-verification.json": "c81cec009e0848378d6834c0c055cf4d608343252cfb921d34528462479782c2",
+    "outputs/kaggle-report002-20261204/download-verification.json": "2a9537ef7d6dc3074c3f73c1a1496e9022e8de2eb0091a058a24c066a47444b9"
+  },
+  "limitations": [
+    "Selected 140-question MATH-500 subset and 20 classical proofs; not full MATH-500 or olympiad-wide accuracy.",
+    "Public-source/pretraining and semantic overlap remain unknown despite normalized exact exclusions.",
+    "Assistant grading can share systematic errors; presentation blinding does not conceal all stylistic cues.",
+    "One missing-diagram question remains in the frozen denominator with no credit; supplementary 139/159-denominator results are separate.",
+    "Inverse-cotangent reference depends on branch convention; all three no-solution outputs are wrong under either common convention.",
+    "Volume prompt contains a wording transposition; intended enclosed volume used and ambiguity retained.",
+    "Two valid radical proofs invoke standard irrationality facts; a stricter self-contained interpretation removes one proof/solution from base and one from Run 002.",
+    "Some reference derivations have typographical errors or omit minimality justification; supplied responses were independently assessed.",
+    "Shared 1,536-token greedy FP16 budget; no tool execution, sampling retries, Gemini, or Lean verification.",
+    "Run 001 and Run 002 are independent adapters from the same base, not cumulative training.",
+    "Report 001 used different questions, CPU FP32 and 1,024 tokens; no direct cross-report accuracy comparison."
+  ],
+  "strict_marker_criterion": "BEGIN_SOLUTION marker, later END_SOLUTION marker, and nonempty enclosed text; exact literals in solver_prompt.py. Not a mathematical grade."
+}
