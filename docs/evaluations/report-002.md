@@ -1,9 +1,11 @@
 # Report 002: frozen evaluation protocol
 
-**Status: prepared, not evaluated.** The suite was frozen on December 2, 2026,
-before any Report 002 model generations. The [Run 002 adapter](../training-run-002.md)
-was downloaded and verified on December 4, 2026; both comparison adapters are
-available locally. Generation and grading remain pending. No accuracy result is claimed.
+**Status: generation running; grading pending.** The suite was frozen on
+December 2, 2026, before any Report 002 model generations. The
+[Run 002 adapter](../training-run-002.md) was downloaded and verified on December 4.
+The private Kaggle comparison was submitted that day as saved version
+`378097146` using a free T4; all three variants have begun generating responses.
+No completed accuracy result is claimed.
 [Report 001](report-001.md) remains unchanged.
 
 ## Questions and comparison
@@ -91,6 +93,21 @@ The default is offline. `--allow-download` permits downloading the pinned base
 when needed. `--device cuda` uses an already available CUDA device; this script
 does not allocate or purchase cloud compute. The full CPU comparison can be slow.
 Do not launch a competing hosted GPU job while training is active.
+
+For the free Kaggle workflow, build a new bundle directory:
+
+```sh
+python scripts/build_report002_notebook.py --output-dir outputs/report002-hosted-build
+```
+
+Import `notebooks/evaluate_report002_kaggle.ipynb`, attach the generated
+`mtai-report002-data.zip` as a private dataset, enable Internet, and select the
+free T4 accelerator. Submit **Save Version → Save & Run All** once. The notebook
+uses device 0, verifies exact source/data/adapter hashes, and retains every
+attempt. Download `MTAI/mtai-report002-result.zip` after completion. A caught
+failure instead produces a partial archive; neither archive assigns grades.
+The hosted runtime pins its inference dependencies and preserves Kaggle's CUDA
+PyTorch installation. Record those versions when reproducing or resuming a run.
 
 Generation records are retained after every attempt. Resume uses the same command
 and rejects changed suite bytes, model identities, settings, or source. Recorded
