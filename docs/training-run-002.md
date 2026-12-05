@@ -8,9 +8,10 @@ Training completion and mathematical accuracy are measured separately.
 
 ## Completed run
 
-Training finished on December 3, 2026 at 23:50 Tashkent time. The result was
-downloaded and verified locally on December 4. The training observer, final
-Trainer state, and native Soup database agree: **10,125 optimizer examples,
+Training completed, and the result was downloaded and verified locally.
+Completion and verification timestamps are retained in the local run archive.
+The training observer, final Trainer state, and native Soup database agree:
+**10,125 optimizer examples,
 1,125 internal validation examples, 1,266 steps, and one epoch**.
 
 | Observed result | Value |
@@ -23,9 +24,9 @@ Trainer state, and native Soup database agree: **10,125 optimizer examples,
 | Recovery checkpoints retained | Steps 1,100, 1,200, and 1,266 |
 | Run identity | `run_20261203_163018_95c91d45` |
 
-The archive is retained locally at
-`outputs/kaggle-run-002-20261204/mtai-run002-result.zip`, alongside extracted
-evidence and verification records. The final adapter is installed separately at
+The `mtai-run002-result.zip` archive is retained locally alongside extracted
+evidence, completion timestamps and verification records.
+The final adapter is installed separately at
 `outputs/math-soup-run-002/`. It requires the pinned Qwen base weights for inference.
 The [result manifest](training-run-002-result.json) records its checksums and
 training measurements. Training loss and token prediction metrics are not

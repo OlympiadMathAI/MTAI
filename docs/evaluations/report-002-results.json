@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "report": "002",
-  "evaluated_date": "2026-12-04",
   "status": "graded",
   "grading_method": "Assistant full-response assessment; model labels withheld during grading; not human-certified or Lean-certified",
   "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
@@ -426,16 +425,16 @@
     }
   },
   "evidence_sha256": {
-    "reports/report-002-20261204/summary.json": "3310521a9838e0d041bebffa3b5c18c13639e46e668d6b93738bbb18c0043c0a",
-    "reports/report-002-20261204/review/review.jsonl": "71c8cc3b7c09662060443cdcce8fa3dcd3dac30abcdc6f80686fffdc7fddb0c9",
-    "reports/report-002-20261204/review/review-manifest.json": "47dab64816b0354290e2221e9e984d86a3fb63b799f2c7ae6a1f541c548661ca",
-    "reports/report-002-20261204/proof-second-review.jsonl": "2342905e3856cf3a66e4f070b59463f210b1e5b00587955bc2b52d712acd2b41",
-    "reports/report-002-20261204/answer-second-review.jsonl": "7e4474eaecb43858998767bcba466f6afb1648e3cffd8cf892777b95c3cf60ca",
-    "reports/report-002-20261204/adjudication.json": "38319f621a27ec68c80cb6c017f47a7f1db228ea74d614a9a222a7e3017fd56a",
-    "outputs/kaggle-report002-20261204/extracted/reports/report-002-20261204/generation/generations.jsonl": "801a054186d3225a41241a8efedb7c08484025d780ae35045fb15212036496c1",
-    "outputs/kaggle-report002-20261204/extracted/reports/report-002-20261204/generation/run-manifest.json": "4ad319b3d37ea1675dceab06007597f665b068685b1582952e859e84f70d20fb",
-    "outputs/kaggle-report002-20261204/evidence-verification.json": "c81cec009e0848378d6834c0c055cf4d608343252cfb921d34528462479782c2",
-    "outputs/kaggle-report002-20261204/download-verification.json": "2a9537ef7d6dc3074c3f73c1a1496e9022e8de2eb0091a058a24c066a47444b9"
+    "summary.json": "3310521a9838e0d041bebffa3b5c18c13639e46e668d6b93738bbb18c0043c0a",
+    "review/review.jsonl": "71c8cc3b7c09662060443cdcce8fa3dcd3dac30abcdc6f80686fffdc7fddb0c9",
+    "review/review-manifest.json": "47dab64816b0354290e2221e9e984d86a3fb63b799f2c7ae6a1f541c548661ca",
+    "proof-second-review.jsonl": "2342905e3856cf3a66e4f070b59463f210b1e5b00587955bc2b52d712acd2b41",
+    "answer-second-review.jsonl": "7e4474eaecb43858998767bcba466f6afb1648e3cffd8cf892777b95c3cf60ca",
+    "adjudication.json": "38319f621a27ec68c80cb6c017f47a7f1db228ea74d614a9a222a7e3017fd56a",
+    "generation/generations.jsonl": "801a054186d3225a41241a8efedb7c08484025d780ae35045fb15212036496c1",
+    "generation/run-manifest.json": "4ad319b3d37ea1675dceab06007597f665b068685b1582952e859e84f70d20fb",
+    "evidence-verification.json": "c81cec009e0848378d6834c0c055cf4d608343252cfb921d34528462479782c2",
+    "download-verification.json": "2a9537ef7d6dc3074c3f73c1a1496e9022e8de2eb0091a058a24c066a47444b9"
   },
   "limitations": [
     "Selected 140-question MATH-500 subset and 20 classical proofs; not full MATH-500 or olympiad-wide accuracy.",
@@ -450,5 +449,6 @@
     "Run 001 and Run 002 are independent adapters from the same base, not cumulative training.",
     "Report 001 used different questions, CPU FP32 and 1,024 tokens; no direct cross-report accuracy comparison."
   ],
-  "strict_marker_criterion": "BEGIN_SOLUTION marker, later END_SOLUTION marker, and nonempty enclosed text; exact literals in solver_prompt.py. Not a mathematical grade."
+  "strict_marker_criterion": "BEGIN_SOLUTION marker, later END_SOLUTION marker, and nonempty enclosed text; exact literals in solver_prompt.py. Not a mathematical grade.",
+  "evidence_storage": "Evidence keys are filenames within the local report archive, not repository paths. Completion dates and the full path mapping are retained locally."
 }

@@ -2,9 +2,6 @@
   "schema_version": 1,
   "experiment": "run-002",
   "status": "completed_verified",
-  "verified_at_utc": "2026-12-03T20:31:10.464329+00:00",
-  "verified_local_date": "2026-12-04",
-  "timezone": "Asia/Tashkent",
   "base_model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
   "base_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
   "initialization": "pinned base model, new LoRA adapter; not a continuation of Run001",
@@ -13,7 +10,6 @@
   "kaggle_version_id": 377150817,
   "source_commit": "333f5b3",
   "source_bundle_sha256": "145258175b4195887013881c7e6ad0e13d6f6f936fbc9dc36774eb91cfd5d34c",
-  "completed_at_utc": "2026-12-03T18:50:18.545964+00:00",
   "counts": {
     "external_train": 11250,
     "external_validation": 1250,
@@ -56,10 +52,10 @@
     "nonzero_lora_B_tensors": 112
   },
   "archive": {
-    "path": "outputs/kaggle-run-002-20261204/mtai-run002-result.zip",
     "bytes": 170686044,
     "sha256": "43584f957c42abe7413a4c3c7cb17ca34a23b0c80601f3b989be7186b9224132",
-    "crc_and_paths": "passed"
+    "crc_and_paths": "passed",
+    "filename": "mtai-run002-result.zip"
   },
   "verification": {
     "provenance_checks_passed": 230,
@@ -74,6 +70,6 @@
     "Exact-match exclusions do not rule out equivalent questions or pretraining contamination.",
     "Training completion, loss, and the smoke test do not establish proof correctness or accuracy improvement."
   ],
-  "trainer_completed_at_utc": "2026-12-03T18:50:15.859148+00:00",
-  "evaluation_report": "evaluations/report-002.md"
+  "evaluation_report": "evaluations/report-002.md",
+  "timestamp_storage": "Completion and verification timestamps are retained in the local run archive."
 }

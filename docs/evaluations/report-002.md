@@ -1,6 +1,6 @@
 # Report 002: three-model harder-math comparison
 
-**Completed December 4, 2026.** The 10,125-example Run 002 adapter performed
+The 10,125-example Run 002 adapter performed
 worse overall on this frozen suite: **61/160 complete solutions**, compared with
 **87/160 for base Qwen** and **84/160 for Run 001**. More training data did not
 produce a stronger solver in this experiment. These are assistant-graded results,
@@ -62,7 +62,7 @@ For MATH levels 3, 4, and 5 respectively, complete-solution counts were
 
 ## Execution, review, and retained evidence
 
-The suite was frozen on December 2 before model generations. Private Kaggle saved
+The suite was frozen before model generations. Private Kaggle saved
 version `378097146` completed all 480 attempts on a free T4 in **4 h 3 min 12 s**.
 All variants used FP16, greedy decoding, and 1,536 new tokens. The actual runtime
 used PyTorch 2.11.0+cu130, Transformers 5.20.2, PEFT 0.21.2, and Accelerate 1.15.0.
@@ -89,11 +89,11 @@ those errors are recorded. A wrong contradictory final answer does not receive
 complete-solution credit. Missing required minimality, equality, negative-case,
 or nonemptiness arguments are not silently supplied by the reviewer.
 
-Local evidence is retained under `reports/report-002-20261204/` (grades, summary,
-adjudication and audit) and `outputs/kaggle-report002-20261204/` (original ZIP,
-extracted source, suite, logs, raw generations and verification). Exact hashes are
-in the [results manifest](report-002-results.json). No raw questions, model weights,
-or private cloud logs are published in Git.
+The local Report 002 archive retains grades, summary, adjudication, audit, the
+original ZIP, extracted source, suite, logs, raw generations and verification.
+Completion dates and the full evidence-path mapping remain in that local archive.
+The [results manifest](report-002-results.json) lists evidence filenames and exact
+hashes. No raw questions, model weights, or private cloud logs are published in Git.
 
 ## Limitations and discovered defects
 
