@@ -47,7 +47,9 @@ development gain did not carry over to the locked test: the chosen adapter had
 27/32 complete solutions versus 28/32 for the base. It was not promoted.
 [Pilot 004](training-pilot-004.md) has 350 reviewed examples for complete
 case coverage, bounds and counting, with new development and locked-test sets.
-Its private saved run is running on a free Kaggle T4; results are pending.
+Its free-T4 run is complete. [Report 004](evaluations/report-004.md) selects
+step 14 with 27/32 complete development solutions versus 26/32 for base.
+The harder subset is weaker under the primary rubric; the separate test is running, with results pending.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|

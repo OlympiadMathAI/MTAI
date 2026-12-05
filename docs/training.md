@@ -30,9 +30,10 @@ proof questions. These are small diagnostic results, not general accuracy claims
 See [Report 001](evaluations/report-001.md) and the
 [evaluation index](evaluations/README.md).
 
-[Pilot 004](training-pilot-004.md) is running on a free Kaggle T4: a targeted,
-individually reviewed 350-example curriculum with fresh development and locked-test
-questions. Results are pending. The earlier
+[Pilot 004](training-pilot-004.md) completed its free-T4 training on a targeted,
+individually reviewed 350-example curriculum (315 optimizer, 35 internal validation).
+[Report 004](evaluations/report-004.md) selects step 14: 27/32 complete development
+solutions versus 26/32 for base. The separate test is running; results are pending. The earlier
 Pilot 003 adapter was not promoted after its locked test. Use the dedicated pilot
 notebook and frozen bundle for this comparison; the generic instructions below
 remain the original introductory workflow.

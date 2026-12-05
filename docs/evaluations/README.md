@@ -10,6 +10,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 | [002](report-002.md) | 140 selected MATH questions + 20 proofs | **87/160** | **84/160** | **61/160** | Not tested |
 | [003](report-003.md) | 32 locked-test questions after development selection | **28/32** | Not tested | Not tested | **27/32** |
 
+[Report 004](report-004.md) covers a separate 32-question **development** comparison:
+base completed 26/32 solutions and each Pilot 004 checkpoint completed 27/32.
+Step 14 was selected by the earlier-checkpoint tie-break; its separate test is
+running, with results pending. This development result is not an independent test estimate.
+
 The table shows complete-solution counts. Report 002 also separates final-answer
 correctness, proof validity, truncation, formatting, and unassessable responses.
 The 10,125-example Run 002 adapter regressed overall relative to both comparisons.
@@ -33,6 +38,8 @@ metrics and artifact hashes alongside its [frozen preparation manifest](report-0
 [Report 003's result manifest](report-003-results.json) records all seven
 development scores, the separate locked-test results, and the frozen selection
 and checkpoint hashes.
+[Report 004's result manifest](report-004-results.json) records its four development
+scores, grading sensitivity and frozen checkpoint selection.
 
 The separate [Qwen-to-Lean workflow demonstration](../formal-demo.md) checks six
 fixed statements and is not another math accuracy report. Controlled fixtures

@@ -1,6 +1,6 @@
 {
   "experiment": "pilot-004",
-  "status": "running_results_pending",
+  "status": "development_reviewed_test_running",
   "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
   "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
   "counts": {
@@ -186,9 +186,74 @@
     "accelerator": "free GPU T4 x2; device 0 only",
     "initial_pinned_dependency_check": "passed",
     "initial_nf4_forward_backward_check": "passed",
-    "training_completion_verified": false,
-    "results_reviewed": false,
+    "training_completion_verified": true,
+    "results_reviewed": true,
     "model_promoted": false,
-    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-targeted-training?scriptVersionId=378506970"
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-targeted-training?scriptVersionId=378506970",
+    "runtime_seconds": 3574.1,
+    "optimizer_runtime_seconds": 226.2497,
+    "archive_sha256": "982b94a3b0750adb11231f89058c07b8acd5524b89c2979e919bca45bb66d02b",
+    "archive_bytes": 73868029,
+    "integrity_checks_passed": 1943
+  },
+  "development_selection": {
+    "selected_variant": "lr1e-4-step14",
+    "selection_sha256": "d3d61e6ed256b1ed65fef20a697ea76957caf0a4d2048475b5c9df0e2c74b545",
+    "scores": {
+      "base": {
+        "answer_correct": 27,
+        "answer_incorrect": 5,
+        "solution_correct": 26,
+        "solution_incorrect": 6,
+        "total": 32
+      },
+      "lr1e-4-step14": {
+        "answer_correct": 28,
+        "answer_incorrect": 4,
+        "solution_correct": 27,
+        "solution_incorrect": 5,
+        "total": 32
+      },
+      "lr1e-4-step27": {
+        "answer_correct": 28,
+        "answer_incorrect": 4,
+        "solution_correct": 27,
+        "solution_incorrect": 5,
+        "total": 32
+      },
+      "lr1e-4-step40": {
+        "answer_correct": 28,
+        "answer_incorrect": 4,
+        "solution_correct": 27,
+        "solution_incorrect": 5,
+        "total": 32
+      }
+    },
+    "model_promoted": false,
+    "report": "evaluations/report-004.md"
+  },
+  "locked_test_run": {
+    "status": "running_results_pending",
+    "questions": 32,
+    "selection_frozen_before_access": true,
+    "manifest_sha256": "8672748e805dd845a3c6932333fbc4c21db659bda5af7fbac479efeb2f2add2d",
+    "version_id": 378537508,
+    "version_number": 2,
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-locked-test?scriptVersionId=378537508",
+    "notebook_private": true,
+    "dataset_private": true,
+    "expected_generations": 64,
+    "selected_variant": "lr1e-4-step14",
+    "accelerator": "free T4 x2 allocation; device 0 only",
+    "max_new_tokens": 1536,
+    "dtype": "float16",
+    "seed": 42,
+    "do_sample": false,
+    "data_zip_sha256": "0f14dcce375b4f88ca8e3dfec03abf1ed44279be1f08408f961dd7dbc02904da",
+    "source_zip_sha256": "bb5f01f19947a817af49af2d29c80c0cc581831086e4f01aabc94dc68e2e77ce",
+    "notebook_sha256": "854195c17da7835f5d2388cda9e8d14fc7176f1880b371e71130c967c2df4c7b",
+    "preflight_checks_passed": 94,
+    "independent_review_sha256": "94963e4456495ca63d5cb8fdd05e3376396478cf3c16ac709222029d57507820",
+    "launch_checksums_sha256": "438acc9fd2c9688be30690fdc9489d9e927fa7b94be19fb51d1da60b05ebdf1c"
   }
 }

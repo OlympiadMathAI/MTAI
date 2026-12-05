@@ -113,7 +113,7 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
 | Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
 | Pilot 003 | [Locked test complete](docs/evaluations/report-003.md); 27/32 complete solutions versus 28/32 for base; adapter remains experimental |
-| Pilot 004 | [Targeted experiment running](docs/training-pilot-004.md) on a free Kaggle T4: 350 reviewed conversations (315 training / 35 internal validation), plus 32 development and 32 locked-test questions; results pending |
+| Pilot 004 | [Development reviewed](docs/evaluations/report-004.md): selected step 14 completed 27/32 solutions versus 26/32 for base; 315 training examples, 35 internal validation; separate test running, results pending |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.
@@ -142,6 +142,12 @@ test; both gave 29/32 correct final answers. The earlier development gain of
 level-4/5 test questions, complete solutions were 8/12 versus 9/12. This small,
 assistant-reviewed comparison does not establish broad performance; no checkpoint
 was reselected and the adapter was not promoted.
+
+[Report 004](docs/evaluations/report-004.md) selects Pilot 004 step 14 after a
+small development gain: **27/32 complete solutions versus 26/32 for base**.
+All three checkpoints tied. On the 11 questions labeled level 4/5, the checkpoints
+completed 7/11 versus 8/11 for base under the primary rubric; the report explains
+a grading ambiguity. The separate test is running; results are pending and no model was promoted.
 
 [Report 001](docs/evaluations/report-001.md) is preserved separately: 3/8 complete
 solutions for Run 001 versus 2/8 for base on an earlier eight-question diagnostic.

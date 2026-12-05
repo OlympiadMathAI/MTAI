@@ -1,14 +1,18 @@
 # Pilot 004: cases, bounds and counting
 
-**Status: the private free-T4 run is running; results are pending.**
+**Status: training and development review are complete; separate test running.**
 The separate formal-workflow demonstration is complete.
 
 The saved Kaggle run is version **378506970** of
 [MTAI Pilot 004 - Targeted Training](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-targeted-training?scriptVersionId=378506970)
-(accessible to its owner). Its initial dependency checks and NF4 forward/backward
-test passed. The workflow evaluates the base before optimization, then trains and
-evaluates three checkpoints. Launch success does not establish completed training
-or improved accuracy. The locked test remains local.
+(accessible to its owner). All 40 training steps and 128 development responses
+passed the execution audit. [Report 004](evaluations/report-004.md) selects step 14
+with 27/32 complete solutions and 28/32 correct answers, versus 26/32 and 27/32 for
+base. All checkpoints tied. The harder subset is weaker under the primary rubric;
+independent test results are still needed. Selection was frozen before opening
+the locked test. The [private test run](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-locked-test?scriptVersionId=378537508)
+compares base and step 14 on 32 separate questions. Results are pending, and
+the model default remains unchanged.
 Pilot 003's development improvement did not carry over to its separate test.
 The selected adapter tied the base on final answers and completed one fewer
 solution. Pilot 004 investigates a more focused set of supervised examples.
