@@ -2,11 +2,12 @@
 
 Each completed evaluation gets a new report number. Earlier results retain their
 model versions, questions, settings and grading method.
+Completion dates and exact timestamps are retained in the local report archive.
 
-| Report | Date | Scope | Base | Run 001 | Run 002 |
-|---|---|---|---:|---:|---:|
-| [001](report-001.md) | 2026-11-30 | Eight-question diagnostic | 2/8 | 3/8 | Not tested |
-| [002](report-002.md) | 2026-12-04 | 140 selected MATH questions + 20 proofs | **87/160** | **84/160** | **61/160** |
+| Report | Scope | Base | Run 001 | Run 002 |
+|---|---|---:|---:|---:|
+| [001](report-001.md) | Eight-question diagnostic | 2/8 | 3/8 | Not tested |
+| [002](report-002.md) | 140 selected MATH questions + 20 proofs | **87/160** | **84/160** | **61/160** |
 
 The table shows complete-solution counts. Report 002 also separates final-answer
 correctness, proof validity, truncation, formatting, and unassessable responses.

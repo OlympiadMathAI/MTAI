@@ -122,7 +122,7 @@ a proof assistant; neither is part of the saved LoRA weights.
 Report 002 compares all three variants on the same 160 questions with a fixed
 inference budget. These are assistant-graded English solutions, not Lean proofs.
 
-| Report 002 · December 4, 2026 | Base Qwen | Run 001 · 405 examples | Run 002 · 10,125 examples |
+| Report 002 | Base Qwen | Run 001 · 405 examples | Run 002 · 10,125 examples |
 |---|---:|---:|---:|
 | Correct final answers | 85/140 (60.7%) | 89/140 (63.6%) | 64/140 (45.7%) |
 | Complete solutions | **87/160 (54.4%)** | **84/160 (52.5%)** | **61/160 (38.1%)** |

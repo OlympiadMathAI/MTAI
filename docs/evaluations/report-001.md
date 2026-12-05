@@ -1,7 +1,7 @@
 # Report 001 — First harder-math evaluation
 
-Evaluation completed on **30 November 2026**. This is a public summary of the
-preserved local report; it does not contain the private run logs or raw archive.
+This is a public summary of the completed evaluation and preserved local report;
+it does not contain the private run logs or raw archive.
 
 ## Results
 
@@ -65,5 +65,5 @@ return values. The existing adapter and these results were not changed. Further
 training should use independently checked data, preserve evaluation exclusions and
 produce a new report rather than replacing Report 001.
 
-The complete local snapshot is `reports/report-001-2026-11-30/`; its manifest
-identifies the retained questions, responses, grades and verification hashes.
+The complete snapshot is retained in the local Report 001 archive. Its manifest
+identifies the questions, responses, grades, completion date and verification hashes.

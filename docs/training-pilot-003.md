@@ -1,6 +1,6 @@
 # Pilot 003: controlled training and checkpoint validation
 
-**Status: launched on December 5, 2026. No results yet.** Private Kaggle saved
+**Status: launched. No results yet.** Private Kaggle saved
 version [378311799](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-controlled-training?scriptVersionId=378311799)
 was observed running on the free T4 x2 option. Only device 0 is used.
 
