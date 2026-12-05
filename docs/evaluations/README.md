@@ -8,16 +8,18 @@ Completion dates and exact timestamps are retained in the local report archive.
 |---|---|---:|---:|---:|---:|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | 3/8 | Not tested | Not tested |
 | [002](report-002.md) | 140 selected MATH questions + 20 proofs | **87/160** | **84/160** | **61/160** | Not tested |
-| [003](report-003.md) | 24 development questions; checkpoint selection | **14/24** | Not tested | Not tested | **16/24** |
+| [003](report-003.md) | 32 locked-test questions after development selection | **28/32** | Not tested | Not tested | **27/32** |
 
 The table shows complete-solution counts. Report 002 also separates final-answer
 correctness, proof validity, truncation, formatting, and unassessable responses.
 The 10,125-example Run 002 adapter regressed overall relative to both comparisons.
 
-Report 003 selects `lr1e-4-step12` from six checkpoints across two arms trained
-independently from the original base. Its separate 32-question locked test is
-running on the free Kaggle T4; results are pending. Development selection does not establish
-general improvement or automatically promote the adapter.
+Report 003 selected `lr1e-4-step12` from six checkpoints across two arms trained
+independently from the original base. Its development gain of 16/24 complete
+solutions versus 14/24 was not confirmed on the separate locked test: the
+candidate completed 27/32 versus 28/32 for base, with both answering 29/32
+correctly. On the 12 harder level-4/5 questions, complete solutions were 8/12
+versus 9/12. No checkpoint was reselected and no model was promoted.
 
 These are assistant-graded results, not human-certified or Lean-certified
 accuracy. Report 002 includes a retained missing-diagram question and documents
@@ -29,4 +31,5 @@ remain in the local `reports/` and `outputs/` archives. Public pages are concise
 summaries; [Report 002's result manifest](report-002-results.json) records exact
 metrics and artifact hashes alongside its [frozen preparation manifest](report-002-manifest.json).
 [Report 003's result manifest](report-003-results.json) records all seven
-development scores and the frozen selection and checkpoint hashes.
+development scores, the separate locked-test results, and the frozen selection
+and checkpoint hashes.

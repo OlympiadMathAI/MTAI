@@ -2,8 +2,8 @@
   "schema_version": 1,
   "report": "003",
   "experiment": "pilot-003",
-  "status": "development_complete_locked_test_pending",
-  "scope": "Checkpoint selection on 24 development questions; no independent test result or general improvement claim.",
+  "status": "development_and_locked_test_complete",
+  "scope": "Selection on 24 development questions followed by a 32-question locked comparison of base and the previously selected checkpoint; development gain not confirmed. No broad improvement claim or model promotion.",
   "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
   "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
   "training": {
@@ -33,7 +33,8 @@
     "precision": "FP16",
     "decoding": "greedy",
     "max_new_tokens": 1536,
-    "prompt": "Identical question-only prompt for every variant"
+    "prompt": "Identical question-only prompt for every variant",
+    "phase": "development"
   },
   "review": {
     "method": "Full-response assistant mathematical review with model identities hidden; not human or Lean certification.",
@@ -48,7 +49,8 @@
     },
     "grade_changing_adjudications": 0,
     "model_written_code_executed": false,
-    "rubric_sensitivity": "All seven circle responses omit attainability: answer correct, solution incomplete. Crediting that omission adds one complete solution to every variant, leaving selection unchanged."
+    "rubric_sensitivity": "All seven circle responses omit attainability: answer correct, solution incomplete. Crediting that omission adds one complete solution to every variant, leaving selection unchanged.",
+    "phase": "development"
   },
   "scores": {
     "base": {
@@ -148,7 +150,7 @@
   },
   "locked_test": {
     "questions": 32,
-    "status": "running_results_pending",
+    "status": "completed_reviewed",
     "generations_at_selection_freeze": 0,
     "comparison": [
       "base",
@@ -159,13 +161,102 @@
     "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-locked-test?scriptVersionId=378344763",
     "expected_generations": 64,
     "gpu": "Free T4 x2 option; device0 only",
-    "development_selection_sha256": "c0afad4e7316e4f1f29d3be35e3b9530fbd1f0ba71be63ebd5ebe9fb43214ccf"
+    "development_selection_sha256": "c0afad4e7316e4f1f29d3be35e3b9530fbd1f0ba71be63ebd5ebe9fb43214ccf",
+    "observed_generations": 64,
+    "observed_hosted_runtime_seconds": 1400.0,
+    "scores": {
+      "base": {
+        "answer_correct": 29,
+        "answer_incorrect": 3,
+        "answer_unassessable": 0,
+        "solution_correct": 28,
+        "solution_incomplete": 0,
+        "solution_incorrect": 4,
+        "solution_unassessable": 0,
+        "total": 32
+      },
+      "lr1e-4-step12": {
+        "answer_correct": 29,
+        "answer_incorrect": 3,
+        "answer_unassessable": 0,
+        "solution_correct": 27,
+        "solution_incomplete": 2,
+        "solution_incorrect": 3,
+        "solution_unassessable": 0,
+        "total": 32
+      }
+    },
+    "harder_level_4_5_scores": {
+      "base": {
+        "answer_correct": 10,
+        "answer_incorrect": 2,
+        "answer_unassessable": 0,
+        "solution_correct": 9,
+        "solution_incomplete": 0,
+        "solution_incorrect": 3,
+        "solution_unassessable": 0,
+        "total": 12
+      },
+      "lr1e-4-step12": {
+        "answer_correct": 9,
+        "answer_incorrect": 3,
+        "answer_unassessable": 0,
+        "solution_correct": 8,
+        "solution_incomplete": 1,
+        "solution_incorrect": 3,
+        "solution_unassessable": 0,
+        "total": 12
+      }
+    },
+    "paired_against_base": {
+      "answer": {
+        "both_correct": 28,
+        "gained": 1,
+        "lost": 1,
+        "neither_correct": 2
+      },
+      "solution": {
+        "both_correct": 26,
+        "gained": 1,
+        "lost": 2,
+        "neither_correct": 3
+      }
+    },
+    "review": {
+      "primary_reviewers": 2,
+      "primary_full_responses": 64,
+      "secondary_full_responses": 28,
+      "secondary_grade_agreements": 28,
+      "grade_changing_adjudications": 0,
+      "method": "Full-response assistant mathematical review with model identities hidden; not human or Lean certification.",
+      "secondary_coverage": {
+        "all_level_4_5_responses": 24,
+        "additional_flagged_responses": 4
+      },
+      "model_written_code_executed": false,
+      "rubric_sensitivity": "Both sixth-root responses leave minimality implicit in an explicit primitive root. A stricter requirement for a separate minimality statement subtracts one complete solution from each variant and leaves the paired difference unchanged."
+    },
+    "execution_audit": {
+      "status": "PASS",
+      "checks_passed": 701,
+      "checks_total": 701,
+      "scope": "Artifact and execution integrity only; separate from mathematical grading. No model loaded locally."
+    },
+    "reselection": false,
+    "conclusion": "The candidate ties on correct final answers and has one fewer complete solution; the development gain was not confirmed on this small locked test. No promotion.",
+    "grade_consistency_audit": {
+      "status": "PASS",
+      "checks_passed": 719,
+      "checks_total": 719,
+      "scope": "Recomputed frozen grade identity, coverage, tallies and paired changes; no new mathematical judgment."
+    }
   },
   "execution_audit": {
     "status": "PASS",
     "checks_passed": 2051,
     "checks_total": 2051,
-    "scope": "Integrity and execution audit only; automatic answer matching is not mathematical reasoning review. Local tokenizer used for exact prompt tokenization and response decoding checks, no model loaded."
+    "scope": "Integrity and execution audit only; automatic answer matching is not mathematical reasoning review. Local tokenizer used for exact prompt tokenization and response decoding checks, no model loaded.",
+    "phase": "training_and_development"
   },
   "checkpoint_adapter_sha256": {
     "lr1e-4-step6": "aeccb07b1c0d4e734bd19423424c953674b32dc8e5fff6354d1afcb6caf36b43",
@@ -180,13 +271,22 @@
     "execution_audit": "4b3095ccbc0c360110303bd1e28d4f4a73d0bd67765ec5b077cd0261b1d21f47",
     "development_summary": "76bc2e06f8845b805bc0f5b2c7443479fd7455141740e7471cd97a75c1f287a8",
     "frozen_development_selection": "c0afad4e7316e4f1f29d3be35e3b9530fbd1f0ba71be63ebd5ebe9fb43214ccf",
-    "final_grades": "16b3b102f6b87ef1a50ce2f97e127bc8d222913bd20f137ac93bf6233b6c5423"
+    "final_grades": "16b3b102f6b87ef1a50ce2f97e127bc8d222913bd20f137ac93bf6233b6c5423",
+    "locked_test_archive": "97000efc4d198279cb49b5552365afb0cb49a8b2ab626ee41350fbdd6dd69021",
+    "locked_test_integrity_audit": "d1b10eb33bfe060a266071059fd6abbb300b736d5fbdb4fb1fcd4958b53285ef",
+    "locked_test_summary": "1ff1a71c9dd5425e1050c9f8af752a50215720657fd5fb49f38658c7e89d6a6e",
+    "locked_test_frozen_blind_grades": "eb768864a064ead7084187a82135be4e38281555a92c15ccca552851d2086b08",
+    "locked_test_final_grades": "befa9b3bd8626e32c301f21959a36e4055c40d67dbdc9a35359d7788145576ff",
+    "locked_test_grade_consistency_audit": "8427c2145ee55378c34d9ae03dd308f1e1d5e71d8b68d82a41fd584e72099a79"
   },
   "limitations": [
-    "24 development problems used for selection, not an unbiased test",
-    "Different suite from Report 002",
-    "Unknown pretraining overlap",
-    "No broad improvement claim or automatic promotion"
+    "24 development questions were used for checkpoint selection, not as an unbiased test.",
+    "The 32-question locked test is a small subset of MATH-500; its percentages are not broad accuracy estimates.",
+    "Report 002 uses different questions and inference settings; percentages are not directly comparable.",
+    "Unknown pretraining overlap.",
+    "Assistant review, not human or Lean certification.",
+    "No broad improvement claim, checkpoint reselection or automatic model promotion."
   ],
-  "private_archive_policy": "Raw questions, responses, individual grades, blinding map and salt, and completion dates/timestamps remain local."
+  "private_archive_policy": "Raw questions, responses, individual grades, blinding map and salt, and completion dates/timestamps remain local.",
+  "scores_scope": "development"
 }

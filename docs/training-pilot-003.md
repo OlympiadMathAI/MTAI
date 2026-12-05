@@ -1,10 +1,11 @@
 # Pilot 003: controlled training and checkpoint validation
 
-**Status: development review complete; locked test pending.**
-[Report 003](evaluations/report-003.md) selects `lr1e-4-step12`: 16/24 complete
-solutions and 19/24 correct answers, versus 14/24 and 17/24 for the base. The
-separate 32-question test is running on the free Kaggle T4; this development
-result does not establish general improvement or promote the adapter.
+**Status: development and locked-test reviews complete.**
+[Report 003](evaluations/report-003.md) found 27/32 complete solutions for the
+selected `lr1e-4-step12` checkpoint versus 28/32 for base on the separate locked
+test; both gave 29/32 correct final answers. The development gain of 16/24 versus
+14/24 complete solutions was not confirmed. No checkpoint was reselected from
+the test scores and the adapter was not promoted.
 
 Private Kaggle saved
 version [378311799](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-controlled-training?scriptVersionId=378311799)
@@ -152,11 +153,19 @@ and their limits are documented separately in [Report 003](evaluations/report-00
 
 ## Locked-test follow-up
 
-The frozen selection is evaluated once against base on 32 previously locked
+The frozen selection was evaluated once against base on 32 previously locked
 questions, using the same FP16, greedy, seed-42, 1,536-token inference settings.
 [Private saved run 378344763](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-locked-test?scriptVersionId=378344763)
-is running on the free T4. It retains 64 responses for blinded mathematical
-review; no test accuracy or model promotion is reported yet.
+completed on the free T4 in 1,400 seconds. All 64 full responses received blinded
+assistant mathematical review, with 28 second reviews agreeing on both grades.
+The archive passed 701 integrity and execution checks. These are assistant grades,
+not human certification or Lean verification.
+
+The selected candidate completed 27/32 solutions versus 28/32 for base, with
+29/32 correct final answers each. On the 12 harder level-4/5 questions, it completed
+8/12 versus 9/12 and answered 9/12 versus 10/12 correctly. The development gain
+was not confirmed; this small selected test does not establish general performance.
+The frozen selection and original model default remain unchanged.
 
 The workflow uses `scripts/build_pilot003_test_notebook.py`,
 `scripts/run_kaggle_pilot003_test.py`, and

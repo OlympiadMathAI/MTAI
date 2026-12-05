@@ -112,7 +112,7 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Fine-tuning | Soup 0.78.0 · LoRA rank 16 · one epoch on a free Kaggle T4 |
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
 | Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
-| Pilot 003 | [Development comparison complete](docs/evaluations/report-003.md); selected checkpoint undergoing a separate locked test |
+| Pilot 003 | [Locked test complete](docs/evaluations/report-003.md); 27/32 complete solutions versus 28/32 for base; adapter remains experimental |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.
@@ -134,11 +134,13 @@ trained independently from the base. One missing-diagram item remains in the
 frozen denominators without credit; the report documents this and other grading
 limitations. [Read Report 002 →](docs/evaluations/report-002.md)
 
-[Report 003](docs/evaluations/report-003.md) selects `lr1e-4-step12` after a
-controlled two-learning-rate pilot: 16/24 complete development solutions and 19/24
-correct answers, versus 14/24 and 17/24 for the base. The separate 32-question
-locked test is running on the free Kaggle T4; results are pending. This selection result does
-not establish general improvement or promote the adapter.
+[Report 003](docs/evaluations/report-003.md) found **27/32 complete solutions for
+the selected Pilot 003 checkpoint versus 28/32 for base** on a separate locked
+test; both gave 29/32 correct final answers. The earlier development gain of
+16/24 versus 14/24 complete solutions was not confirmed. On the 12 harder
+level-4/5 test questions, complete solutions were 8/12 versus 9/12. This small,
+assistant-reviewed comparison does not establish broad performance; no checkpoint
+was reselected and the adapter was not promoted.
 
 [Report 001](docs/evaluations/report-001.md) is preserved separately: 3/8 complete
 solutions for Run 001 versus 2/8 for base on an earlier eight-question diagnostic.
