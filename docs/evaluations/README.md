@@ -4,16 +4,19 @@ Each completed evaluation gets a new report number. Earlier results retain their
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
-| Report | Scope | Base | Run 001 | Run 002 | Selected Pilot 003 checkpoint |
-|---|---|---:|---:|---:|---:|
-| [001](report-001.md) | Eight-question diagnostic | 2/8 | 3/8 | Not tested | Not tested |
-| [002](report-002.md) | 140 selected MATH questions + 20 proofs | **87/160** | **84/160** | **61/160** | Not tested |
-| [003](report-003.md) | 32 locked-test questions after development selection | **28/32** | Not tested | Not tested | **27/32** |
+| Report | Scope | Base | Compared adapters |
+|---|---|---:|---|
+| [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |
+| [002](report-002.md) | 140 selected MATH questions + 20 proofs | **87/160** | Run 001: **84/160**; Run 002: **61/160** |
+| [003](report-003.md) | 32 locked-test questions after development selection | **28/32** | Pilot 003 step 12: **27/32** |
+| [004](report-004.md) | 32 different locked-test questions after development selection | **23/32** | Pilot 004 step 14: **26/32** |
 
-[Report 004](report-004.md) covers a separate 32-question **development** comparison:
-base completed 26/32 solutions and each Pilot 004 checkpoint completed 27/32.
-Step 14 was selected by the earlier-checkpoint tie-break; its separate test is
-running, with results pending. This development result is not an independent test estimate.
+[Report 004](report-004.md) selected Pilot 004 step 14 from a development tie
+(27/32 complete solutions versus 26/32 for base). On the separate **32-question
+locked test**, it completed **26/32 versus 23/32** for base, with **27/32 versus
+23/32** correct answers. On 13 harder questions, complete solutions were 8/13
+versus 7/13. This small test supports an improvement on this suite; no checkpoint
+was reselected and no model was promoted.
 
 The table shows complete-solution counts. Report 002 also separates final-answer
 correctness, proof validity, truncation, formatting, and unassessable responses.
@@ -39,7 +42,7 @@ metrics and artifact hashes alongside its [frozen preparation manifest](report-0
 development scores, the separate locked-test results, and the frozen selection
 and checkpoint hashes.
 [Report 004's result manifest](report-004-results.json) records its four development
-scores, grading sensitivity and frozen checkpoint selection.
+scores, grading sensitivity, frozen checkpoint selection and separate locked-test results.
 
 The separate [Qwen-to-Lean workflow demonstration](../formal-demo.md) checks six
 fixed statements and is not another math accuracy report. Controlled fixtures

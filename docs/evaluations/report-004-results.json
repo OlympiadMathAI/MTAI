@@ -1,7 +1,7 @@
 {
   "report": "004",
   "experiment": "pilot-004",
-  "status": "development_reviewed_test_running",
+  "status": "complete_development_and_locked_test_reviewed",
   "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
   "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
   "training": {
@@ -210,7 +210,7 @@
     "accelerator": "free T4 x2 allocation; device 0 only"
   },
   "locked_test": {
-    "status": "running_results_pending",
+    "status": "complete_reviewed",
     "questions": 32,
     "selection_frozen_before_access": true,
     "manifest_sha256": "8672748e805dd845a3c6932333fbc4c21db659bda5af7fbac479efeb2f2add2d",
@@ -231,13 +231,122 @@
     "notebook_sha256": "854195c17da7835f5d2388cda9e8d14fc7176f1880b371e71130c967c2df4c7b",
     "preflight_checks_passed": 94,
     "independent_review_sha256": "94963e4456495ca63d5cb8fdd05e3376396478cf3c16ac709222029d57507820",
-    "launch_checksums_sha256": "438acc9fd2c9688be30690fdc9489d9e927fa7b94be19fb51d1da60b05ebdf1c"
+    "launch_checksums_sha256": "438acc9fd2c9688be30690fdc9489d9e927fa7b94be19fb51d1da60b05ebdf1c",
+    "runtime_seconds": 1505.9,
+    "responses": 64,
+    "scores": {
+      "base": {
+        "answer_correct": 23,
+        "answer_incorrect": 8,
+        "answer_unassessable": 1,
+        "solution_correct": 23,
+        "solution_incomplete": 0,
+        "solution_incorrect": 9,
+        "solution_unassessable": 0,
+        "total": 32
+      },
+      "candidate": {
+        "answer_correct": 27,
+        "answer_incorrect": 4,
+        "answer_unassessable": 1,
+        "solution_correct": 26,
+        "solution_incomplete": 0,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 32
+      }
+    },
+    "harder_questions": 13,
+    "harder_level_4_5_scores": {
+      "base": {
+        "answer_correct": 7,
+        "answer_incorrect": 5,
+        "answer_unassessable": 1,
+        "solution_correct": 7,
+        "solution_incomplete": 0,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 13
+      },
+      "candidate": {
+        "answer_correct": 9,
+        "answer_incorrect": 3,
+        "answer_unassessable": 1,
+        "solution_correct": 8,
+        "solution_incomplete": 0,
+        "solution_incorrect": 5,
+        "solution_unassessable": 0,
+        "total": 13
+      }
+    },
+    "paired_against_base": {
+      "answer": {
+        "both_correct": 23,
+        "gained": 4,
+        "lost": 0,
+        "neither_correct": 5
+      },
+      "solution": {
+        "both_correct": 23,
+        "gained": 3,
+        "lost": 0,
+        "neither_correct": 6
+      }
+    },
+    "endings": {
+      "base": {
+        "eos": 31,
+        "token_limit": 1
+      },
+      "candidate": {
+        "eos": 31,
+        "token_limit": 1
+      }
+    },
+    "integrity": {
+      "checks_passed": 718,
+      "checks_total": 718,
+      "audit_sha256": "ff5c76f67c55411a487bec75bb54f570b37862620f3340db9046b5867efd20e8",
+      "archive": {
+        "sha256": "61fffe5229001188c2362837c1298cf1c20025e246b4712a8d2ce53065e6bb0b",
+        "bytes": 16138668,
+        "members": 27
+      },
+      "grade_consistency": {
+        "checks_passed": 713,
+        "checks_total": 713,
+        "audit_sha256": "e5edc0b5699943a131ba972c906c8405d356fe318603d3768eb5e3a0ea0ff03c"
+      }
+    },
+    "review": {
+      "primary_reviewers": 2,
+      "primary_full_responses": 64,
+      "secondary_full_responses": 35,
+      "secondary_grade_agreements": 34,
+      "adjudications": 1,
+      "grade_changing_adjudications": 0,
+      "review_method": "Full-response assistant mathematical review with model identities hidden; not human or Lean certification.",
+      "secondary_harder_responses": 26,
+      "secondary_additional_responses": 9,
+      "all_primary_flags_reviewed": true,
+      "anonymous_grades_frozen_before_identity_join": true,
+      "adjudication_effect": "Retained incorrect-solution classification instead of incomplete; zero complete-solution credit under either classification.",
+      "missing_answer_policy": "One response per variant supplies no final angle; unassessable answers earn zero credit and remain in denominator32."
+    },
+    "evidence_hashes": {
+      "locked-test-summary.json": "b4137c9a2db527e5849748b8d2158bfd999abdadaa336c3b5b1ea76c3a70bca7",
+      "final-grades.json": "742a329d579b159466cfff6c109de9fbb930986393ac2097f10e07add7eb7ea7",
+      "frozen-blind-grades.json": "a3111a3e1126ff578dfdcfa5db39d4b793b6490154bc3b00dfcd3dbb77d24d4e",
+      "review-export-manifest.json": "9f276dfa98dff7c12cebe81f2c7e2f1ae7cd3c88b17716baae5ed8f059e9772b"
+    },
+    "reselection": false,
+    "model_promoted": false
   },
   "model_promoted": false,
   "limitations": [
     "32 development questions used for selection; not independent test accuracy",
     "Uneven topic coverage and dataset difficulty labels",
     "Unknown pretraining overlap",
-    "No automatic promotion; independent test results pending"
+    "Small32-question locked comparison with assistant grading; no automatic model promotion or broad-accuracy claim"
   ]
 }

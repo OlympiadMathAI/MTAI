@@ -47,9 +47,12 @@ development gain did not carry over to the locked test: the chosen adapter had
 27/32 complete solutions versus 28/32 for the base. It was not promoted.
 [Pilot 004](training-pilot-004.md) has 350 reviewed examples for complete
 case coverage, bounds and counting, with new development and locked-test sets.
-Its free-T4 run is complete. [Report 004](evaluations/report-004.md) selects
-step 14 with 27/32 complete development solutions versus 26/32 for base.
-The harder subset is weaker under the primary rubric; the separate test is running, with results pending.
+Its free-T4 training and separate test are complete. [Report 004](evaluations/report-004.md)
+selected step 14 on development, then measured 26/32 complete test solutions
+versus 23/32 for base; on 13 harder test questions it scored 8/13 versus 7/13.
+The different harder development subset was weaker under the primary rubric.
+Keep the checkpoint experimental while testing broader fresh questions; no
+checkpoint reselection or default-model change followed this small comparison.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|

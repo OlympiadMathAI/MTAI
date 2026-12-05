@@ -1,6 +1,6 @@
 # Pilot 004: cases, bounds and counting
 
-**Status: training and development review are complete; separate test running.**
+**Status: training, development selection and separate test review are complete.**
 The separate formal-workflow demonstration is complete.
 
 The saved Kaggle run is version **378506970** of
@@ -8,11 +8,13 @@ The saved Kaggle run is version **378506970** of
 (accessible to its owner). All 40 training steps and 128 development responses
 passed the execution audit. [Report 004](evaluations/report-004.md) selects step 14
 with 27/32 complete solutions and 28/32 correct answers, versus 26/32 and 27/32 for
-base. All checkpoints tied. The harder subset is weaker under the primary rubric;
-independent test results are still needed. Selection was frozen before opening
-the locked test. The [private test run](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-locked-test?scriptVersionId=378537508)
-compares base and step 14 on 32 separate questions. Results are pending, and
-the model default remains unchanged.
+base. All checkpoints tied. The harder development subset was weaker under the
+primary rubric. Selection was frozen before opening the locked test. The
+[private test run](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-locked-test?scriptVersionId=378537508)
+then found **26/32 complete solutions and 27/32 correct answers** for step 14,
+versus **23/32 for both metrics** for base. On 13 harder test questions, complete
+solutions were 8/13 versus 7/13. This small comparison supports improvement on
+this suite; no checkpoint was reselected and the model default remains unchanged.
 Pilot 003's development improvement did not carry over to its separate test.
 The selected adapter tied the base on final answers and completed one fewer
 solution. Pilot 004 investigates a more focused set of supervised examples.
