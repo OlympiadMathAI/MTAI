@@ -246,8 +246,8 @@
     "conclusion": "The candidate ties on correct final answers and has one fewer complete solution; the development gain was not confirmed on this small locked test. No promotion.",
     "grade_consistency_audit": {
       "status": "PASS",
-      "checks_passed": 719,
-      "checks_total": 719,
+      "checks_passed": 753,
+      "checks_total": 753,
       "scope": "Recomputed frozen grade identity, coverage, tallies and paired changes; no new mathematical judgment."
     }
   },
@@ -277,7 +277,7 @@
     "locked_test_summary": "1ff1a71c9dd5425e1050c9f8af752a50215720657fd5fb49f38658c7e89d6a6e",
     "locked_test_frozen_blind_grades": "eb768864a064ead7084187a82135be4e38281555a92c15ccca552851d2086b08",
     "locked_test_final_grades": "befa9b3bd8626e32c301f21959a36e4055c40d67dbdc9a35359d7788145576ff",
-    "locked_test_grade_consistency_audit": "8427c2145ee55378c34d9ae03dd308f1e1d5e71d8b68d82a41fd584e72099a79"
+    "locked_test_grade_consistency_audit": "887eee6f38e566e48d3089af6228f9c9f2dc837025dc675fa1942fc59ab687f2"
   },
   "limitations": [
     "24 development questions were used for checkpoint selection, not as an unbiased test.",
