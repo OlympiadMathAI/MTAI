@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "report": "003",
+  "experiment": "pilot-003",
+  "status": "development_complete_locked_test_pending",
+  "scope": "Checkpoint selection on 24 development questions; no independent test result or general improvement claim.",
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "training": {
+    "framework": "Soup 0.78.0",
+    "learning_rates": [
+      0.0001,
+      3e-05
+    ],
+    "reviewed_conversations_per_arm": 160,
+    "optimizer_examples_per_arm": 144,
+    "internal_validation_examples_per_arm": 16,
+    "optimizer_steps_per_arm": 18,
+    "checkpoint_steps": [
+      6,
+      12,
+      18
+    ],
+    "gpu": "Tesla T4",
+    "device": 0,
+    "compute": "Free Kaggle T4 x2 option; one device used",
+    "observed_hosted_runtime_seconds": 5162.4
+  },
+  "generation": {
+    "questions": 24,
+    "variants": 7,
+    "responses": 168,
+    "precision": "FP16",
+    "decoding": "greedy",
+    "max_new_tokens": 1536,
+    "prompt": "Identical question-only prompt for every variant"
+  },
+  "review": {
+    "method": "Full-response assistant mathematical review with model identities hidden; not human or Lean certification.",
+    "primary_reviewers": 3,
+    "primary_full_responses": 168,
+    "secondary_full_responses": 59,
+    "secondary_grade_agreements": 59,
+    "secondary_coverage": {
+      "all_harder_question_responses": 49,
+      "cube_root_item_responses": 7,
+      "additional_flagged_responses": 3
+    },
+    "grade_changing_adjudications": 0,
+    "model_written_code_executed": false,
+    "rubric_sensitivity": "All seven circle responses omit attainability: answer correct, solution incomplete. Crediting that omission adds one complete solution to every variant, leaving selection unchanged."
+  },
+  "scores": {
+    "base": {
+      "answer_correct": 17,
+      "answer_incorrect": 7,
+      "solution_correct": 14,
+      "solution_incomplete": 1,
+      "solution_incorrect": 9,
+      "total": 24,
+      "answer_unassessable": 0,
+      "solution_unassessable": 0
+    },
+    "lr1e-4-step12": {
+      "answer_correct": 19,
+      "answer_incorrect": 5,
+      "solution_correct": 16,
+      "solution_incomplete": 1,
+      "solution_incorrect": 7,
+      "total": 24,
+      "answer_unassessable": 0,
+      "solution_unassessable": 0
+    },
+    "lr1e-4-step18": {
+      "answer_correct": 19,
+      "answer_incorrect": 5,
+      "solution_correct": 16,
+      "solution_incomplete": 1,
+      "solution_incorrect": 7,
+      "total": 24,
+      "answer_unassessable": 0,
+      "solution_unassessable": 0
+    },
+    "lr1e-4-step6": {
+      "answer_correct": 18,
+      "answer_incorrect": 6,
+      "solution_correct": 15,
+      "solution_incomplete": 1,
+      "solution_incorrect": 8,
+      "total": 24,
+      "answer_unassessable": 0,
+      "solution_unassessable": 0
+    },
+    "lr3e-5-step12": {
+      "answer_correct": 16,
+      "answer_incorrect": 7,
+      "answer_unassessable": 1,
+      "solution_correct": 14,
+      "solution_incomplete": 1,
+      "solution_incorrect": 9,
+      "total": 24,
+      "solution_unassessable": 0
+    },
+    "lr3e-5-step18": {
+      "answer_correct": 16,
+      "answer_incorrect": 7,
+      "answer_unassessable": 1,
+      "solution_correct": 14,
+      "solution_incomplete": 1,
+      "solution_incorrect": 9,
+      "total": 24,
+      "solution_unassessable": 0
+    },
+    "lr3e-5-step6": {
+      "answer_correct": 17,
+      "answer_incorrect": 6,
+      "answer_unassessable": 1,
+      "solution_correct": 15,
+      "solution_incomplete": 1,
+      "solution_incorrect": 8,
+      "total": 24,
+      "solution_unassessable": 0
+    }
+  },
+  "selection": {
+    "status": "frozen",
+    "variant": "lr1e-4-step12",
+    "rule": "Maximize complete valid solutions, then correct final answers; then prefer base, lower learning rate, earlier checkpoint.",
+    "decision": "Step 12 and step 18 of lr1e-4 tie at 16 complete solutions and 19 correct answers; choose earlier step 12. Base has 14 and 17.",
+    "checkpoint_identity": {
+      "adapter_sha256": "586e493ab274b8168f284e774ecd6fa8fa87c88e50d257cc1a9b5ce078adcd15",
+      "config_sha256": "2c111edce5f71a5bed9e12ff0f6d204f58064b0051a9fe8e3e537e5767146d01",
+      "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "step": 12
+    },
+    "paired_against_base": {
+      "answer": {
+        "gained": 2,
+        "lost": 0
+      },
+      "solution": {
+        "gained": 2,
+        "lost": 0
+      }
+    },
+    "promotion": false
+  },
+  "locked_test": {
+    "questions": 32,
+    "status": "running_results_pending",
+    "generations_at_selection_freeze": 0,
+    "comparison": [
+      "base",
+      "lr1e-4-step12"
+    ],
+    "automatic_promotion": false,
+    "kaggle_saved_version": 378344763,
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-locked-test?scriptVersionId=378344763",
+    "expected_generations": 64,
+    "gpu": "Free T4 x2 option; device0 only",
+    "development_selection_sha256": "c0afad4e7316e4f1f29d3be35e3b9530fbd1f0ba71be63ebd5ebe9fb43214ccf"
+  },
+  "execution_audit": {
+    "status": "PASS",
+    "checks_passed": 2051,
+    "checks_total": 2051,
+    "scope": "Integrity and execution audit only; automatic answer matching is not mathematical reasoning review. Local tokenizer used for exact prompt tokenization and response decoding checks, no model loaded."
+  },
+  "checkpoint_adapter_sha256": {
+    "lr1e-4-step6": "aeccb07b1c0d4e734bd19423424c953674b32dc8e5fff6354d1afcb6caf36b43",
+    "lr1e-4-step12": "586e493ab274b8168f284e774ecd6fa8fa87c88e50d257cc1a9b5ce078adcd15",
+    "lr1e-4-step18": "304facf19eda03ca13106a7e92801990c83fb819b8061df2b01c0529cc1dcab4",
+    "lr3e-5-step6": "38e54f46f9e2c6a805a205ed8931a2300da1d858f74c3b94363462d78344f1d1",
+    "lr3e-5-step12": "0c2c29075e85c667a2266041aa761470e16ad854c86f70fe7b2403fbe51cbfa6",
+    "lr3e-5-step18": "a38701f1e101980bac0fa6e746f6eaf3fbc0205d888f56229f286648e0ee43c4"
+  },
+  "artifact_sha256": {
+    "result_archive": "f5024ffbfac2c268ada2f7c9a46f87a7ec093085e4c770469849fb9e6903d903",
+    "execution_audit": "4b3095ccbc0c360110303bd1e28d4f4a73d0bd67765ec5b077cd0261b1d21f47",
+    "development_summary": "76bc2e06f8845b805bc0f5b2c7443479fd7455141740e7471cd97a75c1f287a8",
+    "frozen_development_selection": "c0afad4e7316e4f1f29d3be35e3b9530fbd1f0ba71be63ebd5ebe9fb43214ccf",
+    "final_grades": "16b3b102f6b87ef1a50ce2f97e127bc8d222913bd20f137ac93bf6233b6c5423"
+  },
+  "limitations": [
+    "24 development problems used for selection, not an unbiased test",
+    "Different suite from Report 002",
+    "Unknown pretraining overlap",
+    "No broad improvement claim or automatic promotion"
+  ],
+  "private_archive_policy": "Raw questions, responses, individual grades, blinding map and salt, and completion dates/timestamps remain local."
+}

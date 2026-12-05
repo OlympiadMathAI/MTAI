@@ -1,8 +1,15 @@
 # Pilot 003: controlled training and checkpoint validation
 
-**Status: launched. No results yet.** Private Kaggle saved
+**Status: development review complete; locked test pending.**
+[Report 003](evaluations/report-003.md) selects `lr1e-4-step12`: 16/24 complete
+solutions and 19/24 correct answers, versus 14/24 and 17/24 for the base. The
+separate 32-question test is running on the free Kaggle T4; this development
+result does not establish general improvement or promote the adapter.
+
+Private Kaggle saved
 version [378311799](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-controlled-training?scriptVersionId=378311799)
-was observed running on the free T4 x2 option. Only device 0 is used.
+completed on the free T4 x2 option using only device 0. Both arms completed their
+18 optimizer steps. The observed hosted runtime was 5,162.4 seconds.
 
 [Report 002](evaluations/report-002.md) found that Run 002 completed 61/160
 solutions, compared with 87/160 for the original Qwen. Pilot 003 tests a smaller,
@@ -59,8 +66,8 @@ are absent from the uploaded training bundle. Exact exclusions do not establish
 freedom from semantic duplicates or unknown pretraining overlap.
 
 This is a different suite from Reports 001 and 002. Its scores must not be compared
-directly with their headline percentages. The test remains unused while development
-responses inform checkpoint selection.
+directly with their headline percentages. The test remained unused until the
+development selection was frozen; it is now used only for the separate comparison.
 
 ## Checks before and during execution
 
@@ -81,9 +88,11 @@ identities are retained. Gemini, Lean and execution of model-written code are of
 
 Automatic final-answer matching is only a preliminary screen. Unrecognized or
 ambiguous answers require review; a matching answer does not prove its derivation.
-Before choosing any model, review all development responses with model identity
-hidden and grade final answers and complete mathematical solutions separately.
-Use the Report 002 distinction between a correct answer and a valid solution.
+All 168 development responses received full mathematical review with model identity
+hidden, grading final answers and complete solutions separately. Independent second
+review agreed on all 59 checked responses. Report 003 records the scores, review
+coverage and rubric sensitivity using Report 002's distinction between a correct
+answer and a valid solution.
 
 The prespecified selection order is:
 
@@ -96,6 +105,10 @@ The runtime makes no automatic model promotion. If no checkpoint beats the base
 under this rule, retain the base and record the negative result. Before making an
 improvement claim, evaluate the selected candidate and base once on the fresh
 locked test, with identical inference settings and independent response review.
+
+The selected step-12 checkpoint ties step 18 at learning rate 0.0001 and wins on
+the earlier-checkpoint rule. Selection is frozen in the local archive; its SHA-256
+is `c0afad4e7316e4f1f29d3be35e3b9530fbd1f0ba71be63ebd5ebe9fb43214ccf`.
 
 This small experiment compares learning rates and training stages under one fixed
 data selection. It cannot isolate the individual effects of cleaning, dataset
@@ -133,4 +146,21 @@ and actual Soup formatting / pinned TRL collator checks on all 160 training-side
 rows. Local tokenization used Transformers 5.24; the hosted runtime pins 5.20.2
 and rechecks the actual labels before optimization. Packaging tests exercised
 notebook startup with simulated Jupyter arguments, without loading models.
-These checks establish readiness, not training completion or accuracy improvement.
+The completed result subsequently passed 2,051 integrity and execution checks.
+Those checks establish execution and artifact consistency; mathematical results
+and their limits are documented separately in [Report 003](evaluations/report-003.md).
+
+## Locked-test follow-up
+
+The frozen selection is evaluated once against base on 32 previously locked
+questions, using the same FP16, greedy, seed-42, 1,536-token inference settings.
+[Private saved run 378344763](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-003-locked-test?scriptVersionId=378344763)
+is running on the free T4. It retains 64 responses for blinded mathematical
+review; no test accuracy or model promotion is reported yet.
+
+The workflow uses `scripts/build_pilot003_test_notebook.py`,
+`scripts/run_kaggle_pilot003_test.py`, and
+`notebooks/evaluate_pilot003_test_kaggle.ipynb`. Building requires the exact frozen
+selection hash and selected checkpoint. Ten focused tests and 84 independent
+source/bundle checks passed before launch. Private inputs include only the
+selected checkpoint, locked questions/references and a minimal selection receipt.
