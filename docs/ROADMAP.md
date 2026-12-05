@@ -42,6 +42,10 @@ settings on a separate validation set before another large run. More examples
 alone are not an established improvement. The datasets below remain candidates
 for future controlled experiments.
 
+[Pilot 003](training-pilot-003.md) implements this smaller comparison with reviewed
+solutions, two learning rates, three checkpoints per arm, and separate development
+questions. A fresh test set stays local until checkpoint selection is complete.
+
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|
 | [NuminaMath-1.5](https://huggingface.co/datasets/project-numina/NuminaMath-1.5) | 896,215 problem/solution rows | First choice; already supported by the preparation pipeline. |

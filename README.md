@@ -112,6 +112,7 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Fine-tuning | Soup 0.78.0 · LoRA rank 16 · one epoch on a free Kaggle T4 |
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
 | Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
+| Next experiment | [Pilot 003: reviewed data and checkpoint validation](docs/training-pilot-003.md), comparing two learning rates from the original base |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.
