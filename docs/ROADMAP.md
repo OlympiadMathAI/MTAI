@@ -45,9 +45,9 @@ for future controlled experiments.
 [Pilot 003](evaluations/report-003.md) completed this smaller comparison. Its
 development gain did not carry over to the locked test: the chosen adapter had
 27/32 complete solutions versus 28/32 for the base. It was not promoted.
-[Pilot 004](training-pilot-004.md) has 350 reviewed examples ready for complete
+[Pilot 004](training-pilot-004.md) has 350 reviewed examples for complete
 case coverage, bounds and counting, with new development and locked-test sets.
-Its notebook and private upload bundle are prepared; training has not started.
+Its private saved run is running on a free Kaggle T4; results are pending.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|

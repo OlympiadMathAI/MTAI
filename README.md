@@ -113,7 +113,7 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
 | Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
 | Pilot 003 | [Locked test complete](docs/evaluations/report-003.md); 27/32 complete solutions versus 28/32 for base; adapter remains experimental |
-| Pilot 004 | [Targeted curriculum ready](docs/training-pilot-004.md): 350 reviewed conversations (315 training / 35 internal validation), plus 32 development and 32 locked-test questions; training has not started |
+| Pilot 004 | [Targeted experiment running](docs/training-pilot-004.md) on a free Kaggle T4: 350 reviewed conversations (315 training / 35 internal validation), plus 32 development and 32 locked-test questions; results pending |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.

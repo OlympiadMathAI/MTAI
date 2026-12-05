@@ -1,6 +1,6 @@
 {
   "experiment": "pilot-004",
-  "status": "prepared_not_started",
+  "status": "running_results_pending",
   "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
   "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
   "counts": {
@@ -176,5 +176,19 @@
     "Fresh MATH eligibility has only four Counting & Probability and one Geometry reference after prior-exposure and context filters; no broad topic-balance claim.",
     "Exact and lexical exclusions cannot remove all semantic paraphrases or unknown pretraining overlap.",
     "Development tunes selection; final test is separate and cannot be used to reselect."
-  ]
+  ],
+  "hosted_run": {
+    "version_id": 378506970,
+    "version_number": 2,
+    "notebook_private": true,
+    "dataset_private": true,
+    "dataset_version": 1,
+    "accelerator": "free GPU T4 x2; device 0 only",
+    "initial_pinned_dependency_check": "passed",
+    "initial_nf4_forward_backward_check": "passed",
+    "training_completion_verified": false,
+    "results_reviewed": false,
+    "model_promoted": false,
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-targeted-training?scriptVersionId=378506970"
+  }
 }

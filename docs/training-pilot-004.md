@@ -1,7 +1,14 @@
 # Pilot 004: cases, bounds and counting
 
-**Status: reviewed data and Kaggle notebook ready; training has not started.**
+**Status: the private free-T4 run is running; results are pending.**
 The separate formal-workflow demonstration is complete.
+
+The saved Kaggle run is version **378506970** of
+[MTAI Pilot 004 - Targeted Training](https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-targeted-training?scriptVersionId=378506970)
+(accessible to its owner). Its initial dependency checks and NF4 forward/backward
+test passed. The workflow evaluates the base before optimization, then trains and
+evaluates three checkpoints. Launch success does not establish completed training
+or improved accuracy. The locked test remains local.
 Pilot 003's development improvement did not carry over to its separate test.
 The selected adapter tied the base on final answers and completed one fewer
 solution. Pilot 004 investigates a more focused set of supervised examples.
@@ -97,7 +104,9 @@ The local upload files are:
 - `D:\MTAI\train_soup_kaggle_pilot004.ipynb`
 - `D:\MTAI\math-core-solver\outputs\pilot004-kaggle-20261205\mtai-pilot004-data.zip`
 
-Import the notebook into a private Kaggle notebook and attach that ZIP as a
+The prepared files were submitted once as a saved run; do not launch a duplicate
+while that version is active. To reproduce the workflow later, import the
+notebook into a private Kaggle notebook and attach that ZIP as a
 private dataset. Enable Internet, choose the free T4 accelerator, and use
 **Save Version → Save & Run All** once. The bundle has seven data files and
 excludes locked-test questions and answers. The notebook embeds ten source files
