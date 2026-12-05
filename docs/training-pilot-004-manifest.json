@@ -1,0 +1,180 @@
+{
+  "experiment": "pilot-004",
+  "status": "prepared_not_started",
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "counts": {
+    "external_train": 350,
+    "optimizer_train": 315,
+    "internal_validation": 35,
+    "development": 32,
+    "external_validation": 32,
+    "locked_test": 32
+  },
+  "review_counts": {
+    "training": 350,
+    "development": 32,
+    "locked_test": 32,
+    "training_candidates_reviewed": 1190,
+    "training_candidates_accepted": 788,
+    "training_secondary_candidates": 52,
+    "training_selected_secondary": 45,
+    "primary_rejected": 402,
+    "primary_accepted_category_confirmed": 508,
+    "secondary_selected_by_category": {
+      "bounds": 12,
+      "general": 12,
+      "counting": 10,
+      "cases": 11
+    }
+  },
+  "training_by_category": {
+    "bounds": 100,
+    "counting": 100,
+    "cases": 100,
+    "general": 50
+  },
+  "optimizer_by_category": {
+    "bounds": 90,
+    "counting": 90,
+    "cases": 90,
+    "general": 45
+  },
+  "internal_validation_by_category": {
+    "cases": 10,
+    "bounds": 10,
+    "general": 5,
+    "counting": 10
+  },
+  "training_by_source": {
+    "cn_k12": 188,
+    "cn_contest": 73,
+    "amc_aime": 24,
+    "orca_math": 65
+  },
+  "training_by_question_type": {
+    "math-word-problem": 350
+  },
+  "development_by_topic": {
+    "Algebra": 8,
+    "Counting & Probability": 2,
+    "Geometry": 1,
+    "Intermediate Algebra": 5,
+    "Number Theory": 7,
+    "Prealgebra": 4,
+    "Precalculus": 5
+  },
+  "development_by_difficulty": {
+    "1": 6,
+    "3": 5,
+    "5": 5,
+    "2": 10,
+    "4": 6
+  },
+  "origin": {
+    "dataset": "project-numina/NuminaMath-1.5",
+    "resolved_revision": "1b05109f9e5c1ad06c0663519502416c30b300f8",
+    "declared_license": "apache-2.0",
+    "files": [
+      {
+        "path": "train-00000-of-00003.parquet",
+        "sha256": "1e37cedcc5104c0d5a9afbf8b26328a59d7005cd37c2bd08352419f5f0e03214",
+        "bytes": 195064200
+      },
+      {
+        "path": "train-00001-of-00003.parquet",
+        "sha256": "bc48fdddc1ab4e559727ad4f1f03b0263785c1c16b7964fb885fba07e18d6a39",
+        "bytes": 175917356
+      },
+      {
+        "path": "train-00002-of-00003.parquet",
+        "sha256": "951aa899fe2a1b64f5b40c6636372d35b9db4f0b9c922e874d4bf357db64da66",
+        "bytes": 160374171
+      }
+    ]
+  },
+  "evaluation_origin": {
+    "dataset": "openai/prm800k MATH-500 test",
+    "revision": "7ecc794703b2877f63226f2477a49b34f9b25163",
+    "declared_license": "MIT",
+    "files": {
+      "test.jsonl": {
+        "url": "https://media.githubusercontent.com/media/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/prm800k/math_splits/test.jsonl",
+        "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+        "bytes": 446564
+      },
+      "test.lfs": {
+        "url": "https://raw.githubusercontent.com/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/prm800k/math_splits/test.jsonl",
+        "sha256": "bf4bf2b73edea199aed01c5b3bdc90404d7f2419daf6931fc9a79622fcbf0cf2",
+        "bytes": 131
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/LICENSE",
+        "sha256": "22d61a2226e035da51c56149c3358c36d1f61716435866bc6e6fe0e54c7270db",
+        "bytes": 1062
+      },
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/openai/prm800k/7ecc794703b2877f63226f2477a49b34f9b25163/README.md",
+        "sha256": "a721d8d35cd77c128352acb3378dd32c223a41b5d0f6ca2e8b85fb4bfe88b5fe",
+        "bytes": 11718
+      }
+    }
+  },
+  "recipe": {
+    "base_initialization": "fresh_original_base",
+    "soup": "0.78.0",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 0.0001,
+    "epochs": 1,
+    "seed": 42,
+    "batch_size": 1,
+    "gradient_accumulation": 8,
+    "max_length": 2048,
+    "training_base_quantization": "NF4",
+    "compute_precision": "FP16",
+    "optimizer_steps": 40,
+    "checkpoint_steps": [
+      14,
+      27,
+      40
+    ],
+    "generation_precision": "FP16",
+    "generation_max_new_tokens": 1536,
+    "generation_sampling": false,
+    "development_variants": [
+      "base",
+      "lr1e-4-step14",
+      "lr1e-4-step27",
+      "lr1e-4-step40"
+    ]
+  },
+  "data_manifest_sha256": "f7adddf7eabb5c848238e27727699fb0600e403efd5ef40538b41e1f989237a4",
+  "locked_test_manifest_sha256": "8672748e805dd845a3c6932333fbc4c21db659bda5af7fbac479efeb2f2add2d",
+  "artifact_hashes": {
+    "data_zip_sha256": "5379649f81a352e5f8b3199186efd5633c22ff45808bfbea87549b3599db5968",
+    "source_zip_sha256": "35e677ccc13b2fc219d9c4259257b0e7ee9b5653ea8f9aac7ae79fae4a7c627e",
+    "notebook_sha256": "e09e4e1785c2bba3221e6c9695215f0ff6790595ea7e5020d75e567d058df967"
+  },
+  "data_zip_bytes": 800718,
+  "supervision_preflight": {
+    "status": "PASS",
+    "rows_checked": 350,
+    "max_full_chat_tokens": 1254,
+    "sha256": "2884d48c559449c6c31d139381201fdbf13d72a60b242ee89e79f2ca1db8d2c7",
+    "model_loaded": false,
+    "training_or_inference_run": false,
+    "dependency_limitation": "Local Transformers may differ from hosted 5.20.2. The hosted observer checks every actual formatted/collated row before optimization."
+  },
+  "test_policy": "32 locked questions and references stay local until development selection is frozen; never included in the training upload.",
+  "review_method": "Full source problem/solution review by assistant reviewers; not human or Lean certification. Primary flags require second review; disagreement or category mismatch excludes the example.",
+  "selection": "Complete valid solutions, then correct answers; prefer base, then earlier checkpoint on ties. No automatic model promotion.",
+  "limitations": [
+    "Assistant reviews can miss mathematical errors; not human or Lean certification.",
+    "Targeted short-solution curriculum is not representative of broad olympiad math.",
+    "Fresh MATH eligibility has only four Counting & Probability and one Geometry reference after prior-exposure and context filters; no broad topic-balance claim.",
+    "Exact and lexical exclusions cannot remove all semantic paraphrases or unknown pretraining overlap.",
+    "Development tunes selection; final test is separate and cannot be used to reselect."
+  ]
+}

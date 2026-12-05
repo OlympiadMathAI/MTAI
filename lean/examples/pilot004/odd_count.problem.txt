@@ -1,0 +1,1 @@
+Prove that there are ten odd natural numbers less than 20, by counting the odd entries of the list 0 through 19.

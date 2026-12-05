@@ -42,9 +42,12 @@ settings on a separate validation set before another large run. More examples
 alone are not an established improvement. The datasets below remain candidates
 for future controlled experiments.
 
-[Pilot 003](training-pilot-003.md) implements this smaller comparison with reviewed
-solutions, two learning rates, three checkpoints per arm, and separate development
-questions. A fresh test set stays local until checkpoint selection is complete.
+[Pilot 003](evaluations/report-003.md) completed this smaller comparison. Its
+development gain did not carry over to the locked test: the chosen adapter had
+27/32 complete solutions versus 28/32 for the base. It was not promoted.
+[Pilot 004](training-pilot-004.md) has 350 reviewed examples ready for complete
+case coverage, bounds and counting, with new development and locked-test sets.
+Its notebook and private upload bundle are prepared; training has not started.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|
@@ -82,6 +85,12 @@ The [Report 002 comparison](evaluations/report-002.md) is complete; it measures
 English solutions without Lean. The [bounded repair loop](lean-verifier.md#bounded-proof-repair)
 is implemented with an immutable theorem and retained attempts. Its effect on
 model-generated formal proofs remains unmeasured.
+
+The [six-case Qwen-to-Lean demonstration](formal-demo.md) passed its controlled
+wiring checks, but Qwen returned prose/LaTeX rather than Lean in every proof
+stage: 0/5 true propositions were verified. The false control remained rejected.
+Producing valid Lean syntax is an immediate limitation; fixtures are not model
+accuracy evidence.
 
 - Build a separate suite of reviewed Lean statements covering progressively
   harder arithmetic, algebra, and proof tasks.

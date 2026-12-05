@@ -1,0 +1,1 @@
+If natural numbers a and b are at most 4 and 7 respectively, prove that their sum is at most 11.

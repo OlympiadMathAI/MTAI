@@ -33,3 +33,9 @@ metrics and artifact hashes alongside its [frozen preparation manifest](report-0
 [Report 003's result manifest](report-003-results.json) records all seven
 development scores, the separate locked-test results, and the frozen selection
 and checkpoint hashes.
+
+The separate [Qwen-to-Lean workflow demonstration](../formal-demo.md) checks six
+fixed statements and is not another math accuracy report. Controlled fixtures
+verified all five true statements; actual Qwen proposals verified none of those
+five because they contained prose/LaTeX instead of Lean. The false control was
+rejected in both modes. Full integrity and compiler evidence is retained locally.

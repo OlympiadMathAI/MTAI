@@ -1,0 +1,1 @@
+Prove that 3 to the fifth power is below 300 and 3 to the sixth power is not below 300.

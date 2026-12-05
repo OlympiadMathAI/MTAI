@@ -1,0 +1,1 @@
+If a natural number is at most 18, prove that adding 4 gives at most 22.

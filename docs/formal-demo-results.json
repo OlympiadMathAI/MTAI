@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "scope": "Six-case scaffolded workflow demonstration, not a math or formal-proof accuracy benchmark.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "adapter": null,
+  "positive_cases": 5,
+  "formally_verified_positive_cases": 0,
+  "negative_controls": 1,
+  "negative_controls_rejected": 1,
+  "total_lean_attempts": 6,
+  "repairs_or_replacement_proofs": 0,
+  "failure_type": "All six proof proposals were prose/LaTeX rather than Lean proof bodies.",
+  "negative_control_observation": "The model prose correctly identifies ten odd numbers below20 and says the eleven-count proposition is false; the exact false formal statement was retained and rejected.",
+  "original_problem_verified": false,
+  "gemini_called": false,
+  "model_inference_on_laptop": false,
+  "generation_endings": {
+    "eos": 11,
+    "token_limit": 1
+  },
+  "generation_tokens": {
+    "solution": [
+      329,
+      318,
+      360,
+      202,
+      287,
+      1536
+    ],
+    "proof": [
+      25,
+      64,
+      43,
+      202,
+      21,
+      214
+    ]
+  },
+  "execution_audit": {
+    "passed": 245,
+    "total": 245,
+    "sha256": "413cda009ab79fce76751888e9b1bccea7fbe9c571ce7cee86326d44f352279a"
+  },
+  "lean_summary_sha256": "06aaae668a7b9d72a4921bf7b7d6464ca086b6506babfa68bafefc40e5b7a310",
+  "archive_sha256": "63e625d56bd12da6c5c62f01dd2dc145eedc2d609fa2d7f67f7888c55771e24c",
+  "fixture_manifest_sha256": "2babfff9f7367801e4d2c3289909d7609b30425f86999439eaa6c705dfee6f29"
+}
