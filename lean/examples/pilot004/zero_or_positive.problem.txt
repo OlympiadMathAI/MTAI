@@ -1,0 +1,1 @@
+Prove that every natural number is zero or positive.

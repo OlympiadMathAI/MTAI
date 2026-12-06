@@ -1,0 +1,352 @@
+{
+  "report": "004",
+  "experiment": "pilot-004",
+  "status": "complete_development_and_locked_test_reviewed",
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "training": {
+    "training_side": 350,
+    "optimizer_examples": 315,
+    "internal_validation": 35,
+    "steps": 40,
+    "epochs": 1,
+    "learning_rate": 0.0001,
+    "fresh_original_base": true,
+    "framework": "Soup0.78.0",
+    "checkpoint_steps": [
+      14,
+      27,
+      40
+    ],
+    "optimizer_runtime_seconds": 226.2497
+  },
+  "development": {
+    "questions": 32,
+    "responses": 128,
+    "scores": {
+      "base": {
+        "answer_correct": 27,
+        "answer_incorrect": 5,
+        "solution_correct": 26,
+        "solution_incorrect": 6,
+        "total": 32
+      },
+      "lr1e-4-step14": {
+        "answer_correct": 28,
+        "answer_incorrect": 4,
+        "solution_correct": 27,
+        "solution_incorrect": 5,
+        "total": 32
+      },
+      "lr1e-4-step27": {
+        "answer_correct": 28,
+        "answer_incorrect": 4,
+        "solution_correct": 27,
+        "solution_incorrect": 5,
+        "total": 32
+      },
+      "lr1e-4-step40": {
+        "answer_correct": 28,
+        "answer_incorrect": 4,
+        "solution_correct": 27,
+        "solution_incorrect": 5,
+        "total": 32
+      }
+    },
+    "harder_questions": 11,
+    "harder_scores": {
+      "base": {
+        "answer_correct": 8,
+        "answer_incorrect": 3,
+        "solution_correct": 8,
+        "solution_incorrect": 3,
+        "total": 11
+      },
+      "lr1e-4-step14": {
+        "answer_correct": 8,
+        "answer_incorrect": 3,
+        "solution_correct": 7,
+        "solution_incorrect": 4,
+        "total": 11
+      },
+      "lr1e-4-step27": {
+        "answer_correct": 8,
+        "answer_incorrect": 3,
+        "solution_correct": 7,
+        "solution_incorrect": 4,
+        "total": 11
+      },
+      "lr1e-4-step40": {
+        "answer_correct": 8,
+        "answer_incorrect": 3,
+        "solution_correct": 7,
+        "solution_incorrect": 4,
+        "total": 11
+      }
+    },
+    "ranking": [
+      "lr1e-4-step14",
+      "lr1e-4-step27",
+      "lr1e-4-step40",
+      "base"
+    ],
+    "selected_variant": "lr1e-4-step14",
+    "paired_against_base": {
+      "base": {
+        "answer": {
+          "gained": 0,
+          "lost": 0
+        },
+        "solution": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "lr1e-4-step14": {
+        "answer": {
+          "gained": 2,
+          "lost": 1
+        },
+        "solution": {
+          "gained": 2,
+          "lost": 1
+        }
+      },
+      "lr1e-4-step27": {
+        "answer": {
+          "gained": 2,
+          "lost": 1
+        },
+        "solution": {
+          "gained": 2,
+          "lost": 1
+        }
+      },
+      "lr1e-4-step40": {
+        "answer": {
+          "gained": 2,
+          "lost": 1
+        },
+        "solution": {
+          "gained": 2,
+          "lost": 1
+        }
+      }
+    },
+    "endings": {
+      "base": {
+        "eos": 32
+      },
+      "lr1e-4-step14": {
+        "eos": 32
+      },
+      "lr1e-4-step27": {
+        "eos": 31,
+        "token_limit": 1
+      },
+      "lr1e-4-step40": {
+        "eos": 31,
+        "token_limit": 1
+      }
+    }
+  },
+  "review": {
+    "primary_reviewers": 3,
+    "primary_responses": 128,
+    "secondary_responses": 61,
+    "initial_secondary_agreements": 58,
+    "third_review_adjudications": 3,
+    "adjudications_changing_primary_grades": 0,
+    "anonymous_grades_frozen_before_identity_join": true,
+    "method": "Full-response blinded assistant review; not human certification or Lean verification.",
+    "rubric_sensitivity": {
+      "case": "Hyperbola orientation inference; correct final answer but incorrect complete-solution grade under adjudicated rubric",
+      "permissive_change": {
+        "base": 0,
+        "lr1e-4-step14": 1,
+        "lr1e-4-step27": 1,
+        "lr1e-4-step40": 1
+      },
+      "selection_changes": false
+    }
+  },
+  "frozen_selection": {
+    "sha256": "d3d61e6ed256b1ed65fef20a697ea76957caf0a4d2048475b5c9df0e2c74b545",
+    "checkpoint_identity": {
+      "adapter_sha256": "2a027677fc30609fe4b8432c9b6b9f5987b9ffa0a579791a38ef0a293156e432",
+      "config_sha256": "b3cfed67ecedb12776f36ae2a8f68a129b573413762bcc8e05f02c3cd8269035",
+      "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "step": 14
+    },
+    "rule": "Most complete valid solutions, then most correct final answers; prefer base, then earlier checkpoint for ties."
+  },
+  "integrity": {
+    "checks_passed": 1943,
+    "checks_total": 1943,
+    "audit_sha256": "ca021d500e743d26a99efcd6a2e44899571cd69c10f1182f2c26293adfca5936",
+    "archive": {
+      "sha256": "982b94a3b0750adb11231f89058c07b8acd5524b89c2979e919bca45bb66d02b",
+      "bytes": 73868029,
+      "members": 93
+    },
+    "effective_dataset_sha256": "a5b2a52e789972a10b6612421f02a0bf5accf8f1ce8b1f273db1c4d4c69b3e60",
+    "grade_consistency": {
+      "checks_passed": 1289,
+      "checks_total": 1289,
+      "audit_sha256": "3ada0b6c60707fa08820cedccb020d614ce9f8e7d472dea0720ea12f687dfcae"
+    }
+  },
+  "evidence_hashes": {
+    "frozen-blind-grades.json": "2068895a0d4203bffad4cdad65e92c686e051666ae218d291269bb1f925e6e4e",
+    "final-grades.json": "02c9d0862010e769e4517862339134f036a8456ddc552059fe009087bc2dfc7b",
+    "development-summary.json": "3083211b5ba845f030f22454a6f346e9016699aab2b0528a8610db4cfbfb2d7e",
+    "review-export-manifest.json": "4759a1df065c308b30f93a8187e7e17fe0c817ad04d51dcccac0cba6dc196d2d"
+  },
+  "hosted_training": {
+    "version_id": 378506970,
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-targeted-training?scriptVersionId=378506970",
+    "runtime_seconds": 3574.1,
+    "accelerator": "free T4 x2 allocation; device 0 only"
+  },
+  "locked_test": {
+    "status": "complete_reviewed",
+    "questions": 32,
+    "selection_frozen_before_access": true,
+    "manifest_sha256": "8672748e805dd845a3c6932333fbc4c21db659bda5af7fbac479efeb2f2add2d",
+    "version_id": 378537508,
+    "version_number": 2,
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-pilot-004-locked-test?scriptVersionId=378537508",
+    "notebook_private": true,
+    "dataset_private": true,
+    "expected_generations": 64,
+    "selected_variant": "lr1e-4-step14",
+    "accelerator": "free T4 x2 allocation; device 0 only",
+    "max_new_tokens": 1536,
+    "dtype": "float16",
+    "seed": 42,
+    "do_sample": false,
+    "data_zip_sha256": "0f14dcce375b4f88ca8e3dfec03abf1ed44279be1f08408f961dd7dbc02904da",
+    "source_zip_sha256": "bb5f01f19947a817af49af2d29c80c0cc581831086e4f01aabc94dc68e2e77ce",
+    "notebook_sha256": "854195c17da7835f5d2388cda9e8d14fc7176f1880b371e71130c967c2df4c7b",
+    "preflight_checks_passed": 94,
+    "independent_review_sha256": "94963e4456495ca63d5cb8fdd05e3376396478cf3c16ac709222029d57507820",
+    "launch_checksums_sha256": "438acc9fd2c9688be30690fdc9489d9e927fa7b94be19fb51d1da60b05ebdf1c",
+    "runtime_seconds": 1505.9,
+    "responses": 64,
+    "scores": {
+      "base": {
+        "answer_correct": 23,
+        "answer_incorrect": 8,
+        "answer_unassessable": 1,
+        "solution_correct": 23,
+        "solution_incomplete": 0,
+        "solution_incorrect": 9,
+        "solution_unassessable": 0,
+        "total": 32
+      },
+      "candidate": {
+        "answer_correct": 27,
+        "answer_incorrect": 4,
+        "answer_unassessable": 1,
+        "solution_correct": 26,
+        "solution_incomplete": 0,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 32
+      }
+    },
+    "harder_questions": 13,
+    "harder_level_4_5_scores": {
+      "base": {
+        "answer_correct": 7,
+        "answer_incorrect": 5,
+        "answer_unassessable": 1,
+        "solution_correct": 7,
+        "solution_incomplete": 0,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 13
+      },
+      "candidate": {
+        "answer_correct": 9,
+        "answer_incorrect": 3,
+        "answer_unassessable": 1,
+        "solution_correct": 8,
+        "solution_incomplete": 0,
+        "solution_incorrect": 5,
+        "solution_unassessable": 0,
+        "total": 13
+      }
+    },
+    "paired_against_base": {
+      "answer": {
+        "both_correct": 23,
+        "gained": 4,
+        "lost": 0,
+        "neither_correct": 5
+      },
+      "solution": {
+        "both_correct": 23,
+        "gained": 3,
+        "lost": 0,
+        "neither_correct": 6
+      }
+    },
+    "endings": {
+      "base": {
+        "eos": 31,
+        "token_limit": 1
+      },
+      "candidate": {
+        "eos": 31,
+        "token_limit": 1
+      }
+    },
+    "integrity": {
+      "checks_passed": 718,
+      "checks_total": 718,
+      "audit_sha256": "ff5c76f67c55411a487bec75bb54f570b37862620f3340db9046b5867efd20e8",
+      "archive": {
+        "sha256": "61fffe5229001188c2362837c1298cf1c20025e246b4712a8d2ce53065e6bb0b",
+        "bytes": 16138668,
+        "members": 27
+      },
+      "grade_consistency": {
+        "checks_passed": 713,
+        "checks_total": 713,
+        "audit_sha256": "e5edc0b5699943a131ba972c906c8405d356fe318603d3768eb5e3a0ea0ff03c"
+      }
+    },
+    "review": {
+      "primary_reviewers": 2,
+      "primary_full_responses": 64,
+      "secondary_full_responses": 35,
+      "secondary_grade_agreements": 34,
+      "adjudications": 1,
+      "grade_changing_adjudications": 0,
+      "review_method": "Full-response assistant mathematical review with model identities hidden; not human or Lean certification.",
+      "secondary_harder_responses": 26,
+      "secondary_additional_responses": 9,
+      "all_primary_flags_reviewed": true,
+      "anonymous_grades_frozen_before_identity_join": true,
+      "adjudication_effect": "Retained incorrect-solution classification instead of incomplete; zero complete-solution credit under either classification.",
+      "missing_answer_policy": "One response per variant supplies no final angle; unassessable answers earn zero credit and remain in denominator32."
+    },
+    "evidence_hashes": {
+      "locked-test-summary.json": "b4137c9a2db527e5849748b8d2158bfd999abdadaa336c3b5b1ea76c3a70bca7",
+      "final-grades.json": "742a329d579b159466cfff6c109de9fbb930986393ac2097f10e07add7eb7ea7",
+      "frozen-blind-grades.json": "a3111a3e1126ff578dfdcfa5db39d4b793b6490154bc3b00dfcd3dbb77d24d4e",
+      "review-export-manifest.json": "9f276dfa98dff7c12cebe81f2c7e2f1ae7cd3c88b17716baae5ed8f059e9772b"
+    },
+    "reselection": false,
+    "model_promoted": false
+  },
+  "model_promoted": false,
+  "limitations": [
+    "32 development questions used for selection; not independent test accuracy",
+    "Uneven topic coverage and dataset difficulty labels",
+    "Unknown pretraining overlap",
+    "Small32-question locked comparison with assistant grading; no automatic model promotion or broad-accuracy claim"
+  ]
+}

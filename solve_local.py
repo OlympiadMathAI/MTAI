@@ -44,8 +44,10 @@ def read_problem(args: argparse.Namespace) -> str:
 
 
 def generate(args: argparse.Namespace, problem: str, *,
-             messages: list[dict[str, str]] | None = None) -> str:
+             messages: list[dict[str, str]] | None = None, message_builder=None) -> str:
     """Generate using the training chat format, or an explicit workflow prompt."""
+    if messages is not None and message_builder is not None:
+        raise ValueError("Choose explicit messages or a tokenizer-aware message builder, not both.")
     import torch
     from peft import PeftConfig, PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -88,13 +90,19 @@ def generate(args: argparse.Namespace, problem: str, *,
         model = PeftModel.from_pretrained(model, str(adapter), local_files_only=True)
     model.eval()
 
+    context_limit = getattr(model.config, "max_position_embeddings", 4096)
+    if message_builder is not None:
+        messages = message_builder(tokenizer, context_limit)
+        if (not isinstance(messages, list) or not messages
+                or any(not isinstance(message, dict) or not isinstance(message.get("role"), str)
+                       or not isinstance(message.get("content"), str) for message in messages)):
+            raise ValueError("The message builder must return a nonempty list of role/content messages.")
     inputs = tokenizer.apply_chat_template(
         format_messages(problem) if messages is None else messages,
         tokenize=True, add_generation_prompt=True,
         return_tensors="pt", return_dict=True,
     ).to(device)
     prompt_length = inputs["input_ids"].shape[-1]
-    context_limit = getattr(model.config, "max_position_embeddings", 4096)
     if prompt_length + args.max_new_tokens > context_limit:
         raise ValueError(
             f"Prompt ({prompt_length}) plus requested output ({args.max_new_tokens}) "

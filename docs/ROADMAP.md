@@ -3,6 +3,24 @@
 MTAI is an experimental math workflow. Work is organized around reproducible
 evidence: preserve a baseline, make one change, and evaluate the new result.
 
+## Current priority: broader evaluation
+
+Pilot 004 training, development review and its separate 32-question test are
+complete. The next task is a broader comparison of the **same frozen step-14
+checkpoint** with the original base before more training or model promotion.
+
+- Inventory complete: **192 unreviewed candidates**, including 92 labeled level
+  4/5, after prior-use exclusions, existing filters and four reference rejections.
+- Pending: review references and overlap, freeze the accepted suite and protocol,
+  then generate and blindly grade both variants on every accepted question.
+- No broader GPU job has started. Use only free Kaggle T4 compute; preserve all
+  outputs locally and publish a separate result report.
+- Geometry and counting are absent from this remaining pool and need additional
+  reviewed questions. Keep the existing default adapter unchanged meanwhile.
+
+See [project status](STATUS.md) for completed work and the
+[broader evaluation plan](evaluations/broader-evaluation-plan.md) for exact counts.
+
 ## Existing baseline
 
 - Soup fine-tuning and local inference for
@@ -30,12 +48,29 @@ See [architecture](architecture.md) and the [verifier guide](lean-verifier.md).
 Integration tests measure the software contract; they are not a benchmark of
 Qwen's ability to write Lean proofs.
 
-## Next training experiment: 10,000+ retained questions
+## Training experiments
 
 The first experiment selected 500 examples: 405 reached optimizer training,
 45 were used for Soup's internal validation, and 50 stayed externally held out.
-The next target is **at least 10,000 distinct optimizer-training questions after
-all filtering and validation splits**.
+[Run 002](training-run-002.md) completed 10,125 optimizer-training questions.
+[Report 002](evaluations/report-002.md) measured an overall regression: 61/160
+complete solutions, versus 87/160 for base and 84/160 for Run 001. That regression
+motivated the smaller Pilots 003 and 004 below, with reviewed data and checkpoint
+selection on separate development sets before testing. More examples
+alone are not an established improvement. The datasets below remain candidates
+for future controlled experiments.
+
+[Pilot 003](evaluations/report-003.md) completed this smaller comparison. Its
+development gain did not carry over to the locked test: the chosen adapter had
+27/32 complete solutions versus 28/32 for the base. It was not promoted.
+[Pilot 004](training-pilot-004.md) has 350 reviewed examples for complete
+case coverage, bounds and counting, with new development and locked-test sets.
+Its free-T4 training and separate test are complete. [Report 004](evaluations/report-004.md)
+selected step 14 on development, then measured 26/32 complete test solutions
+versus 23/32 for base; on 13 harder test questions it scored 8/13 versus 7/13.
+The different harder development subset was weaker under the primary rubric.
+Keep the checkpoint experimental while testing broader fresh questions; no
+checkpoint reselection or default-model change followed this small comparison.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|
@@ -51,7 +86,8 @@ preparing or distributing artifacts.
 1. Select a topic- and source-balanced candidate pool, initially around 15,000
    to 20,000 examples, with an explicit scan budget.
 2. Deduplicate questions before splitting. Exclude all saved evaluation
-   questions, including Report 001; inspect potential paraphrase overlap.
+   questions from every completed report and frozen evaluation suite; inspect
+   potential paraphrase overlap.
 3. Review a sample of solutions independently. Validity labels alone do not
    guarantee a correct proof.
 4. Keep complete examples that fit the saved tokenizer's budget. The current
@@ -64,9 +100,21 @@ preparing or distributing artifacts.
    experiment. Quota, retained token count, and checkpoint recovery determine
    feasibility. No paid compute is part of this plan.
 7. Save to new data and model directories, retain the first adapter, and publish
-   a new comparison as Report 002.
+   a new comparison under its own report number. Once evaluation failures guide
+   tuning, lock a fresh test set for the next comparison.
 
 ## Later formal-math work
+
+The [Report 002 comparison](evaluations/report-002.md) is complete; it measures
+English solutions without Lean. The [bounded repair loop](lean-verifier.md#bounded-proof-repair)
+is implemented with an immutable theorem and retained attempts. Its effect on
+model-generated formal proofs remains unmeasured.
+
+The [six-case Qwen-to-Lean demonstration](formal-demo.md) passed its controlled
+wiring checks, but Qwen returned prose/LaTeX rather than Lean in every proof
+stage: 0/5 true propositions were verified. The false control remained rejected.
+Producing valid Lean syntax is an immediate limitation; fixtures are not model
+accuracy evidence.
 
 - Build a separate suite of reviewed Lean statements covering progressively
   harder arithmetic, algebra, and proof tasks.
@@ -74,8 +122,8 @@ preparing or distributing artifacts.
   rejected, timed-out, and unsupported attempts in the denominator.
 - Evaluate a pinned mathlib integration before expanding beyond the initial
   standard-library checker.
-- Explore bounded proof repair from Lean diagnostics and dedicated formal-proof
-  training data only after a reproducible baseline exists.
+- Measure the implemented bounded proof repair against a fixed formal suite
+  before choosing dedicated formal-proof training data.
 
 No date or accuracy target is promised for these research steps. More data and
 more components must demonstrate their value in held-out evaluation.

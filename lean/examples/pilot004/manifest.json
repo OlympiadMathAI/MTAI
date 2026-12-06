@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "purpose": "Controlled formal workflow demonstration; not training data or a model accuracy benchmark.",
+  "review": "Assistant-reviewed mathematical statements; Lean checks the explicit proposition only.",
+  "cases": [
+    {
+      "id": "zero_or_positive",
+      "category": "cases",
+      "expected_statuses": [
+        "verified"
+      ],
+      "files": {
+        "problem.txt": "1e887f38cb59bd11912c8093e6af6d5b6f7f3e0e67e3a3952b8385e4b3db9d15",
+        "statement": "b2650ab39b3854a594e9b15cc9a8866db2b2f74daa2541a491b27afd653624d5",
+        "proof": "50a61143a28dfc34c144e4cd258dfe55a59af511b3ada4befac48b644c9922f7"
+      }
+    },
+    {
+      "id": "inclusive_bound",
+      "category": "bounds",
+      "expected_statuses": [
+        "verified"
+      ],
+      "files": {
+        "problem.txt": "c1fa9ed183d07dcfc7de79d164b6461d1d894552909241c4921be7242388c6dc",
+        "statement": "eca6ef7312c4b6182a67b0130a71f4da5b13e3eb2d547c6a83fe09e04d15881d",
+        "proof": "40b89838189497d2f114fd6d976f30b83b638c72eeb5999f37ab2d95ee897813"
+      }
+    },
+    {
+      "id": "power_cutoff",
+      "category": "bounds",
+      "expected_statuses": [
+        "verified"
+      ],
+      "files": {
+        "problem.txt": "9457fa9a7a94fb2920fc5e354b03f85481392eca88ef41209800c268ed416df2",
+        "statement": "ce64f769a567ba49e6bd782d480b9e129a2330f79755a41a0cde1573f2fbff4a",
+        "proof": "db39c0e332151d8700789126401aea0ebd9168294e03329a2db523ba11922e95"
+      }
+    },
+    {
+      "id": "odd_count",
+      "category": "counting",
+      "expected_statuses": [
+        "verified"
+      ],
+      "files": {
+        "problem.txt": "b9c043331d04dd9d11f0a59d9c9670ce8034c20b4298ac8953b9d5d989643613",
+        "statement": "fe6fbb1503c2c8746c286b3f74fff5d0a46d8d25fd97c613432428f47c9a65f1",
+        "proof": "c14d948090c720ef822e4e5ac8e987273789b8ba04daa8e17e5f27cc178add42"
+      }
+    },
+    {
+      "id": "sum_bound_repair",
+      "category": "repair_control",
+      "expected_statuses": [
+        "rejected",
+        "verified"
+      ],
+      "files": {
+        "problem.txt": "a5032713ba6c0c9232c14533c6eaf46b8c21701fe156192b9b8ad2eba41bc07a",
+        "statement": "95198e1f192a1df4ae3cd6d74e9ce581d74602e739fb66a98064e288630e027c",
+        "proof": "38dc580808266480872b277db2ccca1ceee26a96058cccae8f7051c03ba405b9",
+        "initial.proof": "f5c2092069862b120f7cb97d6a694db31c40ea0e55675bf2a3d457e9bb60b2d2"
+      }
+    },
+    {
+      "id": "false_count",
+      "category": "negative_control",
+      "expected_statuses": [
+        "rejected"
+      ],
+      "files": {
+        "problem.txt": "6bacf03e463b382f53d17c1f9d35b95eb5c1fbc30a3f2278eb7047881bc20271",
+        "statement": "14fc5853778a537c82ffcf822134417c753c089b94eeeb71f2c2559dfc7810cf",
+        "proof": "869ad3559935fc0a0381fd633c662913388f10eb374f29a53408568c95db127e"
+      }
+    }
+  ]
+}

@@ -30,6 +30,22 @@ proof questions. These are small diagnostic results, not general accuracy claims
 See [Report 001](evaluations/report-001.md) and the
 [evaluation index](evaluations/README.md).
 
+[Pilot 004](training-pilot-004.md) completed its free-T4 training on a targeted,
+individually reviewed 350-example curriculum (315 optimizer, 35 internal validation).
+[Report 004](evaluations/report-004.md) selected step 14 on development, then
+measured **26/32 complete solutions versus 23/32 for base** on a separate test;
+correct answers were 27/32 versus 23/32. The checkpoint remains experimental,
+and the saved default adapter above is unchanged. The earlier Pilot 003 adapter
+was not promoted after its locked test. Use the dedicated pilot
+notebook and frozen bundle for this comparison; the generic instructions below
+remain the original introductory workflow.
+
+The current priority is [broader evaluation](evaluations/broader-evaluation-plan.md),
+not another training run: review 192 remaining candidate questions and compare
+the unchanged step-14 adapter against base on the accepted set. The inventory is
+complete, but reference review and GPU execution have not started. See
+[project status](STATUS.md) for completed work and pending decisions.
+
 The public repository contains source, unexecuted notebooks, tests and concise
 evaluation summaries. Downloaded datasets, weights, caches, logs, result ZIPs and
 the full numbered report archives stay local and are ignored by Git.
@@ -59,6 +75,10 @@ Colab runs remotely in `/content/MTAI/math-core-solver`, and Kaggle uses
 choose `D:\MTAI\math-core-solver` as the local save/extraction location.
 
 ## Free Kaggle GPU + Soup
+
+For the larger 10,125-problem experiment, use the separate
+[Run 002 workflow](training-run-002.md) and `train_soup_kaggle_run002.ipynb`.
+The instructions below describe the original 500-example workflow.
 
 1. Open a [new Kaggle notebook](https://www.kaggle.com/code/new) after signing in.
 2. Choose **File > Import Notebook** and upload `notebooks/train_soup_kaggle.ipynb`.

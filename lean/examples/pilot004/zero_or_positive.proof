@@ -1,0 +1,5 @@
+by
+  intro n
+  cases n with
+  | zero => exact Or.inl rfl
+  | succ k => exact Or.inr (Nat.succ_pos k)

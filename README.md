@@ -6,7 +6,7 @@
 
 A math research project connecting Gemini, a locally fine-tuned Qwen model, and Lean 4.
 
-[Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [Evaluation](docs/evaluations/README.md) · [Roadmap](docs/ROADMAP.md)
+[Project status](docs/STATUS.md) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [Evaluation](docs/evaluations/README.md) · [Roadmap](docs/ROADMAP.md)
 
 ![Stage: experimental](https://img.shields.io/badge/stage-experimental-6c63ff)
 ![Qwen2.5-Math 1.5B](https://img.shields.io/badge/Qwen2.5--Math-1.5B-2563eb)
@@ -17,6 +17,22 @@ A math research project connecting Gemini, a locally fine-tuned Qwen model, and 
 MTAI separates mathematical exploration, solution generation, and formal checking.
 Use all three components together, run Qwen without an API key, or check a supplied
 Lean proof without loading either language model.
+
+## Where the project stands
+
+**Pilot 004 training and its separate test are complete.** The selected Qwen
+checkpoint solved **26/32 questions completely**, compared with **23/32 for the
+original base**. It remains experimental; the default adapter is unchanged.
+
+| Workstream | Current position |
+|---|---|
+| Training and evaluation | Four reports preserve the initial experiment, the 10,125-problem run, and two controlled pilots. [Read the results](docs/evaluations/README.md). |
+| Broader testing · next | Inventory complete: **192 unreviewed candidate questions**, including 92 labeled level 4/5. Review references and freeze the accepted set before comparing the same step-14 checkpoint with base Qwen. **No broader GPU test has started.** |
+| Lean verification | The checker and bounded repair loop are implemented. Controlled fixtures passed 5/5 true statements; actual Qwen proposals passed 0/5. Valid Lean generation remains open work. |
+
+These are small, assistant-graded math comparisons, not certified general
+accuracy. [Completed work and next steps](docs/STATUS.md) ·
+[Broader evaluation plan](docs/evaluations/broader-evaluation-plan.md)
 
 ## Three components, distinct jobs
 
@@ -83,6 +99,9 @@ To request a formal proof, add `--statement-file` with a reviewed Lean propositi
 To check an existing proof alongside a solution, also add `--proof-file`.
 Generated proof attempts can fail: the current Qwen adapter was trained on
 natural-language mathematics, not Lean proof data.
+Add `--proof-repair-attempts 2` to let Qwen revise rejected proofs using Lean's
+diagnostics while keeping the supplied theorem unchanged. Repairs are disabled
+by default; see the [bounded repair guide](docs/lean-verifier.md#bounded-proof-repair).
 
 ### 3. Add Gemini ideas
 
@@ -108,30 +127,62 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Revision | [`aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/tree/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35) |
 | Fine-tuning | Soup 0.78.0 · LoRA rank 16 · one epoch on a free Kaggle T4 |
 | Initial data | NuminaMath-1.5 · 405 optimizer examples, 45 internal validation, 50 held out |
-| Next experiment | Curate 10,000+ training problems after filtering and evaluation exclusions |
+| Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
+| Pilot 003 | [Locked test complete](docs/evaluations/report-003.md); 27/32 complete solutions versus 28/32 for base; adapter remains experimental |
+| Pilot 004 | [Locked test complete](docs/evaluations/report-004.md): selected step 14 completed **26/32 solutions versus 23/32 for base**; 315 training examples, 35 internal validation; adapter remains experimental |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.
 
 ## Measured progress
 
-| Report 001 · eight-question diagnostic | Fine-tuned Qwen | Original base |
-|---|---:|---:|
-| Complete solutions | **3/8** | **2/8** |
-| Complete proofs | **0/2** | **0/2** |
+Report 002 compares all three variants on the same 160 questions with a fixed
+inference budget. These are assistant-graded English solutions, not Lean proofs.
 
-These assistant-reviewed results predate the Lean integration. They are a small
-diagnostic, not a general accuracy estimate or a formal verification benchmark.
-[Read the method, failures, and limitations →](docs/evaluations/report-001.md)
+| Report 002 | Base Qwen | Run 001 · 405 examples | Run 002 · 10,125 examples |
+|---|---:|---:|---:|
+| Correct final answers | 85/140 (60.7%) | 89/140 (63.6%) | 64/140 (45.7%) |
+| Complete solutions | **87/160 (54.4%)** | **84/160 (52.5%)** | **61/160 (38.1%)** |
+| Valid complete proofs | 11/20 | 1/20 | 5/20 |
+
+**Run 002 regressed overall despite more training data.** It improved proof
+performance over Run 001 but remained below base Qwen. The two adapters were
+trained independently from the base. One missing-diagram item remains in the
+frozen denominators without credit; the report documents this and other grading
+limitations. [Read Report 002 →](docs/evaluations/report-002.md)
+
+[Report 003](docs/evaluations/report-003.md) found **27/32 complete solutions for
+the selected Pilot 003 checkpoint versus 28/32 for base** on a separate locked
+test; both gave 29/32 correct final answers. The earlier development gain of
+16/24 versus 14/24 complete solutions was not confirmed. On the 12 harder
+level-4/5 test questions, complete solutions were 8/12 versus 9/12. This small,
+assistant-reviewed comparison does not establish broad performance; no checkpoint
+was reselected and the adapter was not promoted.
+
+[Report 004](docs/evaluations/report-004.md) found **26/32 complete solutions for
+Pilot 004 step 14 versus 23/32 for base** on its separate locked test. Correct
+answers were 27/32 versus 23/32; complete solutions on 13 harder level-4/5
+questions were 8/13 versus 7/13. The checkpoint gained three complete solutions
+and lost none. It was selected before testing from a three-way development tie
+(27/32 versus 26/32 for base). This small assistant-reviewed result is promising;
+no checkpoint was reselected and the default model remains unchanged.
+
+[Report 001](docs/evaluations/report-001.md) is preserved separately: 3/8 complete
+solutions for Run 001 versus 2/8 for base on an earlier eight-question diagnostic.
+Its questions and inference settings differ, so the percentages are not directly
+comparable across reports.
 
 ## Explore the project
 
 | Guide | Contents |
 |---|---|
+| [Project status](docs/STATUS.md) | Completed work, current focus, and pending decisions |
 | [Architecture](docs/architecture.md) | Component boundaries and result states |
 | [Lean verifier](docs/lean-verifier.md) | Installation, proof format, and trust boundary |
+| [Qwen to Lean demonstration](docs/formal-demo.md) | Controlled checks and saved model proposals against fixed statements |
 | [Training & inference](docs/training.md) | Soup, Kaggle/Colab notebooks, local model export |
 | [Evaluation reports](docs/evaluations/README.md) | Preserved results and comparisons |
+| [Broader evaluation plan](docs/evaluations/broader-evaluation-plan.md) | Remaining question inventory and the next comparison |
 | [Roadmap](docs/ROADMAP.md) | Larger datasets, proof training, and future evaluations |
 | [Contributing](CONTRIBUTING.md) | Development checks and useful contributions |
 | [Project references](docs/project-inspiration.md) | Projects that informed this presentation |

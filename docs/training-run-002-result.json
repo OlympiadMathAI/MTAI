@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "experiment": "run-002",
+  "status": "completed_verified",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "base_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "initialization": "pinned base model, new LoRA adapter; not a continuation of Run001",
+  "dataset": "project-numina/NuminaMath-1.5",
+  "dataset_revision": "1b05109f9e5c1ad06c0663519502416c30b300f8",
+  "kaggle_version_id": 377150817,
+  "source_commit": "333f5b3",
+  "source_bundle_sha256": "145258175b4195887013881c7e6ad0e13d6f6f936fbc9dc36774eb91cfd5d34c",
+  "counts": {
+    "external_train": 11250,
+    "external_validation": 1250,
+    "optimizer_train": 10125,
+    "internal_validation": 1125,
+    "expected_optimizer_steps": 1266
+  },
+  "epochs": 1.0,
+  "optimizer_steps": 1266,
+  "hardware": {
+    "gpu": "Tesla T4",
+    "world_size": 1,
+    "kaggle_selected_accelerator": "GPU T4 x2",
+    "gpu_used": "CUDA_VISIBLE_DEVICES=0",
+    "compute_plan": "free Kaggle GPU"
+  },
+  "timing_seconds": {
+    "trainer": 8320.4022,
+    "runtime_script": 8537.67141866684,
+    "kaggle_notebook_ui": 8570.6
+  },
+  "loss": {
+    "mean_training": 0.7171527889290881,
+    "final_internal_validation": 0.6969693899154663,
+    "meaning": "Token prediction loss, not mathematical accuracy"
+  },
+  "native_soup_run_id": "run_20261203_163018_95c91d45",
+  "retained_checkpoint_steps": [
+    1100,
+    1200,
+    1266
+  ],
+  "adapter": {
+    "path": "outputs/math-soup-run-002",
+    "sha256": "b7744c90382164d10718a5ef8241cecd6d7d6bbf6e6c99cfe2e3349ce53b6753",
+    "bytes": 17462432,
+    "tensor_count": 224,
+    "parameters": 4358144,
+    "all_finite": true,
+    "nonzero_lora_B_tensors": 112
+  },
+  "archive": {
+    "bytes": 170686044,
+    "sha256": "43584f957c42abe7413a4c3c7cb17ca34a23b0c80601f3b989be7186b9224132",
+    "crc_and_paths": "passed",
+    "filename": "mtai-run002-result.zip"
+  },
+  "verification": {
+    "provenance_checks_passed": 230,
+    "original_adapter_unchanged": true,
+    "report001_artifacts_unchanged": 24,
+    "offline_smoke": "passed: local CPU load and up to16 generated tokens; no mathematical grading",
+    "report002_adapter_readiness": "both ready; no Report002 generation started"
+  },
+  "accuracy_status": "Not assessed by training-completion checks; subsequent assistant-graded evaluation is recorded separately in Report002.",
+  "limitations": [
+    "Public training solutions received bounded review and may contain errors.",
+    "Exact-match exclusions do not rule out equivalent questions or pretraining contamination.",
+    "Training completion, loss, and the smoke test do not establish proof correctness or accuracy improvement."
+  ],
+  "evaluation_report": "evaluations/report-002.md",
+  "timestamp_storage": "Completion and verification timestamps are retained in the local run archive."
+}

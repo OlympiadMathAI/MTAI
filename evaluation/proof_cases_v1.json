@@ -1,0 +1,168 @@
+{
+  "suite_id": "mtai_classical_proof_diagnostic_v1",
+  "created_date": "2026-12-02",
+  "origin": "Locally worded classical mathematics exercises and reference arguments, fixed before Report 002 model outputs. These are not novel or contamination-free problems.",
+  "limitations": ["Difficulty is not calibrated against MATH levels.", "References are mathematical review aids, not Lean-certified translations.", "Accept other complete valid proofs; matching the reference wording is not required."],
+  "problems": [
+    {
+      "id": "proof_01_fifth_power",
+      "problem": "Prove that 30 divides n^5 - n for every integer n.",
+      "topic": "Number Theory", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Modulo 2 and modulo 3, checking the residue classes gives n^5 = n. Modulo 5, if n is divisible by 5 the claim is immediate, and otherwise Fermat's little theorem gives n^4 = 1, hence n^5 = n. Thus 2, 3 and 5 each divide n^5-n. Since they are pairwise coprime, their product 30 divides it. Residue computations modulo 5 can replace Fermat's theorem.",
+      "grading_rubric": ["Establish divisibility by 2, 3 and 5 for every integer, including zero residues.", "Justify combining the three divisibilities using coprimality."]
+    },
+    {
+      "id": "proof_02_prime_square",
+      "problem": "Let p be a prime greater than 3. Prove that 24 divides p^2 - 1.",
+      "topic": "Number Theory", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Because p is odd, write p=2k+1. Then p^2-1=4k(k+1), divisible by 8 because one of consecutive k,k+1 is even. Because p is not divisible by 3, its residue modulo 3 is 1 or -1, so 3 divides p^2-1. Since gcd(3,8)=1, 24 divides it.",
+      "grading_rubric": ["Prove the factor 8, not merely the factor 4.", "Use p>3 to establish divisibility by 3, then combine coprime factors."]
+    },
+    {
+      "id": "proof_03_no_square_residue",
+      "problem": "Prove that no integer square is congruent to 2 modulo 4.",
+      "topic": "Number Theory", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "An even integer is 2k, whose square is divisible by 4. An odd integer is 2k+1, whose square is 4k(k+1)+1, congruent to 1 modulo 4. These two cases cover every integer, so residue 2 cannot occur.",
+      "grading_rubric": ["Cover both parity cases with an argument valid for negative as well as nonnegative integers.", "Conclude that only residues 0 and 1 can occur."]
+    },
+    {
+      "id": "proof_04_gcd_shift",
+      "problem": "For arbitrary integers a and b and a positive integer n, prove gcd(an+b,n)=gcd(b,n), with the gcd taken to be nonnegative.",
+      "topic": "Number Theory", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "If a positive integer d divides both an+b and n, it divides (an+b)-an=b. Conversely, if d divides b and n, it divides an+b. Thus the two pairs have exactly the same positive common divisors, so their greatest positive common divisor is the same. The reasoning also applies when b=0 or b is negative.",
+      "grading_rubric": ["Show both directions of common-divisor containment.", "Do not assume b is positive or coprime to n."]
+    },
+    {
+      "id": "proof_05_primes_three_mod_four",
+      "problem": "Prove that there are infinitely many primes congruent to 3 modulo 4.",
+      "topic": "Number Theory", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Suppose all such primes are p1,...,pk; the list is nonempty since 3 is one. Set N=4p1...pk-1. Then N>1, is odd, and is 3 modulo 4. At least one prime factor q of N is 3 modulo 4: if every odd prime factor were 1 modulo 4, their product with multiplicities would be 1 modulo 4. None of the listed pi divides N, since N is -1 modulo each pi. This supplies a new prime of the required residue, a contradiction. It is not necessary that N itself be prime.",
+      "grading_rubric": ["Construct an integer that avoids every listed prime.", "Prove existence of a prime divisor in the required residue class without assuming the constructed integer is prime."]
+    },
+    {
+      "id": "proof_06_descent_three",
+      "problem": "Prove that if integers x,y,z satisfy x^2+y^2=3z^2, then x=y=z=0.",
+      "topic": "Number Theory", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "If a nonzero solution existed, choose one minimizing the positive integer max(|x|,|y|,|z|). Squares modulo 3 are 0 or 1, and x^2+y^2 is 0 modulo 3, so both x and y are divisible by 3. Write x=3u,y=3v; then z^2=3(u^2+v^2), so 3 divides z, say z=3w. Substitution gives u^2+v^2=3w^2, a nonzero solution with smaller positive maximum. This contradicts minimality. The zero triple is indeed a solution.",
+      "grading_rubric": ["Deduce divisibility of all three variables by 3.", "Complete the infinite-descent or primitive-solution contradiction; divisibility once is insufficient."]
+    },
+    {
+      "id": "proof_07_monic_rational_root",
+      "problem": "Let P(t) be a monic polynomial of positive degree with integer coefficients. Prove that every rational root of P is an integer.",
+      "topic": "Algebra", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Write a rational root as p/q with integers p,q, q>0 and gcd(p,q)=1. If P has degree d, multiplying P(p/q)=0 by q^d yields p^d+q times an integer=0. Therefore q divides p^d. Coprimality of p and q implies coprimality of p^d and q, so q=1. Hence the root p/q is an integer, including the root zero.",
+      "grading_rubric": ["Use a lowest-terms representation and the monic leading coefficient.", "Justify why q dividing p^d forces q=1."]
+    },
+    {
+      "id": "proof_08_sum_cubes",
+      "problem": "Suppose real numbers a,b,c satisfy a+b+c=0. Prove a^3+b^3+c^3=3abc.",
+      "topic": "Algebra", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Substitute c=-(a+b). The left side becomes a^3+b^3-(a+b)^3=-3ab(a+b)=3abc. Equivalently use the factorization a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca).",
+      "grading_rubric": ["Give a valid expansion or factorization and use the zero-sum condition.", "The argument must hold for arbitrary real values, not only positive examples."]
+    },
+    {
+      "id": "proof_09_additive_integers",
+      "problem": "Let f:Z->Z satisfy f(m+n)=f(m)+f(n) for all integers m,n. Prove that f(n)=n f(1) for every integer n.",
+      "topic": "Algebra", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Taking m=n=0 gives f(0)=0. For nonnegative n, induction with f(n+1)=f(n)+f(1) yields f(n)=n f(1). For positive n, 0=f(n+(-n))=f(n)+f(-n), so f(-n)=-f(n)=(-n)f(1). This covers all integers.",
+      "grading_rubric": ["Establish the value at zero and the positive/nonnegative integers.", "Explicitly handle negative integers."]
+    },
+    {
+      "id": "proof_10_radical_sum",
+      "problem": "Prove that sqrt(2)+sqrt(3) is irrational, where the square roots are positive real square roots.",
+      "topic": "Algebra", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "If the sum r were rational, r^2=5+2sqrt(6) would imply sqrt(6) rational. To rule that out, suppose sqrt(6)=p/q in lowest terms with q>0. Then p^2=6q^2. The exponent of prime 2 on the left is even and on the right is odd, impossible by unique prime factorization. Thus sqrt(6), and consequently the original sum, is irrational.",
+      "grading_rubric": ["Do not infer that a sum of irrational numbers is always irrational.", "Derive a contradiction, justifying irrationality of the auxiliary radical or an equivalent step."]
+    },
+    {
+      "id": "proof_11_reciprocal_bound",
+      "problem": "For positive real a,b,c, prove (a+b+c)(1/a+1/b+1/c)>=9, and determine exactly when equality holds.",
+      "topic": "Inequalities", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Expand the product as 3+(a/b+b/a)+(a/c+c/a)+(b/c+c/b). Each reciprocal pair is at least 2 since u/v+v/u-2=(u-v)^2/(uv)>=0 for positive u,v. The result is at least 9. Equality requires all three squared differences to vanish, so a=b=c; conversely equal positive values give equality.",
+      "grading_rubric": ["Justify the bound with positivity used correctly.", "Prove both necessity and sufficiency of a=b=c for equality."]
+    },
+    {
+      "id": "proof_12_fixed_pair_sum",
+      "problem": "If positive real a,b,c satisfy ab+bc+ca=3, prove a^2+b^2+c^2>=3 and determine all equality cases.",
+      "topic": "Inequalities", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "The identity a^2+b^2+c^2-ab-bc-ca=((a-b)^2+(b-c)^2+(c-a)^2)/2 shows the desired inequality. Equality holds only if a=b=c. The constraint then gives 3a^2=3 and positivity gives a=b=c=1, which does attain equality.",
+      "grading_rubric": ["Show nonnegativity of the required difference or an equivalent inequality.", "Use the constraint and positivity to obtain the full equality case (1,1,1)."]
+    },
+    {
+      "id": "proof_13_nesbitt",
+      "problem": "For positive real a,b,c, prove a/(b+c)+b/(c+a)+c/(a+b)>=3/2. Determine when equality holds.",
+      "topic": "Inequalities", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Let s=a+b+c. By Cauchy-Schwarz, (1/(s-a)+1/(s-b)+1/(s-c))((s-a)+(s-b)+(s-c))>=9. The second factor is 2s, so the reciprocal sum is at least 9/(2s). Since a/(s-a)=s/(s-a)-1, the requested sum is at least 9/2-3=3/2. Equality in Cauchy requires s-a=s-b=s-c, hence a=b=c; these values attain it.",
+      "grading_rubric": ["Give a valid lower bound; an upper bound on denominators alone does not suffice.", "Correctly identify and verify the equality condition."]
+    },
+    {
+      "id": "proof_14_fourth_power_identity",
+      "problem": "For real x,y,z with x+y+z=0, prove 2(x^4+y^4+z^4)=(x^2+y^2+z^2)^2.",
+      "topic": "Algebra", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Let S=x^2+y^2+z^2. Squaring x+y+z=0 gives xy+yz+zx=-S/2. Squaring again gives (xy+yz+zx)^2=x^2y^2+y^2z^2+z^2x^2+2xyz(x+y+z)=x^2y^2+y^2z^2+z^2x^2=S^2/4. Expanding S^2 gives x^4+y^4+z^4+2(S^2/4), hence the stated identity.",
+      "grading_rubric": ["Use the zero-sum hypothesis to remove the cubic cross term.", "Complete an exact identity argument, not numerical examples."]
+    },
+    {
+      "id": "proof_15_four_factor_product",
+      "problem": "Let a,b,c,d be positive real numbers with a+b+c+d=1. Prove abcd<=1/256 and determine all equality cases.",
+      "topic": "Inequalities", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "From (a-b)^2>=0 and (c-d)^2>=0, ab<=((a+b)/2)^2 and cd<=((c+d)/2)^2. Set u=a+b,v=c+d; then u+v=1 and uv<=1/4 by (u-v)^2>=0. Thus abcd<=u^2v^2/16<=1/256. Equality requires a=b,c=d,u=v=1/2, giving a=b=c=d=1/4, which attains the bound.",
+      "grading_rubric": ["Establish the global upper bound for all admissible tuples.", "Track equality conditions through every inequality."]
+    },
+    {
+      "id": "proof_16_divisibility_pigeonhole",
+      "problem": "Let n be a positive integer. Prove that among any n+1 distinct integers chosen from {1,2,...,2n}, there are two distinct chosen numbers such that one divides the other.",
+      "topic": "Combinatorics", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Write each chosen positive integer uniquely as 2^k u with u odd. The odd part u is one of the n odd integers between 1 and 2n. By the pigeonhole principle two of the n+1 choices have the same odd part, say 2^r u and 2^s u. Distinctness implies r and s differ; if r<s, the first divides the second with quotient 2^(s-r).",
+      "grading_rubric": ["Provide n suitable classes and apply pigeonhole to n+1 distinct choices.", "Explain why a repeated odd part implies divisibility, not merely a shared factor."]
+    },
+    {
+      "id": "proof_17_ramsey_six",
+      "problem": "In a group of six people, acquaintance is a symmetric relation between distinct people. Prove that there are either three people who are all pairwise acquainted or three people none of whom are acquainted with one another.",
+      "topic": "Combinatorics", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Choose a person v. Among the other five, at least three are acquaintances of v or at least three are not. In the first case, take three acquaintances: if any pair among them are acquainted, that pair together with v is a triangle of acquaintances; if no pair is acquainted, those three are pairwise strangers. In the second case, take three non-acquaintances: if any pair are strangers, that pair and v are pairwise strangers; otherwise the three are all acquainted. These cases exhaust the possibilities.",
+      "grading_rubric": ["Apply pigeonhole to the five relations from one person.", "Handle both acquaintance and non-acquaintance cases without assuming transitivity."]
+    },
+    {
+      "id": "proof_18_tree_edges",
+      "problem": "Prove that every finite connected simple undirected graph with no cycles and n>=1 vertices has exactly n-1 edges.",
+      "topic": "Combinatorics", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Induct on n. For n=1 a simple graph has zero edges. For n>1, take a longest simple path. An endpoint has no neighbor outside that path, since the path could then be extended, and no other neighbor on it besides the adjacent vertex, since that would create a cycle. So it has degree one. Remove this leaf and its incident edge. The remaining graph is acyclic and connected: a path between two remaining vertices cannot use a degree-one removed vertex as an internal vertex. By induction it has n-2 edges; restoring the leaf adds one, yielding n-1.",
+      "grading_rubric": ["Justify existence of a leaf, not merely assume it.", "Justify preservation of connectivity and acyclicity after removing the leaf and handle n=1."]
+    },
+    {
+      "id": "proof_19_odd_degrees",
+      "problem": "Prove that in every finite simple undirected graph, the number of vertices of odd degree is even.",
+      "topic": "Combinatorics", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "Count incidences between vertices and edges. Every edge has two endpoints, so the sum of all vertex degrees equals twice the number of edges and is even. Even-degree vertices contribute an even total; modulo 2 each odd-degree vertex contributes 1. Consequently the number of odd-degree vertices must be even. The argument includes disconnected graphs and graphs with no edges.",
+      "grading_rubric": ["Justify the degree-sum identity by counting each edge twice.", "Translate parity of the degree sum to parity of the number of odd-degree vertices."]
+    },
+    {
+      "id": "proof_20_equal_subset_sums",
+      "problem": "Let a1,...,a10 be integers each between 1 and 100 inclusive; repetitions are allowed. Prove that there exist disjoint nonempty sets of indices I,J contained in {1,...,10} such that the sum of ai over I equals the sum of aj over J.",
+      "topic": "Combinatorics", "difficulty": "unrated", "type": "proof",
+      "expected_answer": null,
+      "reference_solution": "There are 2^10=1024 subsets of the ten index positions, including the empty set. Every subset sum is an integer between 0 and 1000, giving at most 1001 possible sums. Two distinct subsets U,V therefore have equal sums. Remove their intersection and put I=U\\V,J=V\\U. Their sums remain equal and they are disjoint. At least one is nonempty since U and V differ. Because every ai is positive, an empty set has sum zero and a nonempty one has positive sum, so equality forces both I and J to be nonempty.",
+      "grading_rubric": ["Use subsets of positions so repeated values do not reduce the count 1024.", "Cancel the intersection and prove both resulting sets are nonempty using positivity."]
+    }
+  ]
+}

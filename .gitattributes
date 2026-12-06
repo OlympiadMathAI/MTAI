@@ -1,2 +1,4 @@
 # Keep source bytes stable across Windows and Unix checkouts for bundle hashes.
 * text=auto eol=lf
+# Preserve the exact reviewed manifest bytes bound into retained Pilot 004 evidence.
+lean/examples/pilot004/manifest.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

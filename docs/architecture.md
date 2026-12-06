@@ -17,6 +17,7 @@ flowchart LR
     S --> L[Lean 4 checker]
     F --> L
     L --> R[Formal status and diagnostics]
+    L -- rejected, bounded repair enabled --> F
 ```
 
 ## Components
@@ -87,6 +88,12 @@ Each run receives a unique directory under `outputs/mtai/` by default. It contai
 `--solution-file` replays a saved candidate; it does not claim a new generation.
 The `--offline` solve mode excludes Gemini and uses only local model files or
 cached weights.
+
+Proof repair is explicit: `--proof-repair-attempts 0..3` permits a bounded number
+of additional Qwen proposals after rejection. The original formal statement is
+immutable throughout. Each proposal and check is retained separately; timeout,
+setup failure, repeated output, or exhausted budget stops the loop. See the
+[repair behavior and evidence](lean-verifier.md#bounded-proof-repair).
 
 Source and concise evaluation summaries are public. Local weights, downloaded
 data, run logs, and full report archives remain excluded from Git. New evaluation

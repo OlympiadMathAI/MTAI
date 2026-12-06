@@ -95,6 +95,43 @@ wrong compiler), and `error` (local execution/storage failure). Only `verified`
 is formal acceptance. Compiler warnings and model confidence never count as
 proofs.
 
+## Bounded proof repair
+
+The `solve` command can ask Qwen to revise a failed proof using Lean's diagnostic
+text. Enable this explicitly with `--proof-repair-attempts 2`:
+
+```sh
+python -m mtai solve --adapter outputs/math-soup --offline --problem "Prove that adding zero to a natural number leaves it unchanged." --statement-file lean/examples/add_zero.statement --proof-repair-attempts 2
+```
+
+The default is zero repairs. The allowed budget is zero to three **additional**
+proposals after the initial proof, for at most four checks in total. A supplied
+`--proof-file` can also be repaired when this option is explicitly enabled.
+The standalone `verify` command never loads Qwen or repairs the supplied proof.
+
+Every attempt uses the exact original formal statement and records its SHA-256.
+The model receives the previous proposal and bounded diagnostic text as data; it
+cannot replace the statement, introduce assumptions, or choose a compiler command.
+Only optional feedback is shortened to fit the model context. The theorem is
+never shortened. If it and the output budget cannot fit, generation fails.
+
+The loop stops on verified acceptance, budget exhaustion, a repeated proposal,
+a timeout, an unavailable compiler, or an execution/generation error. Rejected
+proofs and malformed proof output can receive a repair attempt. Gemini is not
+called again for repairs. A failed proof does not establish that its theorem is
+false.
+
+The run retains `proof-attempts/attempt-001/`, `attempt-002/`, and so on, with
+the raw proposal, extracted proof when available, feedback, verification evidence,
+and an attempt `result.json`. The main result includes `proof_attempts` and
+`proof_repair`, including the stop reason and number of repairs used. The usual
+root proof files identify the latest proposal; earlier attempt files remain.
+
+This adds a repair mechanism, not evidence that Qwen can solve hard formal
+problems. Integration tests use controlled proposals and the real Lean kernel
+to test transitions. Model proof success must be measured separately, and
+`original_problem_verified` remains false even after successful repair.
+
 ## Tests and current limits
 
 The ordinary unit suite tests compiler failure, wrong versions, missing audits,
