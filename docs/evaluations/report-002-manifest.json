@@ -2,6 +2,7 @@
   "schema_version": 1,
   "suite_id": "mtai-report002-20261202-v1",
   "status": "prepared_not_evaluated",
+  "publication_note": "Historical preparation snapshot, not current evaluation status. Completion-dated local exclusion paths are redacted in this public copy; exact paths and the original manifest remain in the local archive. File hashes, selection settings and counts are unchanged. See report-002-results.json for completed results.",
   "frozen_at_utc": "2026-12-02T12:35:59.594329+00:00",
   "files": {
     "questions.jsonl": {
@@ -117,32 +118,32 @@
     "overlap_count": 0,
     "sources": [
       {
-        "path": "outputs/kaggle-run-20261123/extracted/data/math/train.jsonl",
+        "path": "<local Run 001 archive>/extracted/data/math/train.jsonl",
         "sha256": "2511e7366cf3e38c93416c853c82cd869dc46ccd69c2408c47a0e2133a3e86b3",
         "rows": 450
       },
       {
-        "path": "outputs/kaggle-run-20261123/extracted/data/math/validation.jsonl",
+        "path": "<local Run 001 archive>/extracted/data/math/validation.jsonl",
         "sha256": "231528749e07027ab0c55fa243995bbf9e23b8a9ee98ab3e12463da6bb6dd228",
         "rows": 50
       },
       {
-        "path": "data/math-run-002-20261202/train.jsonl",
+        "path": "<local Run 002 data>/train.jsonl",
         "sha256": "630a741eff6323c8d67362a2a8aa151f989e8d2103718a9ca63dd2b349748546",
         "rows": 11250
       },
       {
-        "path": "data/math-run-002-20261202/validation.jsonl",
+        "path": "<local Run 002 data>/validation.jsonl",
         "sha256": "fd1ed5de9de5890ab372d9f174aba37d5b265359e24c53524e7cb882ebd84531",
         "rows": 1250
       },
       {
-        "path": "reports/report-001-2026-11-30/problems.json",
+        "path": "<local Report 001 archive>/problems.json",
         "sha256": "9219000851520e68c73a72e8d753c0ef656f18ada76fd6eff6bb04a44a696f16",
         "rows": 8
       },
       {
-        "path": "data/math-run-002-20261202/exclusions.sha256.txt",
+        "path": "<local Run 002 data>/exclusions.sha256.txt",
         "sha256": "01cb1257403a12e13e160f8169b37b0e5177b3e457e96d6446084fb8582ab48e",
         "rows": 520
       }

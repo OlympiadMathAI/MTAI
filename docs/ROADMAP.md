@@ -3,6 +3,24 @@
 MTAI is an experimental math workflow. Work is organized around reproducible
 evidence: preserve a baseline, make one change, and evaluate the new result.
 
+## Current priority: broader evaluation
+
+Pilot 004 training, development review and its separate 32-question test are
+complete. The next task is a broader comparison of the **same frozen step-14
+checkpoint** with the original base before more training or model promotion.
+
+- Inventory complete: **192 unreviewed candidates**, including 92 labeled level
+  4/5, after prior-use exclusions, existing filters and four reference rejections.
+- Pending: review references and overlap, freeze the accepted suite and protocol,
+  then generate and blindly grade both variants on every accepted question.
+- No broader GPU job has started. Use only free Kaggle T4 compute; preserve all
+  outputs locally and publish a separate result report.
+- Geometry and counting are absent from this remaining pool and need additional
+  reviewed questions. Keep the existing default adapter unchanged meanwhile.
+
+See [project status](STATUS.md) for completed work and the
+[broader evaluation plan](evaluations/broader-evaluation-plan.md) for exact counts.
+
 ## Existing baseline
 
 - Soup fine-tuning and local inference for
@@ -36,9 +54,9 @@ The first experiment selected 500 examples: 405 reached optimizer training,
 45 were used for Soup's internal validation, and 50 stayed externally held out.
 [Run 002](training-run-002.md) completed 10,125 optimizer-training questions.
 [Report 002](evaluations/report-002.md) measured an overall regression: 61/160
-complete solutions, versus 87/160 for base and 84/160 for Run 001. The next
-experiment should investigate data quality, repetitive output, and training
-settings on a separate validation set before another large run. More examples
+complete solutions, versus 87/160 for base and 84/160 for Run 001. That regression
+motivated the smaller Pilots 003 and 004 below, with reviewed data and checkpoint
+selection on separate development sets before testing. More examples
 alone are not an established improvement. The datasets below remain candidates
 for future controlled experiments.
 
@@ -68,7 +86,8 @@ preparing or distributing artifacts.
 1. Select a topic- and source-balanced candidate pool, initially around 15,000
    to 20,000 examples, with an explicit scan budget.
 2. Deduplicate questions before splitting. Exclude all saved evaluation
-   questions, including Reports 001 and 002; inspect potential paraphrase overlap.
+   questions from every completed report and frozen evaluation suite; inspect
+   potential paraphrase overlap.
 3. Review a sample of solutions independently. Validity labels alone do not
    guarantee a correct proof.
 4. Keep complete examples that fit the saved tokenizer's budget. The current
@@ -81,8 +100,8 @@ preparing or distributing artifacts.
    experiment. Quota, retained token count, and checkpoint recovery determine
    feasibility. No paid compute is part of this plan.
 7. Save to new data and model directories, retain the first adapter, and publish
-   a new comparison under its own report number. Once Report 002 failures guide
-   tuning, lock a fresh test set for an unbiased next comparison.
+   a new comparison under its own report number. Once evaluation failures guide
+   tuning, lock a fresh test set for the next comparison.
 
 ## Later formal-math work
 

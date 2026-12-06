@@ -81,11 +81,15 @@ The selected sources are 188 `cn_k12`, 73 `cn_contest`, 65 `orca_math` and
 independent authorship. The optimizer/internal-validation category splits are
 90/10 cases, 90/10 bounds, 90/10 counting and 45/5 general math.
 
-The remaining MATH-500 pool has uneven topic coverage, including few geometry
-and counting questions. The fresh splits therefore are not a balanced survey of
-all math topics. Development has eight Algebra, two Counting & Probability,
+The MATH-500 pool available when Pilot 004 was prepared had uneven topic
+coverage, including few geometry and counting questions. These splits are not a
+balanced survey of all math topics. Development has eight Algebra, two Counting & Probability,
 one Geometry, five Intermediate Algebra, seven Number Theory, four Prealgebra
 and five Precalculus questions. Eleven are labeled level 4 or 5.
+
+After excluding both Pilot 004 splits, the [broader evaluation inventory](evaluations/broader-evaluation-plan.md)
+has 192 unreviewed candidates and no geometry or counting questions. That next
+suite is separate from the frozen preparation described here.
 
 The final data and reviewed evaluation references are frozen. The test is stored
 separately and must not enter the

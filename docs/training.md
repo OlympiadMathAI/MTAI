@@ -40,6 +40,12 @@ was not promoted after its locked test. Use the dedicated pilot
 notebook and frozen bundle for this comparison; the generic instructions below
 remain the original introductory workflow.
 
+The current priority is [broader evaluation](evaluations/broader-evaluation-plan.md),
+not another training run: review 192 remaining candidate questions and compare
+the unchanged step-14 adapter against base on the accepted set. The inventory is
+complete, but reference review and GPU execution have not started. See
+[project status](STATUS.md) for completed work and pending decisions.
+
 The public repository contains source, unexecuted notebooks, tests and concise
 evaluation summaries. Downloaded datasets, weights, caches, logs, result ZIPs and
 the full numbered report archives stay local and are ignored by Git.

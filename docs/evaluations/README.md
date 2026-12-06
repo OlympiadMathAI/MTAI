@@ -4,6 +4,12 @@ Each completed evaluation gets a new report number. Earlier results retain their
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
+**Next: broader evaluation of the unchanged Pilot 004 step 14 against base.**
+The inventory contains 192 unreviewed candidates, including 92 labeled level
+4/5. Reference review and the final suite are pending; no broader GPU run has
+started. See the [evaluation plan](broader-evaluation-plan.md) and
+[project status](../STATUS.md).
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

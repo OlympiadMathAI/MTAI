@@ -6,7 +6,7 @@
 
 A math research project connecting Gemini, a locally fine-tuned Qwen model, and Lean 4.
 
-[Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [Evaluation](docs/evaluations/README.md) · [Roadmap](docs/ROADMAP.md)
+[Project status](docs/STATUS.md) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [Evaluation](docs/evaluations/README.md) · [Roadmap](docs/ROADMAP.md)
 
 ![Stage: experimental](https://img.shields.io/badge/stage-experimental-6c63ff)
 ![Qwen2.5-Math 1.5B](https://img.shields.io/badge/Qwen2.5--Math-1.5B-2563eb)
@@ -17,6 +17,22 @@ A math research project connecting Gemini, a locally fine-tuned Qwen model, and 
 MTAI separates mathematical exploration, solution generation, and formal checking.
 Use all three components together, run Qwen without an API key, or check a supplied
 Lean proof without loading either language model.
+
+## Where the project stands
+
+**Pilot 004 training and its separate test are complete.** The selected Qwen
+checkpoint solved **26/32 questions completely**, compared with **23/32 for the
+original base**. It remains experimental; the default adapter is unchanged.
+
+| Workstream | Current position |
+|---|---|
+| Training and evaluation | Four reports preserve the initial experiment, the 10,125-problem run, and two controlled pilots. [Read the results](docs/evaluations/README.md). |
+| Broader testing · next | Inventory complete: **192 unreviewed candidate questions**, including 92 labeled level 4/5. Review references and freeze the accepted set before comparing the same step-14 checkpoint with base Qwen. **No broader GPU test has started.** |
+| Lean verification | The checker and bounded repair loop are implemented. Controlled fixtures passed 5/5 true statements; actual Qwen proposals passed 0/5. Valid Lean generation remains open work. |
+
+These are small, assistant-graded math comparisons, not certified general
+accuracy. [Completed work and next steps](docs/STATUS.md) ·
+[Broader evaluation plan](docs/evaluations/broader-evaluation-plan.md)
 
 ## Three components, distinct jobs
 
@@ -160,11 +176,13 @@ comparable across reports.
 
 | Guide | Contents |
 |---|---|
+| [Project status](docs/STATUS.md) | Completed work, current focus, and pending decisions |
 | [Architecture](docs/architecture.md) | Component boundaries and result states |
 | [Lean verifier](docs/lean-verifier.md) | Installation, proof format, and trust boundary |
 | [Qwen to Lean demonstration](docs/formal-demo.md) | Controlled checks and saved model proposals against fixed statements |
 | [Training & inference](docs/training.md) | Soup, Kaggle/Colab notebooks, local model export |
 | [Evaluation reports](docs/evaluations/README.md) | Preserved results and comparisons |
+| [Broader evaluation plan](docs/evaluations/broader-evaluation-plan.md) | Remaining question inventory and the next comparison |
 | [Roadmap](docs/ROADMAP.md) | Larger datasets, proof training, and future evaluations |
 | [Contributing](CONTRIBUTING.md) | Development checks and useful contributions |
 | [Project references](docs/project-inspiration.md) | Projects that informed this presentation |
