@@ -1,7 +1,7 @@
 {
   "report": "005",
-  "status": "running",
-  "results_status": "pending",
+  "status": "completed_assistant_review",
+  "results_status": "completed_assistant_review",
   "scope": "Broader evaluation of unchanged Pilot 004 step 14 against the original base; no new training or default-adapter change.",
   "counts": {
     "questions": 173,
@@ -81,7 +81,7 @@
   "default_adapter_changed": false,
   "notebook": "notebooks/evaluate_report005_kaggle.ipynb",
   "limitations": [
-    "No model accuracy result before generation and independent response review.",
+    "Assistant-reviewed results are not human or Lean certification; overall improvement does not imply improvement across every topic or difficulty.",
     "No Geometry or Counting & Probability dataset labels in the accepted suite.",
     "Exact and lexical exclusions do not rule out semantic paraphrases or unknown pretraining exposure."
   ],
@@ -91,7 +91,7 @@
     "saved_version": 1,
     "script_version_id": 379746862,
     "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-report-005-broader-evaluation?scriptVersionId=379746862",
-    "observed_status": "running",
+    "observed_status": "completed",
     "allocation": "GPU T4 x2",
     "device_used": 0,
     "dependencies_verified": {
@@ -102,6 +102,8 @@
     },
     "base_weights_loaded": true,
     "generation_observed": true,
-    "assessment_status": "Full results and blind review pending."
-  }
+    "assessment_status": "Blind assistant review complete; run-integrity and independent grade-consistency audits passed.",
+    "responses": 346
+  },
+  "results_manifest": "docs/evaluations/report-005-results.json"
 }

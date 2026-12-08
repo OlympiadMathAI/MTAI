@@ -3,28 +3,31 @@
 MTAI is an experimental math workflow. Work is organized around reproducible
 evidence: preserve a baseline, make one change, and evaluate the new result.
 
-## Current priority: broader evaluation
+## Current priority: understand the uneven Report 005 result
 
-Pilot 004 training, development review and its separate 32-question test are
-complete. The next task is a broader comparison of the **same frozen step-14
-checkpoint** with the original base before more training or model promotion.
+[Report 005](evaluations/report-005.md) completed blinded assistant review of
+346 responses on 173 questions. Unchanged Pilot 004 step 14 produced **135/173
+complete solutions versus 122/173 for base**, with **146 versus 131** correct
+answers. No new training, checkpoint reselection or promotion occurred.
 
-- [Report 005 preparation](evaluations/report-005.md) is complete: **173 frozen
-  questions**, including **78 labeled level 4/5**, retained after 192 primary
-  reviews, 121 secondary reviews and 19 adjudications.
-- The 19 exclusions reflect strict unchanged-source requirements, including
-  correct-answer references with typos, domain ambiguity or incomplete arguments.
-- Saved private Kaggle version 1 is running, with **346 responses** planned.
-  Pinned dependencies were verified, base weights loaded, and generation has
-  successfully started. Full results and blind response review remain pending.
-- Use only free Kaggle T4 device 0 and the pinned Report 004 inference settings.
-  Preserve outputs locally and report this comparison separately from Report 004.
-- Geometry and Counting & Probability dataset labels are absent from the frozen
-  suite and need additional reviewed questions. Keep the existing default adapter
-  unchanged; no new training is part of Report 005.
+The overall gain is concentrated: Algebra rose from **57/75 to 69/75**, accounting
+for 12 of the 13 net additional complete solutions. Level 4 improved from
+**23/38 to 30/38**, but **level 5 declined from 22/40 to 19/40**, **Number Theory
+from 15/20 to 13/20**, and **Prealgebra from 21/26 to 20/26**. The combined
+level-4/5 gain does not establish improvement across harder mathematics.
 
-See [project status](STATUS.md) for completed work and the
-[broader evaluation plan](evaluations/broader-evaluation-plan.md) for exact counts.
+- Analyze the level-5 and Number Theory losses, including correct answers with
+  incomplete or invalid reasoning, before designing another training experiment.
+- Add reviewed coverage for Geometry and Counting & Probability dataset labels,
+  which are absent from this suite. Preserve a fresh test before using findings
+  from Report 005 to tune anything.
+- Keep the existing default adapter unchanged while evaluating targeted changes.
+  Continue using only free GPU compute and report future experiments separately.
+- Preserve the 173-question denominator, the 19 source-reference exclusions and
+  all review evidence. These assistant judgments are not human or Lean certification.
+
+See [project status](STATUS.md), the [completed report](evaluations/report-005.md)
+and its [frozen evaluation protocol](evaluations/broader-evaluation-plan.md).
 
 ## Existing baseline
 

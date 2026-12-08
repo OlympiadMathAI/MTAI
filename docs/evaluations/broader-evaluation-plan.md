@@ -1,20 +1,18 @@
 # Broader evaluation of Pilot 004
 
-**Status: Report 005 running as saved private Kaggle version 1; suite and protocol frozen.**
-Results are pending. The original Qwen base and unchanged Pilot 004 step 14 will
-each answer all **173 accepted questions**, for **346 planned responses**.
-See [Report 005](report-005.md) for the topic and difficulty counts and the
-[public preparation manifest](report-005-preparation.json) for hashes.
+**Status: Report 005 completed after blinded assistant review.** The original
+base and unchanged Pilot 004 step 14 each answered all **173 accepted questions**,
+producing **346 reviewed responses**. Complete solutions were **122/173 for base
+and 135/173 for the candidate**; correct answers were **131 versus 146**.
 
-The [saved private run](https://www.kaggle.com/code/farrukhkhayitboev/mtai-report-005-broader-evaluation?scriptVersionId=379746862)
-has verified the pinned dependencies, loaded the base weights and successfully
-started generation. Full results and blind review remain pending; execution
-progress does not establish accuracy.
+The gain was uneven: Algebra accounts for 12 of the 13 net additional complete
+solutions, while level 5 fell from 22/40 to 19/40, Number Theory from 15/20 to
+13/20, and Prealgebra from 21/26 to 20/26. See [Report 005](report-005.md) and its
+[aggregate results](report-005-results.json) for the full breakdowns and limits.
 
-[Report 004](report-004.md) measured 26/32 complete solutions for step 14 versus
-23/32 for base. Report 005 tests that same candidate across more questions.
-Report 004 remains separate, the default adapter is unchanged, and this work
-does not train or select another checkpoint.
+This page preserves the frozen preparation and review protocol. Report 004
+remains separate; the candidate was not retrained, reselected or promoted, and
+the default adapter is unchanged.
 
 ## Reference review and freeze
 
@@ -51,26 +49,33 @@ certify olympiad difficulty or representative coverage.
   seed 42, one beam and at most 1,536 new tokens per response.
 - Report 004 runtime: PyTorch `2.11.0+cu130`, CUDA `13.0`; free Kaggle T4
   device 0 only. No paid compute, training or automatic promotion.
-- Use the [prepared notebook](../../notebooks/evaluate_report005_kaggle.ipynb)
-  with its matching private dataset. Preserve and audit the saved output archive
-  before grading; a failed run must not be silently replaced.
+- The [evaluation notebook](../../notebooks/evaluate_report005_kaggle.ipynb)
+  used the matching private dataset. The saved output archive was preserved and
+  audited before grading; no failed or unassessable answer was removed.
 
 ## Response review and reporting
 
-Review every complete response with model identities hidden. Score final
-answers and complete reasoning separately. All 173 questions remain in each
-variant's denominator, including missing, unsuccessful or unassessable responses.
-Automatic answer matches are diagnostic and never establish complete reasoning.
+All 346 full responses received primary review with model identities hidden.
+Final answers and complete reasoning were scored separately. All 173 questions
+remain in each denominator, including two unassessable candidate answers.
+Automatic answer matches were diagnostic and did not establish complete reasoning.
 
-Independently review every level-4/5 response and every primary flag, plus a
-deterministic 10% sample of the remaining responses, rounded up. Resolve
-correctness disagreements with third review and freeze anonymous grades before
-joining model identities. Report truncation, paired gains/losses, and topic and
-difficulty breakdowns alongside aggregate scores.
+The frozen secondary rule covered every level-4/5 response and every primary
+flag, plus a deterministic 10% sample of the remaining responses, rounded up.
+This produced 184 secondary reviews, with 181 agreements on grades. Third review
+resolved three disagreements and retained all three primary grades. Anonymous
+grades were frozen before joining model identities.
 
-Publish results in [Report 005](report-005.md), without pooling scores with
-earlier reports. Once these results inform tuning, the questions cannot serve
-as a fresh test of that tuning. Private questions, reference reviews and future
-model outputs remain outside Git.
+Run-integrity checks passed 3,338/3,338; an independent grade-consistency audit
+passed 5,958/5,958. These verify retained records and aggregation, not mathematical
+certification. Results are published in [Report 005](report-005.md), without
+pooling scores with earlier reports.
+
+## Next work
+
+Analyze the level-5 and Number Theory losses and add reviewed coverage for the
+missing topic labels before further training or promotion. Once results inform
+tuning, these questions cannot serve as a fresh test of that tuning. Private
+questions, reference reviews, model outputs and identity maps remain outside Git.
 
 [Project status](../STATUS.md) · [All reports](README.md) · [Roadmap](../ROADMAP.md)
