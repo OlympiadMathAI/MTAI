@@ -1,0 +1,107 @@
+{
+  "report": "005",
+  "status": "running",
+  "results_status": "pending",
+  "scope": "Broader evaluation of unchanged Pilot 004 step 14 against the original base; no new training or default-adapter change.",
+  "counts": {
+    "questions": 173,
+    "by_topic": {
+      "Algebra": 75,
+      "Intermediate Algebra": 41,
+      "Number Theory": 20,
+      "Prealgebra": 26,
+      "Precalculus": 11
+    },
+    "by_difficulty": {
+      "1": 21,
+      "2": 41,
+      "3": 33,
+      "4": 38,
+      "5": 40
+    },
+    "harder_level4_5": 78,
+    "planned_responses": 346
+  },
+  "reference_review": {
+    "primary": 192,
+    "secondary": 121,
+    "adjudications": 19,
+    "accepted": 173,
+    "excluded": 19,
+    "unresolved": 0,
+    "exclusion_scope": "Strict unchanged-source filtering includes correct-answer references with typos, domain ambiguity or incomplete arguments; not a count of incorrect final answers.",
+    "certification": "Assistant review, not human or Lean certification."
+  },
+  "suite_manifest_sha256": "1088f9b39a3fe67ae69452ab70402f3d7abc9cf40df67530d6960471e8c3a984",
+  "suite_files": {
+    "questions.jsonl": {
+      "sha256": "cac5104a189f2c4b07bd322a621454735b2ccbafa364aa1882025e600ec0cda1",
+      "bytes": 66406,
+      "rows": 173
+    },
+    "references.jsonl": {
+      "sha256": "bd6c6be3f7147da18851816be1be42932cca046be609d8ff14981e594bcbd5c2",
+      "bytes": 146328,
+      "rows": 173
+    }
+  },
+  "selection": {
+    "selected_variant": "lr1e-4-step14",
+    "checkpoint_identity": {
+      "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "step": 14,
+      "adapter_sha256": "2a027677fc30609fe4b8432c9b6b9f5987b9ffa0a579791a38ef0a293156e432",
+      "config_sha256": "b3cfed67ecedb12776f36ae2a8f68a129b573413762bcc8e05f02c3cd8269035"
+    }
+  },
+  "development_selection_sha256": "d3d61e6ed256b1ed65fef20a697ea76957caf0a4d2048475b5c9df0e2c74b545",
+  "source": {
+    "dataset": "openai/prm800k MATH-500 test",
+    "revision": "7ecc794703b2877f63226f2477a49b34f9b25163"
+  },
+  "generation": {
+    "dtype": "float16",
+    "seed": 42,
+    "max_new_tokens": 1536,
+    "do_sample": false,
+    "num_beams": 1
+  },
+  "runtime": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0"
+  },
+  "compute": {
+    "provider": "Kaggle",
+    "allocation": "free T4",
+    "device": 0
+  },
+  "training": false,
+  "automatic_promotion": false,
+  "default_adapter_changed": false,
+  "notebook": "notebooks/evaluate_report005_kaggle.ipynb",
+  "limitations": [
+    "No model accuracy result before generation and independent response review.",
+    "No Geometry or Counting & Probability dataset labels in the accepted suite.",
+    "Exact and lexical exclusions do not rule out semantic paraphrases or unknown pretraining exposure."
+  ],
+  "execution": {
+    "provider": "Kaggle",
+    "visibility": "private",
+    "saved_version": 1,
+    "script_version_id": 379746862,
+    "url": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-report-005-broader-evaluation?scriptVersionId=379746862",
+    "observed_status": "running",
+    "allocation": "GPU T4 x2",
+    "device_used": 0,
+    "dependencies_verified": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "accelerate": "1.15.0"
+    },
+    "base_weights_loaded": true,
+    "generation_observed": true,
+    "assessment_status": "Full results and blind review pending."
+  }
+}

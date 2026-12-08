@@ -1,9 +1,10 @@
 # Project status
 
-**Current focus: prepare a broader evaluation of Pilot 004 step 14 against the
-original Qwen base before more training or a default-model change.** The candidate
-inventory is complete. Reference review, the final suite, and GPU execution are
-still pending; no broader evaluation job has been launched.
+**Current focus: follow the running Report 005 comparison of unchanged Pilot 004
+step 14 against the original Qwen base.** The 173-question suite is frozen and
+saved private Kaggle version 1 is running on free T4 compute. Pinned dependencies
+were verified, base weights loaded, and generation has successfully started.
+Full results and blind review remain pending. No new training or default-model change is involved.
 
 ## What has been completed
 
@@ -14,6 +15,7 @@ still pending; no broader evaluation job has been launched.
 | Larger training run | 10,125 optimizer examples and 1,266 steps on free Kaggle T4 compute. On the 160-question comparison, Run 002 scored 61/160 complete solutions, Run 001 84/160, and base 87/160. The larger run regressed overall. | [Run 002](training-run-002.md), [Report 002](evaluations/report-002.md) |
 | Controlled Pilot 003 | Two learning rates, 144 optimizer examples per arm, and development checkpoint selection. The selected step 12 scored 27/32 complete solutions versus 28/32 for base on its separate test. It was not promoted. | [Report 003](evaluations/report-003.md) |
 | Targeted Pilot 004 | 350 reviewed conversations: 315 optimizer examples and 35 internal validation; 40 training steps. Step 14 was selected before testing and scored 26/32 complete solutions versus 23/32 for base. | [Report 004](evaluations/report-004.md) |
+| Report 005 preparation | 192 primary reference reviews, 121 independent secondary reviews and 19 adjudications; 173 unchanged references accepted, including 78 labeled level 4/5. Suite and protocol frozen; results pending. | [Report 005](evaluations/report-005.md), [preparation manifest](evaluations/report-005-preparation.json) |
 | Three-component workflow | Optional Gemini ideas, local Qwen generation, and Lean 4 checking through one CLI, with separate saved evidence. | [Architecture](architecture.md) |
 | Formal proof checking | Pinned Lean 4.36.0/Std verifier and bounded proof repair are implemented. Five true controlled fixtures passed and the false control was rejected; actual Qwen proposals verified 0/5 true statements. | [Formal demonstration](formal-demo.md), [verifier guide](lean-verifier.md) |
 | Result preservation | Training and evaluation exports, frozen selections, full responses, grades, and checksums are retained locally. Public reports publish aggregate outcomes and evidence hashes. | [Evaluation index](evaluations/README.md) |
@@ -43,27 +45,29 @@ components; neither is part of the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Review the remaining **192 candidate questions and reference solutions**.
-   Of these, **92** carry dataset difficulty labels 4 or 5. This is an inventory,
-   not a finalized test: none has yet been accepted through this new review.
-2. Freeze all accepted questions, references, exclusions, grading rules and
-   inference settings before generating new model answers.
-3. Compare the **unchanged Pilot 004 step 14** with the **same original base**
-   on every accepted question, using only free Kaggle T4 compute. Save outputs
-   locally and review full reasoning with model identities hidden.
-4. Publish a separate broader-evaluation report. Use it to decide whether the
+1. Follow the [saved private Kaggle run](https://www.kaggle.com/code/farrukhkhayitboev/mtai-report-005-broader-evaluation?scriptVersionId=379746862),
+   version 1, using free T4 device 0. Both variants are scheduled to answer all
+   **173 frozen questions**, producing **346 planned responses** under the same
+   pinned inference protocol. Do not start a duplicate run.
+2. Save and audit the outputs, then review every full response with model
+   identities hidden. Score final answers and complete reasoning separately.
+3. Publish the results in separate [Report 005](evaluations/report-005.md).
+   Use the evidence to decide whether the
    candidate warrants promotion or another controlled training experiment.
 
-The current pool has no geometry or counting questions, so those topics need
-additional reviewed data. Further training, automatic formalization, Mathlib
+The 19 reference exclusions include source typos, domain ambiguities and proof
+gaps even when the final answer is correct. This was strict filtering of unchanged
+sources, not a finding of 19 wrong answers. Assistant review is not certification.
+The accepted suite has no Geometry or Counting & Probability dataset labels,
+so those categories need additional reviewed data. Further training, automatic formalization, Mathlib
 integration, and measured model-generated proof repair remain future work.
 See the [broader evaluation plan](evaluations/broader-evaluation-plan.md) for the
-inventory and the [roadmap](ROADMAP.md) for longer-term work.
+frozen protocol and the [roadmap](ROADMAP.md) for longer-term work.
 
 ## Where the evidence lives
 
-Start with the [evaluation index](evaluations/README.md) for all four numbered
-reports and their public summaries. The latest results are in
+Start with the [evaluation index](evaluations/README.md) for four completed
+reports and the running Report 005. The latest completed results are in
 [Report 004](evaluations/report-004.md) and its
 [aggregate manifest](evaluations/report-004-results.json).
 

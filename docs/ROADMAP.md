@@ -9,14 +9,19 @@ Pilot 004 training, development review and its separate 32-question test are
 complete. The next task is a broader comparison of the **same frozen step-14
 checkpoint** with the original base before more training or model promotion.
 
-- Inventory complete: **192 unreviewed candidates**, including 92 labeled level
-  4/5, after prior-use exclusions, existing filters and four reference rejections.
-- Pending: review references and overlap, freeze the accepted suite and protocol,
-  then generate and blindly grade both variants on every accepted question.
-- No broader GPU job has started. Use only free Kaggle T4 compute; preserve all
-  outputs locally and publish a separate result report.
-- Geometry and counting are absent from this remaining pool and need additional
-  reviewed questions. Keep the existing default adapter unchanged meanwhile.
+- [Report 005 preparation](evaluations/report-005.md) is complete: **173 frozen
+  questions**, including **78 labeled level 4/5**, retained after 192 primary
+  reviews, 121 secondary reviews and 19 adjudications.
+- The 19 exclusions reflect strict unchanged-source requirements, including
+  correct-answer references with typos, domain ambiguity or incomplete arguments.
+- Saved private Kaggle version 1 is running, with **346 responses** planned.
+  Pinned dependencies were verified, base weights loaded, and generation has
+  successfully started. Full results and blind response review remain pending.
+- Use only free Kaggle T4 device 0 and the pinned Report 004 inference settings.
+  Preserve outputs locally and report this comparison separately from Report 004.
+- Geometry and Counting & Probability dataset labels are absent from the frozen
+  suite and need additional reviewed questions. Keep the existing default adapter
+  unchanged; no new training is part of Report 005.
 
 See [project status](STATUS.md) for completed work and the
 [broader evaluation plan](evaluations/broader-evaluation-plan.md) for exact counts.
