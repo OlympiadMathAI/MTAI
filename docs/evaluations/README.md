@@ -1,13 +1,13 @@
 # Evaluation reports
 
-Each completed evaluation gets a new report number. Earlier results retain their
+Each evaluation gets a separate report number and an explicit status. Earlier results retain their
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
-**Next: broader evaluation of the unchanged Pilot 004 step 14 against base.**
-The inventory contains 192 unreviewed candidates, including 92 labeled level
-4/5. Reference review and the final suite are pending; no broader GPU run has
-started. See the [evaluation plan](broader-evaluation-plan.md) and
+**Report 005 is running as saved private Kaggle version 1; results are pending.** The unchanged
+Pilot 004 step 14 and original base will each answer 173 frozen questions,
+including 78 labeled level 4/5: 346 responses planned. See
+[Report 005](report-005.md), the [evaluation plan](broader-evaluation-plan.md) and
 [project status](../STATUS.md).
 
 | Report | Scope | Base | Compared adapters |
@@ -16,6 +16,7 @@ started. See the [evaluation plan](broader-evaluation-plan.md) and
 | [002](report-002.md) | 140 selected MATH questions + 20 proofs | **87/160** | Run 001: **84/160**; Run 002: **61/160** |
 | [003](report-003.md) | 32 locked-test questions after development selection | **28/32** | Pilot 003 step 12: **27/32** |
 | [004](report-004.md) | 32 different locked-test questions after development selection | **23/32** | Pilot 004 step 14: **26/32** |
+| [005](report-005.md) · running | 173 reviewed questions; 346 responses planned | Pending | Unchanged Pilot 004 step 14: pending |
 
 [Report 004](report-004.md) selected Pilot 004 step 14 from a development tie
 (27/32 complete solutions versus 26/32 for base). On the separate **32-question
@@ -24,7 +25,11 @@ locked test**, it completed **26/32 versus 23/32** for base, with **27/32 versus
 versus 7/13. This small test supports an improvement on this suite; no checkpoint
 was reselected and no model was promoted.
 
-The table shows complete-solution counts. Report 002 also separates final-answer
+Completed rows show complete-solution counts. Report 005 has no accuracy result.
+Its 192 primary reference reviews, 121 secondary reviews and 19 adjudications
+retained 173 unchanged sources. The 19 exclusions include correct-answer
+references with typos, domain ambiguities or proof gaps, not just wrong answers.
+Report 002 also separates final-answer
 correctness, proof validity, truncation, formatting, and unassessable responses.
 The 10,125-example Run 002 adapter regressed overall relative to both comparisons.
 
@@ -49,6 +54,9 @@ development scores, the separate locked-test results, and the frozen selection
 and checkpoint hashes.
 [Report 004's result manifest](report-004-results.json) records its four development
 scores, grading sensitivity, frozen checkpoint selection and separate locked-test results.
+[Report 005's preparation manifest](report-005-preparation.json) records public
+counts, the frozen suite hash and the planned protocol without private questions
+or review records.
 
 The separate [Qwen-to-Lean workflow demonstration](../formal-demo.md) checks six
 fixed statements and is not another math accuracy report. Controlled fixtures

@@ -27,7 +27,7 @@ original base**. It remains experimental; the default adapter is unchanged.
 | Workstream | Current position |
 |---|---|
 | Training and evaluation | Four reports preserve the initial experiment, the 10,125-problem run, and two controlled pilots. [Read the results](docs/evaluations/README.md). |
-| Broader testing · next | Inventory complete: **192 unreviewed candidate questions**, including 92 labeled level 4/5. Review references and freeze the accepted set before comparing the same step-14 checkpoint with base Qwen. **No broader GPU test has started.** |
+| Broader testing · running | [Report 005](docs/evaluations/report-005.md) is running as saved private Kaggle version 1 on free T4 compute: **173 frozen questions**, including 78 labeled level 4/5, for **346 planned responses** from the unchanged step-14 checkpoint and original base. **Results pending.** |
 | Lean verification | The checker and bounded repair loop are implemented. Controlled fixtures passed 5/5 true statements; actual Qwen proposals passed 0/5. Valid Lean generation remains open work. |
 
 These are small, assistant-graded math comparisons, not certified general
@@ -130,6 +130,7 @@ in a new directory under `outputs/mtai/`. See [architecture and result semantics
 | Run 002 | [Completed: 10,125 training problems, 1,266 steps](docs/training-run-002.md) on a free T4; separate adapter, [evaluated in Report 002](docs/evaluations/report-002.md) |
 | Pilot 003 | [Locked test complete](docs/evaluations/report-003.md); 27/32 complete solutions versus 28/32 for base; adapter remains experimental |
 | Pilot 004 | [Locked test complete](docs/evaluations/report-004.md): selected step 14 completed **26/32 solutions versus 23/32 for base**; 315 training examples, 35 internal validation; adapter remains experimental |
+| Report 005 | [Broader evaluation running](docs/evaluations/report-005.md): 173 frozen questions for the same base and step-14 adapter; no new training, results pending |
 
 This is a fine-tuned Qwen model. Gemini is a separate idea provider, and Lean is
 a proof assistant; neither is part of the saved LoRA weights.
@@ -167,6 +168,12 @@ and lost none. It was selected before testing from a three-way development tie
 (27/32 versus 26/32 for base). This small assistant-reviewed result is promising;
 no checkpoint was reselected and the default model remains unchanged.
 
+[Report 005](docs/evaluations/report-005.md) is running as saved private Kaggle version 1.
+Reference review retained 173 of 192 candidates for a separate broader test.
+The 19 exclusions include correct-answer references with source typos, domain
+ambiguities or incomplete arguments; they are not 19 incorrect final answers.
+Preparation establishes no model accuracy result.
+
 [Report 001](docs/evaluations/report-001.md) is preserved separately: 3/8 complete
 solutions for Run 001 versus 2/8 for base on an earlier eight-question diagnostic.
 Its questions and inference settings differ, so the percentages are not directly
@@ -182,7 +189,7 @@ comparable across reports.
 | [Qwen to Lean demonstration](docs/formal-demo.md) | Controlled checks and saved model proposals against fixed statements |
 | [Training & inference](docs/training.md) | Soup, Kaggle/Colab notebooks, local model export |
 | [Evaluation reports](docs/evaluations/README.md) | Preserved results and comparisons |
-| [Broader evaluation plan](docs/evaluations/broader-evaluation-plan.md) | Remaining question inventory and the next comparison |
+| [Broader evaluation plan](docs/evaluations/broader-evaluation-plan.md) | Frozen Report 005 suite and the running comparison |
 | [Roadmap](docs/ROADMAP.md) | Larger datasets, proof training, and future evaluations |
 | [Contributing](CONTRIBUTING.md) | Development checks and useful contributions |
 | [Project references](docs/project-inspiration.md) | Projects that informed this presentation |

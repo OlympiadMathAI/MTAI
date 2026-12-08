@@ -1,72 +1,76 @@
 # Broader evaluation of Pilot 004
 
-**Status: candidate inventory complete; reference review and execution pending.**
-No broader GPU evaluation has started. This page describes the next comparison,
-not a completed result or a frozen execution manifest.
+**Status: Report 005 running as saved private Kaggle version 1; suite and protocol frozen.**
+Results are pending. The original Qwen base and unchanged Pilot 004 step 14 will
+each answer all **173 accepted questions**, for **346 planned responses**.
+See [Report 005](report-005.md) for the topic and difficulty counts and the
+[public preparation manifest](report-005-preparation.json) for hashes.
 
-[Report 004](report-004.md) measured 26/32 complete solutions for Pilot 004 step 14
-versus 23/32 for base. The purpose of the next evaluation is to test whether that
-gain holds across more questions before further training or a default-model
-change. Keep that checkpoint unchanged rather than selecting another checkpoint
-using the already-opened test.
+The [saved private run](https://www.kaggle.com/code/farrukhkhayitboev/mtai-report-005-broader-evaluation?scriptVersionId=379746862)
+has verified the pinned dependencies, loaded the base weights and successfully
+started generation. Full results and blind review remain pending; execution
+progress does not establish accuracy.
 
-## Remaining question inventory
+[Report 004](report-004.md) measured 26/32 complete solutions for step 14 versus
+23/32 for base. Report 005 tests that same candidate across more questions.
+Report 004 remains separate, the default adapter is unchanged, and this work
+does not train or select another checkpoint.
 
-Counts use normalized question text because identifiers differ across source and
-prepared artifacts. They describe questions unused in this project's previous
-evaluations; base-model pretraining overlap remains unknown.
+## Reference review and freeze
 
-| Inventory stage | Questions |
+| Preparation stage | Questions |
 |---|---:|
-| Original MATH source pool | 500 |
-| Prior project exposure or duplicate exclusions | 197 |
-| Pilot 004 development and test questions | 64 |
-| Raw unused questions | 239 |
-| Remaining under the existing context and length filters | 196 |
-| Previously rejected references among those remaining | 4 |
-| **Unreviewed candidates for the next suite** | **192** |
-| Candidates labeled level 4 or 5 | 92 |
+| Candidates receiving full primary reference review | 192 |
+| Independent secondary review, including all level-4/5 and flagged references | 121 |
+| Third-review adjudications | 19 |
+| Excluded under unchanged-source requirements | 19 |
+| **Accepted and frozen** | **173** |
+| Accepted questions labeled level 4 or 5 | 78 |
 
-| Topic | Candidates |
-|---|---:|
-| Algebra | 79 |
-| Intermediate Algebra | 53 |
-| Number Theory | 20 |
-| Prealgebra | 28 |
-| Precalculus | 12 |
-| **Total** | **192** |
+The 19 exclusions are not a count of wrong final answers. They include
+correct-answer references with source typos, unresolved domain assumptions or
+incomplete arguments. Problems, answers and reference solutions were preserved
+unchanged; unsuitable references were excluded rather than repaired for this
+suite. These are assistant reviews, not human or Lean certification.
 
-No geometry or counting candidates remain in this filtered pool. The final test
-size can be smaller after reference review; 192 is not a promised accepted count.
-Difficulty labels come from the dataset and do not certify olympiad difficulty.
+Normalized and conservative lexical checks were repeated against retained
+training and prior evaluation data, all Pilot 004 training/development/test
+questions, and six formal workflow controls. Such checks cannot eliminate every
+semantic paraphrase or unknown exposure during base-model pretraining.
 
-## Before execution
+The frozen suite has no Geometry or Counting & Probability dataset labels.
+Those categories need additional reviewed data; difficulty labels do not
+certify olympiad difficulty or representative coverage.
 
-- Review question completeness, reference correctness, answer assessability and
-  overlap with training and prior evaluation. Retain exclusions with reasons.
-- Freeze the accepted suite, topic/difficulty labels, grading rubric, model and
-  adapter hashes, prompts, and execution settings before model generation.
-- Plan to retain the Report 004 inference settings: pinned base revision,
-  FP16, greedy decoding, seed 42, and a 1,536-new-token budget for both variants.
-  Any necessary change must be documented before execution.
-- Prepare a private Kaggle bundle and notebook with recoverable outputs. Run
-  only on a free T4 allocation, then save and audit the results under `D:\MTAI`.
+## Frozen execution protocol
 
-## Review and reporting
+- Original `Qwen/Qwen2.5-Math-1.5B-Instruct` at revision
+  `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`, compared with its unchanged
+  Pilot 004 `lr1e-4-step14` adapter. Both model and adapter identities are pinned.
+- Same prompts and generation settings as Report 004: FP16, greedy decoding,
+  seed 42, one beam and at most 1,536 new tokens per response.
+- Report 004 runtime: PyTorch `2.11.0+cu130`, CUDA `13.0`; free Kaggle T4
+  device 0 only. No paid compute, training or automatic promotion.
+- Use the [prepared notebook](../../notebooks/evaluate_report005_kaggle.ipynb)
+  with its matching private dataset. Preserve and audit the saved output archive
+  before grading; a failed run must not be silently replaced.
 
-Evaluate the original base and frozen Pilot 004 step 14 on **every accepted
-question**. Review full responses with model identities hidden; score final
-answers and complete reasoning separately. Record truncation, missing answers,
-ambiguities, paired gains/losses and topic/difficulty breakdowns. Save primary
-reviews and adjudications before joining model identities.
+## Response review and reporting
 
-Publish this broader comparison separately from Report 004. It is another
-evaluation of the same candidate, not another training run. Do not pool scores
-across different reports or describe unused project questions as guaranteed
-unseen by Qwen. Once results inform tuning, these questions are exposed and
-cannot serve as a fresh test for that tuning.
+Review every complete response with model identities hidden. Score final
+answers and complete reasoning separately. All 173 questions remain in each
+variant's denominator, including missing, unsuccessful or unassessable responses.
+Automatic answer matches are diagnostic and never establish complete reasoning.
 
-The local inventory and its source hashes are retained in the project archive;
-full candidate questions and references remain outside Git.
+Independently review every level-4/5 response and every primary flag, plus a
+deterministic 10% sample of the remaining responses, rounded up. Resolve
+correctness disagreements with third review and freeze anonymous grades before
+joining model identities. Report truncation, paired gains/losses, and topic and
+difficulty breakdowns alongside aggregate scores.
+
+Publish results in [Report 005](report-005.md), without pooling scores with
+earlier reports. Once these results inform tuning, the questions cannot serve
+as a fresh test of that tuning. Private questions, reference reviews and future
+model outputs remain outside Git.
 
 [Project status](../STATUS.md) · [All reports](README.md) · [Roadmap](../ROADMAP.md)

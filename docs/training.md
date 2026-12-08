@@ -40,11 +40,22 @@ was not promoted after its locked test. Use the dedicated pilot
 notebook and frozen bundle for this comparison; the generic instructions below
 remain the original introductory workflow.
 
-The current priority is [broader evaluation](evaluations/broader-evaluation-plan.md),
-not another training run: review 192 remaining candidate questions and compare
-the unchanged step-14 adapter against base on the accepted set. The inventory is
-complete, but reference review and GPU execution have not started. See
-[project status](STATUS.md) for completed work and pending decisions.
+The current priority is [Report 005](evaluations/report-005.md), a running
+evaluation of the unchanged step-14 adapter against the original base. Its frozen
+suite contains **173 reviewed questions**, including 78 labeled level 4/5, for
+**346 planned responses**. Saved private Kaggle version 1 is running; pinned
+dependencies were verified, base weights loaded, and generation has successfully
+started. Full results and blind review remain pending. There is
+no new training or default-adapter change.
+
+The [dedicated evaluation notebook](../notebooks/evaluate_report005_kaggle.ipynb)
+uses free Kaggle T4 device 0, FP16 greedy decoding, seed 42 and 1,536 new tokens,
+with PyTorch `2.11.0+cu130` / CUDA `13.0` pinned to Report 004. Keep its private
+suite separate from training data. The 19 excluded references include
+correct-answer sources with typos, domain ambiguity or incomplete arguments;
+assistant reference review is not certification. See the
+[frozen evaluation plan](evaluations/broader-evaluation-plan.md) and
+[project status](STATUS.md).
 
 The public repository contains source, unexecuted notebooks, tests and concise
 evaluation summaries. Downloaded datasets, weights, caches, logs, result ZIPs and
