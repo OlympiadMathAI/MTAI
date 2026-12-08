@@ -1,0 +1,373 @@
+{
+  "report": "005",
+  "status": "completed_assistant_review",
+  "scope": "Unchanged Pilot 004 step 14 versus original Qwen base on a selected 173-question MATH subset; separate from Report 004.",
+  "questions": 173,
+  "responses": 346,
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "selection": {
+    "selected_variant": "lr1e-4-step14",
+    "checkpoint_identity": {
+      "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "step": 14,
+      "adapter_sha256": "2a027677fc30609fe4b8432c9b6b9f5987b9ffa0a579791a38ef0a293156e432",
+      "config_sha256": "b3cfed67ecedb12776f36ae2a8f68a129b573413762bcc8e05f02c3cd8269035"
+    }
+  },
+  "development_selection_sha256": "d3d61e6ed256b1ed65fef20a697ea76957caf0a4d2048475b5c9df0e2c74b545",
+  "suite_manifest_sha256": "1088f9b39a3fe67ae69452ab70402f3d7abc9cf40df67530d6960471e8c3a984",
+  "generation": {
+    "dtype": "float16",
+    "seed": 42,
+    "max_new_tokens": 1536,
+    "do_sample": false,
+    "num_beams": 1
+  },
+  "runtime": {
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  },
+  "inference_dependencies": {
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0"
+  },
+  "kaggle_seconds": 8796.9,
+  "saved_private_run": "https://www.kaggle.com/code/farrukhkhayitboev/mtai-report-005-broader-evaluation?scriptVersionId=379746862",
+  "archive": {
+    "sha256": "c8d0b646e0f09eecb528b9c64f1677d36fd3307e721a4773a1be765ffc5fb2f2",
+    "bytes": 16526353,
+    "members": 27
+  },
+  "scores": {
+    "base": {
+      "answer_correct": 131,
+      "answer_incorrect": 42,
+      "answer_unassessable": 0,
+      "solution_correct": 122,
+      "solution_incomplete": 4,
+      "solution_incorrect": 47,
+      "solution_unassessable": 0,
+      "total": 173
+    },
+    "candidate": {
+      "answer_correct": 146,
+      "answer_incorrect": 25,
+      "answer_unassessable": 2,
+      "solution_correct": 135,
+      "solution_incomplete": 4,
+      "solution_incorrect": 34,
+      "solution_unassessable": 0,
+      "total": 173
+    }
+  },
+  "harder_level_4_5_scores": {
+    "base": {
+      "answer_correct": 49,
+      "answer_incorrect": 29,
+      "answer_unassessable": 0,
+      "solution_correct": 45,
+      "solution_incomplete": 2,
+      "solution_incorrect": 31,
+      "solution_unassessable": 0,
+      "total": 78
+    },
+    "candidate": {
+      "answer_correct": 55,
+      "answer_incorrect": 22,
+      "answer_unassessable": 1,
+      "solution_correct": 49,
+      "solution_incomplete": 3,
+      "solution_incorrect": 26,
+      "solution_unassessable": 0,
+      "total": 78
+    }
+  },
+  "by_topic": {
+    "Algebra": {
+      "base": {
+        "answer_correct": 58,
+        "answer_incorrect": 17,
+        "answer_unassessable": 0,
+        "solution_correct": 57,
+        "solution_incomplete": 1,
+        "solution_incorrect": 17,
+        "solution_unassessable": 0,
+        "total": 75
+      },
+      "candidate": {
+        "answer_correct": 69,
+        "answer_incorrect": 6,
+        "answer_unassessable": 0,
+        "solution_correct": 69,
+        "solution_incomplete": 0,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 75
+      }
+    },
+    "Intermediate Algebra": {
+      "base": {
+        "answer_correct": 26,
+        "answer_incorrect": 15,
+        "answer_unassessable": 0,
+        "solution_correct": 21,
+        "solution_incomplete": 2,
+        "solution_incorrect": 18,
+        "solution_unassessable": 0,
+        "total": 41
+      },
+      "candidate": {
+        "answer_correct": 29,
+        "answer_incorrect": 12,
+        "answer_unassessable": 0,
+        "solution_correct": 24,
+        "solution_incomplete": 3,
+        "solution_incorrect": 14,
+        "solution_unassessable": 0,
+        "total": 41
+      }
+    },
+    "Number Theory": {
+      "base": {
+        "answer_correct": 15,
+        "answer_incorrect": 5,
+        "answer_unassessable": 0,
+        "solution_correct": 15,
+        "solution_incomplete": 0,
+        "solution_incorrect": 5,
+        "solution_unassessable": 0,
+        "total": 20
+      },
+      "candidate": {
+        "answer_correct": 16,
+        "answer_incorrect": 4,
+        "answer_unassessable": 0,
+        "solution_correct": 13,
+        "solution_incomplete": 0,
+        "solution_incorrect": 7,
+        "solution_unassessable": 0,
+        "total": 20
+      }
+    },
+    "Prealgebra": {
+      "base": {
+        "answer_correct": 23,
+        "answer_incorrect": 3,
+        "answer_unassessable": 0,
+        "solution_correct": 21,
+        "solution_incomplete": 0,
+        "solution_incorrect": 5,
+        "solution_unassessable": 0,
+        "total": 26
+      },
+      "candidate": {
+        "answer_correct": 23,
+        "answer_incorrect": 3,
+        "answer_unassessable": 0,
+        "solution_correct": 20,
+        "solution_incomplete": 1,
+        "solution_incorrect": 5,
+        "solution_unassessable": 0,
+        "total": 26
+      }
+    },
+    "Precalculus": {
+      "base": {
+        "answer_correct": 9,
+        "answer_incorrect": 2,
+        "answer_unassessable": 0,
+        "solution_correct": 8,
+        "solution_incomplete": 1,
+        "solution_incorrect": 2,
+        "solution_unassessable": 0,
+        "total": 11
+      },
+      "candidate": {
+        "answer_correct": 9,
+        "answer_incorrect": 0,
+        "answer_unassessable": 2,
+        "solution_correct": 9,
+        "solution_incomplete": 0,
+        "solution_incorrect": 2,
+        "solution_unassessable": 0,
+        "total": 11
+      }
+    }
+  },
+  "by_difficulty": {
+    "1": {
+      "base": {
+        "answer_correct": 20,
+        "answer_incorrect": 1,
+        "answer_unassessable": 0,
+        "solution_correct": 19,
+        "solution_incomplete": 1,
+        "solution_incorrect": 1,
+        "solution_unassessable": 0,
+        "total": 21
+      },
+      "candidate": {
+        "answer_correct": 21,
+        "answer_incorrect": 0,
+        "answer_unassessable": 0,
+        "solution_correct": 21,
+        "solution_incomplete": 0,
+        "solution_incorrect": 0,
+        "solution_unassessable": 0,
+        "total": 21
+      }
+    },
+    "2": {
+      "base": {
+        "answer_correct": 36,
+        "answer_incorrect": 5,
+        "answer_unassessable": 0,
+        "solution_correct": 35,
+        "solution_incomplete": 1,
+        "solution_incorrect": 5,
+        "solution_unassessable": 0,
+        "total": 41
+      },
+      "candidate": {
+        "answer_correct": 40,
+        "answer_incorrect": 0,
+        "answer_unassessable": 1,
+        "solution_correct": 39,
+        "solution_incomplete": 0,
+        "solution_incorrect": 2,
+        "solution_unassessable": 0,
+        "total": 41
+      }
+    },
+    "3": {
+      "base": {
+        "answer_correct": 26,
+        "answer_incorrect": 7,
+        "answer_unassessable": 0,
+        "solution_correct": 23,
+        "solution_incomplete": 0,
+        "solution_incorrect": 10,
+        "solution_unassessable": 0,
+        "total": 33
+      },
+      "candidate": {
+        "answer_correct": 30,
+        "answer_incorrect": 3,
+        "answer_unassessable": 0,
+        "solution_correct": 26,
+        "solution_incomplete": 1,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 33
+      }
+    },
+    "4": {
+      "base": {
+        "answer_correct": 26,
+        "answer_incorrect": 12,
+        "answer_unassessable": 0,
+        "solution_correct": 23,
+        "solution_incomplete": 2,
+        "solution_incorrect": 13,
+        "solution_unassessable": 0,
+        "total": 38
+      },
+      "candidate": {
+        "answer_correct": 33,
+        "answer_incorrect": 5,
+        "answer_unassessable": 0,
+        "solution_correct": 30,
+        "solution_incomplete": 2,
+        "solution_incorrect": 6,
+        "solution_unassessable": 0,
+        "total": 38
+      }
+    },
+    "5": {
+      "base": {
+        "answer_correct": 23,
+        "answer_incorrect": 17,
+        "answer_unassessable": 0,
+        "solution_correct": 22,
+        "solution_incomplete": 0,
+        "solution_incorrect": 18,
+        "solution_unassessable": 0,
+        "total": 40
+      },
+      "candidate": {
+        "answer_correct": 22,
+        "answer_incorrect": 17,
+        "answer_unassessable": 1,
+        "solution_correct": 19,
+        "solution_incomplete": 1,
+        "solution_incorrect": 20,
+        "solution_unassessable": 0,
+        "total": 40
+      }
+    }
+  },
+  "paired_against_base": {
+    "answer": {
+      "both_correct": 125,
+      "gained": 21,
+      "lost": 6,
+      "neither_correct": 21
+    },
+    "solution": {
+      "both_correct": 116,
+      "gained": 19,
+      "lost": 6,
+      "neither_correct": 32
+    }
+  },
+  "endings": {
+    "base": {
+      "eos": 172,
+      "token_limit": 1
+    },
+    "candidate": {
+      "eos": 170,
+      "token_limit": 3
+    }
+  },
+  "review": {
+    "primary_full_responses": 346,
+    "primary_reviewers": 3,
+    "secondary_full_responses": 184,
+    "secondary_grade_agreements": 181,
+    "adjudications": 3,
+    "remaining_grade_disagreements": 0,
+    "grade_changing_adjudications": 0,
+    "review_method": "Full-response independent assistant review; identities joined after exclusive blind freeze. Not human or Lean certification."
+  },
+  "validation": {
+    "run_integrity_checks": 3338,
+    "grade_consistency_checks": 5958,
+    "scope": "Record consistency and reproducibility, not mathematical certification."
+  },
+  "training": false,
+  "reselection": false,
+  "promotion": false,
+  "default_adapter_changed": false,
+  "evidence_sha256": {
+    "report005-summary.json": "ca47d1586bd498c0a56827e2038fd3887ee0186273d65d15530411b035de7d26",
+    "frozen-blind-grades.json": "e26efdc7fd0e2589a24b57daf5e7c94a3855a14bb0fad15a2917466703c58181",
+    "final-grades.json": "2f7bc13a1771819e4d5ce06ab38b6223f09603c58cb00fc214033997e9b19719",
+    "review-export-manifest.json": "3029db1a7820c050af636db9987926bffd9a4c3a0a2b7ce07f3c798f4d488a6d",
+    "secondary-plan.json": "e636412ba247a7e66f3792dfeb7a3e36880dd4cf18d2ce41eb5fd326d3211d38",
+    "adjudication-plan.json": "f73bfb10ad08611f9841e95c7963a5192c14fd41139245538deaedd5f1176008",
+    "audit-summary.json": "0dc9f8fc888801b4d6a7e2c3a4badf951ea0a81458d70f4af32018e914a3d567",
+    "grade-audit-summary.json": "ad499ac637fac1fb64a89d05e0cdaae7534c268cd2d20723d3c5008aa60e21c4"
+  },
+  "limitations": [
+    "Assistant mathematical judgments, not human certification or Lean verification.",
+    "Selected reviewed subset; no Geometry or Counting & Probability dataset labels.",
+    "Prior-use exclusions cannot rule out unknown pretraining exposure or semantic paraphrases.",
+    "No post-generation filtering; all 173 questions remain in each denominator.",
+    "Completion dates and exact timestamps remain in local records."
+  ]
+}

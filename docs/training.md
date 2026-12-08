@@ -40,21 +40,25 @@ was not promoted after its locked test. Use the dedicated pilot
 notebook and frozen bundle for this comparison; the generic instructions below
 remain the original introductory workflow.
 
-The current priority is [Report 005](evaluations/report-005.md), a running
-evaluation of the unchanged step-14 adapter against the original base. Its frozen
-suite contains **173 reviewed questions**, including 78 labeled level 4/5, for
-**346 planned responses**. Saved private Kaggle version 1 is running; pinned
-dependencies were verified, base weights loaded, and generation has successfully
-started. Full results and blind review remain pending. There is
-no new training or default-adapter change.
+[Report 005](evaluations/report-005.md) has completed blinded assistant review
+of **346 responses on 173 questions**. The unchanged step-14 adapter produced
+**135/173 complete solutions versus 122/173 for base**, with **146 versus 131**
+correct final answers. This added no training and did not change the default
+adapter or promote the checkpoint.
+
+The gain is concentrated in Algebra (**57/75 to 69/75**). Complete solutions
+fell on **level 5 (22/40 to 19/40)**, **Number Theory (15/20 to 13/20)** and
+**Prealgebra (21/26 to 20/26)**. Analyze these losses and add reviewed coverage
+gaps before further training or promotion; the result does not establish a
+uniform improvement in harder math.
 
 The [dedicated evaluation notebook](../notebooks/evaluate_report005_kaggle.ipynb)
-uses free Kaggle T4 device 0, FP16 greedy decoding, seed 42 and 1,536 new tokens,
+used free Kaggle T4 device 0, FP16 greedy decoding, seed 42 and 1,536 new tokens,
 with PyTorch `2.11.0+cu130` / CUDA `13.0` pinned to Report 004. Keep its private
 suite separate from training data. The 19 excluded references include
 correct-answer sources with typos, domain ambiguity or incomplete arguments;
-assistant reference review is not certification. See the
-[frozen evaluation plan](evaluations/broader-evaluation-plan.md) and
+assistant reference and response review is not certification. See the
+[frozen evaluation protocol](evaluations/broader-evaluation-plan.md) and
 [project status](STATUS.md).
 
 The public repository contains source, unexecuted notebooks, tests and concise
