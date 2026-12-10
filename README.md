@@ -20,7 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**Report 005 is complete after blinded assistant review.** The unchanged Pilot
+**The Olympiad proof comparison is complete: both models scored 0/12 complete
+valid proofs.** [Proof evaluation 001](docs/evaluations/olympiad-proof-dev-001.md)
+reviewed all 24 responses, with 12 separate test problems still reserved. The
+next step is expert feedback on proof ideas and failures before more training.
+
+**Report 005 remains a separate broader comparison.** The unchanged Pilot
 004 step-14 checkpoint produced **135/173 complete solutions (78.03%)**, versus
 **122/173 (70.52%) for the original base**. The gain is concentrated: Algebra
 accounts for 12 of the 13 net additional solutions, while level 5, Number Theory
@@ -31,7 +36,7 @@ adapter is unchanged.
 |---|---|
 | Training and evaluation | Five reports preserve the initial experiment, the larger run, two controlled pilots and the broader test of unchanged Pilot 004. [Read the results](docs/evaluations/README.md). |
 | Broader testing · reviewed | [Report 005](docs/evaluations/report-005.md): **135/173 complete solutions versus 122/173** for base; correct answers **146/173 versus 131/173**. Level-5 complete solutions fell to **19/40 from 22/40**. No promotion or new training. |
-| Olympiad proof development | [Proof evaluation 001](docs/evaluations/olympiad-proof-dev-001.md): 12 frozen proof problems across four topics, with 12 separate reserved problems. Compare original Qwen with unchanged Pilot 004 before more training. |
+| Olympiad proof development | [Proof evaluation 001](docs/evaluations/olympiad-proof-dev-001.md): **0/12 complete proofs for both base and unchanged Pilot 004**, across four topics. All 24 responses reviewed; 12 reserved problems remain unused. Expert feedback is next. |
 | Lean verification | The checker and bounded repair loop are implemented. Controlled fixtures passed 5/5 true statements; actual Qwen proposals passed 0/5. Valid Lean generation remains open work. |
 
 These are small, assistant-graded math comparisons, not certified general

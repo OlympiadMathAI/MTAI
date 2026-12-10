@@ -1,21 +1,72 @@
 # Olympiad proof development evaluation 001
 
-**Status: submitted on free Kaggle T4; results pending.** The suite contains **12 development
-problems and 12 separate reserved test problems**, with three problems in each
-of Algebra, Number Theory, Geometry and Combinatorics in each split. All 24
-references passed two assistant mathematical reviews, and both splits were
-frozen before generation. The private execution package is validated. There are
-no model results for this suite yet. Kaggle reported the first saved version as
-running; this is a job status, not a completed or graded result.
+**Status: completed after blinded assistant review.** Both the original Qwen
+base and unchanged Pilot 004 step 14 produced **0/12 complete valid proofs**.
+All 24 responses were saved and reviewed twice independently; three received a
+third blind review. Final grades were frozen before model identities were joined.
+The separate 12-problem reserved test remains unused by model generation.
 
-The [public preparation record](olympiad-proof-dev-001-preparation.json) preserves
-counts, protocol and artifact hashes without private problem text or run dates.
+| Topic | Original base | Pilot 004 step 14 |
+|---|---:|---:|
+| Algebra | 0/3 | 0/3 |
+| Number Theory | 0/3 | 0/3 |
+| Geometry | 0/3 | 0/3 |
+| Combinatorics | 0/3 | 0/3 |
+| **Complete valid proofs** | **0/12** | **0/12** |
 
-This comparison asks whether the original base and unchanged Pilot 004 step 14
-can produce complete proofs on a small, deliberately selected Olympiad problem
-set. [Report 005](report-005.md) found uneven improvement and did not cover
-Geometry or Counting & Probability. This proof evaluation has its own questions,
-output budget and results; its scores will not be pooled with earlier reports.
+There were no paired gains or losses: both models failed all 12 problems under
+the complete-proof criterion. This small, deliberately selected development
+suite does not establish a general zero success rate, but it provides no evidence
+that the current adapter solves these Olympiad proofs successfully.
+
+The [aggregate results](olympiad-proof-dev-001-results.json) preserve exact counts
+and evidence hashes. The [preparation record](olympiad-proof-dev-001-preparation.json)
+is a historical snapshot from submission, not the current run status.
+
+## What failed and what it means
+
+The saved responses contain substantive mathematical failures: false
+factorizations and divisor formulas, unjustified assumptions about recurrence
+initial values, false geometric relations, and probability calculations that do
+not describe the required events. Some arguments give an insufficient bound or
+use evidence for fixed parameters to claim a uniform result. Fluent presentation
+and a restated final claim did not supply the missing proof.
+
+Every Pilot 004 response ended naturally, using 438–1,558 of the 2,048-token
+budget. The base ended naturally on 11 responses and reached the limit on one.
+The candidate's failures therefore were not caused by output truncation. More
+tokens alone are not supported as a remedy by this experiment.
+
+[Report 005](report-005.md) found 135/173 complete solutions for this candidate
+versus 122/173 for base on a different, broader mathematics set. This comparison
+instead requires complete Olympiad proofs and includes Geometry and Combinatorics.
+The changed question set and output budget prevent treating the two percentages
+as a before/after training drop. No weights changed between these evaluations.
+
+Next, four private development cases invite expert feedback on the decisive
+idea, a minimal hint, the first invalid step and a clean proof. Future training
+must use different reviewed problems, preserve the reserved test, and be measured
+in a controlled experiment. No new training, checkpoint reselection, promotion or
+default-adapter change followed this result.
+
+## Evidence and review
+
+The completed free-T4 export passed **481/481 record-integrity checks**, including
+frozen inputs, model identity, manifests, hash chains, exact prompt tokens and
+full response decoding. These checks establish record consistency, not proof
+validity. All 12 questions remain in each model's denominator.
+
+An independent **405/405 grade-consistency audit** reconstructed the anonymous
+packets, review coverage, adjudications, identity join and aggregate scores.
+Artifact hashes support the recorded workflow; they do not independently prove
+when a reviewer first saw model identities or certify the mathematics.
+
+The 24 primary and 24 independent secondary reviews agreed on complete-proof
+credit for every response. They differed on two failure classifications;
+those cases and one additional diagnostic case received a third blind review.
+Original reviews and final adjudications are retained separately. Full texts,
+individual grades, identity maps and exact completion times remain private/local.
+These are **blinded assistant judgments, not human-panel or Lean-certified accuracy**.
 
 ## Problems and reference review
 
@@ -80,11 +131,11 @@ argument for the stated problem. A correct final expression, a plausible outline
 or an unsupported central claim does not earn complete-proof credit. Incorrect,
 incomplete and unassessable responses remain in the denominator.
 
-Reviewers will read the full saved responses with model identities hidden.
-Grades and any adjudications will be frozen before joining model identities.
+Reviewers read the full saved responses with model identities hidden.
+Grades and adjudications were frozen before joining model identities.
 Token limits and formatting will be recorded separately: reaching a token limit
 does not by itself decide correctness, and correct formatting does not establish
-a valid proof. Results will include per-topic counts and paired gains and losses,
+a valid proof. Results include per-topic counts and paired gains and losses,
 with limitations stated for the small sample.
 
 These are **blinded assistant judgments**, not human-panel or Lean-certified

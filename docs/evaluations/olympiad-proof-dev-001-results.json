@@ -1,0 +1,119 @@
+{
+  "suite_id": "olympiad-proof-dev-001",
+  "status": "completed_blinded_assistant_review",
+  "results": {
+    "base": {
+      "denominator": 12,
+      "complete": 0,
+      "complete_percent": 0.0,
+      "classifications": {
+        "incorrect": 12
+      },
+      "topics": {
+        "Algebra": {
+          "complete": 0,
+          "denominator": 3
+        },
+        "Combinatorics": {
+          "complete": 0,
+          "denominator": 3
+        },
+        "Geometry": {
+          "complete": 0,
+          "denominator": 3
+        },
+        "Number Theory": {
+          "complete": 0,
+          "denominator": 3
+        }
+      },
+      "end_conditions": {
+        "eos": 11,
+        "token_limit": 1
+      },
+      "failed_end_conditions": {
+        "eos": 11,
+        "token_limit": 1
+      }
+    },
+    "candidate": {
+      "denominator": 12,
+      "complete": 0,
+      "complete_percent": 0.0,
+      "classifications": {
+        "incorrect": 12
+      },
+      "topics": {
+        "Algebra": {
+          "complete": 0,
+          "denominator": 3
+        },
+        "Combinatorics": {
+          "complete": 0,
+          "denominator": 3
+        },
+        "Geometry": {
+          "complete": 0,
+          "denominator": 3
+        },
+        "Number Theory": {
+          "complete": 0,
+          "denominator": 3
+        }
+      },
+      "end_conditions": {
+        "eos": 12
+      },
+      "failed_end_conditions": {
+        "eos": 12
+      }
+    }
+  },
+  "paired": {
+    "both_failed": 12
+  },
+  "review": {
+    "primary": 24,
+    "secondary": 24,
+    "label_agreements": 22,
+    "label_disagreements": 2,
+    "adjudications": 3,
+    "final_grades_frozen_before_unblinding": true,
+    "frozen_blind_grades_sha256": "85627aace9a3288a68352f14bf475c61367b383fcabb663b8e53cde488de06a6"
+  },
+  "training": false,
+  "promotion": false,
+  "reserved_test_generated": 0,
+  "generation_budget": 2048,
+  "assessment": "blinded assistant mathematical review; not human or Lean certified",
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "candidate": "Pilot 004 lr1e-4-step14",
+  "adapter_sha256": "2a027677fc30609fe4b8432c9b6b9f5987b9ffa0a579791a38ef0a293156e432",
+  "record_integrity": {
+    "checks_passed": 481,
+    "checks_total": 481,
+    "audit_summary_sha256": "3c6db6e9311e30a39108975693a0cb5a101d39be5465cb22a8b3903e5cce4ffa"
+  },
+  "artifact_hashes": {
+    "result_archive_sha256": "0b64ef76af5c2da7bb7161ab8264d6c1e3c75ea8c559ea86c3f6ec47a7c72237",
+    "base_generations_sha256": "de5f3dc5b31af832c101de0b2e4519f9200406f7d2a98953ce42fc9e08a2e903",
+    "candidate_generations_sha256": "3815f35bf01bf426a81cf3d2541edeb6fa83584989558b07fd7ed9c7c34a3c04",
+    "preparation_receipt_sha256": "1b0a0e677a335e8b1fa9be30c4403b626e7c6517c4c00c3dd5c0aad1921a8967",
+    "development_manifest_sha256": "65e85dfdc6916dd118b1bb77e2f526e8d857e01b83224582f3d81c816dfff111",
+    "private_grade_summary_sha256": "68ec94bc96d1b0909efeaee99275d636e3b4a1420ffc9e0a0a4d01ec29fc33f1"
+  },
+  "limitations": [
+    "Small deliberately selected development suite; not a calibrated estimate of general Olympiad accuracy.",
+    "Assistant mathematical judgments, not independent human or Lean certification.",
+    "Public source problems may have appeared in unknown base-model pretraining.",
+    "Different problems and output budget from Report 005; scores are not pooled."
+  ],
+  "privacy": "Full questions, responses, references, identity map, individual grades and completion times remain local/private.",
+  "grade_consistency_audit": {
+    "checks_passed": 405,
+    "checks_total": 405,
+    "audit_summary_sha256": "faa88fa74c1ede354fc2559b8f43d5469c611ff4c84b63bc0cb1bbb9ee1b0ea5",
+    "scope": "Independent reconstruction of anonymous packets, review coverage, adjudications, identity join and aggregate scores; not mathematical certification or proof of identity-access times."
+  }
+}
