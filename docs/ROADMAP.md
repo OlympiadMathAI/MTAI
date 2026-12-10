@@ -3,7 +3,14 @@
 MTAI is an experimental math workflow. Work is organized around reproducible
 evidence: preserve a baseline, make one change, and evaluate the new result.
 
-## Current priority: understand the uneven Report 005 result
+## Current priority: evaluate complete Olympiad proofs
+
+Run [proof development evaluation 001](evaluations/olympiad-proof-dev-001.md):
+12 development proofs and 12 separately reserved proofs, with three per topic
+in each split. Compare original Qwen and unchanged Pilot 004, then use expert
+feedback on proof ideas and failures to guide a later controlled experiment on
+different training problems. Synthetic geometry is a presentation preference;
+correctness and completeness remain the primary grading criteria.
 
 [Report 005](evaluations/report-005.md) completed blinded assistant review of
 346 responses on 173 questions. Unchanged Pilot 004 step 14 produced **135/173

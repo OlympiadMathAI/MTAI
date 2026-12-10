@@ -14,6 +14,11 @@ topic or difficulty. No model was promoted.
 See [Report 005](report-005.md), its [aggregate results](report-005-results.json),
 the [frozen protocol](broader-evaluation-plan.md) and [project status](../STATUS.md).
 
+**Next: [Olympiad proof development evaluation 001](olympiad-proof-dev-001.md).**
+This separate comparison has frozen 12 development proofs and 12 reserved proofs,
+balanced across Algebra, Number Theory, Geometry and Combinatorics. It keeps the
+original Qwen base and Pilot 004 step 14 fixed. No new scores are available yet.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |
