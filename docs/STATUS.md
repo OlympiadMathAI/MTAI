@@ -1,10 +1,13 @@
 # Project status
 
-**Current focus: run the frozen Olympiad proof comparison before more training.**
-[Proof evaluation 001](evaluations/olympiad-proof-dev-001.md) uses 12 development
-proofs across four topics and reserves 12 separate problems. Report 005 remains
-the latest completed comparison. Its blinded assistant review found
-135/173 complete solutions for unchanged Pilot 004 step 14 versus 122/173 for
+**Current focus: expert feedback on failed Olympiad proofs before more training.**
+[Proof evaluation 001](evaluations/olympiad-proof-dev-001.md) is complete:
+**0/12 complete valid proofs for both original Qwen and unchanged Pilot 004**.
+All 24 responses received two independent blind assistant reviews; final grades
+were frozen before unblinding. Twelve separate test problems remain unused.
+
+The separate broader Report 005 found 135/173 complete solutions for unchanged
+Pilot 004 step 14 versus 122/173 for
 base. Algebra accounts for 12 of the 13 net additional solutions, while level 5,
 Number Theory and Prealgebra declined. No default-model change has been made.
 
@@ -18,6 +21,7 @@ Number Theory and Prealgebra declined. No default-model change has been made.
 | Controlled Pilot 003 | Two learning rates, 144 optimizer examples per arm, and development checkpoint selection. The selected step 12 scored 27/32 complete solutions versus 28/32 for base on its separate test. It was not promoted. | [Report 003](evaluations/report-003.md) |
 | Targeted Pilot 004 | 350 reviewed conversations: 315 optimizer examples and 35 internal validation; 40 training steps. Step 14 was selected before testing and scored 26/32 complete solutions versus 23/32 for base. | [Report 004](evaluations/report-004.md) |
 | Broader Report 005 | Same step-14 checkpoint: 135/173 complete solutions and 146/173 correct answers, versus 122/173 and 131/173 for base. All 346 responses reviewed; level-5 and topic regressions retained. | [Report 005](evaluations/report-005.md), [aggregate results](evaluations/report-005-results.json) |
+| Olympiad proof development 001 | Both base and unchanged Pilot 004 completed 0/12 proofs across four topics. All 24 responses reviewed twice; 481/481 integrity checks passed. Twelve reserved problems remain unused. | [Proof report](evaluations/olympiad-proof-dev-001.md), [aggregate results](evaluations/olympiad-proof-dev-001-results.json) |
 | Three-component workflow | Optional Gemini ideas, local Qwen generation, and Lean 4 checking through one CLI, with separate saved evidence. | [Architecture](architecture.md) |
 | Formal proof checking | Pinned Lean 4.36.0/Std verifier and bounded proof repair are implemented. Five true controlled fixtures passed and the false control was rejected; actual Qwen proposals verified 0/5 true statements. | [Formal demonstration](formal-demo.md), [verifier guide](lean-verifier.md) |
 | Result preservation | Training and evaluation exports, frozen selections, full responses, grades, and checksums are retained locally. Public reports publish aggregate outcomes and evidence hashes. | [Evaluation index](evaluations/README.md) |
@@ -34,7 +38,9 @@ by a human panel or Lean.
 - **Pinned revision:** `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`.
 - **Candidate:** Pilot 004 `lr1e-4-step14`, a rank-16 Soup LoRA adapter trained
   from the original base, not continued from Run 002 or Pilot 003.
-- **Latest completed evaluation:** Report 005, 135/173 complete solutions and
+- **Latest completed evaluation:** proof development 001, 0/12 complete proofs
+  for both base and Pilot 004, with no paired gains or losses.
+- **Separate broader evaluation:** Report 005, 135/173 complete solutions and
   146/173 correct answers, versus 122/173 and 131/173 for base. The 78 level-4/5
   questions gave 49/78 complete solutions versus 45/78, but level 5 alone
   declined from 22/40 to 19/40. Report 004 remains a separate 32-question result.
@@ -49,14 +55,12 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Use the frozen 12-problem development and 12-problem reserved proof sets,
-   screened for known prior training and evaluation overlaps. They include
-   Geometry and Combinatorics, which were absent from Report 005.
-2. Compare base and unchanged Pilot 004 on complete proofs using only free T4
-   compute. Record correctness separately from elegance and method preference.
-3. Use Olympiad expert feedback to identify useful insights, missing cases and
-   the first invalid step. Design any later training on different reviewed
-   problems; preserve the reserved test and current default adapter.
+1. Review four private development cases with Olympiad expert feedback: the
+   decisive idea, smallest useful hint, first invalid step and clean proof.
+2. Use those failure patterns to curate different proof-training problems, with
+   explicit overlap exclusions and a controlled experiment on free T4 compute.
+3. Preserve the 12 reserved problems until a later fixed test. Keep correctness
+   separate from elegance and method preference; leave the default adapter unchanged.
 
 The four level-5 regressions were inspected: missed factorization, a divisor-sum
 exponent error, discarded valid cases, and an unnecessary extra operation. These
@@ -78,10 +82,12 @@ and [roadmap](ROADMAP.md) for context and future work.
 
 ## Where the evidence lives
 
-Start with the [evaluation index](evaluations/README.md) for five completed
-reports. The latest results are in [Report 005](evaluations/report-005.md) and its
-[aggregate manifest](evaluations/report-005-results.json). Report 004 and every
-earlier report retain their own questions, results and denominators.
+Start with the [evaluation index](evaluations/README.md) for five numbered
+reports and the separate [completed proof comparison](evaluations/olympiad-proof-dev-001.md).
+Its [aggregate manifest](evaluations/olympiad-proof-dev-001-results.json) preserves
+counts and evidence hashes. The broader [Report 005](evaluations/report-005.md)
+remains separate. Report 004 and every earlier report retain their own questions,
+results and denominators.
 
 Private questions, complete generations, review records, adapters, datasets,
 result archives and exact completion times remain under

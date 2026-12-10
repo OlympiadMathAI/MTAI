@@ -1,6 +1,6 @@
 # Evaluation reports
 
-Each evaluation gets a separate report number and an explicit status. Earlier results retain their
+Each evaluation has a separate report identifier and an explicit status. Earlier results retain their
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
@@ -14,10 +14,11 @@ topic or difficulty. No model was promoted.
 See [Report 005](report-005.md), its [aggregate results](report-005-results.json),
 the [frozen protocol](broader-evaluation-plan.md) and [project status](../STATUS.md).
 
-**Next: [Olympiad proof development evaluation 001](olympiad-proof-dev-001.md).**
-This separate comparison has frozen 12 development proofs and 12 reserved proofs,
-balanced across Algebra, Number Theory, Geometry and Combinatorics. It keeps the
-original Qwen base and Pilot 004 step 14 fixed. No new scores are available yet.
+**Completed: [Olympiad proof development evaluation 001](olympiad-proof-dev-001.md).**
+Both original Qwen and unchanged Pilot 004 scored **0/12 complete valid proofs**
+across Algebra, Number Theory, Geometry and Combinatorics. All 24 responses were
+reviewed twice independently while identities were hidden. Twelve separate
+reserved proofs remain unused. [Aggregate results](olympiad-proof-dev-001-results.json).
 
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
@@ -26,6 +27,7 @@ original Qwen base and Pilot 004 step 14 fixed. No new scores are available yet.
 | [003](report-003.md) | 32 locked-test questions after development selection | **28/32** | Pilot 003 step 12: **27/32** |
 | [004](report-004.md) | 32 different locked-test questions after development selection | **23/32** | Pilot 004 step 14: **26/32** |
 | [005](report-005.md) | 173 broader questions; 346 reviewed responses | **122/173** | Unchanged Pilot 004 step 14: **135/173** |
+| [Proof dev 001](olympiad-proof-dev-001.md) | 12 Olympiad proof problems; 24 responses reviewed twice | **0/12** | Unchanged Pilot 004 step 14: **0/12** |
 
 [Report 004](report-004.md) selected Pilot 004 step 14 from a development tie
 (27/32 complete solutions versus 26/32 for base). On the separate **32-question
