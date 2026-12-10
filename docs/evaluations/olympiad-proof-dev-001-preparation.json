@@ -1,0 +1,51 @@
+{
+  "suite_id": "olympiad-proof-dev-001",
+  "status": "submitted_results_pending",
+  "counts": {
+    "accepted_references": 24,
+    "development": 12,
+    "reserved_test": 12,
+    "training_exclusions": 25,
+    "planned_generations": 24
+  },
+  "topics_per_split": {
+    "Algebra": 3,
+    "Number Theory": 3,
+    "Geometry": 3,
+    "Combinatorics": 3
+  },
+  "source": {
+    "repository": "Hothan/OlympiadBench",
+    "revision": "91184b52131e7fc9455fef848035173aea8cc01a",
+    "subset": "TP_TO_maths_en_COMP"
+  },
+  "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "model_revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "candidate": {
+    "selected_variant": "lr1e-4-step14",
+    "checkpoint_identity": {
+      "adapter_sha256": "2a027677fc30609fe4b8432c9b6b9f5987b9ffa0a579791a38ef0a293156e432",
+      "config_sha256": "b3cfed67ecedb12776f36ae2a8f68a129b573413762bcc8e05f02c3cd8269035",
+      "model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "step": 14
+    }
+  },
+  "generation": {
+    "dtype": "float16",
+    "seed": 42,
+    "max_new_tokens": 2048,
+    "do_sample": false,
+    "num_beams": 1
+  },
+  "context_guard": 4096,
+  "development_manifest_sha256": "65e85dfdc6916dd118b1bb77e2f526e8d857e01b83224582f3d81c816dfff111",
+  "reserved_test_manifest_sha256": "255aa31adad62f124aa4a4586152dce015f482cde0c358face6e7f58d09df34d",
+  "preparation_receipt_sha256": "1b0a0e677a335e8b1fa9be30c4403b626e7c6517c4c00c3dd5c0aad1921a8967",
+  "upload_data_sha256": "5b689572c794199a92839cec6ad3a30d649bf7a1fb5c6ca03685445500fadf8d",
+  "training": false,
+  "automatic_promotion": false,
+  "review": "assistant_review_not_human_or_formal_certification",
+  "training_exclusions": "25 local entries; future training must explicitly consume the register and repeat overlap screening",
+  "privacy": "Original questions, references, split mappings, reviews and exact run times remain local; development inputs and adapter are uploaded privately."
+}

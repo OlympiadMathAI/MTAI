@@ -1,7 +1,9 @@
 # Project status
 
-**Current focus: analyze the level-5 and Number Theory regressions in completed
-Report 005 before more training or promotion.** Blinded assistant review found
+**Current focus: run the frozen Olympiad proof comparison before more training.**
+[Proof evaluation 001](evaluations/olympiad-proof-dev-001.md) uses 12 development
+proofs across four topics and reserves 12 separate problems. Report 005 remains
+the latest completed comparison. Its blinded assistant review found
 135/173 complete solutions for unchanged Pilot 004 step 14 versus 122/173 for
 base. Algebra accounts for 12 of the 13 net additional solutions, while level 5,
 Number Theory and Prealgebra declined. No default-model change has been made.
@@ -47,13 +49,19 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Analyze the level-5 and Number Theory losses and separate final-answer errors
-   from gaps in otherwise plausible reasoning.
-2. Add reviewed coverage for Geometry and Counting & Probability dataset labels,
-   which are absent from Report 005. Lock fresh evaluation questions before
-   tuning on findings from the completed suite.
-3. Design any further controlled experiment around that evidence. Keep the
-   current default unchanged; no new training or promotion is scheduled here.
+1. Use the frozen 12-problem development and 12-problem reserved proof sets,
+   screened for known prior training and evaluation overlaps. They include
+   Geometry and Combinatorics, which were absent from Report 005.
+2. Compare base and unchanged Pilot 004 on complete proofs using only free T4
+   compute. Record correctness separately from elegance and method preference.
+3. Use Olympiad expert feedback to identify useful insights, missing cases and
+   the first invalid step. Design any later training on different reviewed
+   problems; preserve the reserved test and current default adapter.
+
+The four level-5 regressions were inspected: missed factorization, a divisor-sum
+exponent error, discarded valid cases, and an unnecessary extra operation. These
+responses ended naturally below their token limit. Their corrected diagnostic
+proofs are retained locally; they are not fresh training or evaluation results.
 
 All 173 questions stayed in each denominator, including two unassessable
 candidate answers. The 346 primary response reviews were supplemented by 184
