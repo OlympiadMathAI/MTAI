@@ -17,6 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts import build_proof_eval_notebook as builder
+from scripts import run_kaggle_one_hint as hint
 from scripts import run_kaggle_proof_eval as runtime
 
 
@@ -94,6 +95,77 @@ class ProofEvaluationTests(unittest.TestCase):
         self.assertEqual([m["role"] for m in messages], ["system", "user"])
         self.assertEqual(messages[-1]["content"], questions[0]["problem"])
         self.assertNotIn("PRIVATE", json.dumps(messages))
+
+    def hinted_bundle(self):
+        for number in (3, 4):
+            problem = f"Prove that {number} is an integer."
+            case = {**self.questions[0], "id": f"proof-{number}", "problem": problem,
+                    "problem_sha256": hashlib.sha256(problem.encode()).hexdigest(), "source_id": f"fixture-{number}"}
+            self.questions.append(case)
+            self.references.append({**self.references[0], "id": case["id"], "source_id": case["source_id"]})
+        self.manifest["counts"]["questions"] = 4
+        self.rebind()
+        output, _, baseline = self.bundle()
+        stage = output / "staged-inputs"
+        script = stage / hint.ENTRYPOINT
+        script.write_bytes((ROOT / hint.ENTRYPOINT).read_bytes())
+        rows, cases = [], []
+        for question in self.questions:
+            messages = runtime.proof_messages(question)
+            messages[1]["content"] += "\n\nHint: Use the definition of an integer."
+            rows.append({"id": question["id"], "messages": messages})
+            cases.append({"id": question["id"], "hinted_messages_sha256": runtime.object_hash(messages)})
+        request = {**baseline, "suite_id": hint.SUITE, "phase": "one_hint_development",
+                   "original_manifest_sha256": self.suite_hash, "cases": cases,
+                   "source_files": {**baseline["source_files"], hint.ENTRYPOINT: runtime.sha256(script)}}
+        self.write_hinted_rows(stage, request, rows)
+        return stage, request, rows
+
+    @staticmethod
+    def write_hinted_rows(stage, request, rows):
+        path = stage / hint.PROMPTS
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        request["source_files"][hint.PROMPTS] = runtime.sha256(path)
+
+    def test_hinted_case_identity_order_and_count_must_match(self):
+        stage, request, rows = self.hinted_bundle()
+        self.assertEqual(hint.validate_inputs(stage, request), rows)
+        wrong_id = {**rows[0], "id": "held-out-case"}
+        for changed in (rows[:-1], rows + [wrong_id], [rows[0], *rows[:-1]],
+                        [rows[1], rows[0], *rows[2:]], [wrong_id, *rows[1:]]):
+            with self.subTest(ids=[r["id"] for r in changed]):
+                self.write_hinted_rows(stage, request, changed)
+                with self.assertRaises(ValueError):
+                    hint.validate_inputs(stage, request)
+
+    def test_hinted_messages_preserve_problem_system_prompt_and_exact_hint(self):
+        stage, request, rows = self.hinted_bundle()
+        original = self.questions[0]["problem"]
+        for content, rehash in ((original, True), (original + "\n\nHint: ", True),
+                                ("A different problem\n\nHint: Try induction.", True),
+                                (original + "\n\nHint: Use another idea.", False)):
+            with self.subTest(content=content):
+                changed, altered = copy.deepcopy(rows), copy.deepcopy(request)
+                changed[0]["messages"][1]["content"] = content
+                if rehash:
+                    altered["cases"][0]["hinted_messages_sha256"] = runtime.object_hash(changed[0]["messages"])
+                self.write_hinted_rows(stage, altered, changed)
+                with self.assertRaisesRegex(ValueError, "original problem, system prompt or frozen hint"):
+                    hint.validate_inputs(stage, altered)
+        changed = copy.deepcopy(rows)
+        changed[0]["messages"][0]["content"] = "A different system prompt"
+        request["cases"][0]["hinted_messages_sha256"] = runtime.object_hash(changed[0]["messages"])
+        self.write_hinted_rows(stage, request, changed)
+        with self.assertRaisesRegex(ValueError, "original problem, system prompt or frozen hint"):
+            hint.validate_inputs(stage, request)
+
+    def test_hinted_request_rejects_comparison_identity_drift(self):
+        stage, request, _ = self.hinted_bundle()
+        for key, value in (("original_manifest_sha256", "0" * 64), ("revision", "0" * 40),
+                           ("selection", {}), ("generation", {**runtime.GENERATION, "num_beams": 2})):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                hint.validate_inputs(stage, {**request, key: value})
 
     def test_answer_hint_and_solution_fields_rejected_even_when_rehashed(self):
         original = copy.deepcopy(self.questions[0])
@@ -308,6 +380,11 @@ class ProofEvaluationTests(unittest.TestCase):
                                        GenerationConfig=SimpleNamespace, set_seed=lambda seed: None)
         peft = SimpleNamespace(PeftModel=SimpleNamespace(from_pretrained=lambda model, *a, **k: model))
         with patch.dict(sys.modules, {"torch": torch, "transformers": transformers, "peft": peft}), patch("importlib.metadata.version", side_effect=lambda name: runtime.PINS[name]):
+            messages = [runtime.proof_messages(self.questions[0])]
+            for expected in ([], [{"input_tokens": 2, "input_token_sha256": runtime.object_hash([10, 20, 30])}],
+                             [{"input_tokens": 3, "input_token_sha256": runtime.object_hash([10, 20, 31])}]):
+                with self.subTest(expected=expected), self.assertRaisesRegex(ValueError, "frozen comparison"):
+                    runtime.generate_responses(request, "candidate", base_path, self.questions[:1], messages, expected)
             for variant in ("base", "candidate"):
                 runtime.evaluate_worker(request, variant, base_path)
                 directory = runtime.paths(request)[0] / variant
