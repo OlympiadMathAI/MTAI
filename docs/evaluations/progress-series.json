@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "id": "report-001-run001",
+      "label": "Report 001",
+      "scope": "8-question diagnostic",
+      "candidate_label": "Run 001",
+      "report": "docs/evaluations/report-001.md",
+      "source": "docs/evaluations/report-001-results.json",
+      "status": [{"path": "/status", "equals": "completed_assistant_review"}],
+      "base": {"correct": "/scores/base/solution_correct", "total": "/scores/base/total"},
+      "candidate": {"correct": "/scores/run001/solution_correct", "total": "/scores/run001/total"}
+    },
+    {
+      "id": "report-002-run001",
+      "label": "Report 002 / Run 001",
+      "scope": "140 MATH questions + 20 proofs; same suite as Run 002",
+      "candidate_label": "Run 001",
+      "report": "docs/evaluations/report-002.md",
+      "source": "docs/evaluations/report-002-results.json",
+      "status": [{"path": "/status", "equals": "graded"}],
+      "base": {"correct": "/variants/base/complete_solution_correct", "total": "/variants/base/denominator"},
+      "candidate": {"correct": "/variants/run001/complete_solution_correct", "total": "/variants/run001/denominator"}
+    },
+    {
+      "id": "report-002-run002",
+      "label": "Report 002 / Run 002",
+      "scope": "140 MATH questions + 20 proofs; same suite as Run 001",
+      "candidate_label": "Run 002",
+      "report": "docs/evaluations/report-002.md",
+      "source": "docs/evaluations/report-002-results.json",
+      "status": [{"path": "/status", "equals": "graded"}],
+      "base": {"correct": "/variants/base/complete_solution_correct", "total": "/variants/base/denominator"},
+      "candidate": {"correct": "/variants/run002/complete_solution_correct", "total": "/variants/run002/denominator"}
+    },
+    {
+      "id": "report-003-locked",
+      "label": "Report 003 / locked test",
+      "scope": "32 locked-test questions after development selection",
+      "candidate_label": "Pilot 003 step 12",
+      "report": "docs/evaluations/report-003.md",
+      "source": "docs/evaluations/report-003-results.json",
+      "status": [
+        {"path": "/status", "equals": "development_and_locked_test_complete"},
+        {"path": "/locked_test/status", "equals": "completed_reviewed"}
+      ],
+      "base": {"correct": "/locked_test/scores/base/solution_correct", "total": "/locked_test/scores/base/total"},
+      "candidate": {"correct": "/locked_test/scores/lr1e-4-step12/solution_correct", "total": "/locked_test/scores/lr1e-4-step12/total"}
+    },
+    {
+      "id": "report-004-locked",
+      "label": "Report 004 / locked test",
+      "scope": "32 different locked-test questions after development selection",
+      "candidate_label": "Pilot 004 step 14",
+      "report": "docs/evaluations/report-004.md",
+      "source": "docs/evaluations/report-004-results.json",
+      "status": [
+        {"path": "/status", "equals": "complete_development_and_locked_test_reviewed"},
+        {"path": "/locked_test/status", "equals": "complete_reviewed"}
+      ],
+      "base": {"correct": "/locked_test/scores/base/solution_correct", "total": "/locked_test/scores/base/total"},
+      "candidate": {"correct": "/locked_test/scores/candidate/solution_correct", "total": "/locked_test/scores/candidate/total"}
+    },
+    {
+      "id": "report-005-overall",
+      "label": "Report 005 / overall",
+      "scope": "173 selected broader MATH questions",
+      "candidate_label": "Unchanged Pilot 004 step 14",
+      "report": "docs/evaluations/report-005.md",
+      "source": "docs/evaluations/report-005-results.json",
+      "status": [{"path": "/status", "equals": "completed_assistant_review"}],
+      "base": {"correct": "/scores/base/solution_correct", "total": "/scores/base/total"},
+      "candidate": {"correct": "/scores/candidate/solution_correct", "total": "/scores/candidate/total"}
+    },
+    {
+      "id": "report-005-level5",
+      "label": "Report 005 / level 5",
+      "scope": "40-question subset of Report 005; dataset difficulty label",
+      "candidate_label": "Unchanged Pilot 004 step 14",
+      "report": "docs/evaluations/report-005.md",
+      "source": "docs/evaluations/report-005-results.json",
+      "status": [{"path": "/status", "equals": "completed_assistant_review"}],
+      "base": {"correct": "/by_difficulty/5/base/solution_correct", "total": "/by_difficulty/5/base/total"},
+      "candidate": {"correct": "/by_difficulty/5/candidate/solution_correct", "total": "/by_difficulty/5/candidate/total"}
+    },
+    {
+      "id": "olympiad-proof-dev-001",
+      "label": "Olympiad proof dev 001",
+      "scope": "12 development problems; complete valid proofs",
+      "candidate_label": "Unchanged Pilot 004 step 14",
+      "report": "docs/evaluations/olympiad-proof-dev-001.md",
+      "source": "docs/evaluations/olympiad-proof-dev-001-results.json",
+      "status": [{"path": "/status", "equals": "completed_blinded_assistant_review"}],
+      "base": {"correct": "/results/base/complete", "total": "/results/base/denominator"},
+      "candidate": {"correct": "/results/candidate/complete", "total": "/results/candidate/denominator"}
+    }
+  ]
+}

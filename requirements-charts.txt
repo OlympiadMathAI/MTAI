@@ -1,0 +1,2 @@
+# Documentation rendering only; not needed for training or inference.
+matplotlib==3.11.2

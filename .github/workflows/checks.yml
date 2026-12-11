@@ -35,3 +35,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Notebook and source syntax
         run: python scripts/check_source.py
+      - name: Public evaluation chart data
+        run: python scripts/build_evaluation_chart.py --validate-only

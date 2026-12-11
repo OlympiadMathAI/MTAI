@@ -146,6 +146,13 @@ a proof assistant; neither is part of the saved LoRA weights.
 
 ## Measured progress
 
+![MTAI evaluation progress: base versus trained models within each test](docs/assets/evaluation-progress.svg)
+
+The chart updates automatically when registered evaluation results change on
+`main`. It shows gains and regressions within each test; different test sets are
+not a single accuracy trend. [Exact scores](docs/evaluations/progress-table.md) ·
+[How the chart updates](docs/evaluations/progress.md)
+
 Report 002 compares all three variants on the same 160 questions with a fixed
 inference budget. These are assistant-graded English solutions, not Lean proofs.
 

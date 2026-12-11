@@ -34,6 +34,19 @@ the private report archive. Preserve existing numbered evaluation reports; a new
 experiment belongs in a new report. Training uses only explicitly selected free
 compute. Do not add workflows that purchase compute or run model training on push.
 
+## Updating evaluation progress
+
+Add each completed public `docs/evaluations/*-results.json` to
+[`progress-series.json`](docs/evaluations/progress-series.json) with its report
+label, scope, completion-status checks and JSON Pointer paths for complete counts
+and denominators. The chart reads these source counts directly. New unregistered
+reports fail validation instead of being silently omitted.
+
+Run `python scripts/build_evaluation_chart.py --validate-only` to check the data.
+The Evaluation chart workflow renders pull requests and commits refreshed SVG
+and score-table files after relevant changes reach `main`. It does not train or
+evaluate a model. See [chart maintenance](docs/evaluations/progress.md).
+
 ## Reporting a problem
 
 Include the command, Python/Lean versions, expected result, actual result, and a
