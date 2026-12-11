@@ -1,0 +1,61 @@
+# Evaluation progress chart
+
+![Base and trained-model comparisons within each evaluation](../assets/evaluation-progress.svg)
+
+[Exact scores and report links](progress-table.md) · [All evaluation reports](README.md)
+
+Each line joins original Qwen and a compared adapter on **the same questions**.
+Green means a gain, orange means a regression, and gray means a tie. The values
+on the right preserve the original denominators; changes are percentage points.
+The chart includes both independently trained adapters from Report 002, the
+locked tests for Pilots 003 and 004, and the unchanged Pilot 004 results from
+Report 005 and the Olympiad development set. Report 005's level-5 subset stays
+visible alongside its overall gain.
+
+Different reports use different problems, settings and sometimes different
+rubrics. There is no connecting line between reports, pooled accuracy, or claim
+that training accumulates across runs. These are assistant-reviewed complete
+solutions or complete valid proofs, not human-panel or Lean-certified accuracy.
+The reserved Olympiad test has no model results and is not plotted.
+
+## Automatic updates
+
+The [Evaluation chart workflow](../../.github/workflows/evaluation-chart.yml)
+validates and renders the chart on relevant pull requests. When a result or its
+chart registration reaches `main`, it rebuilds the SVG and exact-score table,
+then commits changes to those two generated files if needed. Manual refresh is
+also available from **Actions → Evaluation chart → Run workflow**.
+
+This uses the repository's built-in Actions token, standard CPU execution and
+the plotting dependency. It needs no model weights, GPU, external chart service,
+new secret or scheduled polling. Publishing requires the repository to permit
+the workflow's `contents: write` permission and pushes to `main`; a denied push
+fails visibly instead of silently claiming the chart updated. Token-generated
+pushes do not recursively trigger another workflow, as described in
+[GitHub's workflow-trigger documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+
+Existing result changes are read directly from their aggregate JSON. For a new
+completed evaluation:
+
+1. Add the public `docs/evaluations/*-results.json` and its report. Preserve all
+   failures in the denominator and keep private questions, dates and grades local.
+2. Add its display label, scope, exact completed-status checks and JSON Pointer
+   count/denominator paths to [progress-series.json](progress-series.json).
+   Add one row per compared model; use locked-test results when applicable.
+3. Submit the result and registration together. CI rejects missing registrations,
+   pending statuses, invalid counts and unequal denominators. The merged change
+   triggers the chart update; do not edit the SVG or table manually.
+
+The small Report 001 JSON is a retrospective transcription of its existing
+public results table, not a new evaluation or a change to its grades. Historical
+result manifests are otherwise read unchanged.
+
+For a local preview:
+
+```sh
+python -m pip install -r requirements-charts.txt
+python scripts/build_evaluation_chart.py --preview outputs/evaluation-progress.png
+```
+
+`python scripts/build_evaluation_chart.py --validate-only` checks the data without
+installing Matplotlib. The chart intentionally contains no completion dates.

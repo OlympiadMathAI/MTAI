@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "report": "001",
+  "status": "completed_assistant_review",
+  "source_report": "docs/evaluations/report-001.md",
+  "source_explanation": "Retrospective machine-readable transcription of the Complete solutions row in the existing public Report 001. No new evaluation or regrading was performed. Assistant assessment, not human or Lean certification.",
+  "scores": {
+    "base": {
+      "solution_correct": 2,
+      "total": 8
+    },
+    "run001": {
+      "solution_correct": 3,
+      "total": 8
+    }
+  }
+}

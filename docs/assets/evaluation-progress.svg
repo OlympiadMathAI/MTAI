@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1080pt" height="712.8pt" viewBox="0 0 1080 712.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>MTAI evaluation progress</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>MTAI evaluation progress</dc:title>
+    <dc:description>Within-suite comparisons of original Qwen and trained adapters; different suites are not a single accuracy trend.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>MTAI evaluation chart</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 712.8
+L 1080 712.8
+L 1080 0
+L 0 0
+z
+" style="fill: #f8fafc"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 345.6 612
+L 756 612
+L 756 151.2
+L 345.6 151.2
+z
+" style="fill: #f8fafc"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 357.215094 612
+L 357.215094 151.2
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="357.215094" y="631.117188" transform="rotate(-0 357.215094 631.117188)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 454.007547 612
+L 454.007547 151.2
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="454.007547" y="631.117188" transform="rotate(-0 454.007547 631.117188)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 550.8 612
+L 550.8 151.2
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="550.8" y="631.117188" transform="rotate(-0 550.8 631.117188)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 647.592453 612
+L 647.592453 151.2
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="647.592453" y="631.117188" transform="rotate(-0 647.592453 631.117188)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 744.384906 612
+L 744.384906 151.2
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="744.384906" y="631.117188" transform="rotate(-0 744.384906 631.117188)">100%</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="550.8" y="657.118125" transform="rotate(-0 550.8 657.118125)">Complete solutions / valid proofs</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_11">
+    <path d="M 454.007547 169.2
+L 502.403774 169.2
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #15803d; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 567.738679 213.84
+L 560.479245 213.84
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #c2410c; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 567.738679 271.44
+L 504.823585 271.44
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #c2410c; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 695.988679 329.04
+L 683.889623 329.04
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #c2410c; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 635.493396 386.64
+L 671.790566 386.64
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #15803d; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 630.24814 444.24
+L 659.341826 444.24
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #15803d; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 570.158491 501.84
+L 541.120755 501.84
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #c2410c; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 357.215094 572.4
+L 357.215094 572.4
+" clip-path="url(#p09d637f57f)" style="fill: none; stroke: #475569; stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_19">
+    <defs>
+     <path id="mfc9d5efc99" d="M 0 5
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534
+C 4.473168 2.597899 5 1.326016 5 0
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534
+C 2.597899 -4.473168 1.326016 -5 0 -5
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534
+C -4.473168 -2.597899 -5 -1.326016 -5 0
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534
+C -2.597899 4.473168 -1.326016 5 0 5
+z
+" style="stroke: #64748b; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="454.007547" y="169.2" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_20">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="567.738679" y="213.84" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="567.738679" y="271.44" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="695.988679" y="329.04" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="635.493396" y="386.64" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="630.24814" y="444.24" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="570.158491" y="501.84" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#mfc9d5efc99" x="357.215094" y="572.4" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <defs>
+     <path id="m2aa2b5efc3" d="M 0 4.596194
+L 4.596194 0
+L 0 -4.596194
+L -4.596194 0
+z
+" style="stroke: #15803d; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m2aa2b5efc3" x="502.403774" y="169.2" style="fill: #15803d; stroke: #15803d; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_28">
+    <defs>
+     <path id="m86d50a9073" d="M 0 4.596194
+L 4.596194 0
+L 0 -4.596194
+L -4.596194 0
+z
+" style="stroke: #c2410c; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m86d50a9073" x="560.479245" y="213.84" style="fill: #c2410c; stroke: #c2410c; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m86d50a9073" x="504.823585" y="271.44" style="fill: #c2410c; stroke: #c2410c; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_30">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m86d50a9073" x="683.889623" y="329.04" style="fill: #c2410c; stroke: #c2410c; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_31">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m2aa2b5efc3" x="671.790566" y="386.64" style="fill: #15803d; stroke: #15803d; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_32">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m2aa2b5efc3" x="659.341826" y="444.24" style="fill: #15803d; stroke: #15803d; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_33">
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m86d50a9073" x="541.120755" y="501.84" style="fill: #c2410c; stroke: #c2410c; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <defs>
+     <path id="m899634a79d" d="M 0 4.596194
+L 4.596194 0
+L 0 -4.596194
+L -4.596194 0
+z
+" style="stroke: #475569; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p09d637f57f)">
+     <use xlink:href="#m899634a79d" x="357.215094" y="572.4" style="fill: #475569; stroke: #475569; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_7">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="32.4" transform="rotate(-0 37.8 32.4)">MTAI / EVALUATION PROGRESS</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="37.8" y="64.8" transform="rotate(-0 37.8 64.8)">Complete solutions and proofs · compare models within each test</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="804.6" y="133.2" transform="rotate(-0 804.6 133.2)">BASE → COMPARED</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #64748b" x="1042.2" y="133.2" transform="rotate(-0 1042.2 133.2)">CHANGE</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="163.80707" transform="rotate(-0 37.8 163.80707)">Report 001</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="37.8" y="181.809375" transform="rotate(-0 37.8 181.809375)">8-question diagnostic · Run 001</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="172.187305" transform="rotate(-0 804.6 172.187305)">2/8 → 3/8</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15803d" x="1042.2" y="172.317187" transform="rotate(-0 1042.2 172.317187)">+12.50 pp</text>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="208.44707" transform="rotate(-0 37.8 208.44707)">Report 002 / Run 001</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 226.449375)">140 MATH questions + 20 proofs; same suite</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 239.829844)">as Run 002 · Run 001</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="216.827305" transform="rotate(-0 804.6 216.827305)">87/160 → 84/160</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #c2410c" x="1042.2" y="216.957187" transform="rotate(-0 1042.2 216.957187)">-1.88 pp</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="266.04707" transform="rotate(-0 37.8 266.04707)">Report 002 / Run 002</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 284.049375)">140 MATH questions + 20 proofs; same suite</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 297.429844)">as Run 001 · Run 002</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="274.427305" transform="rotate(-0 804.6 274.427305)">87/160 → 61/160</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #c2410c" x="1042.2" y="274.557187" transform="rotate(-0 1042.2 274.557187)">-16.25 pp</text>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="323.647559" transform="rotate(-0 37.8 323.647559)">Report 003 / locked test</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 341.649375)">32 locked-test questions after development</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 354.149375)">selection · Pilot 003 step 12</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="332.027305" transform="rotate(-0 804.6 332.027305)">28/32 → 27/32</text>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #c2410c" x="1042.2" y="332.157187" transform="rotate(-0 1042.2 332.157187)">-3.12 pp</text>
+  </g>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="381.247559" transform="rotate(-0 37.8 381.247559)">Report 004 / locked test</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 399.249375)">32 different locked-test questions after</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 411.749375)">development selection · Pilot 004 step 14</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="389.627305" transform="rotate(-0 804.6 389.627305)">23/32 → 26/32</text>
+  </g>
+  <g id="text_30">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15803d" x="1042.2" y="389.757187" transform="rotate(-0 1042.2 389.757187)">+9.38 pp</text>
+  </g>
+  <g id="text_31">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="438.847559" transform="rotate(-0 37.8 438.847559)">Report 005 / overall</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 456.849375)">173 selected broader MATH questions ·</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 469.349375)">Unchanged Pilot 004 step 14</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="447.227305" transform="rotate(-0 804.6 447.227305)">122/173 → 135/173</text>
+  </g>
+  <g id="text_34">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15803d" x="1042.2" y="447.357187" transform="rotate(-0 1042.2 447.357187)">+7.51 pp</text>
+  </g>
+  <g id="text_35">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="496.447559" transform="rotate(-0 37.8 496.447559)">Report 005 / level 5</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 514.449375)">40-question subset of Report 005; dataset</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 526.949375)">difficulty label · Unchanged Pilot 004 step</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 540.335312)">14</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="504.827305" transform="rotate(-0 804.6 504.827305)">22/40 → 19/40</text>
+  </g>
+  <g id="text_38">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #c2410c" x="1042.2" y="504.957187" transform="rotate(-0 1042.2 504.957187)">-7.50 pp</text>
+  </g>
+  <g id="text_39">
+   <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="37.8" y="567.007559" transform="rotate(-0 37.8 567.007559)">Olympiad proof dev 001</text>
+  </g>
+  <g id="text_40">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 585.009375)">12 development problems; complete valid</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(37.8 597.509375)">proofs · Unchanged Pilot 004 step 14</text>
+  </g>
+  <g id="text_41">
+   <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="804.6" y="575.387305" transform="rotate(-0 804.6 575.387305)">0/12 → 0/12</text>
+  </g>
+  <g id="text_42">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="1042.2" y="575.517187" transform="rotate(-0 1042.2 575.517187)">+0.00 pp</text>
+  </g>
+  <g id="text_43">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="37.8" y="678.24" transform="rotate(-0 37.8 678.24)">Different suites and settings. Lines connect models on one test, never separate reports.</text>
+  </g>
+  <g id="text_44">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="37.8" y="695.52" transform="rotate(-0 37.8 695.52)">Assistant review, not human or Lean certification. Level 5 is a Report 005 subset. No pooled accuracy.</text>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_35">
+    <defs>
+     <path id="m75af60cd9e" d="M 0 4.5
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981
+C 4.025852 2.338109 4.5 1.193414 4.5 0
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981
+C -2.338109 4.025852 -1.193414 4.5 0 4.5
+z
+" style="stroke: #64748b; stroke-width: 2"/>
+    </defs>
+    <g>
+     <use xlink:href="#m75af60cd9e" x="53.3" y="102.248281" style="fill: #ffffff; stroke: #64748b; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="73.1" y="106.098281" transform="rotate(-0 73.1 106.098281)">Original Qwen base</text>
+   </g>
+   <g id="line2d_36">
+    <defs>
+     <path id="m4b44e765f2" d="M 0 4.949747
+L 4.949747 0
+L 0 -4.949747
+L -4.949747 0
+z
+" style="stroke: #15803d; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m4b44e765f2" x="213.753906" y="102.248281" style="fill: #15803d; stroke: #15803d; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="233.553906" y="106.098281" transform="rotate(-0 233.553906 106.098281)">Gain</text>
+   </g>
+   <g id="line2d_37">
+    <defs>
+     <path id="ma9dd73f318" d="M 0 4.949747
+L 4.949747 0
+L 0 -4.949747
+L -4.949747 0
+z
+" style="stroke: #c2410c; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#ma9dd73f318" x="291.845312" y="102.248281" style="fill: #c2410c; stroke: #c2410c; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="311.645312" y="106.098281" transform="rotate(-0 311.645312 106.098281)">Regression</text>
+   </g>
+   <g id="line2d_38">
+    <defs>
+     <path id="m2ac1a2cb7f" d="M 0 4.949747
+L 4.949747 0
+L 0 -4.949747
+L -4.949747 0
+z
+" style="stroke: #475569; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#m2ac1a2cb7f" x="404.813594" y="102.248281" style="fill: #475569; stroke: #475569; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="424.613594" y="106.098281" transform="rotate(-0 424.613594 106.098281)">Tie</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p09d637f57f">
+   <rect x="345.6" y="151.2" width="410.4" height="460.8"/>
+  </clipPath>
+ </defs>
+</svg>

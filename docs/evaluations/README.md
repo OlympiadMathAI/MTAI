@@ -4,6 +4,10 @@ Each evaluation has a separate report identifier and an explicit status. Earlier
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
+![Automatically updated evaluation comparisons](../assets/evaluation-progress.svg)
+
+[Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
+
 **Report 005 is complete after blinded assistant review:** unchanged Pilot 004
 step 14 produced **135/173 complete solutions (78.03%)**, versus **122/173
 (70.52%) for base**; correct answers were **146 versus 131**. Algebra accounts
