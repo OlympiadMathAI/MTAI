@@ -22,8 +22,9 @@ Lean proof without loading either language model.
 
 **The Olympiad proof comparison is complete: both models scored 0/12 complete
 valid proofs.** [Proof evaluation 001](docs/evaluations/olympiad-proof-dev-001.md)
-reviewed all 24 responses, with 12 separate test problems still reserved. The
-next step is expert feedback on proof ideas and failures before more training.
+reviewed all 24 responses, with 12 separate test problems still reserved.
+On four of the missed problems, Pilot 004 scored **0/4 unaided and 0/4 with
+one hint each**. [One-hint follow-up](docs/evaluations/olympiad-proof-dev-001.md#one-hint-follow-up)
 
 **Report 005 remains a separate broader comparison.** The unchanged Pilot
 004 step-14 checkpoint produced **135/173 complete solutions (78.03%)**, versus
@@ -36,7 +37,7 @@ adapter is unchanged.
 |---|---|
 | Training and evaluation | Five reports preserve the initial experiment, the larger run, two controlled pilots and the broader test of unchanged Pilot 004. [Read the results](docs/evaluations/README.md). |
 | Broader testing · reviewed | [Report 005](docs/evaluations/report-005.md): **135/173 complete solutions versus 122/173** for base; correct answers **146/173 versus 131/173**. Level-5 complete solutions fell to **19/40 from 22/40**. No promotion or new training. |
-| Olympiad proof development | [Proof evaluation 001](docs/evaluations/olympiad-proof-dev-001.md): **0/12 complete proofs for both base and unchanged Pilot 004**, across four topics. All 24 responses reviewed; 12 reserved problems remain unused. Expert feedback is next. |
+| Olympiad proof development | Both models scored **0/12 complete proofs**. Giving Pilot 004 one hint on each of four previously missed problems yielded **0/4 complete proofs**. [Results and feedback](docs/evaluations/olympiad-proof-dev-001.md#one-hint-follow-up) |
 | Lean verification | The checker and bounded repair loop are implemented. Controlled fixtures passed 5/5 true statements; actual Qwen proposals passed 0/5. Valid Lean generation remains open work. |
 
 These are small, assistant-graded math comparisons, not certified general

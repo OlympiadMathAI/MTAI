@@ -1,6 +1,6 @@
 # Project status
 
-**Current focus: expert feedback on failed Olympiad proofs before more training.**
+**Current focus:** testing whether Pilot 004 can carry out a suggested proof step.
 [Proof evaluation 001](evaluations/olympiad-proof-dev-001.md) is complete:
 **0/12 complete valid proofs for both original Qwen and unchanged Pilot 004**.
 All 24 responses received two independent blind assistant reviews; final grades
@@ -38,8 +38,10 @@ by a human panel or Lean.
 - **Pinned revision:** `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`.
 - **Candidate:** Pilot 004 `lr1e-4-step14`, a rank-16 Soup LoRA adapter trained
   from the original base, not continued from Run 002 or Pilot 003.
-- **Latest completed evaluation:** proof development 001, 0/12 complete proofs
-  for both base and Pilot 004, with no paired gains or losses.
+- The [one-hint follow-up](evaluations/olympiad-proof-dev-001.md#one-hint-follow-up)
+  gave Pilot 004 one hint on each of four selected misses. It scored **0/4**
+  both unaided and with hints. The original 12-problem comparison scored **0/12**
+  for both base and Pilot 004.
 - **Separate broader evaluation:** Report 005, 135/173 complete solutions and
   146/173 correct answers, versus 122/173 and 131/173 for base. The 78 level-4/5
   questions gave 49/78 complete solutions versus 45/78, but level 5 alone
@@ -55,8 +57,8 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Review four private development cases with Olympiad expert feedback: the
-   decisive idea, smallest useful hint, first invalid step and clean proof.
+1. On fresh practice problems, ask for the single mathematical step suggested
+   by a hint. Grade that step before asking for a complete proof.
 2. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 3. Preserve the 12 reserved problems until a later fixed test. Keep correctness

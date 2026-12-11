@@ -228,6 +228,11 @@ def paths(request: dict) -> tuple[Path, Path, Path]:
 def evaluate_worker(request: dict, variant: str, base_path: Path) -> None:
     common.configure_environment()
     _, questions = validate_inputs(ROOT, request)
+    generate_responses(request, variant, base_path, questions, [proof_messages(q) for q in questions])
+
+
+def generate_responses(request: dict, variant: str, base_path: Path, questions: list[dict],
+                       messages: list[list[dict]], expected_inputs: list[dict] | None = None) -> None:
     if variant not in ("base", "candidate") or base_path.resolve().name != REVISION or not base_path.resolve().is_relative_to((ROOT / ".cache").resolve()):
         raise ValueError("Worker requires a valid variant and pinned local base snapshot")
     import torch
@@ -239,8 +244,13 @@ def evaluate_worker(request: dict, variant: str, base_path: Path) -> None:
     set_seed(42)
     torch.set_num_threads(4)
     tokenizer = AutoTokenizer.from_pretrained(str(base_path), local_files_only=True, trust_remote_code=False)
-    messages = [proof_messages(q) for q in questions]
     prompts = [tokenizer.apply_chat_template(m, tokenize=True, add_generation_prompt=True, return_dict=False) for m in messages]
+    if expected_inputs is not None:
+        if len(expected_inputs) != len(prompts):
+            raise ValueError("Prompt count differs from the frozen comparison")
+        for tokens, expected in zip(prompts, expected_inputs):
+            if len(tokens) != expected["input_tokens"] or object_hash(tokens) != expected["input_token_sha256"]:
+                raise ValueError("Prompt tokenization differs from the frozen comparison")
     for tokens in prompts:
         check_token_budget(tokens)
     model = AutoModelForCausalLM.from_pretrained(str(base_path), local_files_only=True, trust_remote_code=False, torch_dtype=torch.float16, device_map={"": 0})
@@ -257,7 +267,7 @@ def evaluate_worker(request: dict, variant: str, base_path: Path) -> None:
     generation = GenerationConfig(**settings)
     directory = paths(request)[0] / variant
     directory.mkdir(parents=True, exist_ok=False)
-    manifest = {"suite_id": request["suite_id"], "phase": PHASE, "variant": variant, "model": MODEL, "revision": REVISION,
+    manifest = {"suite_id": request["suite_id"], "phase": request["phase"], "variant": variant, "model": MODEL, "revision": REVISION,
                 "generation": GENERATION, "settings": settings, "selection": request["selection"], "adapter": request["selection"]["checkpoint_identity"] if variant == "candidate" else None,
                 "baseline_runtime": BASELINE_RUNTIME, "dependencies": PINS, "gpu": torch.cuda.get_device_name(0), "assessment": ASSESSMENT,
                 "context_guard": MAX_CONTEXT, "request_sha256": object_hash(request),
@@ -302,10 +312,10 @@ def run_stage(command: list[str], log_path: Path) -> None:
             raise
 
 
-def archive_result(request: dict, completed: bool) -> Path:
+def archive_result(request: dict, completed: bool, *, source_files: tuple[str, ...] = SOURCE_FILES) -> Path:
     reports, logs, status = paths(request)
     target = ROOT.parent / ("mtai-" + request["suite_id"] + ("-result.zip" if completed else "-partial.zip"))
-    files = {ROOT / REQUEST_NAME, status, ROOT / "proof-eval-runtime-constraints.txt", *(ROOT / n for n in (*SOURCE_FILES, *DATA_FILES))}
+    files = {ROOT / REQUEST_NAME, status, ROOT / "proof-eval-runtime-constraints.txt", *(ROOT / n for n in (*source_files, *DATA_FILES))}
     for directory in (reports, logs):
         if directory.exists():
             files.update(p for p in directory.rglob("*") if p.is_file())
@@ -316,6 +326,19 @@ def archive_result(request: dict, completed: bool) -> Path:
                     raise ValueError("Unsafe result archive path")
                 archive.write(path, path.relative_to(ROOT).as_posix())
     return target
+
+
+def prepare_inference_runtime(logs: Path) -> tuple[dict, str]:
+    probe = subprocess.run([sys.executable, "-c", "import torch,json; assert torch.cuda.is_available(); x=torch.ones((32,32),device='cuda'); assert (x@x).sum().item()>0; print(json.dumps({'torch':torch.__version__,'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0)}))"], capture_output=True, text=True, check=True)
+    runtime = parse_json(probe.stdout.strip().splitlines()[-1])
+    common.validate_runtime(runtime)
+    constraints = ROOT / "proof-eval-runtime-constraints.txt"
+    constraints.write_text("\n".join(["torch==" + BASELINE_RUNTIME["torch"], *(f"{name}=={value}" for name, value in PINS.items())]) + "\n", encoding="utf-8")
+    run_stage([sys.executable, "-m", "pip", "install", "-c", str(constraints), "-r", "requirements-inference.txt"], logs / "install.log")
+    run_stage([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"], logs / "remove-torchao.log")
+    from huggingface_hub import snapshot_download
+    base_path = snapshot_download(MODEL, revision=REVISION, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.tiktoken"])
+    return runtime, base_path
 
 
 def main(request: dict) -> None:
@@ -336,16 +359,7 @@ def main(request: dict) -> None:
             raise RuntimeError("At least 8 GiB free workspace is required")
         restore_data(Path("/kaggle/input"), ROOT, request)
         _, questions = validate_inputs(ROOT, request)
-        probe = subprocess.run([sys.executable, "-c", "import torch,json; assert torch.cuda.is_available(); x=torch.ones((32,32),device='cuda'); assert (x@x).sum().item()>0; print(json.dumps({'torch':torch.__version__,'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0)}))"], capture_output=True, text=True, check=True)
-        status["runtime"] = parse_json(probe.stdout.strip().splitlines()[-1])
-        save_json(status_path, status)
-        common.validate_runtime(status["runtime"])
-        constraints = ROOT / "proof-eval-runtime-constraints.txt"
-        constraints.write_text("\n".join(["torch==" + BASELINE_RUNTIME["torch"], *(f"{name}=={value}" for name, value in PINS.items())]) + "\n", encoding="utf-8")
-        run_stage([sys.executable, "-m", "pip", "install", "-c", str(constraints), "-r", "requirements-inference.txt"], logs / "install.log")
-        run_stage([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"], logs / "remove-torchao.log")
-        from huggingface_hub import snapshot_download
-        base_path = snapshot_download(MODEL, revision=REVISION, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.tiktoken"])
+        status["runtime"], base_path = prepare_inference_runtime(logs)
         token_hashes, summaries = None, []
         for variant in ("base", "candidate"):
             status.update(status="generating", current_variant=variant)

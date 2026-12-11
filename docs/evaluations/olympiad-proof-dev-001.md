@@ -43,11 +43,37 @@ instead requires complete Olympiad proofs and includes Geometry and Combinatoric
 The changed question set and output budget prevent treating the two percentages
 as a before/after training drop. No weights changed between these evaluations.
 
-Next, four private development cases invite expert feedback on the decisive
-idea, a minimal hint, the first invalid step and a clean proof. Future training
-must use different reviewed problems, preserve the reserved test, and be measured
-in a controlled experiment. No new training, checkpoint reselection, promotion or
-default-adapter change followed this result.
+Four of the missed problems were subsequently reviewed to identify a decisive
+idea, a minimal hint, the first invalid step and a clean proof.
+
+## One-hint follow-up
+
+Pilot 004 completed **0/4 proofs unaided and 0/4 after receiving one hint per
+problem**. The four cases were chosen after their original failures were known,
+one per topic. This measures how the checkpoint responded to these particular
+hints. Its success rate on fresh problems remains an open question.
+
+| Topic | Unaided complete | With one hint | How the response used the hint |
+|---|---:|---:|---|
+| Combinatorics | 0/1 | 0/1 | Tried the suggested construction but never identified the obstruction. |
+| Geometry | 0/1 | 0/1 | Attempted the reflection and identified the wrong angle. |
+| Algebra | 0/1 | 0/1 | No identifiable use. The argument assumed periodicity. |
+| Number theory | 0/1 | 0/1 | No identifiable use. The proposed minimum has a counterexample. |
+
+The same step-14 adapter ran on a free Kaggle T4 with the original system
+prompt, FP16 and greedy decoding. Each prompt added a single assistant-written
+hint informed by the contributor's Olympiad practice notes. All four outputs
+ended naturally after 516–824 generated tokens, within the 2,048-token budget.
+Two independent assistant reviews agreed on every proof grade and hint-use
+label. All four proofs contained a mathematical error. Neither Gemini nor Lean
+participated in this evaluation.
+
+The saved result archive has SHA-256
+`bc18e9d049ac10069384d0d61bda04b492647926c3735f15d0e9d031236b15a8`.
+Local verification reproduced the four prompts and decoded responses from their
+token IDs and matched the adapter to the unaided run. Twelve separate problems
+remain reserved. A next experiment can test whether the model can carry out
+the suggested step in isolation on fresh practice problems.
 
 ## Evidence and review
 

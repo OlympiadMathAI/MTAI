@@ -24,6 +24,10 @@ across Algebra, Number Theory, Geometry and Combinatorics. All 24 responses were
 reviewed twice independently while identities were hidden. Twelve separate
 reserved proofs remain unused. [Aggregate results](olympiad-proof-dev-001-results.json).
 
+On four selected misses, Pilot 004 produced **0/4 complete proofs unaided**
+and **0/4 with one hint per problem**. Both scores use the same checkpoint.
+[One-hint follow-up](olympiad-proof-dev-001.md#one-hint-follow-up)
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

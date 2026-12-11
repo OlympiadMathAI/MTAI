@@ -8,9 +8,10 @@ evidence: preserve a baseline, make one change, and evaluate the new result.
 [Proof development evaluation 001](evaluations/olympiad-proof-dev-001.md) is
 complete: both original Qwen and unchanged Pilot 004 produced **0/12 complete
 valid proofs**. All 24 responses were reviewed twice with identities hidden;
-12 separate problems remain reserved. Four private development cases now invite
-expert feedback on decisive ideas, minimal hints and clean proofs. Use that
-feedback to guide a later controlled experiment on different training problems.
+12 separate problems remain reserved. On four selected misses, Pilot 004
+completed **0/4** with a minimal hint per problem. A next experiment can ask
+for just the hinted step on fresh practice problems before requesting a full
+proof. [One-hint follow-up](evaluations/olympiad-proof-dev-001.md#one-hint-follow-up)
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
 

@@ -48,7 +48,7 @@ def private_payloads(suite_dir: Path, adapter_dir: Path, receipt: dict, suite_ha
     return payloads
 
 
-def bootstrap(source_zip: bytes, request: dict) -> str:
+def bootstrap(source_zip: bytes, request: dict, entrypoint: str = "scripts/run_kaggle_proof_eval.py") -> str:
     code = '''from pathlib import Path, PurePosixPath
 import base64, hashlib, io, json, os, runpy, stat, sys, zipfile
 
@@ -89,11 +89,11 @@ if not request_path.exists():
 os.chdir(project)
 notebook_argv = sys.argv
 try:
-    sys.argv = [str(project / "scripts/run_kaggle_proof_eval.py")]
+    sys.argv = [str(project / __ENTRYPOINT__)]
     runpy.run_path(sys.argv[0], run_name="__main__")
 finally:
     sys.argv = notebook_argv
-'''.replace("__REQUEST__", repr(json.dumps(request, separators=(",", ":")))).replace(
+'''.replace("__ENTRYPOINT__", repr(entrypoint)).replace("__REQUEST__", repr(json.dumps(request, separators=(",", ":")))).replace(
         "__SOURCE__", repr(base64.b64encode(source_zip).decode("ascii")))
     ast.parse(code)
     return code
