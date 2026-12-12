@@ -98,11 +98,11 @@ def proof_messages(question: dict) -> list[dict]:
     return model_messages(question)
 
 
-def check_token_budget(tokens: list[int], model_context: int = MAX_CONTEXT) -> None:
+def check_token_budget(tokens: list[int], model_context: int = MAX_CONTEXT, *, output_tokens: int = GENERATION["max_new_tokens"]) -> None:
     if not isinstance(tokens, list) or not tokens or any(type(token) is not int or token < 0 for token in tokens):
         raise ValueError("Invalid prompt token IDs")
-    if type(model_context) is not int or model_context <= 0 or len(tokens) + GENERATION["max_new_tokens"] > min(MAX_CONTEXT, model_context):
-        raise ValueError("Proof prompt exceeds context with the full 2048-token output budget; never truncate")
+    if type(output_tokens) is not int or output_tokens < 1 or type(model_context) is not int or model_context <= 0 or len(tokens) + output_tokens > min(MAX_CONTEXT, model_context):
+        raise ValueError(f"Prompt exceeds context with the full {output_tokens}-token output budget")
 
 
 def validate_suite(directory: Path, expected_hash: str, *, with_references: bool = False) -> tuple[dict, list[dict]]:
@@ -232,12 +232,15 @@ def evaluate_worker(request: dict, variant: str, base_path: Path) -> None:
 
 
 def generate_responses(request: dict, variant: str, base_path: Path, questions: list[dict],
-                       messages: list[list[dict]], expected_inputs: list[dict] | None = None) -> None:
+                       messages: list[list[dict]], expected_inputs: list[dict] | None = None, *,
+                       output_tokens: int = GENERATION["max_new_tokens"], assessment: dict | None = None) -> None:
     if variant not in ("base", "candidate") or base_path.resolve().name != REVISION or not base_path.resolve().is_relative_to((ROOT / ".cache").resolve()):
         raise ValueError("Worker requires a valid variant and pinned local base snapshot")
     import torch
     from importlib.metadata import version
     from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig, set_seed
+    assessment = ASSESSMENT if assessment is None else assessment
+    protocol = dict(GENERATION, max_new_tokens=output_tokens)
     common.validate_runtime({"torch": torch.__version__, "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0)})
     if {name: version(name) for name in PINS} != PINS:
         raise RuntimeError("Inference dependency versions changed")
@@ -252,24 +255,24 @@ def generate_responses(request: dict, variant: str, base_path: Path, questions: 
             if len(tokens) != expected["input_tokens"] or object_hash(tokens) != expected["input_token_sha256"]:
                 raise ValueError("Prompt tokenization differs from the frozen comparison")
     for tokens in prompts:
-        check_token_budget(tokens)
+        check_token_budget(tokens, output_tokens=output_tokens)
     model = AutoModelForCausalLM.from_pretrained(str(base_path), local_files_only=True, trust_remote_code=False, torch_dtype=torch.float16, device_map={"": 0})
     for tokens in prompts:
-        check_token_budget(tokens, model.config.max_position_embeddings)
+        check_token_budget(tokens, model.config.max_position_embeddings, output_tokens=output_tokens)
     if variant == "candidate":
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, str(ROOT / ADAPTER_REL), is_trainable=False)
     model.eval()
     model.config.use_cache = True
     eos = tokenizer.eos_token_id
-    settings = {k: v for k, v in GENERATION.items() if k not in ("dtype", "seed")}
+    settings = {k: v for k, v in protocol.items() if k not in ("dtype", "seed")}
     settings.update(eos_token_id=eos, pad_token_id=tokenizer.pad_token_id if tokenizer.pad_token_id is not None else eos, use_cache=True)
     generation = GenerationConfig(**settings)
     directory = paths(request)[0] / variant
     directory.mkdir(parents=True, exist_ok=False)
     manifest = {"suite_id": request["suite_id"], "phase": request["phase"], "variant": variant, "model": MODEL, "revision": REVISION,
-                "generation": GENERATION, "settings": settings, "selection": request["selection"], "adapter": request["selection"]["checkpoint_identity"] if variant == "candidate" else None,
-                "baseline_runtime": BASELINE_RUNTIME, "dependencies": PINS, "gpu": torch.cuda.get_device_name(0), "assessment": ASSESSMENT,
+                "generation": protocol, "settings": settings, "selection": request["selection"], "adapter": request["selection"]["checkpoint_identity"] if variant == "candidate" else None,
+                "baseline_runtime": BASELINE_RUNTIME, "dependencies": PINS, "gpu": torch.cuda.get_device_name(0), "assessment": assessment,
                 "context_guard": MAX_CONTEXT, "request_sha256": object_hash(request),
                 "case_ids": [q["id"] for q in questions], "source_files": request["source_files"], "data_files": request["data_files"], "suite_manifest_sha256": request["suite_manifest_sha256"]}
     save_json(directory / "run-manifest.json", manifest)
@@ -286,15 +289,15 @@ def generate_responses(request: dict, variant: str, base_path: Path, questions: 
                 raise ValueError("Empty proof generation; preserve partial evidence")
             record = {"case_id": question["id"], "variant": variant, "status": "generated", "response": response,
                       "input_ids": tokens, "generated_ids": generated, "generated_tokens": len(generated),
-                      "end_condition": "eos" if generated[-1] == eos else ("token_limit" if len(generated) >= GENERATION["max_new_tokens"] else "other"),
+                      "end_condition": "eos" if generated[-1] == eos else ("token_limit" if len(generated) >= output_tokens else "other"),
                       "input_token_sha256": object_hash(tokens), "prompt_sha256": object_hash(message),
-                      "seconds": time.monotonic() - started, "previous_sha256": previous, "assessment": ASSESSMENT}
+                      "seconds": time.monotonic() - started, "previous_sha256": previous, "assessment": assessment}
             record["record_sha256"] = object_hash(record)
             previous = record["record_sha256"]
             handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
             handle.flush()
             print(f"PROOF_EVAL {variant} {index}/{len(questions)} generated; assistant review pending", flush=True)
-    save_json(directory / "summary.json", {"variant": variant, "denominator": len(questions), "responses": len(questions), "assessment": ASSESSMENT,
+    save_json(directory / "summary.json", {"variant": variant, "denominator": len(questions), "responses": len(questions), "assessment": assessment,
                                            "final_record_sha256": previous, "generations_sha256": sha256(directory / "generations.jsonl")})
 
 
