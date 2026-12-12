@@ -28,6 +28,10 @@ On four selected misses, Pilot 004 produced **0/4 complete proofs unaided**
 and **0/4 with one hint per problem**. Both scores use the same checkpoint.
 [One-hint follow-up](olympiad-proof-dev-001.md#one-hint-follow-up)
 
+The [preregistered single-step diagnostic](olympiad-step-dev-001.md) tests
+Pilot 004 on eight fresh practice deductions, each with and without one hint.
+The free T4 job was submitted. Scores were pending at preregistration.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

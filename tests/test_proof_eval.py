@@ -403,6 +403,19 @@ class ProofEvaluationTests(unittest.TestCase):
                 summary = runtime.read_json(directory / "summary.json")
                 self.assertEqual(summary["final_record_sha256"], previous)
                 self.assertEqual(summary["denominator"], 2)
+            from scripts import run_kaggle_steps as steps
+            step_request = {**request, "suite_id": steps.SUITE, "phase": steps.PHASE}
+            model.generate = lambda input_ids, generation_config, **kwargs: Tensor(
+                [input_ids.rows[0] + [40] * generation_config.max_new_tokens])
+            runtime.generate_responses(step_request, "candidate", base_path, self.questions[:1], messages,
+                                       output_tokens=steps.OUTPUT_TOKENS, assessment=steps.ASSESSMENT)
+            directory = runtime.paths(step_request)[0] / "candidate"
+            row, = runtime.read_jsonl(directory / "generations.jsonl")
+            manifest = runtime.read_json(directory / "run-manifest.json")
+            self.assertEqual(manifest["generation"], steps.GENERATION)
+            self.assertEqual(manifest["settings"]["max_new_tokens"], 256)
+            self.assertEqual(row["assessment"], steps.ASSESSMENT)
+            self.assertEqual((row["generated_tokens"], row["end_condition"]), (256, "token_limit"))
         self.assertTrue(prompts)
         self.assertNotIn("PRIVATE", json.dumps(prompts))
 
