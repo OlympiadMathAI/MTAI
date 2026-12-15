@@ -1,5 +1,16 @@
 # Project status
 
+In the [response length comparison](evaluations/step-budget-001.md), Pilot
+004 justified **1/8 deductions unaided and 3/8 with a hint** at 768 tokens.
+All four successes were incomplete at the 256-token cutoff. Both reviewers
+accepted one imprecisely worded counting argument. Fourteen responses finished
+naturally, and ten of those still contained errors.
+
+On a [fresh factor-pair test](evaluations/pair-holdout-001.md), both models
+produced **5/24** complete lists. A fixed repair rule recovered eight more
+from Pilot 004 and seven more from original Qwen. A new [reward function](../mtai/finite_rewards.py)
+scores only the original completion. No weights changed.
+
 In the [short-answer study](evaluations/finite-revision-001.md), original Qwen
 and Pilot 004 both scored **1/18** before and after feedback. All responses
 finished. A separate rule recovered three more complete answers from the six
@@ -65,10 +76,11 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Retest the single-step questions with a larger output budget to measure
-   how often the model can finish an argument it started correctly.
-2. Freeze the pair repair rule and test it on fresh problems. Track complete
-   lists, wrong answers and abstentions separately from Qwen's own scores.
+1. Use the 768-token budget as the comparison point on fresh single-step
+   problems. Track incorrect reasoning separately from unfinished answers.
+2. Check whether sampling several drafts on separate training problems
+   produces both successful and unsuccessful attempts for the same prompt.
+   Score the original drafts before considering a reinforcement learning run.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness

@@ -3,8 +3,9 @@
 **Pilot 004 justified 0/8 deductions unaided and 0/8 with one hint.**
 Every response reached the 256-token output limit. On this small practice
 set, the result measures what the model could justify within that budget.
-Many outputs stopped in the middle of a calculation, so the effect of a
-longer budget remains open.
+Many outputs stopped in the middle of a calculation. A [separate local
+comparison](step-budget-001.md) found 1/8 unaided and 3/8 with one hint
+when the model had up to 768 tokens.
 
 | Condition | Justified | Incomplete | Incorrect | Unassessable | Hit limit |
 |---|---:|---:|---:|---:|---:|
