@@ -47,6 +47,11 @@ The [local response length comparison](step-budget-001.md) scored the first
 from 0/8 in both conditions to **1/8 unaided and 3/8 with one hint**. One
 accepted counting argument has a wording caveat.
 
+In the [eight-attempt study](reward-sampling-001.md), unchanged Pilot 004
+produced both correct and incorrect answers on **5/40 training questions**.
+All 12 correct attempts out of 320 came from ordered factor pairs. Neither
+of the other two tasks yielded a complete correct answer.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

@@ -23,10 +23,15 @@ In the [short-answer comparison](evaluations/finite-revision-001.md),
 both models solved 1/18 tasks and neither corrected a failed draft after
 feedback. On the [fresh factor-pair test](evaluations/pair-holdout-001.md),
 filtering and reversing proposed pairs recovered 8 additional lists for
-Pilot and 7 for base. Both models solved 5/24 independently. Before any
-reinforcement learning, measure how often multiple attempts on a separate
-training set yield a mix of correct and incorrect answers to the same
-question. Use the raw answer for the reward.
+Pilot and 7 for base. Both models solved 5/24 independently.
+
+In the [eight-attempt study](evaluations/reward-sampling-001.md), the raw
+reward could rank Pilot 004's drafts on **5/40 training questions**, all
+about factor pairs. Only 1/64 attempts got the first proper-divisor sum
+right. Before reinforcement learning, compare direct answers with an
+explicit divisor list and sum on fresh questions. Check the list and
+arithmetic separately, then measure how often a question has both correct
+and incorrect attempts.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

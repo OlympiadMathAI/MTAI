@@ -1,5 +1,11 @@
 # Project status
 
+The [eight-attempt study](evaluations/reward-sampling-001.md) found both
+correct and incorrect answers on **5/40 training questions**. Pilot 004
+step 14 earned 12/320 points, all on factor pairs. On the other 35 questions,
+the reward could not distinguish the drafts. We are holding off on a broader
+reinforcement learning run. The weights are unchanged.
+
 In the [response length comparison](evaluations/step-budget-001.md), Pilot
 004 justified **1/8 deductions unaided and 3/8 with a hint** at 768 tokens.
 All four successes were incomplete at the 256-token cutoff. Both reviewers
@@ -78,9 +84,9 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. Check whether sampling several drafts on separate training problems
-   produces both successful and unsuccessful attempts for the same prompt.
-   Score the original drafts before considering a reinforcement learning run.
+2. Compare direct divisor sums with an explicit list of divisors followed
+   by the sum on fresh training questions. Check each step and count how
+   often the same question yields both successful and unsuccessful attempts.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness
