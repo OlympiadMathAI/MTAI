@@ -37,6 +37,14 @@ and Pilot 004 each scored **1/18** on drafts, after a general reminder and
 after specific feedback. A separate rule returned **4/6** complete factor-pair
 lists on the same six drafts, including the one already correct.
 
+On [24 fresh factor-pair tasks](pair-holdout-001.md), each model produced
+**5/24** complete lists. After filtering and reversal, the system returned
+**13/24** complete lists from Pilot drafts and **12/24** from original Qwen
+drafts. Six empty controls are reported separately.
+
+The [response length comparison](step-budget-001.md) evaluates Pilot 004
+on the same single-step tasks at 256 and 768 tokens.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

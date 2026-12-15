@@ -11,15 +11,19 @@ valid proofs**. All 24 responses were reviewed twice with identities hidden;
 12 separate problems remain reserved. On four selected misses, Pilot 004
 completed **0/4** with a minimal hint per problem. In a separate study of
 individual deductions, it justified **0/8** in each condition. Every response
-reached the 256-token limit, leaving longer completions untested.
+reached the 256-token limit. The [local follow-up](evaluations/step-budget-001.md)
+compares each new response at 256 and 768 tokens.
 [One-hint follow-up](evaluations/olympiad-proof-dev-001.md#one-hint-follow-up) ·
 [Single-step diagnostic](evaluations/olympiad-step-dev-001.md)
 
 In the [short-answer comparison](evaluations/finite-revision-001.md),
 both models solved 1/18 tasks and neither corrected a failed draft after
-feedback. Next, allow more room for single-step reasoning and test the
-factor-pair repair rule on fresh problems. Keep these outcomes separate
-from proof scores and any future training experiment.
+feedback. On the [fresh factor-pair test](evaluations/pair-holdout-001.md),
+filtering and reversing proposed pairs recovered 8 additional lists for
+Pilot and 7 for base. Both models solved 5/24 independently. Before any
+reinforcement learning, measure how often multiple attempts on a separate
+training set yield a mix of correct and incorrect answers to the same
+question. Use the raw answer for the reward.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
