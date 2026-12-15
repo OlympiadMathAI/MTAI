@@ -9,6 +9,30 @@ from scripts.replay_pair_repair import repair_pairs, replay
 
 
 class RevisionTests(unittest.TestCase):
+    def test_draft_only_run_has_no_revision_or_feedback(self):
+        cases = [{"kind": "pairs", "params": [6, 2, 2]}]
+        draft = {"text": "[[2,3]]", "messages": experiment.messages(cases[0]),
+                 "eos": True, "tokens": [1, 99]}
+        with patch.object(experiment, "generate_batch", return_value=[draft]) as generate:
+            rows = experiment.run_batch(None, None, cases, True, drafts_only=True)
+        generate.assert_called_once_with(None, None, [draft["messages"]], ["pairs"], True)
+        self.assertEqual(set(rows[0]), {"case", "draft"})
+        self.assertEqual(experiment.summarize(rows, drafts_only=True),
+                         {"cases": 1, "draft": {"pass": 0, "fail": 1, "unknown": 0}})
+        with self.assertRaisesRegex(ValueError, "conditions"):
+            experiment.validate_batch(rows, cases, type("Tok", (), {"eos_token_id": 99}))
+        self.assertEqual(replay(cases[0], draft)["status"], "repaired")
+
+    def test_empty_reference_is_distinct_from_abstention(self):
+        task = {"kind": "pairs", "params": [21, 4, 4]}
+        for text, expected in (("[]", "kept"), ("[[3,7]]", "repaired"), ("", "abstained")):
+            result = {"text": text, "eos": bool(text)}
+            result["check"] = experiment.score(task, result)
+            repaired = replay(task, result)
+            self.assertEqual(repaired["status"], expected)
+            if expected != "abstained":
+                self.assertEqual(repaired["answer"], [])
+
     def test_resume_requires_original_manifest(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp)

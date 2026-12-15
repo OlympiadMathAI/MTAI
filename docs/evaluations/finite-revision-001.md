@@ -43,6 +43,9 @@ for this narrow family. The replay measures how much could be recovered
 from factors the model had already supplied. It gives no estimate of
 performance on unseen problems. No model weights changed.
 
+The [follow-up on new products](pair-holdout-001.md) keeps this rule fixed
+and separates 24 nonempty tasks from six controls with no valid pairs.
+
 ## Comparison
 
 For each of 18 new practice problems, the model made one draft. Two independent

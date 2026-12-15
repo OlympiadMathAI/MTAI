@@ -157,14 +157,20 @@ def prepare_output(output, manifest):
         save_json(path, manifest)
 
 
-def validate_batch(rows, cases, tokenizer):
+def arms(drafts_only):
+    return ("draft",) if drafts_only else ("draft", "generic", "guided")
+
+
+def validate_batch(rows, cases, tokenizer, drafts_only=False):
     """Reconstruct the prompts and grades before using a saved batch."""
     if [row["case"] for row in rows] != cases:
         raise ValueError("Saved batch differs from frozen tasks")
     eos = tokenizer.eos_token_id
     for row in rows:
         case, draft = row["case"], row["draft"]
-        for arm in ("draft", "generic", "guided"):
+        if set(row) != {"case", *arms(drafts_only)}:
+            raise ValueError("Saved batch does not match requested conditions")
+        for arm in arms(drafts_only):
             result = row[arm]
             expected = messages(case)
             if arm != "draft":
@@ -182,7 +188,7 @@ def validate_batch(rows, cases, tokenizer):
                 raise ValueError(f"Saved {arm} response or grade differs from its tokens")
 
 
-def run_batch(model, tokenizer, cases, constrained):
+def run_batch(model, tokenizer, cases, constrained, drafts_only=False):
     kinds = [case["kind"] for case in cases]
     drafts = generate_batch(model, tokenizer, [messages(case) for case in cases], kinds, constrained)
     print("Draft token counts:", [len(row["tokens"]) for row in drafts], flush=True)
@@ -190,12 +196,16 @@ def run_batch(model, tokenizer, cases, constrained):
     for index, (case, draft) in enumerate(zip(cases, drafts, strict=True)):
         draft["check"] = score(case, draft)
         records.append({"case": case, "draft": draft})
+        if drafts_only:
+            continue
         # Alternate arm order. Each revision sees the same initial user and assistant turns.
-        arms = ("generic", "guided") if index % 2 == 0 else ("guided", "generic")
-        for arm in arms:
+        order = ("generic", "guided") if index % 2 == 0 else ("guided", "generic")
+        for arm in order:
             feedback = draft["check"]["feedback"] if arm == "guided" else GENERIC
             requests.append(messages(case, draft["text"], feedback))
             destinations.append((index, arm))
+    if drafts_only:
+        return records
     revision_kinds = [kinds[index] for index, _ in destinations]
     revisions = generate_batch(model, tokenizer, requests, revision_kinds, constrained)
     for (index, arm), revision in zip(destinations, revisions, strict=True):
@@ -204,9 +214,9 @@ def run_batch(model, tokenizer, cases, constrained):
     return records
 
 
-def summarize(records):
+def summarize(records, drafts_only=False):
     counts = {"cases": len(records)}
-    for arm in ("draft", "generic", "guided"):
+    for arm in arms(drafts_only):
         outcomes = [row[arm]["check"]["verdict"] for row in records]
         counts[arm] = {key: outcomes.count(key) for key in ("pass", "fail", "unknown")}
         if arm != "draft":
@@ -222,6 +232,8 @@ def main():
     parser.add_argument("--adapter", type=Path, required=True, help="Pilot checkpoint with pilot-checkpoint.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--drafts-only", action="store_true",
+                        help="Generate first answers only for a separate repair replay")
     parser.add_argument("--constrain-arrays", action="store_true",
                         help="Allow only unsigned decimal integers and array syntax in every arm")
     args = parser.parse_args()
@@ -239,6 +251,7 @@ def main():
                 "model_mode": "offline CPU FP32 greedy", "threads": args.threads,
                 "code_sha256": digest(Path(__file__)), "checker_sha256": digest(Path(finite_checks.__file__)),
                 "packages": {p: version(p) for p in ("torch", "transformers", "peft")}}
+    manifest["drafts_only"] = args.drafts_only
     prepare_output(args.output, manifest)
 
     os.environ["HF_HUB_OFFLINE"] = "1"
@@ -267,14 +280,14 @@ def main():
                 batch = cases[start:start+BATCH]
                 if path.exists():
                     rows = json.loads(path.read_text(encoding="utf-8"))
-                    validate_batch(rows, batch, tokenizer)
+                    validate_batch(rows, batch, tokenizer, args.drafts_only)
                 else:
                     print(f"Generating {name} batch at {start}", flush=True)
-                    rows = run_batch(model, tokenizer, batch, args.constrain_arrays)
+                    rows = run_batch(model, tokenizer, batch, args.constrain_arrays, args.drafts_only)
                     save_json(path, rows)
-                print(name, start, summarize(rows), flush=True)
+                print(name, start, summarize(rows, args.drafts_only), flush=True)
                 all_records.extend(rows)
-        summary[name] = summarize(all_records)
+        summary[name] = summarize(all_records, args.drafts_only)
     save_json(args.output / "summary.json", summary)
 
 
