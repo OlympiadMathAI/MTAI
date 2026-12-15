@@ -33,9 +33,12 @@ direct answers and written divisor lists each yielded 0/128 correct sequences.
 Partial credit distinguished attempts on just 1/16 questions per format.
 In the [one-step follow-up](evaluations/divisor-skills-001.md), Pilot 004
 returned 62/192 correct lists and 14/192 correct sums when given verified
-addends. Only 78 addition attempts produced one integer. Before reinforcement
-learning, compare a single-integer rule with the current array format on
-fresh addition problems, using original Qwen and Pilot 004.
+addends. Only 78 addition attempts produced one integer. In the
+[addition format comparison](evaluations/addition-format-001.md), requiring
+one integer raised accuracy to 21/192 for original Qwen and 20/192 for
+Pilot 004. Both missed every seven-addend attempt. Before reinforcement
+learning, compare immediate sums with verified running totals on fresh
+expressions to locate the first incorrect addition.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

@@ -32,7 +32,7 @@ def score_attempt(case, ids, tokenizer):
     return {"tokens": ids, "text": text, "eos": stopped, "reward": reward}
 
 
-def sample_tokens(model, tokenizer, prompts, kinds, start):
+def sample_tokens(model, tokenizer, prompts, kinds, start, *, constraint=None, compact=False):
     """Reuse only the prompt cache. Each continuation has its own random stream."""
     import torch
 
@@ -41,10 +41,11 @@ def sample_tokens(model, tokenizer, prompts, kinds, start):
     if inputs.input_ids.shape[1] + finite.LIMIT > model.config.max_position_embeddings:
         raise ValueError("Prompt exceeds model context")
     expanded = [kind for kind in kinds for _ in range(ATTEMPTS)]
-    allowed = finite.array_constraint(tokenizer, 0, expanded)
+    allowed = (constraint or finite.array_constraint)(tokenizer, 0, expanded)
     streams = [torch.Generator().manual_seed(SEED + start * ATTEMPTS + i)
                for i in range(len(expanded))]
     answers = [[] for _ in expanded]
+    active = list(range(len(expanded)))
     with torch.inference_mode():
         mask = inputs.attention_mask
         positions = (mask.cumsum(-1) - 1).masked_fill(mask == 0, 0)
@@ -56,17 +57,27 @@ def sample_tokens(model, tokenizer, prompts, kinds, start):
         mask = mask.repeat_interleave(ATTEMPTS, dim=0)
         for step in range(finite.LIMIT):
             next_ids = []
-            for i, ids in enumerate(answers):
+            for row, i in enumerate(active):
+                ids = answers[i]
                 if ids and ids[-1] == tokenizer.eos_token_id:
                     next_ids.append(tokenizer.pad_token_id)
                     continue
                 choices = allowed(i, torch.tensor(ids, dtype=torch.long))
-                scores = logits[i, choices] / TEMPERATURE
+                scores = logits[row, choices] / TEMPERATURE
                 index = torch.multinomial(scores.softmax(0), 1, generator=streams[i]).item()
                 ids.append(choices[index])
                 next_ids.append(ids[-1])
             if step + 1 == finite.LIMIT or all(ids[-1] == tokenizer.eos_token_id for ids in answers):
                 break
+            if compact:
+                # Keep RNG streams and output rows indexed by the original draw.
+                keep = [j for j, token in enumerate(next_ids) if token != tokenizer.eos_token_id]
+                if len(keep) != len(active):
+                    indices = torch.tensor(keep, dtype=torch.long)
+                    cache.batch_select_indices(indices)
+                    mask = mask.index_select(0, indices)
+                    active = [active[j] for j in keep]
+                    next_ids = [next_ids[j] for j in keep]
             # The next position is the unpadded prefix length for each row.
             positions = mask.sum(dim=1, keepdim=True)
             mask = torch.cat((mask, torch.ones_like(positions)), dim=1)
@@ -142,10 +153,9 @@ def prepare(suite, adapter, output, threads, *, extra_sources=(), study=None):
     return cases, receipt
 
 
-def load_checkpoint(adapter, receipt, threads):
+def load_base(receipt, threads):
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
     import torch
-    from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     torch.set_num_threads(threads)
@@ -154,10 +164,21 @@ def load_checkpoint(adapter, receipt, threads):
     tok = AutoTokenizer.from_pretrained(receipt["model"], **options)
     tok.padding_side = "left"
     base = AutoModelForCausalLM.from_pretrained(receipt["model"], dtype=torch.float32, **options)
+    return base.eval(), tok
+
+
+def attach_checkpoint(base, adapter):
+    from peft import PeftModel
+
     model = PeftModel.from_pretrained(base, str(adapter), local_files_only=True).eval()
     if model.get_model_status().enabled is not True:
         raise RuntimeError("Adapter disabled")
-    return model, tok
+    return model
+
+
+def load_checkpoint(adapter, receipt, threads):
+    base, tok = load_base(receipt, threads)
+    return attach_checkpoint(base, adapter), tok
 
 
 def parse_args(description):
