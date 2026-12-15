@@ -28,8 +28,9 @@ comparison](step-budget-001.md) score one justified deduction. The
 score short numerical answers. The [eight-attempt study](reward-sampling-001.md)
 counts training questions with both correct and incorrect attempts from one
 checkpoint. The [divisor-step comparison](divisor-steps-001.md) checks
-short calculations under two answer formats. These outcomes stay separate
-from the complete solutions in the chart.
+short calculations under two answer formats. The [one-step follow-up](divisor-skills-001.md)
+separates listing divisors from adding the correct list. These outcomes
+stay separate from the complete solutions in the chart.
 
 ## Automatic updates
 
