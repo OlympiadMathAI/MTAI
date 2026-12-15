@@ -36,9 +36,15 @@ returned 62/192 correct lists and 14/192 correct sums when given verified
 addends. Only 78 addition attempts produced one integer. In the
 [addition format comparison](evaluations/addition-format-001.md), requiring
 one integer raised accuracy to 21/192 for original Qwen and 20/192 for
-Pilot 004. Both missed every seven-addend attempt. Before reinforcement
-learning, compare immediate sums with verified running totals on fresh
-expressions to locate the first incorrect addition.
+Pilot 004. Both missed every seven-addend attempt.
+
+On [24 fresh expressions](evaluations/running-totals-001.md), requiring
+running totals reduced correct finals from 11 to 3 for Qwen and from
+9 to 3 for Pilot 004 out of 192 attempts each. Neither produced a fully
+correct calculation. Before reinforcement learning, test whether the
+model can choose when to add and which terms to send to the
+[local calculator](architecture.md#check-an-integer-sum-locally).
+Compare unaided and assisted answers on fresh word problems.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

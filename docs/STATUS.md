@@ -1,5 +1,13 @@
 # Project status
 
+In the [running totals study](evaluations/running-totals-001.md),
+original Qwen gave **11/192** correct direct sums and Pilot 004 gave
+**9/192**. With intermediate totals required, both scored **3/192**
+on the final answer and **0/192** on the entire calculation. Each
+missed the first sum 180 times. A new [local arithmetic checker](architecture.md#check-an-integer-sum-locally)
+can flag these errors independently. The default solver and weights
+are unchanged.
+
 In the [addition format comparison](evaluations/addition-format-001.md),
 requiring one integer raised original Qwen from **8/192 to 21/192** correct
 and Pilot 004 from **5/192 to 20/192**. The models tied on 23 of 24
@@ -103,9 +111,10 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. Compare immediate sums with running totals on fresh expressions.
-   Score the final value in both conditions and independently check each
-   intermediate addition. Keep both checkpoints fixed.
+2. On fresh word problems, test whether the model can identify the right
+   terms to add and leave the calculation to the [local checker](architecture.md#check-an-integer-sum-locally).
+   Score the choice of terms, unaided answer and assisted answer separately.
+   Include problems where addition would be inappropriate.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness

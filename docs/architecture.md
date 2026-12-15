@@ -35,6 +35,24 @@ rank-16 LoRA adapter. The adapter contains learned updates and still requires th
 base weights. The existing training and standalone inference commands remain
 available alongside the combined workflow.
 
+## Check an integer sum locally
+
+```sh
+python -m mtai check-sum --terms 1 2 5 --totals 4 8
+```
+
+The final answer 8 is correct, but the first total should be 3. The
+checker reports `first_error` as 1 and `final_correct` as true. Use
+`--total 8` to check only the final answer, or omit both options to
+calculate the sum. The `addition_correct` array checks each addition
+using the preceding reported total.
+
+The command accepts signed integers. A correct claim or calculation
+returns exit code 0, a mismatch returns 1 and invalid input returns 2.
+It checks only the arithmetic supplied to it and runs without model
+weights, Gemini or Lean. It never edits a generated answer.
+[Running-total study](evaluations/running-totals-001.md)
+
 ## What a checked proof means
 
 The formal statement is a separate input. A person must check that its variables,

@@ -67,6 +67,12 @@ expressions with both checkpoints. Requiring a single integer raised
 original Qwen from **8/192 to 21/192** and Pilot 004 from **5/192 to 20/192**.
 Under that rule the two checkpoints tied on 23 of the 24 expressions.
 
+In the [running totals study](running-totals-001.md), original Qwen
+and Pilot 004 got **11/192 and 9/192** direct sums right. Each model
+gave the correct final value in **3/192** running answers. All six
+had a wrong intermediate total. Neither model produced a calculation
+with every step correct.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

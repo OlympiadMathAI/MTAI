@@ -6,12 +6,19 @@ import os
 from pathlib import Path
 import sys
 
+from mtai.arithmetic import check_sum
 from mtai.pipeline import SolveConfig, run_solve, run_verify
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="MTAI: generate candidates and check explicit Lean propositions.")
     commands = parser.add_subparsers(dest="command", required=True)
+    arithmetic = commands.add_parser("check-sum", help="Calculate or check an integer sum locally")
+    arithmetic.add_argument("--terms", type=int, nargs="+", required=True, help="Integers to add in order")
+    claim = arithmetic.add_mutually_exclusive_group()
+    claim.add_argument("--total", type=int, help="Check a proposed final sum")
+    claim.add_argument("--totals", type=int, nargs="+",
+                       help="Check running totals starting with the sum of the first two terms")
     solve = commands.add_parser("solve", help="Use local Qwen, optionally guided by Gemini ideas")
     problem = solve.add_mutually_exclusive_group(required=True)
     problem.add_argument("--problem")
@@ -55,6 +62,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command == "check-sum":
+            result = check_sum(args.terms, total=args.total, totals=args.totals)
+            print(json.dumps(result, indent=2))
+            return 1 if result["status"] == "mismatch" else 0
         statement, proof = _read(args.statement_file), _read(args.proof_file)
         command = [str(args.lean_executable.resolve())] if args.lean_executable else None
         if args.command == "verify":
