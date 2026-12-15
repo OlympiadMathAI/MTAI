@@ -1,5 +1,11 @@
 # Project status
 
+In the [divisor-step comparison](evaluations/divisor-steps-001.md), unchanged
+Pilot 004 completed **0/128 correct sequences in each format**. Writing the
+divisors exposed a problem at the first step. Of 52 finished answers with
+a first row, just one listed the right divisors. Partial credit distinguished
+attempts on only one of 16 questions in each format.
+
 The [eight-attempt study](evaluations/reward-sampling-001.md) found both
 correct and incorrect answers on **5/40 training questions**. Pilot 004
 step 14 earned 12/320 points, all on factor pairs. On the other 35 questions,
@@ -84,9 +90,9 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. Compare direct divisor sums with an explicit list of divisors followed
-   by the sum on fresh training questions. Check each step and count how
-   often the same question yields both successful and unsuccessful attempts.
+2. Test one operation at a time on fresh training questions. Ask for a
+   divisor list alone, then independently test addition by supplying the
+   correct list. Measure both skills before choosing a training target.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness

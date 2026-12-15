@@ -28,10 +28,11 @@ Pilot and 7 for base. Both models solved 5/24 independently.
 In the [eight-attempt study](evaluations/reward-sampling-001.md), the raw
 reward could rank Pilot 004's drafts on **5/40 training questions**, all
 about factor pairs. Only 1/64 attempts got the first proper-divisor sum
-right. Before reinforcement learning, compare direct answers with an
-explicit divisor list and sum on fresh questions. Check the list and
-arithmetic separately, then measure how often a question has both correct
-and incorrect attempts.
+right. In the [divisor-step comparison](evaluations/divisor-steps-001.md),
+direct answers and written divisor lists each yielded 0/128 correct sequences.
+Partial credit distinguished attempts on just 1/16 questions per format.
+Before reinforcement learning, test listing divisors alone and adding a
+supplied correct list separately on fresh one-step questions.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

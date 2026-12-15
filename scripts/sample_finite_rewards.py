@@ -111,7 +111,7 @@ def summarize(rows, limit=ATTEMPTS):
             "distinct_texts": sum(len({a["text"] for a in g}) for g in groups)}
 
 
-def prepare(suite, adapter, output, threads):
+def prepare(suite, adapter, output, threads, *, extra_sources=(), study=None):
     cases = json.loads(suite.read_bytes())
     finite.validate_suite(cases, True)
     receipt = json.loads((adapter / "pilot-checkpoint.json").read_bytes())
@@ -121,13 +121,15 @@ def prepare(suite, adapter, output, threads):
             or config["base_model_name_or_path"] != receipt["model"]):
         raise ValueError("Checkpoint differs from its receipt")
     sources = ("scripts/sample_finite_rewards.py", "scripts/evaluate_finite_revision.py",
-               "mtai/finite_checks.py", "mtai/finite_rewards.py")
+               "mtai/finite_checks.py", "mtai/finite_rewards.py", *extra_sources)
     manifest = dict(cases=cases, cases_sha256=digest(suite), checkpoint=receipt,
                     seed=SEED, batch=BATCH, attempts=ATTEMPTS, limit=finite.LIMIT, threads=threads,
                     temperature=TEMPERATURE, sampling="CPU FP32, categorical over allowed array tokens",
                     seed_rule="seed + zero-based prompt index * attempts + zero-based draw index",
                     training=False, constrain_arrays=True, code={s: digest(ROOT / s) for s in sources},
                     packages={p: version(p) for p in ("torch", "transformers", "peft")})
+    if study is not None:
+        manifest["study"] = study
     output.mkdir(parents=True, exist_ok=True)
     path = output / "manifest.json"
     if path.exists():
@@ -140,8 +142,26 @@ def prepare(suite, adapter, output, threads):
     return cases, receipt
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def load_checkpoint(adapter, receipt, threads):
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    torch.set_num_threads(threads)
+    torch.manual_seed(SEED)
+    options = dict(revision=receipt["revision"], local_files_only=True, trust_remote_code=False)
+    tok = AutoTokenizer.from_pretrained(receipt["model"], **options)
+    tok.padding_side = "left"
+    base = AutoModelForCausalLM.from_pretrained(receipt["model"], dtype=torch.float32, **options)
+    model = PeftModel.from_pretrained(base, str(adapter), local_files_only=True).eval()
+    if model.get_model_status().enabled is not True:
+        raise RuntimeError("Adapter disabled")
+    return model, tok
+
+
+def parse_args(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--suite", required=True, type=Path, help="Training-side finite tasks in JSON")
     parser.add_argument("--adapter", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
@@ -149,21 +169,13 @@ def main():
     args = parser.parse_args()
     if args.threads < 1:
         parser.error("Use a positive thread count")
-    cases, receipt = prepare(args.suite, args.adapter, args.output, args.threads)
-    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
-    import torch
-    from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    return args
 
-    torch.set_num_threads(args.threads)
-    torch.manual_seed(SEED)
-    options = dict(revision=receipt["revision"], local_files_only=True, trust_remote_code=False)
-    tok = AutoTokenizer.from_pretrained(receipt["model"], **options)
-    tok.padding_side = "left"
-    base = AutoModelForCausalLM.from_pretrained(receipt["model"], dtype=torch.float32, **options)
-    model = PeftModel.from_pretrained(base, str(args.adapter), local_files_only=True).eval()
-    if model.get_model_status().enabled is not True:
-        raise RuntimeError("Adapter disabled")
+
+def main():
+    args = parse_args(__doc__)
+    cases, receipt = prepare(args.suite, args.adapter, args.output, args.threads)
+    model, tok = load_checkpoint(args.adapter, receipt, args.threads)
     all_rows = []
     for start in range(0, len(cases), BATCH):
         batch = cases[start:start+BATCH]

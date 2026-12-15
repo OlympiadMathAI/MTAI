@@ -106,8 +106,8 @@ class CacheTests(unittest.TestCase):
             adapter = LoraConfig(task_type="CAUSAL_LM", r=2, target_modules=["q_proj", "v_proj"],
                                  init_lora_weights=False)
             model = get_peft_model(Qwen2ForCausalLM(config), adapter).eval()
-        prompts = [[33, 34], [25, 26, 27, 28, 29], [21, 22, 23]]
-        kinds = ["pairs", "iterate", "minimum"]
+        prompts = [[33, 34], [25, 26, 27, 28, 29], [21, 22, 23], [17, 18, 19, 20]]
+        kinds = ["pairs", "iterate", "minimum", "steps"]
         tok = Tokenizer()
         start = 8
         grouped = sampling.sample_tokens(model, tok, prompts, kinds, start)

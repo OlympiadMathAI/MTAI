@@ -27,7 +27,9 @@ comparison](step-budget-001.md) score one justified deduction. The
 [revision study](finite-revision-001.md) and [factor-pair follow-up](pair-holdout-001.md)
 score short numerical answers. The [eight-attempt study](reward-sampling-001.md)
 counts training questions with both correct and incorrect attempts from one
-checkpoint. These outcomes stay separate from the complete solutions in the chart.
+checkpoint. The [divisor-step comparison](divisor-steps-001.md) checks
+short calculations under two answer formats. These outcomes stay separate
+from the complete solutions in the chart.
 
 ## Automatic updates
 
