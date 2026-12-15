@@ -1,5 +1,11 @@
 # Project status
 
+In the [separate divisor and addition tests](evaluations/divisor-skills-001.md),
+Pilot 004 returned **62/192 correct divisor lists and 14/192 correct sums**.
+We supplied the correct addends independently. Only 78 answers returned
+a single integer, and 64 of those totals were wrong. All 130 incorrect
+divisor lists included an extra entry. No weights changed.
+
 In the [divisor-step comparison](evaluations/divisor-steps-001.md), unchanged
 Pilot 004 completed **0/128 correct sequences in each format**. Writing the
 divisors exposed a problem at the first step. Of 52 finished answers with
@@ -90,9 +96,9 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. Test one operation at a time on fresh training questions. Ask for a
-   divisor list alone, then independently test addition by supplying the
-   correct list. Measure both skills before choosing a training target.
+2. Compare the current array format with a rule allowing only one integer
+   for addition. Test original Qwen and Pilot 004 on the same fresh inputs
+   to separate output-format effects from checkpoint differences.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness

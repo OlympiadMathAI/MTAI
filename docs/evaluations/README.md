@@ -57,6 +57,11 @@ fresh questions in two formats. Direct sums and written divisor lists each
 produced **0/128 correct sequences**. In 72 of 74 unfinished written answers
 the first row already contained an invalid divisor.
 
+The [one-step comparison](divisor-skills-001.md) separated finding the
+divisors from adding a verified list. Pilot 004 scored **62/192 on lists**
+and **14/192 on sums** across 24 fresh inputs. Of 78 addition attempts
+that returned the requested single integer, 64 gave the wrong total.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

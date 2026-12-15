@@ -31,8 +31,11 @@ about factor pairs. Only 1/64 attempts got the first proper-divisor sum
 right. In the [divisor-step comparison](evaluations/divisor-steps-001.md),
 direct answers and written divisor lists each yielded 0/128 correct sequences.
 Partial credit distinguished attempts on just 1/16 questions per format.
-Before reinforcement learning, test listing divisors alone and adding a
-supplied correct list separately on fresh one-step questions.
+In the [one-step follow-up](evaluations/divisor-skills-001.md), Pilot 004
+returned 62/192 correct lists and 14/192 correct sums when given verified
+addends. Only 78 addition attempts produced one integer. Before reinforcement
+learning, compare a single-integer rule with the current array format on
+fresh addition problems, using original Qwen and Pilot 004.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
