@@ -7,12 +7,15 @@ from pathlib import Path
 import sys
 
 from mtai.arithmetic import check_sum
+from mtai.calculator import calculate
 from mtai.pipeline import SolveConfig, run_solve, run_verify
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="MTAI: generate candidates and check explicit Lean propositions.")
     commands = parser.add_subparsers(dest="command", required=True)
+    calculator = commands.add_parser("calculate", help="Evaluate an exact arithmetic expression offline")
+    calculator.add_argument("expression", help="Quoted expression using + - * / ^ %% and parentheses")
     arithmetic = commands.add_parser("check-sum", help="Calculate or check an integer sum locally")
     arithmetic.add_argument("--terms", type=int, nargs="+", required=True, help="Integers to add in order")
     claim = arithmetic.add_mutually_exclusive_group()
@@ -32,6 +35,8 @@ def build_parser() -> argparse.ArgumentParser:
     solve.add_argument("--threads", type=int, default=min(6, os.cpu_count() or 1),
                        help="CPU threads (default: up to 6)")
     solve.add_argument("--max-new-tokens", type=int, default=1024)
+    solve.add_argument("--calculator", action="store_true",
+                       help="Let Qwen request one exact local calculation before writing its answer")
     solve.add_argument("--gemini", action="store_true", help="Explicitly enable one Gemini API ideas request")
     solve.add_argument("--gemini-model", help="Available model ID, or set GEMINI_MODEL")
     solve.add_argument("--gemini-max-tokens", type=int, default=768)
@@ -62,6 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command == "calculate":
+            print(json.dumps({"expression": args.expression, "value": calculate(args.expression)}, indent=2))
+            return 0
         if args.command == "check-sum":
             result = check_sum(args.terms, total=args.total, totals=args.totals)
             print(json.dumps(result, indent=2))
@@ -78,6 +86,7 @@ def main(argv: list[str] | None = None) -> int:
                 adapter=args.adapter or (None if args.base_model else Path("outputs/math-soup")),
                 base_model=args.base_model, revision=args.revision, offline=args.offline,
                 device=args.device, max_new_tokens=args.max_new_tokens, threads=args.threads,
+                use_calculator=args.calculator,
                 use_gemini=args.gemini, gemini_model=args.gemini_model,
                 gemini_max_tokens=args.gemini_max_tokens, statement=statement, proof=proof,
                 solution=_read(args.solution_file), lean_command=command,

@@ -1,8 +1,8 @@
 # MTAI architecture
 
-MTAI combines three different tools in one math workflow: Gemini can suggest an
-approach, the locally fine-tuned Qwen model generates a candidate, and Lean 4
-checks a formal proof against an explicit theorem statement.
+MTAI uses a local Qwen model to write candidate solutions. Qwen can request
+an exact calculation before drafting its answer. Gemini can optionally suggest
+an approach, and Lean 4 can check a proof against an explicit theorem statement.
 
 The stages have different responsibilities. A fluent answer is a candidate;
 only a successful Lean check can establish the supplied formal theorem.
@@ -10,6 +10,9 @@ only a successful Lean check can establish the supplied formal theorem.
 ```mermaid
 flowchart LR
     P[Problem] --> Q[Qwen: candidate solution]
+    P --> T[Qwen: optional calculation request]
+    T -- arithmetic expression --> C[Exact local calculator]
+    C -- expression and value --> Q
     P --> G[Gemini: optional ideas]
     G --> Q
     Q --> F[Candidate Lean proof]
@@ -25,7 +28,8 @@ flowchart LR
 | Component | Input | Output | Role |
 |---|---|---|---|
 | Gemini | Problem, when explicitly enabled | Suggested approach | Optional external API assistance; does not certify correctness. |
-| Qwen | Problem and any supplied ideas | Candidate solution and, when requested, a candidate Lean proof | Local generation with the saved adapter; works without Gemini. |
+| Qwen | Problem, optional ideas and optional arithmetic | Candidate solution and, when requested, a candidate Lean proof | Local generation with the saved adapter. Works without Gemini. |
+| Calculator | One expression selected by Qwen | Integer or reduced fraction | Evaluate the arithmetic exactly. Qwen must still choose the right quantities. |
 | Lean 4 | Reviewed formal statement and proof body | Formal result, diagnostics, and reported assumptions | Check the exact formal theorem in a controlled Lean environment. |
 
 The current local model is
@@ -34,6 +38,60 @@ at revision `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`, with a Soup-trained
 rank-16 LoRA adapter. The adapter contains learned updates and still requires the
 base weights. The existing training and standalone inference commands remain
 available alongside the combined workflow.
+
+## Give Qwen a calculator
+
+Use the inference environment with a cached model and your adapter. Replace
+`path/to/adapter` with its directory. Omitting `--adapter` uses the existing
+`outputs/math-soup` default.
+
+```sh
+python -m mtai solve --offline --calculator --adapter path/to/adapter --problem "The hall has 18 rows with 24 seats each. How many seats are there?"
+```
+
+1. The local model sees the original problem and a few examples of the
+   request format. It can send one expression such as `calc(18*24)` or
+   reply `SKIP`. This extra pass has a separate 96-token budget.
+2. The calculator parses the entire expression as arithmetic. For this
+   example it returns `18*24 = 432`. It never runs generated code. A skip,
+   malformed request, bare answer or undefined calculation leaves the
+   original problem unchanged.
+3. Qwen receives the problem and any successful calculation. It is asked
+   to check that the calculation is relevant before using it. Its answer
+   still has the full `--max-new-tokens` budget. It can make a mistake
+   even when the supplied arithmetic is exact.
+
+The solver prints a JSON record. See `calculator.status` for `computed`,
+`skipped` or `rejected`. A computed result includes `expression` and
+`value`. Open `solution.txt` in the displayed `run_dir` to read Qwen's
+answer. The original problem, raw `calculator-request.txt` and `result.json`
+remain available for review. A model loading or generation failure is
+reported as an error.
+
+The extra pass takes time and can load the model again. Omit `--calculator`
+to use the original workflow. Saved answers replay without a calculator.
+Only the original problem goes to Gemini if explicitly enabled. A reviewed
+Lean statement is never rewritten using a calculation.
+
+See the [word problem evaluation](evaluations/calculator-001.md) for
+examples of how irrelevant quantities can affect the result.
+
+### Use the calculator without a model
+
+```sh
+python -m mtai calculate "(1/3 + 0.25) * 6"
+```
+
+The exact value is `7/2`. The parser accepts integers, decimals, parentheses,
+unary signs, `+`, `-`, `*`, `/`, integer remainder `%` and integer powers
+`^`. Use explicit multiplication and put `--` before an expression starting
+with a minus sign. Powers associate to the right and bind more tightly than
+a leading sign. Remainders follow the sign of the divisor.
+
+Limits are 512 characters, 32 levels of parser recursion, exponents from
+−100 to 100 and 1,024 bits per intermediate numerator or denominator.
+Division by zero and `0^0` are rejected. No external packages, model
+weights or API keys are needed for this command.
 
 ## Check an integer sum locally
 

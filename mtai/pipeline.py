@@ -1,5 +1,6 @@
 """Artifact-preserving orchestration with explicit verification boundaries."""
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -11,6 +12,7 @@ import re
 import tempfile
 from typing import Callable
 
+from mtai.calculator_tool import REQUEST_TOKENS, generate_request, handle_request, with_calculation
 from mtai.providers import MAX_REPAIR_DIAGNOSTIC_CHARS, ProviderError, generate_ideas, generate_qwen
 
 
@@ -34,6 +36,7 @@ class SolveConfig:
     lean_command: list[str] | None = None
     timeout_seconds: float = 30
     proof_repair_attempts: int = 0
+    use_calculator: bool = False
 
 
 def _redact(text: str) -> str:
@@ -89,6 +92,8 @@ def _validate(config: SolveConfig) -> None:
         raise ValueError("The device must be auto, cpu, or cuda.")
     if config.use_gemini and config.solution is not None:
         raise ValueError("Gemini ideas are not used when replaying --solution-file; omit --gemini.")
+    if config.use_calculator and config.solution is not None:
+        raise ValueError("Calculator assistance requires a new candidate. Omit --solution-file.")
     if (isinstance(config.proof_repair_attempts, bool) or not isinstance(config.proof_repair_attempts, int)
             or not 0 <= config.proof_repair_attempts <= 3):
         raise ValueError("--proof-repair-attempts must be an integer between 0 and 3.")
@@ -257,10 +262,47 @@ def _run_proof_attempts(config: SolveConfig, *, directory: Path, result: dict,
             feedback = feedback[:MAX_REPAIR_DIAGNOSTIC_CHARS - len(marker)] + marker
 
 
+@contextmanager
+def _offline_model_files(offline: bool):
+    # Some adapter metadata lookups ignore local_files_only. The Hub caches
+    # flags at first import. Preserve its previous state across Python solves.
+    if not offline:
+        yield
+        return
+    try:
+        from huggingface_hub import constants as hub
+    except ImportError:
+        hub = None  # Model dependencies are optional for replay and test doubles.
+    keys = ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY")
+    original = {key: os.environ.get(key) for key in keys}
+    flags = {key: getattr(hub, key) for key in keys if hasattr(hub, key)}
+    try:
+        os.environ.update(dict.fromkeys(keys, "1"))
+        for key in flags:
+            setattr(hub, key, True)
+        yield
+    finally:
+        for key, value in flags.items():
+            setattr(hub, key, value)
+        for key, value in original.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
 def run_solve(config: SolveConfig, *, idea_generator: Callable = generate_ideas,
-              qwen_generator: Callable = generate_qwen, verifier: Callable | None = None) -> dict:
-    """Run optional ideas, a local/saved candidate, and optional formal checking."""
+              qwen_generator: Callable = generate_qwen, verifier: Callable | None = None,
+              calculator_generator: Callable = generate_request) -> dict:
+    """Run optional ideas and arithmetic, a local/saved candidate, and optional formal checking."""
     _validate(config)
+    needs_model = (config.solution is None or config.proof_repair_attempts > 0
+                   or (config.statement is not None and config.proof is None))
+    with _offline_model_files(config.offline and needs_model):
+        return _solve(config, idea_generator, qwen_generator, verifier, calculator_generator)
+
+
+def _solve(config, idea_generator, qwen_generator, verifier, calculator_generator):
     directory = _new_run(config.output_root)
     candidate_generated = config.solution is None
     proof_generated = config.statement is not None and config.proof is None
@@ -297,13 +339,23 @@ def run_solve(config: SolveConfig, *, idea_generator: Callable = generate_ideas,
             _save_text(directory, "ideas.txt", ideas)
             result["artifacts"]["ideas"] = "ideas.txt"
             result["gemini"]["model"] = config.gemini_model or os.environ.get("GEMINI_MODEL")
-        stage = "candidate"
         qwen_kwargs = {"adapter": config.adapter, "base_model": config.base_model,
                        "revision": config.revision, "offline": config.offline,
                        "device": config.device, "max_new_tokens": config.max_new_tokens,
                        "threads": config.threads}
+        candidate_problem = config.problem
+        if config.use_calculator:
+            stage = "calculator"
+            result["qwen"]["calculator_request"] = {**model_metadata, "max_new_tokens": REQUEST_TOKENS}
+            request = calculator_generator(config.problem, **{**qwen_kwargs, "max_new_tokens": REQUEST_TOKENS})
+            _save_text(directory, "calculator-request.txt", request)
+            result["artifacts"]["calculator_request"] = "calculator-request.txt"
+            result["calculator"] = handle_request(request)
+            candidate_problem = with_calculation(config.problem, result["calculator"])
+            _save_result(directory, result)
+        stage = "candidate"
         solution = config.solution if config.solution is not None else qwen_generator(
-            config.problem, ideas=ideas, **qwen_kwargs,
+            candidate_problem, ideas=ideas, **qwen_kwargs,
         )
         if not isinstance(solution, str) or not solution.strip():
             raise ValueError("The candidate is empty.")

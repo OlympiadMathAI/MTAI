@@ -41,10 +41,13 @@ Pilot 004. Both missed every seven-addend attempt.
 On [24 fresh expressions](evaluations/running-totals-001.md), requiring
 running totals reduced correct finals from 11 to 3 for Qwen and from
 9 to 3 for Pilot 004 out of 192 attempts each. Neither produced a fully
-correct calculation. Before reinforcement learning, test whether the
-model can choose when to add and which terms to send to the
-[local calculator](architecture.md#check-an-integer-sum-locally).
-Compare unaided and assisted answers on fresh word problems.
+correct calculation.
+
+With the [optional calculator](architecture.md#give-qwen-a-calculator),
+Pilot 004 selected the intended expression on [19 of 24 word problems](evaluations/calculator-001.md).
+All five errors involved irrelevant quantities. Measure the effect on
+final answers and test whether Qwen can distinguish relevant amounts
+before trying reinforcement learning.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

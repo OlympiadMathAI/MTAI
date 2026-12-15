@@ -1,5 +1,11 @@
 # Project status
 
+The [optional calculator](architecture.md#give-qwen-a-calculator) is
+available in `mtai solve --calculator`. In the [word problem study](evaluations/calculator-001.md)
+Pilot 004 selected the right expression on **19/24** questions. All five
+mistakes involved an irrelevant number. The four proof prompts triggered
+no calculations because the parser rejected prose. No weights changed.
+
 In the [running totals study](evaluations/running-totals-001.md),
 original Qwen gave **11/192** correct direct sums and Pilot 004 gave
 **9/192**. With intermediate totals required, both scored **3/192**
@@ -111,10 +117,8 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. On fresh word problems, test whether the model can identify the right
-   terms to add and leave the calculation to the [local checker](architecture.md#check-an-integer-sum-locally).
-   Score the choice of terms, unaided answer and assisted answer separately.
-   Include problems where addition would be inappropriate.
+2. Compare the final answers with and without calculator access. Check how
+   often Qwen follows an irrelevant calculation or ignores a useful one.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness
