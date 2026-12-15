@@ -76,7 +76,8 @@ def grade(case, arm, text, *, eos):
     return {"reward": int(sorted(answer) == expected), "correct_length": len(answer) == len(expected)}
 
 
-def run_batch(model, tok, batch, arm, start, path):
+def run_batch(model, tok, batch, arm, start, path, *, label=None, kind="iterate",
+              constraint=None, compact=False):
     chats = [messages(case, arm) for case in batch]
     prompts = [tok.apply_chat_template(chat, tokenize=True, add_generation_prompt=True,
                                        return_dict=False) for chat in chats]
@@ -86,12 +87,13 @@ def run_batch(model, tok, batch, arm, start, path):
         saved = json.loads(path.read_bytes())
         ids = [a["tokens"] for r in saved for a in r["attempts"]]
     else:
-        ids = sampler.sample_tokens(model, tok, prompts, ["iterate"] * len(batch), start)
+        ids = sampler.sample_tokens(model, tok, prompts, [kind] * len(batch), start,
+                                    constraint=constraint, compact=compact)
     if len(ids) != len(batch) * count:
         raise ValueError("Incomplete batch")
 
     # Neither the number of terms nor the answer is passed to the grammar.
-    allowed = sampler.finite.array_constraint(tok, 0, ["iterate"])
+    allowed = (constraint or sampler.finite.array_constraint)(tok, 0, [kind])
     rows = []
     for i, case in enumerate(batch):
         attempts = []
@@ -108,7 +110,8 @@ def run_batch(model, tok, batch, arm, start, path):
             eos = tokens[-1] == tok.eos_token_id
             text = tok.decode(tokens[:-1] if eos else tokens, skip_special_tokens=False)
             attempts.append(dict(tokens=tokens, text=text, eos=eos, **grade(case, arm, text, eos=eos)))
-        rows.append(dict(case=case, arm=arm, messages=chats[i], input_ids=prompts[i], attempts=attempts))
+        rows.append(dict(case=case, arm=label or arm, messages=chats[i],
+                         input_ids=prompts[i], attempts=attempts))
     if saved is None:
         save_json(path, rows)
     elif json.dumps(saved, sort_keys=True) != json.dumps(rows, sort_keys=True):

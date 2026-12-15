@@ -62,6 +62,11 @@ divisors from adding a verified list. Pilot 004 scored **62/192 on lists**
 and **14/192 on sums** across 24 fresh inputs. Of 78 addition attempts
 that returned the requested single integer, 64 gave the wrong total.
 
+The [addition format comparison](addition-format-001.md) tested 24 fresh
+expressions with both checkpoints. Requiring a single integer raised
+original Qwen from **8/192 to 21/192** and Pilot 004 from **5/192 to 20/192**.
+Under that rule the two checkpoints tied on 23 of the 24 expressions.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

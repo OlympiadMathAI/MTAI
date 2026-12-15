@@ -29,8 +29,10 @@ score short numerical answers. The [eight-attempt study](reward-sampling-001.md)
 counts training questions with both correct and incorrect attempts from one
 checkpoint. The [divisor-step comparison](divisor-steps-001.md) checks
 short calculations under two answer formats. The [one-step follow-up](divisor-skills-001.md)
-separates listing divisors from adding the correct list. These outcomes
-stay separate from the complete solutions in the chart.
+separates listing divisors from adding the correct list. The
+[addition format comparison](addition-format-001.md) scores exact sums
+under two output rules. These outcomes stay separate from the complete
+solutions in the chart.
 
 ## Automatic updates
 

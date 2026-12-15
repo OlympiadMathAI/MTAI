@@ -112,6 +112,7 @@ class CacheTests(unittest.TestCase):
         start = 8
         grouped = sampling.sample_tokens(model, tok, prompts, kinds, start)
         self.assertEqual(grouped, sampling.sample_tokens(model, tok, prompts, kinds, start))
+        self.assertEqual(grouped, sampling.sample_tokens(model, tok, prompts, kinds, start, compact=True))
         self.assertEqual(len(grouped), len(prompts) * sampling.ATTEMPTS)
         self.assertGreater(len(set(map(tuple, grouped))), len(prompts))
         allowed = sampling.finite.array_constraint(tok, 0, kinds)

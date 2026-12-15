@@ -1,5 +1,12 @@
 # Project status
 
+In the [addition format comparison](evaluations/addition-format-001.md),
+requiring one integer raised original Qwen from **8/192 to 21/192** correct
+and Pilot 004 from **5/192 to 20/192**. The models tied on 23 of 24
+expressions under the stricter rule. Each scored just 1/128 across the
+five- and seven-addend groups combined. These results give little evidence
+that fine-tuning caused the difficulty with addition.
+
 In the [separate divisor and addition tests](evaluations/divisor-skills-001.md),
 Pilot 004 returned **62/192 correct divisor lists and 14/192 correct sums**.
 We supplied the correct addends independently. Only 78 answers returned
@@ -96,9 +103,9 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. Compare the current array format with a rule allowing only one integer
-   for addition. Test original Qwen and Pilot 004 on the same fresh inputs
-   to separate output-format effects from checkpoint differences.
+2. Compare immediate sums with running totals on fresh expressions.
+   Score the final value in both conditions and independently check each
+   intermediate addition. Keep both checkpoints fixed.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness
