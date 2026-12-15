@@ -1,3 +1,6 @@
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -6,6 +9,55 @@ from scripts.replay_pair_repair import repair_pairs, replay
 
 
 class RevisionTests(unittest.TestCase):
+    def test_resume_requires_original_manifest(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            manifest = {"limit": 80}
+            experiment.prepare_output(path, manifest)
+            experiment.prepare_output(path, manifest)
+            with self.assertRaisesRegex(ValueError, "settings changed"):
+                experiment.prepare_output(path, {"limit": 81})
+            orphan = path / "orphan"
+            orphan.mkdir()
+            (orphan / "base-000.json").write_text("[]", encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "without a manifest"):
+                experiment.prepare_output(orphan, manifest)
+            self.assertFalse((orphan / "manifest.json").exists())
+
+    def test_saved_batches_are_rechecked(self):
+        class Tokenizer:
+            eos_token_id = 99
+
+            def decode(self, ids, skip_special_tokens):
+                return "[8,7]" if ids == [1] else "[]"
+
+        case = {"kind": "iterate", "params": [10, 2]}
+        result = {"text": "[8,7]", "tokens": [1, 99], "eos": True}
+        result["check"] = experiment.score(case, result)
+        row = {"case": case, "draft": dict(result, messages=experiment.messages(case))}
+        for arm, feedback in (("generic", experiment.GENERIC), ("guided", result["check"]["feedback"])):
+            row[arm] = dict(result, messages=experiment.messages(case, result["text"], feedback))
+        experiment.validate_batch([row], [case], Tokenizer())
+        for arm, field, value in (
+            ("draft", "eos", False), ("draft", "tokens", [1, 99, 99]),
+            ("generic", "text", "[]"), ("guided", "messages", row["generic"]["messages"]),
+            ("guided", "check", {"verdict": "fail"}), ("guided", "tokens", [2, 99]),
+        ):
+            with self.subTest(arm=arm, field=field), self.assertRaises(ValueError):
+                changed = deepcopy(row)
+                changed[arm][field] = value
+                experiment.validate_batch([changed], [case], Tokenizer())
+
+    def test_constrained_budget_includes_compact_delimiters_and_stop(self):
+        # [[2,3],[3,2]] takes nine grammar tokens plus EOS.
+        cases = [{"kind": "pairs", "params": [6, 2, 2]}]
+        with patch.object(experiment, "LIMIT", 10):
+            experiment.validate_suite(cases, True)
+        with patch.object(experiment, "LIMIT", 9):
+            with self.assertRaisesRegex(ValueError, "token budget"):
+                experiment.validate_suite(cases, True)
+            experiment.validate_suite(cases, False)
+
     def test_repair_respects_asymmetric_bounds_and_gaps(self):
         case = {"kind": "pairs", "params": [42, 3, 6]}
         # (2,21) violates x, (14,3) violates y but its reverse works.

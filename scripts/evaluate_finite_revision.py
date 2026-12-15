@@ -127,6 +127,61 @@ def score(case, result):
     return grade
 
 
+def validate_suite(cases, constrained):
+    keys = set()
+    for case in cases:
+        key = (case["kind"], tuple(case["params"]))
+        answer = finite_checks.reference(*key)
+        keys.add(key)
+        if constrained and answer:
+            # One token per digit or delimiter plus EOS. For n pairs, the grammar
+            # combines the outer brackets and each "],[" to save 2n tokens.
+            size = len(json.dumps(answer, separators=(",", ":"))) + 1
+            if case["kind"] == "pairs":
+                size -= 2 * len(answer)
+            if size > LIMIT:
+                raise ValueError("A complete answer cannot fit the constrained token budget")
+    if not cases or len(keys) != len(cases):
+        raise ValueError("Empty or duplicate tasks")
+
+
+def prepare_output(output, manifest):
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / "manifest.json"
+    if path.exists():
+        if json.loads(path.read_bytes()) != manifest:
+            raise ValueError("Run settings changed. Supply a new output directory.")
+    elif any(output.glob("pilot-*.json")) or any(output.glob("base-*.json")) or (output / "summary.json").exists():
+        raise ValueError("Found saved results without a manifest. Supply a new output directory.")
+    else:
+        save_json(path, manifest)
+
+
+def validate_batch(rows, cases, tokenizer):
+    """Reconstruct the prompts and grades before using a saved batch."""
+    if [row["case"] for row in rows] != cases:
+        raise ValueError("Saved batch differs from frozen tasks")
+    eos = tokenizer.eos_token_id
+    for row in rows:
+        case, draft = row["case"], row["draft"]
+        for arm in ("draft", "generic", "guided"):
+            result = row[arm]
+            expected = messages(case)
+            if arm != "draft":
+                feedback = GENERIC if arm == "generic" else draft["check"]["feedback"]
+                expected = messages(case, draft["text"], feedback)
+            if result["messages"] != expected:
+                raise ValueError(f"Saved {arm} prompt differs from the requested conversation")
+            ids = result["tokens"]
+            if (not ids or len(ids) > LIMIT or eos in ids[:-1]
+                    or result["eos"] is not (ids[-1] == eos)
+                    or (not result["eos"] and len(ids) != LIMIT)):
+                raise ValueError(f"Invalid {arm} token length or stop marker")
+            text = tokenizer.decode(ids[:-1] if result["eos"] else ids, skip_special_tokens=False)
+            if result["text"] != text or result["check"] != score(case, result):
+                raise ValueError(f"Saved {arm} response or grade differs from its tokens")
+
+
 def run_batch(model, tokenizer, cases, constrained):
     kinds = [case["kind"] for case in cases]
     drafts = generate_batch(model, tokenizer, [messages(case) for case in cases], kinds, constrained)
@@ -171,13 +226,7 @@ def main():
                         help="Allow only unsigned decimal integers and array syntax in every arm")
     args = parser.parse_args()
     cases = json.loads(args.suite.read_text(encoding="utf-8"))
-    keys = set()
-    for case in cases:
-        key = (case["kind"], tuple(case["params"]))
-        finite_checks.reference(*key)
-        keys.add(key)
-    if not cases or len(keys) != len(cases):
-        raise ValueError("Empty or duplicate tasks")
+    validate_suite(cases, args.constrain_arrays)
     receipt = json.loads((args.adapter / "pilot-checkpoint.json").read_text(encoding="utf-8"))
     config = json.loads((args.adapter / "adapter_config.json").read_text(encoding="utf-8"))
     if (digest(args.adapter / "adapter_model.safetensors") != receipt["adapter_sha256"]
@@ -190,13 +239,7 @@ def main():
                 "model_mode": "offline CPU FP32 greedy", "threads": args.threads,
                 "code_sha256": digest(Path(__file__)), "checker_sha256": digest(Path(finite_checks.__file__)),
                 "packages": {p: version(p) for p in ("torch", "transformers", "peft")}}
-    args.output.mkdir(parents=True, exist_ok=True)
-    manifest_path = args.output / "manifest.json"
-    if manifest_path.exists():
-        if json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
-            raise ValueError("Run settings changed. Supply a new output directory.")
-    else:
-        save_json(manifest_path, manifest)
+    prepare_output(args.output, manifest)
 
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
@@ -224,8 +267,7 @@ def main():
                 batch = cases[start:start+BATCH]
                 if path.exists():
                     rows = json.loads(path.read_text(encoding="utf-8"))
-                    if [row["case"] for row in rows] != batch:
-                        raise ValueError("Saved batch differs from frozen tasks")
+                    validate_batch(rows, batch, tokenizer)
                 else:
                     print(f"Generating {name} batch at {start}", flush=True)
                     rows = run_batch(model, tokenizer, batch, args.constrain_arrays)
