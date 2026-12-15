@@ -9,9 +9,18 @@ evidence: preserve a baseline, make one change, and evaluate the new result.
 complete: both original Qwen and unchanged Pilot 004 produced **0/12 complete
 valid proofs**. All 24 responses were reviewed twice with identities hidden;
 12 separate problems remain reserved. On four selected misses, Pilot 004
-completed **0/4** with a minimal hint per problem. A next experiment can ask
-for just the hinted step on fresh practice problems before requesting a full
-proof. [One-hint follow-up](evaluations/olympiad-proof-dev-001.md#one-hint-follow-up)
+completed **0/4** with a minimal hint per problem. In a separate study of
+individual deductions, it justified **0/8** in each condition. Every response
+reached the 256-token limit, leaving longer completions untested.
+[One-hint follow-up](evaluations/olympiad-proof-dev-001.md#one-hint-follow-up) ·
+[Single-step diagnostic](evaluations/olympiad-step-dev-001.md)
+
+In the [short-answer comparison](evaluations/finite-revision-001.md),
+both models solved 1/18 tasks and neither corrected a failed draft after
+feedback. Next, allow more room for single-step reasoning and test the
+factor-pair repair rule on fresh problems. Keep these outcomes separate
+from proof scores and any future training experiment.
+
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
 

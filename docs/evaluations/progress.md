@@ -22,6 +22,11 @@ A separate comparison held the adapter fixed and added one hint to each of
 four previously missed problems. Pilot 004 completed **0/4 unaided and 0/4
 with hints**. [One-hint follow-up](olympiad-proof-dev-001.md#one-hint-follow-up)
 
+Two further diagnostics measure different outcomes from the complete solutions
+in the chart. The [single-step study](olympiad-step-dev-001.md) scores one
+justified deduction. The [revision study](finite-revision-001.md) scores
+short numerical answers before and after feedback.
+
 ## Automatic updates
 
 The [Evaluation chart workflow](../../.github/workflows/evaluation-chart.yml)
