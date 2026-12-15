@@ -72,9 +72,9 @@ def array_constraint(tokenizer, width, kinds):
         tokens = input_ids[width:].tolist()
         if eos in tokens:
             return [eos]
-        pairs = kinds[index] == "pairs"
+        nested = kinds[index] in ("pairs", "steps")
         if not tokens:
-            return [ids["[[" if pairs else "["], ids["[]"]]
+            return [ids["[[" if nested else "["], ids["[]"]]
         last = token_text[tokens[-1]]
         if last in ("]", "]]", "[]"):
             return [eos]
@@ -83,7 +83,10 @@ def array_constraint(tokenizer, width, kinds):
         # A leading zero is already a complete integer.
         leading_zero = last == "0" and token_text[tokens[-2]] not in digits
         choices = [] if leading_zero else [ids[d] for d in digits]
-        if pairs:
+        if kinds[index] == "steps":
+            # No divisor counts, row lengths or number of steps are supplied.
+            choices.extend([ids[","], ids["]]"], ids["],["]])
+        elif kinds[index] == "pairs":
             # Between adjacent pairs the only separator token is "],[".
             current = "".join(token_text[t] for t in tokens).rsplit("[", 1)[1]
             choices.extend([ids["]]"], ids["],["]] if "," in current else [ids[","]])

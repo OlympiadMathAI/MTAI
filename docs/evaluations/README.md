@@ -52,6 +52,11 @@ produced both correct and incorrect answers on **5/40 training questions**.
 All 12 correct attempts out of 320 came from ordered factor pairs. Neither
 of the other two tasks yielded a complete correct answer.
 
+The [divisor-step comparison](divisor-steps-001.md) tested the same 16
+fresh questions in two formats. Direct sums and written divisor lists each
+produced **0/128 correct sequences**. In 72 of 74 unfinished written answers
+the first row already contained an invalid divisor.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |
