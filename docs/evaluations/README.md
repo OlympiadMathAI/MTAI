@@ -42,8 +42,10 @@ On [24 fresh factor-pair tasks](pair-holdout-001.md), each model produced
 **13/24** complete lists from Pilot drafts and **12/24** from original Qwen
 drafts. Six empty controls are reported separately.
 
-The [response length comparison](step-budget-001.md) evaluates Pilot 004
-on the same single-step tasks at 256 and 768 tokens.
+The [local response length comparison](step-budget-001.md) scored the first
+256 tokens of each new response and then up to 768 tokens. Pilot 004 went
+from 0/8 in both conditions to **1/8 unaided and 3/8 with one hint**. One
+accepted counting argument has a wording caveat.
 
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|

@@ -11,8 +11,11 @@ valid proofs**. All 24 responses were reviewed twice with identities hidden;
 12 separate problems remain reserved. On four selected misses, Pilot 004
 completed **0/4** with a minimal hint per problem. In a separate study of
 individual deductions, it justified **0/8** in each condition. Every response
-reached the 256-token limit. The [local follow-up](evaluations/step-budget-001.md)
-compares each new response at 256 and 768 tokens.
+reached the 256-token limit. In the [local follow-up](evaluations/step-budget-001.md),
+we scored a new set of responses at two cutoffs. Pilot 004 earned 0/8
+in both conditions at 256 tokens and **1/8
+unaided and 3/8 with a hint** at 768 tokens. Fourteen finished naturally.
+Ten of those finished responses contained a substantive error.
 [One-hint follow-up](evaluations/olympiad-proof-dev-001.md#one-hint-follow-up) ·
 [Single-step diagnostic](evaluations/olympiad-step-dev-001.md)
 

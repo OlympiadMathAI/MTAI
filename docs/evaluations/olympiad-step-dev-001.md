@@ -4,7 +4,8 @@
 Every response reached the 256-token output limit. On this small practice
 set, the result measures what the model could justify within that budget.
 Many outputs stopped in the middle of a calculation. A [separate local
-comparison](step-budget-001.md) scores two cutoffs of each new response.
+comparison](step-budget-001.md) found 1/8 unaided and 3/8 with one hint
+when the model had up to 768 tokens.
 
 | Condition | Justified | Incomplete | Incorrect | Unassessable | Hit limit |
 |---|---:|---:|---:|---:|---:|
