@@ -28,9 +28,14 @@ On four selected misses, Pilot 004 produced **0/4 complete proofs unaided**
 and **0/4 with one hint per problem**. Both scores use the same checkpoint.
 [One-hint follow-up](olympiad-proof-dev-001.md#one-hint-follow-up)
 
-The [preregistered single-step diagnostic](olympiad-step-dev-001.md) tests
-Pilot 004 on eight fresh practice deductions, each with and without one hint.
-The free T4 job was submitted. Scores were pending at preregistration.
+On eight fresh practice questions, Pilot 004 justified **0/8 deductions unaided
+and 0/8 with one hint**. All 16 responses reached the 256-token limit. Reviewers
+graded 12 incomplete and four incorrect. [Single-step diagnostic](olympiad-step-dev-001.md)
+
+In the [short-answer revision experiment](finite-revision-001.md), original Qwen
+and Pilot 004 each scored **1/18** on drafts, after a general reminder and
+after specific feedback. A separate rule returned **4/6** complete factor-pair
+lists on the same six drafts, including the one already correct.
 
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|

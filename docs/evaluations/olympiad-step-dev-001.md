@@ -1,7 +1,25 @@
 # Pilot 004 single-step Olympiad diagnostic
 
-**Preregistered.** The private evaluation was submitted to the free Kaggle T4
-queue. Generation and grading were pending when this protocol was published.
+**Pilot 004 justified 0/8 deductions unaided and 0/8 with one hint.**
+Every response reached the 256-token output limit. On this small practice
+set, the result measures what the model could justify within that budget.
+Many outputs stopped in the middle of a calculation, so the effect of a
+longer budget remains open.
+
+| Condition | Justified | Incomplete | Incorrect | Unassessable | Hit limit |
+|---|---:|---:|---:|---:|---:|
+| Unaided | 0 | 5 | 3 | 0 | 8 |
+| One hint | 0 | 7 | 1 | 0 | 8 |
+
+On three questions the unaided argument was incorrect and the hinted one
+was incomplete. On one question the reverse happened.
+The remaining four pairs were incomplete in both conditions. Two independent
+assistant reviewers agreed on all 16 grades with the conditions hidden.
+
+The retained archive matched the Kaggle log. The audit checked the adapter,
+frozen inputs, token IDs, decoded responses and record hashes for all 16
+generations. The archive SHA-256 is
+`3722da3bca69df5ae20bd06dfeaf0a24042bedd56bffe3abcabf8af819c644e5`.
 
 The question is whether one short hint helps Pilot 004 justify a particular
 deduction on a fresh practice problem. In the [earlier full-proof follow-up](olympiad-proof-dev-001.md#one-hint-follow-up),
@@ -37,11 +55,9 @@ the rubric and shuffled anonymous responses. The condition, hint and model
 identity are hidden. Differences are adjudicated before the grades are joined
 to conditions. An output can reveal its own approach.
 
-The report will give justified deductions out of eight for each condition and
-the number of questions correct in both, only with a hint, only unaided, or
-neither. It will also report natural endings and token-limit stops. A score
-here measures a single deduction on these practice items. Complete Olympiad
-proofs require a separate evaluation.
+The [preregistered protocol](https://github.com/OlympiadMathAI/MTAI/blob/cfef720/docs/evaluations/olympiad-step-dev-001.md)
+counts justified deductions on the eight problems per condition. Complete
+Olympiad proofs require a separate evaluation.
 
 ## Item screening and frozen records
 

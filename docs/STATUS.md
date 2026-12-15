@@ -1,6 +1,14 @@
 # Project status
 
-**Current focus:** testing whether Pilot 004 can carry out a suggested proof step.
+In the [short-answer study](evaluations/finite-revision-001.md), original Qwen
+and Pilot 004 both scored **1/18** before and after feedback. All responses
+finished. A separate rule recovered three more complete answers from the six
+shared factor-pair drafts. We designed that rule after inspecting the errors.
+
+In the [single-step study](evaluations/olympiad-step-dev-001.md), Pilot 004
+justified **0/8 deductions** with and without hints. Every response reached
+the output limit.
+
 [Proof evaluation 001](evaluations/olympiad-proof-dev-001.md) is complete:
 **0/12 complete valid proofs for both original Qwen and unchanged Pilot 004**.
 All 24 responses received two independent blind assistant reviews; final grades
@@ -57,11 +65,13 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. On fresh practice problems, ask for the single mathematical step suggested
-   by a hint. Grade that step before asking for a complete proof.
-2. Use those failure patterns to curate different proof-training problems, with
+1. Retest the single-step questions with a larger output budget to measure
+   how often the model can finish an argument it started correctly.
+2. Freeze the pair repair rule and test it on fresh problems. Track complete
+   lists, wrong answers and abstentions separately from Qwen's own scores.
+3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
-3. Preserve the 12 reserved problems until a later fixed test. Keep correctness
+4. Preserve the 12 reserved problems until a later fixed test. Keep correctness
    separate from elegance and method preference; leave the default adapter unchanged.
 
 The four level-5 regressions were inspected: missed factorization, a divisor-sum

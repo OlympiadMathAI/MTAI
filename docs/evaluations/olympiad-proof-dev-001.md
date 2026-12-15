@@ -72,8 +72,8 @@ The saved result archive has SHA-256
 `bc18e9d049ac10069384d0d61bda04b492647926c3735f15d0e9d031236b15a8`.
 Local verification reproduced the four prompts and decoded responses from their
 token IDs and matched the adapter to the unaided run. Twelve separate problems
-remain reserved. A next experiment can test whether the model can carry out
-the suggested step in isolation on fresh practice problems.
+remain reserved. A [single-step follow-up](olympiad-step-dev-001.md) tested
+whether the model could carry out a suggested deduction on fresh problems.
 
 ## Evidence and review
 
