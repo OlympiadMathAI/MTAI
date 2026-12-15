@@ -73,6 +73,10 @@ gave the correct final value in **3/192** running answers. All six
 had a wrong intermediate total. Neither model produced a calculation
 with every step correct.
 
+On [24 calculator tasks](calculator-001.md) Pilot 004 chose the correct
+expression on **12/12 problems without an extra number and 7/12 with one**.
+This measures the model's choice of quantities and operation.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |
