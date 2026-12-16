@@ -44,6 +44,10 @@ whether the model can pick the right calculation from two options
 across four variants of a story. The chart counts complete solutions,
 so these diagnostics have their own tables.
 
+[Factor Proof 003](factor-proof-003.md) has a dedicated table for
+guided certificates. Its verifier accepts only a specified family
+of integer equations and the prompt supplies the method.
+
 ## Automatic updates
 
 The [Evaluation chart workflow](../../.github/workflows/evaluation-chart.yml)

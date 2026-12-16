@@ -1,5 +1,15 @@
 # Project status
 
+[Factor Proof 003](evaluations/factor-proof-003.md) tested whether
+Qwen could factor an equation and account for every possible solution.
+Both models scored **0/48**. After supervised training on 128 questions,
+all responses finished. Six were malformed, 33 had incorrect factor
+coefficients and nine had the right coefficients but the wrong product.
+Just one of 24 practice questions produced both a valid proof and a
+substantive error across eight samples. The minimum for a new full-proof
+RL run was 12. Next, isolate the identity step from the work of listing
+and checking factor pairs. The ordinary solver is unchanged.
+
 [Selector RL 002](evaluations/selector-rl-002.md) improved from
 **17/48 to 20/48** stories correct in all four variants. On a separate
 test that changed the question while keeping the facts, the score
@@ -7,8 +17,6 @@ went from **2/24 to 5/24**. Across both tests all 33 changes were
 from A to B. Both options were supplied, and the trained selector
 still agreed on a wrong expression in 8/96 primary order pairs.
 It remains [optional](architecture.md#compare-two-calculations-offline).
-The next study asks Qwen to produce a checkable factorization and
-account for every possible pair of positive factors.
 
 [Planner RL 001](evaluations/planner-rl-001-after.md) is complete.
 The [planned prompt](evaluations/planner-rl-001-before.md) improved

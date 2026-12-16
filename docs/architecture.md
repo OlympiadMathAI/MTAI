@@ -94,6 +94,11 @@ only the expression and its value. A valid expression may still target
 the wrong quantity. See the [comparison](evaluations/planner-rl-001-after.md)
 before using this option. The ordinary `--calculator` path is unchanged.
 
+The planner warns when a single boxed integer differs from an integer
+calculator result. A calculation can be an intermediate step, so the
+runner preserves the answer. Agreement alone cannot verify the selected
+inputs. This warning was added after the reported experiment.
+
 ### Compare two calculations offline
 
 The [selector experiment](evaluations/selector-rl-002.md) asks the
@@ -112,11 +117,28 @@ the calculator to return a value. The model can still select the wrong
 expression twice. The result records `verified=false` even on agreement.
 Neither candidate is sent to the ordinary writer.
 
-After the experiment we added a warning when a single boxed integer
-differs from an integer calculator result. A calculation can be an
-intermediate step, so the runner preserves the answer. Agreement alone
-cannot verify the selected inputs. This warning never affected the
-reported scores.
+### Verify a factorization certificate locally
+
+[Factor Proof 003](evaluations/factor-proof-003.md) asks Qwen to solve
+integer equations of the form `Pxy - Qx - Ry = S`. The command accepts
+Pilot 004 step 14 or the separate step 32 proof adapter. It uses the
+cached Qwen base and an empty or new output directory.
+
+```sh
+python -m scripts.solve_factor_proof --equation 6 4 3 33 --bounds 1 1 --adapter PATH_TO_ADAPTER --output outputs/proof-demo
+```
+
+This experiment requires a factorization `(ax-b)(cy-d) = N`, with
+primitive positive factors, multipliers from 1 to 4, nonnegative shifts
+smaller than the respective multiplier and at least one nonzero shift.
+The product must be between 2 and 100 with at most eight divisors.
+Use an integer `S` from 1 to 100 and lower bounds from 1 to 4.
+
+The model writes the certificate. A deterministic checker verifies the
+identity, full divisor list and every accepted or rejected pair. The
+command renders a short explanation from a passing certificate. On
+failure it saves the raw attempt and reports the first failed check.
+The checker never adds a missing solution to the model's output.
 
 ### Use the calculator without a model
 
