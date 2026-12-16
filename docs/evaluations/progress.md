@@ -36,7 +36,9 @@ checks each addition as well as the final answer. The
 [calculator evaluation](calculator-001.md) and its
 [longer answer comparison](calculator-budget-001.md) measure final
 numerical answers from one checkpoint with and without assistance.
-These outcomes stay separate from the complete solutions in the chart.
+The [quantity selection study](calculator-selection-001.md) also grades
+the reasoning on paired arithmetic problems. These diagnostics stay
+separate from the complete solutions in the chart.
 
 ## Automatic updates
 
