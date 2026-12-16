@@ -20,12 +20,18 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Choosing between two calculations.** After a second reinforcement
+learning experiment, Qwen picked the right expression on all four
+variants of **20/48 stories**, up from **17/48**. Every changed answer
+moved from A to B. The gain may reflect less bias toward the first
+option. The default solver is unchanged. [Selector RL 002 report](docs/evaluations/selector-rl-002.md)
+
 **Calculator planning improved, and the first RL run tied the prompt
 baseline.** On 72 held-out arithmetic questions, asking Qwen which
 inputs belong raised correct requests from **59 to 64**. With the
 same prompt, the trained planner scored **64** again. Fully supported
 solutions on a 24-question subset went from **17 to 19 to 19**.
-The new adapter is optional. [Before training](docs/evaluations/planner-rl-001-before.md)
+The planner adapter is optional. [Before training](docs/evaluations/planner-rl-001-before.md)
 · [Results and error analysis](docs/evaluations/planner-rl-001-after.md)
 · [Offline use](docs/training.md#calculator-planner-experiment)
 
