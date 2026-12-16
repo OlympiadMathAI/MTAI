@@ -76,6 +76,7 @@ class IdentityInferenceTests(TestCase):
             for step, weights, config in ((14, cli.SHA, cli.CONFIG),
                                           (64, cli.WEIGHT_SHA, cli.CONFIG_SHA),
                                           (24, cli.RL_WEIGHTS, cli.RL_CONFIG),
+                                          (24, cli.PAIRED_RL_WEIGHTS, cli.PAIRED_RL_CONFIG),
                                           (32, cli.FORMAT_WEIGHTS, cli.FORMAT_CONFIG)):
                 for w, c in (("unrelated", config), (weights, "unrelated")):
                     receipt = dict(step=step, adapter_sha256=w, config_sha256=c)
@@ -85,3 +86,13 @@ class IdentityInferenceTests(TestCase):
                         with self.assertRaisesRegex(ValueError, f"step {step}"):
                             cli.solve(ROW, Path(tmp), Path(tmp) / "test")
                         load.assert_not_called()
+
+    def test_both_reinforcement_models_can_load_at_step_24(self):
+        self.assertNotEqual(cli.RL_WEIGHTS, cli.PAIRED_RL_WEIGHTS)
+        for weights, cfg in ((cli.RL_WEIGHTS, cli.RL_CONFIG), (cli.PAIRED_RL_WEIGHTS, cli.PAIRED_RL_CONFIG)):
+            receipt = dict(step=24, adapter_sha256=weights, config_sha256=cfg)
+            with TemporaryDirectory() as tmp, patch.object(cli, "verify", return_value=receipt), \
+                    patch.object(cli, "load_checkpoint", return_value=(None, None)), \
+                    patch.object(cli, "batch", return_value=[dict(raw="F 5 2 5 1 201", eos=True)]):
+                result = cli.solve(ROW, Path(tmp), Path(tmp) / "out")
+                self.assertEqual(result["adapter"], receipt)

@@ -22,6 +22,8 @@ RL_WEIGHTS = "be0d7042a28fb39473e59525516fb6beb597230caf98a63ba2983434467d8bb9"
 RL_CONFIG = "6551398a6b154f47ef2596622beabfd6fbdd7bf5476632ed4077ac5bf9434d31"
 FORMAT_WEIGHTS = "651384b0960cfbc051b13e5e7e24e5644499eed32cd87d2f3eaa64d94a9da35d"
 FORMAT_CONFIG = "599453d6a4e640bb07372e132672ee28e171cb6a7e0a3dd225e4ebca917756c8"
+PAIRED_RL_WEIGHTS = "976b02af95e33e02e1d6f569f1111d83fcc6656a6e96ea7175ecd2e7a8a0f8a6"
+PAIRED_RL_CONFIG = "a24de040a3ee2a002181f1cadfa36b29b6ae83cf8e7610f7c957cf1729b9f161"
 
 
 def check_identity(row, raw, eos, *, calculator=False):
@@ -59,14 +61,14 @@ def solve(row, adapter, output, threads=5, calculator=False, *, normalize_input=
     receipt = verify(adapter, "factor identity")
     step = receipt.get("step")
     pinned = {
-        14: (SHA, CONFIG),
-        identity_study().steps: (WEIGHT_SHA, CONFIG_SHA),
-        24: (RL_WEIGHTS, RL_CONFIG),
-        32: (FORMAT_WEIGHTS, FORMAT_CONFIG),
+        14: {(SHA, CONFIG)},
+        identity_study().steps: {(WEIGHT_SHA, CONFIG_SHA)},
+        24: {(RL_WEIGHTS, RL_CONFIG), (PAIRED_RL_WEIGHTS, PAIRED_RL_CONFIG)},
+        32: {(FORMAT_WEIGHTS, FORMAT_CONFIG)},
     }
     if type(step) is not int or step not in pinned:
-        raise ValueError("Expected Pilot 004, Identity 004, Identity RL 005 or Identity Format 006")
-    if (receipt["adapter_sha256"], receipt["config_sha256"]) != pinned[step]:
+        raise ValueError("Expected a supported factor identity checkpoint")
+    if (receipt["adapter_sha256"], receipt["config_sha256"]) not in pinned[step]:
         raise ValueError(f"Unexpected step {step} identity adapter")
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):

@@ -163,6 +163,11 @@ and term-order control explicitly. Full-proof training remains separate.
 [Study runner](../../scripts/run_identity_format.py) ·
 [Training chart](progress.md#targeted-training-experiments)
 
+## Follow-up
+
+[Identity RL 007](identity-rl-007.md) measures whether a new reinforcement
+pass helps on a separate set of 24 equations, with the same five controls.
+
 ## Evidence fingerprints
 
 We verified the starting adapter, reconstructed all 3,584 supervised

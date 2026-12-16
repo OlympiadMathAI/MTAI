@@ -60,8 +60,10 @@ study's own questions. Planner RL 001 uses the same prompt in both
 columns. Selector RL 002 requires four correct variants per story.
 Factor Proof 003 requires a complete checked certificate. The identity
 experiments score a single algebraic step without calculator corrections.
-[Identity Format 006](identity-format-006.md) uses its primary measure,
-the rearranged prompts. The four other forms appear in the study report.
+[Identity Format 006](identity-format-006.md) and
+[Identity RL 007](identity-rl-007.md) use rearranged prompts as
+their primary measure. Each study tests different equations.
+The four other forms appear in the individual reports.
 
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
