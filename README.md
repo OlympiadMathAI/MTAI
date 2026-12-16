@@ -20,6 +20,13 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Rearranging an equation still trips up Qwen.** On the same 128
+prompts, reinforcement learning raised correct factorizations from
+**27 to 29**. Qwen solved 28 of 64 equations in ordinary form and
+just one in rearranged form. Recalculating the constant after checking
+all four coefficients raised the assisted count to **51/128**.
+The new adapter remains optional. [Identity RL 005 report](docs/evaluations/identity-rl-005.md)
+
 **Isolating the algebra step.** On new equations, Qwen produced
 **8/64** correct factorizations unaided and **11/64** with the
 calculator. All eight unaided successes used ordinary wording.
@@ -179,6 +186,16 @@ The chart updates automatically when registered evaluation results change on
 `main`. It shows gains and regressions within each test; different test sets are
 not a single accuracy trend. [Exact scores](docs/evaluations/progress-table.md) ·
 [How the chart updates](docs/evaluations/progress.md)
+
+### Targeted training experiments
+
+![Correct answers before and after training within each diagnostic study](docs/assets/training-diagnostics.svg)
+
+Each row uses its own grading rule. The change column counts additional
+successes on the same questions. The identity studies score a single
+algebra step. Calculator corrections are excluded. [Study reports](docs/evaluations/README.md)
+
+### Complete solutions
 
 Report 002 compares all three variants on the same 160 questions with a fixed
 inference budget. These are assistant-graded English solutions, not Lean proofs.

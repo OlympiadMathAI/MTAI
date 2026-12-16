@@ -12,9 +12,13 @@ from mtai.factor_identity import grade, messages
 from scripts.evaluate_calculator import batch
 from scripts.evaluate_local import save_json
 from scripts.run_factor_proof import identity_study
+from scripts.run_identity_rl import CONFIG_SHA, WEIGHT_SHA
 from scripts.run_planner_rl import SHA, CONFIG
 from scripts.sample_finite_rewards import load_checkpoint
 from scripts.solve_planner import verify
+
+RL_WEIGHTS = "be0d7042a28fb39473e59525516fb6beb597230caf98a63ba2983434467d8bb9"
+RL_CONFIG = "6551398a6b154f47ef2596622beabfd6fbdd7bf5476632ed4077ac5bf9434d31"
 
 
 def check_identity(row, raw, eos, *, calculator=False):
@@ -45,10 +49,15 @@ def solve(row, adapter, output, threads=5, calculator=False):
     chat = messages(row)
     receipt = verify(adapter, "factor identity")
     step = receipt.get("step")
-    if type(step) is not int or step not in (14, identity_study().steps):
-        raise ValueError("Use the Pilot 004 or identity-only adapter")
-    if step == 14 and (receipt["adapter_sha256"], receipt["config_sha256"]) != (SHA, CONFIG):
-        raise ValueError("Pilot 004 differs from the pinned checkpoint")
+    pinned = {
+        14: (SHA, CONFIG),
+        identity_study().steps: (WEIGHT_SHA, CONFIG_SHA),
+        24: (RL_WEIGHTS, RL_CONFIG),
+    }
+    if type(step) is not int or step not in pinned:
+        raise ValueError("Use Pilot 004, Identity 004 or Identity RL 005")
+    if (receipt["adapter_sha256"], receipt["config_sha256"]) != pinned[step]:
+        raise ValueError(f"Unexpected step {step} identity adapter")
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise ValueError("Use an empty output directory")

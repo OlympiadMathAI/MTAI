@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="584" viewBox="0 0 960 584" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Training diagnostics by study</title>
+<desc id="description">Each study compares the same questions before and after training. The upper bar shows the share correct before training and the lower bar shows it afterward. Change counts additional correct results. Planner RL 001. Correct requests, planned prompt. Before 64 of 72, after 64 of 72. Selector RL 002. Stories with all four variants correct. Before 17 of 48, after 20 of 48. Factor Proof 003. Complete certificates. Before 0 of 48, after 0 of 48. Identity 004. Complete identities. Before 0 of 64, after 8 of 64. Identity RL 005. Complete identities. Before 27 of 128, after 29 of 128.</desc>
+<rect x="1" y="1" width="958" height="582" rx="16" fill="#ffffff" stroke="#d6e0ea"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#162d43" text-anchor="start">Training diagnostics</text>
+<text x="30" y="71" font-size="17" font-weight="400" fill="#50647a" text-anchor="start">Each row compares the same questions before and after training. Scoring differs by study.</text>
+<rect x="15" y="92" width="930" height="48" rx="6" fill="#f1f5f9"/>
+<text x="30" y="122" font-size="16" font-weight="700" fill="#162d43" text-anchor="start">Study and measure</text>
+<text x="340" y="121" font-size="15" font-weight="400" fill="#50647a" text-anchor="middle">0%</text>
+<text x="406" y="121" font-size="15" font-weight="400" fill="#50647a" text-anchor="middle">25%</text>
+<text x="472" y="121" font-size="15" font-weight="400" fill="#50647a" text-anchor="middle">50%</text>
+<text x="538" y="121" font-size="15" font-weight="400" fill="#50647a" text-anchor="middle">75%</text>
+<text x="604" y="121" font-size="15" font-weight="400" fill="#50647a" text-anchor="middle">100%</text>
+<rect x="648" y="112" width="12" height="8" rx="3" fill="#526d91"/>
+<text x="694" y="122" font-size="16" font-weight="700" fill="#526d91" text-anchor="middle">Before</text>
+<rect x="757" y="112" width="12" height="8" rx="3" fill="#08766d"/>
+<text x="803" y="122" font-size="16" font-weight="700" fill="#08766d" text-anchor="middle">After</text>
+<text x="894" y="122" font-size="16" font-weight="700" fill="#162d43" text-anchor="middle">Change</text>
+<g>
+<text x="30" y="176" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Planner RL 001</text>
+<text x="30" y="201" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Correct requests, planned prompt</text>
+<rect x="340" y="168" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="168" width="234.667" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="190" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">64/72</text>
+<rect x="340" y="187" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="187" width="234.667" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="190" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">64/72</text>
+<text x="894" y="190" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 226H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="262" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Selector RL 002</text>
+<text x="30" y="287" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Stories with all four variants correct</text>
+<rect x="340" y="254" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="254" width="93.500" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="276" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">17/48</text>
+<rect x="340" y="273" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="273" width="110.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="276" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">20/48</text>
+<text x="894" y="276" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+3</text>
+</g>
+<path d="M30 312H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="348" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Factor Proof 003</text>
+<text x="30" y="373" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Complete certificates</text>
+<rect x="340" y="340" width="264" height="11" rx="4" fill="#e6edf4"/>
+<text x="687" y="362" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">0/48</text>
+<rect x="340" y="359" width="264" height="11" rx="4" fill="#e6edf4"/>
+<text x="796" y="362" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">0/48</text>
+<text x="894" y="362" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 398H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="434" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Identity 004</text>
+<text x="30" y="459" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Complete identities</text>
+<rect x="340" y="426" width="264" height="11" rx="4" fill="#e6edf4"/>
+<text x="687" y="448" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">0/64</text>
+<rect x="340" y="445" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="445" width="33.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="448" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">8/64</text>
+<text x="894" y="448" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+8</text>
+</g>
+<path d="M30 484H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="520" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Identity RL 005</text>
+<text x="30" y="545" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Complete identities</text>
+<rect x="340" y="512" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="512" width="55.688" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="534" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">27/128</text>
+<rect x="340" y="531" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="531" width="59.812" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="534" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">29/128</text>
+<text x="894" y="534" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+2</text>
+</g>
+</svg>

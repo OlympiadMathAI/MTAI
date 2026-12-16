@@ -51,6 +51,21 @@ of integer equations and the prompt supplies the method.
 the effect of recalculating the constant. Its results are separate
 from the full-certificate and complete-solution scores.
 
+## Targeted training experiments
+
+![Before and after counts within each diagnostic study](../assets/training-diagnostics.svg)
+
+The change column counts the difference in correct answers on each
+study's own questions. Planner RL 001 uses the same prompt in both
+columns. Selector RL 002 requires four correct variants per story.
+Factor Proof 003 requires a complete checked certificate. The identity
+experiments score a single algebraic step without calculator corrections.
+
+For a new matched study, record the two counts and shared denominator
+in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
+Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.
+The test suite checks that the image matches the registered counts.
+
 ## Automatic updates
 
 The [Evaluation chart workflow](../../.github/workflows/evaluation-chart.yml)

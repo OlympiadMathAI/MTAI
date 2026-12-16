@@ -143,9 +143,11 @@ The checker never adds a missing solution to the model's output.
 ### Check an algebraic identity
 
 [Identity 004](evaluations/identity-004.md) isolates the first line
-of the proof. The command accepts the original Pilot 004 step 14 or
-the step 64 identity adapter. Use a new output folder and a cached
-copy of the pinned Qwen base.
+of the proof. The command accepts the original Pilot 004 step 14,
+the supervised step 64 identity adapter or the step 24 continuation
+from [Identity RL 005](evaluations/identity-rl-005.md). It checks the
+adapter fingerprint before loading the cached Qwen base. Use an empty
+or new output folder.
 
 ```sh
 python -m scripts.solve_factor_identity --adapter PATH_TO_ADAPTER --output outputs/identity-demo --equation 25 5 10 199 --calculator

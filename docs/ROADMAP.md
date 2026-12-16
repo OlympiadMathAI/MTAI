@@ -77,8 +77,13 @@ raised 8/64 valid identities to 11/64. In a separate paired comparison,
 giving the correct first line helped the earlier adapter complete
 four of 24 proofs. None with multiple solutions passed.
 
-- Test reinforcement learning on the identity alone. Use identical
-  equations in both wordings and count pairs correct in both.
+[Identity RL 005](evaluations/identity-rl-005.md) improved direct
+answers from 27/128 to 29/128. Only one of the 64 equations was
+correct under both wordings.
+
+- Test a consistent equation format on new pairs. Measure it alone
+  and alongside calculator correction of the constant. Preserve
+  the original wording and unassisted answers for comparison.
 - Check false rejections separately from missed divisors. Hold off
   on full-proof reinforcement learning until the model produces
   enough contrasting mathematical attempts.

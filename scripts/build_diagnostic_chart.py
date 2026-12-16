@@ -1,0 +1,99 @@
+"""Render paired results from public study totals using only the standard library."""
+
+import argparse
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+
+OUTPUT = Path(__file__).resolve().parents[1] / "docs/assets/training-diagnostics.svg"
+
+# Append one matched comparison per study. Counts refer to the named measure.
+# Study, measure, correct before, correct after, shared denominator.
+ROWS = (
+    ("Planner RL 001", "Correct requests, planned prompt", 64, 64, 72),
+    ("Selector RL 002", "Stories with all four variants correct", 17, 20, 48),
+    ("Factor Proof 003", "Complete certificates", 0, 0, 48),
+    ("Identity 004", "Complete identities", 0, 8, 64),
+    ("Identity RL 005", "Complete identities", 27, 29, 128),
+)
+
+INK, MUTED = "#162d43", "#50647a"
+BEFORE, AFTER = "#526d91", "#08766d"
+WIDTH, TOP, ROW_HEIGHT = 960, 140, 86
+START, SPAN = 340, 264
+
+
+def render(rows=ROWS):
+    if not rows:
+        raise ValueError("Expected at least one comparison")
+    descriptions = []
+    for name, measure, before, after, n in rows:
+        if (not name.strip() or not measure.strip()
+                or any(type(x) is not int for x in (before, after, n))
+                or n <= 0 or not (0 <= before <= n and 0 <= after <= n)):
+            raise ValueError(f"Invalid comparison for {name}")
+        descriptions.append(f"{name}. {measure}. Before {before} of {n}, after {after} of {n}.")
+
+    height = TOP + len(rows) * ROW_HEIGHT + 14
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
+        f'viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="title description" '
+        'font-family="Arial, Helvetica, sans-serif">',
+        '<title id="title">Training diagnostics by study</title>',
+        '<desc id="description">Each study compares the same questions before and after training. '
+        'The upper bar shows the share correct before training and the lower bar shows it afterward. '
+        'Change counts additional correct results. ' + escape(" ".join(descriptions)) + '</desc>',
+        f'<rect x="1" y="1" width="{WIDTH-2}" height="{height-2}" rx="16" '
+        'fill="#ffffff" stroke="#d6e0ea"/>',
+    ]
+
+    def text(x, y, value, size, color=INK, weight=400, anchor="start"):
+        out.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+                   f'fill="{color}" text-anchor="{anchor}">{escape(value)}</text>')
+
+    text(30, 42, "Training diagnostics", 28, weight=700)
+    text(30, 71, "Each row compares the same questions before and after training. Scoring differs by study.", 17, MUTED)
+    out.append('<rect x="15" y="92" width="930" height="48" rx="6" fill="#f1f5f9"/>')
+    text(30, 122, "Study and measure", 16, weight=700)
+    for pct in (0, 25, 50, 75, 100):
+        text(START + SPAN * pct // 100, 121, f"{pct}%", 15, MUTED, anchor="middle")
+    for x, label, color in ((687, "Before", BEFORE), (796, "After", AFTER)):
+        out.append(f'<rect x="{x-39}" y="112" width="12" height="8" rx="3" fill="{color}"/>')
+        text(x+7, 122, label, 16, color, 700, "middle")
+    text(894, 122, "Change", 16, weight=700, anchor="middle")
+
+    for i, (name, measure, before, after, n) in enumerate(rows):
+        y = TOP + ROW_HEIGHT * i
+        if i:
+            out.append(f'<path d="M30 {y}H930" stroke="#dfe7ef"/>')
+        out.append('<g>')
+        text(30, y+36, name, 19, weight=700)
+        text(30, y+61, measure, 16, MUTED)
+        for offset, x, value, color in ((28, 687, before, BEFORE), (47, 796, after, AFTER)):
+            out.append(f'<rect x="{START}" y="{y+offset}" width="{SPAN}" height="11" rx="4" fill="#e6edf4"/>')
+            if value:
+                out.append(f'<rect x="{START}" y="{y+offset}" width="{SPAN*value/n:.3f}" '
+                           f'height="11" rx="4" fill="{color}"/>')
+            text(x, y+50, f"{value}/{n}", 20, color, 700, "middle")
+        delta = after - before
+        tint = AFTER if delta > 0 else "#a03b20" if delta < 0 else MUTED
+        text(894, y+50, f"{delta:+}" if delta else "0", 19, tint, 700, "middle")
+        out.append('</g>')
+    return "\n".join([*out, "</svg>", ""])
+
+
+def main(argv=None, *, output=OUTPUT):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Fail if the checked-in chart is missing or stale")
+    args = parser.parse_args(argv)
+    data = render().encode("utf-8")
+    if args.check:
+        if not output.is_file() or output.read_bytes() != data:
+            parser.exit(1, "Missing or stale chart. Run python scripts/build_diagnostic_chart.py\n")
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(data)
+
+
+if __name__ == "__main__":
+    main()

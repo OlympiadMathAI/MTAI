@@ -149,6 +149,12 @@ one-line prompt. Test ordinary and rearranged versions of each new
 equation to separate wording from content. Keep the full-proof
 experiment on hold and leave the default writer unchanged.
 
+## Follow-up
+
+[Identity RL 005](identity-rl-005.md) starts with these exact supervised
+weights. It asks about the same equation in two wordings and checks
+whether both answers are correct.
+
 ## Evidence fingerprints
 
 The audit checked the submission, exact supervision, saved tensor
