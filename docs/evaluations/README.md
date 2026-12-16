@@ -73,9 +73,10 @@ gave the correct final value in **3/192** running answers. All six
 had a wrong intermediate total. Neither model produced a calculation
 with every step correct.
 
-On [24 calculator tasks](calculator-001.md) Pilot 004 chose the correct
-expression on **12/12 problems without an extra number and 7/12 with one**.
-This measures the model's choice of quantities and operation.
+In the [paired calculator evaluation](calculator-001.md), Pilot 004
+gave **10/24 correct final answers unaided and 11/24 with the calculator**.
+It chose the right expression 19 times. In nine of those cases the
+response hit the token limit before stating the final answer.
 
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
