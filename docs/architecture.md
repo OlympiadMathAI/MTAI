@@ -94,6 +94,24 @@ only the expression and its value. A valid expression may still target
 the wrong quantity. See the [comparison](evaluations/planner-rl-001-after.md)
 before using this option. The ordinary `--calculator` path is unchanged.
 
+### Compare two calculations offline
+
+The [selector experiment](evaluations/selector-rl-002.md) asks the
+same question twice, with the calculations in opposite orders. Pass a
+local Pilot 004 step 14 directory or the experimental step 96 selector
+and a new output directory. The pinned Qwen base must be cached locally.
+
+```sh
+python -m scripts.select_expression --adapter PATH_TO_ADAPTER --output outputs/choice-demo --problem "I had 9 pears and gave 2 away. How many remain?" --a "9-2" --b "9+2"
+```
+
+The bounded calculator checks both expressions before model loading.
+The selector abstains if an answer is invalid, reaches the length cap
+without stopping or disagrees with the other order. Agreement permits
+the calculator to return a value. The model can still select the wrong
+expression twice. The result records `verified=false` even on agreement.
+Neither candidate is sent to the ordinary writer.
+
 After the experiment we added a warning when a single boxed integer
 differs from an integer calculator result. A calculation can be an
 intermediate step, so the runner preserves the answer. Agreement alone

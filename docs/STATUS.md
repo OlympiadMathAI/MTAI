@@ -1,5 +1,15 @@
 # Project status
 
+[Selector RL 002](evaluations/selector-rl-002.md) improved from
+**17/48 to 20/48** stories correct in all four variants. On a separate
+test that changed the question while keeping the facts, the score
+went from **2/24 to 5/24**. Across both tests all 33 changes were
+from A to B. Both options were supplied, and the trained selector
+still agreed on a wrong expression in 8/96 primary order pairs.
+It remains [optional](architecture.md#compare-two-calculations-offline).
+The next study asks Qwen to produce a checkable factorization and
+account for every possible pair of positive factors.
+
 [Planner RL 001](evaluations/planner-rl-001-after.md) is complete.
 The [planned prompt](evaluations/planner-rl-001-before.md) improved
 request selection from **59/72 to 64/72**. One Soup GRPO run on 96

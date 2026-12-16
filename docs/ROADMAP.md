@@ -58,9 +58,18 @@ and six with it last.
 on 24 new stories. The [prompt change](evaluations/planner-rl-001-before.md)
 fixed five requests. RL changed none of the resulting 72 calculator
 actions. Only ten training groups directly contrasted a correct request
-with an executable request using the irrelevant number. Before another
-update, measure this contrast on fresh problems, balance unit type and
-fact order, and check that the writer preserves correct calculations.
+with an executable request using the irrelevant number.
+
+[Selector RL 002](evaluations/selector-rl-002.md) supplied two possible
+calculations and balanced unit type, fact order and choice position.
+Complete stories went from 17/48 to 20/48. Next, measure whether the
+writer can generate the candidates, decline two wrong options and
+preserve the selected calculation in a complete answer.
+
+The next proof study tests factorization of a bounded family of
+integer equations. Change the lower bounds while keeping the equation
+fixed. Require the model to justify coverage of every factor pair
+and check its solution set independently by direct substitution.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

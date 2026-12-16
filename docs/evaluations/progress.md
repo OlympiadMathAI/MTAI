@@ -39,8 +39,10 @@ numerical answers from one checkpoint with and without assistance.
 The [quantity selection study](calculator-selection-001.md) also grades
 the reasoning on paired arithmetic problems. [Planner RL 001](planner-rl-001-after.md)
 tracks expression selection on 72 prompts and written solutions on a
-24-question subset. These diagnostics stay separate from the complete
-solutions in the chart.
+24-question subset. [Selector RL 002](selector-rl-002.md) measures
+whether the model can pick the right calculation from two options
+across four variants of a story. The chart counts complete solutions,
+so these diagnostics have their own tables.
 
 ## Automatic updates
 

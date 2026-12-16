@@ -84,6 +84,13 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Selector RL 002
+
+[Paired expression choices before and after RL](selector-rl-002.md)
+compares 48 stories and 24 additional sets with changing targets.
+Perfect stories rose from 17 to 20. Every changed choice moved from
+A to B, which limits what we can conclude about reasoning.
+
 ### Planner RL 001
 
 | Report | What it answers |

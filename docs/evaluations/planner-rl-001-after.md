@@ -140,6 +140,12 @@ a disagreement between the writer's arithmetic and the calculator.
 Keep this test set out of training. These small arithmetic results
 give no estimate of olympiad proof accuracy.
 
+## Follow-up
+
+[Selector RL 002](selector-rl-002.md) supplies two executable expressions
+and reverses their order. It isolates the choice of inputs from the
+ability to generate the right calculation in the first place.
+
 ## Private evidence
 
 | Record | SHA-256 |
