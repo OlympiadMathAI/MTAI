@@ -1,13 +1,22 @@
 # Project status
 
+[Identity Format 006](evaluations/identity-format-006.md) gave the
+same target for two versions of each training equation. New rearranged
+questions improved from **0/24 to 5/24**. Both original wordings passed
+on **2/24** equations. The instruction-only control fell from 11 to 8
+and the ordinary form with a calculator fell from 18 to 13. Nine of
+16 practice questions produced both a correct answer and a mathematical
+error. This meets the threshold for another reinforcement experiment.
+Keep both adapters available and the default solver unchanged.
+
 [Identity RL 005](evaluations/identity-rl-005.md) compared both wordings
 of the same 64 equations. Direct answers rose from **27/128 to 29/128**
 after reinforcement learning. Five answers improved and three regressed.
 Only **one equation** passed in both forms. All three regressions came
 from the constant term. With verified coefficients and a calculator,
 the assisted score rose from **44/128 to 51/128**. The default solver
-is unchanged. Next we will test whether rewriting the input consistently
-helps, scoring calculator corrections separately.
+is unchanged. The follow-up above separates consistent formatting
+from calculator corrections.
 
 [Identity 004](evaluations/identity-004.md) gave **8/64 correct
 identities**, up from 0/64 under the same budget. Recalculating the

@@ -57,11 +57,26 @@ class IdentityInferenceTests(TestCase):
                 with self.assertRaises(ValueError):
                     cli.solve(ROW, Path(tmp), output)
 
+    def test_normalization_records_both_prompts_and_preserves_the_model_error(self):
+        row = dict(ROW, alternate=True)
+        receipt = dict(step=24, adapter_sha256=cli.RL_WEIGHTS, config_sha256=cli.RL_CONFIG)
+        with TemporaryDirectory() as tmp, patch.object(cli, "verify", return_value=receipt), \
+                patch.object(cli, "load_checkpoint", return_value=(None, None)), \
+                patch.object(cli, "batch", return_value=[dict(raw="F 5 2 5 1 199", eos=True)]) as batch:
+            result = cli.solve(row, Path(tmp), Path(tmp) / "out", calculator=True, normalize_input=True)
+            self.assertEqual(result["original_prompt"], cli.messages(row)[-1]["content"])
+            self.assertEqual(result["prompt"], cli.messages(ROW)[-1]["content"])
+            self.assertTrue(result["rewritten"])
+            self.assertEqual(batch.call_args.args[4], [cli.messages(ROW)])
+            self.assertFalse(result["model"]["valid"])
+            self.assertEqual(result["source"], "calculator_correction")
+
     def test_adapter_and_configuration_must_both_match_the_step(self):
         with TemporaryDirectory() as tmp:
             for step, weights, config in ((14, cli.SHA, cli.CONFIG),
                                           (64, cli.WEIGHT_SHA, cli.CONFIG_SHA),
-                                          (24, cli.RL_WEIGHTS, cli.RL_CONFIG)):
+                                          (24, cli.RL_WEIGHTS, cli.RL_CONFIG),
+                                          (32, cli.FORMAT_WEIGHTS, cli.FORMAT_CONFIG)):
                 for w, c in (("unrelated", config), (weights, "unrelated")):
                     receipt = dict(step=step, adapter_sha256=w, config_sha256=c)
                     with self.subTest(step=step, weights=w), \

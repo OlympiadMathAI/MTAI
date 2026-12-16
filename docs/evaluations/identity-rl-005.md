@@ -167,6 +167,12 @@ pairs the model wrongly discards.
 [Training code](../../scripts/identity_soup.py) ·
 [Experiment runner](../../scripts/run_identity_rl.py)
 
+## Follow-up
+
+[Identity Format 006](identity-format-006.md) tests a supervised
+update on matched wordings. Separate controls change the instruction,
+the order of the linear terms and the side of the equation.
+
 ## Evidence fingerprints
 
 The local audit verified the archive, checked the adapter change,

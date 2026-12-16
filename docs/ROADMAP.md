@@ -81,9 +81,14 @@ four of 24 proofs. None with multiple solutions passed.
 answers from 27/128 to 29/128. Only one of the 64 equations was
 correct under both wordings.
 
-- Test a consistent equation format on new pairs. Measure it alone
-  and alongside calculator correction of the constant. Preserve
-  the original wording and unassisted answers for comparison.
+[Identity Format 006](evaluations/identity-format-006.md) improved
+rearranged answers from 0/24 to 5/24. With a consistent format and
+calculator help the earlier model led 18/24 to 13/24.
+
+- Test reinforcement learning on paired prompts now that 9/16
+  rearranged practice groups contain both correct and incorrect
+  attempts. Check the order-only form and ordinary coefficient
+  accuracy for regressions.
 - Check false rejections separately from missed divisors. Hold off
   on full-proof reinforcement learning until the model produces
   enough contrasting mathematical attempts.

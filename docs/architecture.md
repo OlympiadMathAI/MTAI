@@ -144,8 +144,9 @@ The checker never adds a missing solution to the model's output.
 
 [Identity 004](evaluations/identity-004.md) isolates the first line
 of the proof. The command accepts the original Pilot 004 step 14,
-the supervised step 64 identity adapter or the step 24 continuation
-from [Identity RL 005](evaluations/identity-rl-005.md). It checks the
+the supervised step 64 identity adapter, the step 24 continuation
+from [Identity RL 005](evaluations/identity-rl-005.md) or step 32 from
+[Identity Format 006](evaluations/identity-format-006.md). It checks the
 adapter fingerprint before loading the cached Qwen base. Use an empty
 or new output folder.
 
@@ -158,6 +159,12 @@ must be primitive. The multipliers must be single digits from 2 to 9,
 at least one of them 5 or greater. Each shift is a positive integer
 smaller than its multiplier. Both the input constant and the adjusted
 product must be three-digit positive integers.
+
+Use `--alternate` to put the constant and linear terms on the left.
+Add `--normalize` to convert that prompt back to ordinary form before
+asking Qwen. The parser recognizes only this study's fixed grammar.
+It matches coefficients to the variable names without computing any
+factors. The result records both prompts and whether they differed.
 
 The optional calculator can correct the product **only** if Qwen
 already gave the right four coefficients in a complete response.
