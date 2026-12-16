@@ -132,14 +132,13 @@ This small, purpose-written study tests one-step word problems with
 explicit integer quantities. The questions differ from earlier studies.
 The scores cannot establish a change in Olympiad proof ability.
 
-## Next comparison
+## Follow-up at 768 tokens
 
-Hold the checkpoint, calculator requests and questions fixed. Generate
-up to 768 tokens in both conditions, check the first 192 tokens against
-the stored responses, and grade both cutoffs separately. Report any
-changed prefixes separately. Track whether unfinished answers become
-correct, turn out wrong or remain incomplete. Keep this follow-up
-separate from a fresh test of generalization.
+The [longer answer comparison](calculator-budget-001.md) kept the
+checkpoint, questions and calculator requests fixed. All 48 responses
+matched their earlier tokens up to the original stopping point. With more
+room, 23 of the 26 missing answers became correct and three became wrong.
+Both conditions reached **22/24**.
 
 ## Run a separate evaluation
 

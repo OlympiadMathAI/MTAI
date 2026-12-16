@@ -33,9 +33,10 @@ separates listing divisors from adding the correct list. The
 [addition format comparison](addition-format-001.md) scores exact sums
 under two output rules. The [running totals study](running-totals-001.md)
 checks each addition as well as the final answer. The
-[calculator evaluation](calculator-001.md) compares final numerical
-answers from one checkpoint with and without assistance. These outcomes stay
-separate from the complete solutions in the chart.
+[calculator evaluation](calculator-001.md) and its
+[longer answer comparison](calculator-budget-001.md) measure final
+numerical answers from one checkpoint with and without assistance.
+These outcomes stay separate from the complete solutions in the chart.
 
 ## Automatic updates
 

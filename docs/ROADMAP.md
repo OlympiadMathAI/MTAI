@@ -43,13 +43,13 @@ running totals reduced correct finals from 11 to 3 for Qwen and from
 9 to 3 for Pilot 004 out of 192 attempts each. Neither produced a fully
 correct calculation.
 
-Pilot 004 gave **10/24 correct answers unaided and 11/24 with the
-[calculator](architecture.md#give-qwen-a-calculator)**. On nine of
-[19 problems with correct calculations](evaluations/calculator-001.md),
-the response stopped at 192 tokens without stating the answer. First
-compare 192 and 768 tokens with the same questions and requests. Then
-test quantity selection on fresh problems with irrelevant numbers
-before considering reinforcement learning.
+Giving Pilot 004 [up to 768 tokens](evaluations/calculator-budget-001.md)
+raised final answers from [10/24 unaided and 11/24 assisted](evaluations/calculator-001.md)
+to **22/24 in both conditions**. All nine missing answers with correct
+[calculator](architecture.md#give-qwen-a-calculator) results became correct.
+Both assisted errors involved an irrelevant quantity. Before considering
+reinforcement learning, test fresh pairs that differ only by the presence
+of an extra number. Check each step even when the final value is right.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
