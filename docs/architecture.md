@@ -140,6 +140,29 @@ command renders a short explanation from a passing certificate. On
 failure it saves the raw attempt and reports the first failed check.
 The checker never adds a missing solution to the model's output.
 
+### Check an algebraic identity
+
+[Identity 004](evaluations/identity-004.md) isolates the first line
+of the proof. The command accepts the original Pilot 004 step 14 or
+the step 64 identity adapter. Use a new output folder and a cached
+copy of the pinned Qwen base.
+
+```sh
+python -m scripts.solve_factor_identity --adapter PATH_TO_ADAPTER --output outputs/identity-demo --equation 25 5 10 199 --calculator
+```
+
+Here the desired equality is `(5x - 2)(5y - 1) = 201`. Both factors
+must be primitive. The multipliers must be single digits from 2 to 9,
+at least one of them 5 or greater. Each shift is a positive integer
+smaller than its multiplier. Both the input constant and the adjusted
+product must be three-digit positive integers.
+
+The optional calculator can correct the product **only** if Qwen
+already gave the right four coefficients in a complete response.
+The command expands the result to check it. The original model grade
+and any correction remain separate in `result.json`. A verified identity
+by itself does not establish which integer pairs solve the equation.
+
 ### Use the calculator without a model
 
 ```sh

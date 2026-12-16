@@ -84,6 +84,13 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Identity 004
+
+[Matching the coefficients and computing the constant](identity-004.md)
+compares 64 new identities before and after training. The score went
+from 0 to 8, and the calculator recovered three more. The same report
+includes a separate laptop check with the correct identity supplied.
+
 ### Factor Proof 003
 
 [Guided proofs with changing bounds](factor-proof-003.md) compares
