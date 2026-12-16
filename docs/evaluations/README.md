@@ -73,10 +73,11 @@ gave the correct final value in **3/192** running answers. All six
 had a wrong intermediate total. Neither model produced a calculation
 with every step correct.
 
-In the [paired calculator evaluation](calculator-001.md), Pilot 004
-gave **10/24 correct final answers unaided and 11/24 with the calculator**.
-It chose the right expression 19 times. In nine of those cases the
-response hit the token limit before stating the final answer.
+On the same 24 word problems, Pilot 004 went from
+[10 correct unaided and 11 with the calculator at 192 tokens](calculator-001.md)
+to [**22/24 in each condition at 768 tokens**](calculator-budget-001.md).
+All 48 responses matched their original openings. Of 26 missing
+answers, 23 became correct and three became explicit wrong answers.
 
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|

@@ -1,11 +1,12 @@
 # Project status
 
-In the [word problem study](evaluations/calculator-001.md), Pilot 004
-gave **10/24 correct final answers unaided and 11/24 with the calculator**.
-Four answers improved and three regressed. The [calculator](architecture.md#give-qwen-a-calculator)
-supplied the right value on 19 questions. On nine of those, Qwen reached
-the 192-token limit before stating a final answer. All five wrong
-selections included an irrelevant number. The checkpoint is unchanged.
+In the [longer answer study](evaluations/calculator-budget-001.md),
+Pilot 004 scored **22/24 both unaided and with the calculator**, up
+from [10/24 and 11/24 at 192 tokens](evaluations/calculator-001.md).
+All 48 openings matched the original responses exactly. With up to 768
+tokens, 23 of 26 missing answers became correct. Calculator assistance
+fixed one error and introduced another. Both assisted misses involved an
+irrelevant number. The checkpoint and default solver are unchanged.
 
 In the [running totals study](evaluations/running-totals-001.md),
 original Qwen gave **11/192** correct direct sums and Pilot 004 gave
@@ -118,9 +119,9 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 1. Use the 768-token budget as the comparison point on fresh single-step
    problems. Track incorrect reasoning separately from unfinished answers.
-2. Test a longer answer budget on the same calculator problems. Compare
-   192 and 768 tokens in both conditions. Check that the original text
-   is preserved and separate incorrect numbers from unfinished answers.
+2. Test fresh pairs of questions with and without an irrelevant number.
+   Check the quantities chosen for the calculator, the arithmetic steps
+   and the final answer separately.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness
