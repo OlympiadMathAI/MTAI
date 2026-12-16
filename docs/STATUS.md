@@ -1,5 +1,14 @@
 # Project status
 
+[Identity RL 005](evaluations/identity-rl-005.md) compared both wordings
+of the same 64 equations. Direct answers rose from **27/128 to 29/128**
+after reinforcement learning. Five answers improved and three regressed.
+Only **one equation** passed in both forms. All three regressions came
+from the constant term. With verified coefficients and a calculator,
+the assisted score rose from **44/128 to 51/128**. The default solver
+is unchanged. Next we will test whether rewriting the input consistently
+helps, scoring calculator corrections separately.
+
 [Identity 004](evaluations/identity-004.md) gave **8/64 correct
 identities**, up from 0/64 under the same budget. Recalculating the
 constant after verifying all coefficients raised the score to **11/64**.
@@ -9,8 +18,7 @@ remaining errors involved deciding which pairs to keep.
 
 For identities alone, 20 of 32 practice groups had both a correct
 and a mathematically wrong attempt. This clears the requirement of
-16 to try a focused reinforcement update. We will compare the same
-equations under both wordings and keep the original solver unchanged.
+16 to try the focused reinforcement update in Identity RL 005.
 
 [Factor Proof 003](evaluations/factor-proof-003.md) tested whether
 Qwen could factor an equation and account for every possible solution.

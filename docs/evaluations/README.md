@@ -84,6 +84,14 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Identity RL 005
+
+[One equation, two wordings](identity-rl-005.md) compares the
+supervised adapter with its reinforcement learning continuation.
+Correct identities went from **27/128 to 29/128**. The new model
+solved **1/64** equations in both forms. With the calculator,
+51 of 128 identities passed. [Compare the training studies](progress.md#targeted-training-experiments)
+
 ### Identity 004
 
 [Matching the coefficients and computing the constant](identity-004.md)

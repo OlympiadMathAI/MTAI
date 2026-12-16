@@ -46,7 +46,8 @@ class IdentityInferenceTests(TestCase):
     def test_local_inference_keeps_a_verified_answer(self):
         with TemporaryDirectory() as tmp:
             output = Path(tmp) / "run"
-            with patch.object(cli, "verify", return_value={"step": 64}), \
+            with patch.object(cli, "verify", return_value=dict(
+                    step=64, adapter_sha256=cli.WEIGHT_SHA, config_sha256=cli.CONFIG_SHA)), \
                     patch.object(cli, "load_checkpoint", return_value=(None, None)), \
                     patch.object(cli, "batch", return_value=[dict(raw="F 5 2 5 1 201", eos=True)]):
                 result = cli.solve(ROW, Path(tmp), output, calculator=True)
@@ -55,3 +56,17 @@ class IdentityInferenceTests(TestCase):
                 self.assertTrue((output / "result.json").is_file())
                 with self.assertRaises(ValueError):
                     cli.solve(ROW, Path(tmp), output)
+
+    def test_adapter_and_configuration_must_both_match_the_step(self):
+        with TemporaryDirectory() as tmp:
+            for step, weights, config in ((14, cli.SHA, cli.CONFIG),
+                                          (64, cli.WEIGHT_SHA, cli.CONFIG_SHA),
+                                          (24, cli.RL_WEIGHTS, cli.RL_CONFIG)):
+                for w, c in (("unrelated", config), (weights, "unrelated")):
+                    receipt = dict(step=step, adapter_sha256=w, config_sha256=c)
+                    with self.subTest(step=step, weights=w), \
+                            patch.object(cli, "verify", return_value=receipt), \
+                            patch.object(cli, "load_checkpoint") as load:
+                        with self.assertRaisesRegex(ValueError, f"step {step}"):
+                            cli.solve(ROW, Path(tmp), Path(tmp) / "test")
+                        load.assert_not_called()
