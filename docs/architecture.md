@@ -173,6 +173,57 @@ The command expands the result to check it. The original model grade
 and any correction remain separate in `result.json`. A verified identity
 by itself does not establish which integer pairs solve the equation.
 
+### Retry with the variables exchanged
+
+Add `--mirror-retry` for one more attempt when the first answer fails
+verification. It exchanges the two linear coefficients, keeps the
+selected wording, and asks Qwen a fresh question. With `--normalize`
+both attempts use ordinary form. With `--calculator` both attempts
+can correct the constant after their own coefficients pass.
+
+The command verifies the second identity, exchanges its two factors
+and checks the result against the original equation. It skips the
+retry if the first answer passes or exchanging variables would leave
+the equation unchanged. For example, the two linear coefficients
+in this command are different.
+
+```sh
+python -m scripts.solve_factor_identity --adapter PATH_TO_ADAPTER --output outputs/identity-retry --equation 35 15 14 199 --mirror-retry --calculator
+```
+
+The first response and score stay in their original fields in
+`result.json`. Look for `mirror_retry.status` to see whether the retry
+ran. A verified retry stores the result in the original variables in
+`mirror_retry.mapped_identity`. Its raw tokens are in
+`mirror-completion.json`. See the [variable-swap comparison](evaluations/coefficient-009.md)
+for results with and without the second attempt.
+
+### Complete and check an integer solution set
+
+For the identity family above, `--positive-solutions 1 1` asks for
+all positive integer pairs. Replace the two numbers to set inclusive
+lower bounds for $x$ and $y$ from 1 through 999. The command needs a
+verified identity before it can proceed. It never supplies the target
+factorization to Qwen.
+
+An exact arithmetic routine lists every positive divisor, reconstructs
+both coordinates, rejects nonintegral or out-of-bounds pairs and substitutes
+each surviving pair into the original equation. It saves the reasoning
+in `proof.md` and all decisions in `result.json` under `exact_completion`.
+A null completion means the calculation could not start. An empty solution
+list means the checker found no eligible pair.
+
+Add `--lean` to check completeness with the [pinned Lean compiler](lean-verifier.md#factor-identities).
+
+```sh
+python -m scripts.solve_factor_identity --adapter PATH_TO_ADAPTER --output outputs/integer-demo --equation 25 5 10 110 --calculator --mirror-retry --positive-solutions 1 1 --lean
+```
+
+For this example the correct identity is $(5x-2)(5y-1)=112$ and the
+two solutions are $(2,3)$ and $(6,1)$. The model can still fail the
+factorization. A requested Lean check returns a nonzero exit code if
+verification fails or cannot run. Check `lean.status` in `result.json`.
+
 ### Use the calculator without a model
 
 ```sh

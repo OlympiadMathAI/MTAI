@@ -90,9 +90,15 @@ unaided rearranged answers and 12/24 ordinary answers on another
 24 equations. With ordinary form and a calculator the system passed
 20/24. Only four passed in both original forms unaided.
 
-- Test the remaining coefficient errors on new equations. Keep
-  rearranged and ordinary prompts paired and report tool assistance
-  separately from model accuracy.
+[Coefficients 009](evaluations/coefficient-009.md) found correct
+factors in both ordinary variable orders on 11/24 for 006 and
+12/24 for 007. The new solver can retry with exchanged variables,
+enumerate positive solutions and check the complete list in Lean.
+Only four of the 24 equations had any positive solutions.
+
+- Test a balanced set of impossible, single-solution and
+  multiple-solution equations. Keep unaided model accuracy separate
+  from the optional retry, arithmetic and Lean checks.
 - [False rejections](evaluations/factor-pair-decisions.md) persisted
   with the correct factorization supplied. The [isolated check](evaluations/pair-decision-008.md)
   returned no usable one-letter decisions on 68 prompts. Next compare

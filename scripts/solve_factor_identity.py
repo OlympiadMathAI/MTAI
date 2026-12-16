@@ -1,4 +1,4 @@
-"""Check one proposed factorization and optionally recalculate only its constant."""
+"""Check a proposed factorization with optional arithmetic help and a variable-swap retry."""
 
 import argparse
 from pathlib import Path
@@ -48,9 +48,59 @@ def check_identity(row, raw, eos, *, calculator=False):
     return result
 
 
-def solve(row, adapter, output, threads=5, calculator=False, *, normalize_input=False):
+def _certificate(attempt, *, swap=False):
+    """Use the checked values from this attempt, including any corrected constant."""
+    if attempt["identity"] is None:
+        raise ValueError("A verified identity is required")
+    a, b, c, d, n = attempt["raw"].split()[1:]
+    if attempt["calculator"] is not None:
+        n = int(attempt["calculator"]["value"])
+    return f"F {c} {d} {a} {b} {n}" if swap else f"F {a} {b} {c} {d} {n}"
+
+
+def _mirror_attempt(row, model, tok, output, calculator):
+    """Ask a fresh question with x and y swapped, then check both orientations."""
+    mirror = dict(row, q=row["r"], r=row["q"])
+    chat = messages(mirror)
+    generated, = batch(output / "mirror-completion.json", model, tok, [(mirror["id"], mirror)],
+                       [chat], identity_study().limit)
+    retry = check_identity(mirror, generated["raw"], generated["eos"], calculator=calculator)
+    retry.update(problem=mirror, prompt=chat[-1]["content"], status="failed", mapped_identity=None)
+    if retry["identity"] is None:
+        return retry
+
+    # Swap both factors back, carrying forward only the verified constant.
+    mapped = check_identity(row, _certificate(retry, swap=True), retry["eos"])
+    if mapped["identity"] is None:
+        raise ValueError("The mirrored answer failed verification in the original variables")
+    retry.update(status="verified", mapped_identity=mapped["identity"])
+    return retry
+
+
+def _complete(row, result, bounds):
+    from mtai.identity_solutions import positive_solutions
+
+    retry = result.get("mirror_retry", {})
+    swapped = result["identity"] is None
+    if swapped and retry.get("status") != "verified":
+        return None
+    attempt = retry if swapped else result
+    certificate = _certificate(attempt, swap=swapped)
+    answer = positive_solutions(row, certificate, *bounds)
+    answer.update(identity_attempt="mirror" if swapped else "primary", identity_source=attempt["source"])
+    return answer
+
+
+def solve(row, adapter, output, threads=5, calculator=False, *, normalize_input=False, mirror_retry=False,
+          solution_bounds=None, lean=False):
     if threads < 1:
         raise ValueError("Expected a positive number of threads")
+    if solution_bounds is not None and (
+            not isinstance(solution_bounds, (list, tuple)) or len(solution_bounds) != 2
+            or any(type(bound) is not int or not 1 <= bound <= 999 for bound in solution_bounds)):
+        raise ValueError("Expected two positive lower bounds from 1 to 999")
+    if lean and solution_bounds is None:
+        raise ValueError("--lean requires --positive-solutions MIN_X MIN_Y")
     chat = messages(row)
     original = chat[-1]["content"]
     if normalize_input:
@@ -80,6 +130,30 @@ def solve(row, adapter, output, threads=5, calculator=False, *, normalize_input=
     result.update(problem=row, original_prompt=original, prompt=chat[-1]["content"],
                   normalization_requested=normalize_input, rewritten=original != chat[-1]["content"],
                   adapter=receipt)
+    if mirror_retry:
+        if result["identity"] is not None:
+            result["mirror_retry"] = {"status": "primary_verified"}
+        elif row["q"] == row["r"]:
+            result["mirror_retry"] = {"status": "symmetric"}
+        else:
+            effective = dict(row, alternate=False) if normalize_input else row
+            result["mirror_retry"] = _mirror_attempt(effective, model, tok, output, calculator)
+    if solution_bounds is not None:
+        result["solution_bounds"] = list(solution_bounds)
+        result["exact_completion"] = _complete(row, result, solution_bounds)
+        if result["exact_completion"] is not None:
+            (output / "proof.md").write_text(result["exact_completion"]["proof"], encoding="utf-8")
+        if lean:
+            answer = result["exact_completion"]
+            if answer is None:
+                result["lean"] = {"status": "skipped", "reason": "no_verified_identity"}
+            else:
+                from mtai.identity_lean import render_solution_set
+                from mtai.lean_verifier import verify_proof
+
+                statement, proof = render_solution_set(row, answer["certificate"], *solution_bounds,
+                                                       answer["solutions"])
+                result["lean"] = verify_proof(statement, proof, work_dir=output / "lean")
     save_json(output / "result.json", result)
     return result
 
@@ -91,6 +165,12 @@ def main(argv=None):
     parser.add_argument("--calculator", action="store_true", help="Allow recalculation of the constant")
     parser.add_argument("--alternate", action="store_true")
     parser.add_argument("--normalize", action="store_true", help="Rewrite to ordinary form before generation")
+    parser.add_argument("--mirror-retry", action="store_true",
+                        help="Retry a failed identity once with x and y exchanged")
+    parser.add_argument("--positive-solutions", type=int, nargs=2, metavar=("MIN_X", "MIN_Y"),
+                        help="Use exact divisor enumeration after verification, with inclusive lower bounds")
+    parser.add_argument("--lean", action="store_true",
+                        help="Check the complete solution set in Lean 4. Requires --positive-solutions")
     parser.add_argument("--threads", type=int, default=5)
     parser.add_argument("--adapter", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -99,7 +179,8 @@ def main(argv=None):
     row = dict(id="local", p=p, q=q, r=r, s=s, alternate=args.alternate)
     try:
         result = solve(row, args.adapter, args.output, args.threads, args.calculator,
-                       normalize_input=args.normalize)
+                       normalize_input=args.normalize, mirror_retry=args.mirror_retry,
+                       solution_bounds=args.positive_solutions, lean=args.lean)
     except (OSError, ValueError, RuntimeError, ImportError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
@@ -108,14 +189,42 @@ def main(argv=None):
         print("Rewritten", result["prompt"])
     else:
         print(result["prompt"])
+    if args.mirror_retry:
+        print("First response", ascii(result["raw"]))
     print("Before calculator", result["model"]["reason"])
     if result["identity"]:
         print("Verified identity", result["identity"])
         if result["source"] == "calculator_correction":
             print("The calculator corrected the constant. The model-only answer failed.")
+    elif args.mirror_retry and result["mirror_retry"]["status"] == "symmetric":
+        print("No verified identity. Swapping x and y would repeat the same prompt.")
+    elif args.mirror_retry:
+        retry = result["mirror_retry"]
+        print("First answer failed. Retried with x and y exchanged.")
+        print(retry["prompt"])
+        print("Retry response", ascii(retry["raw"]))
+        print("Retry before calculator", retry["model"]["reason"])
+        if retry["mapped_identity"]:
+            print("Verified retry in original variables", retry["mapped_identity"])
+            if retry["source"] == "calculator_correction":
+                print("The calculator corrected the retry constant.")
+        else:
+            print("No verified identity.")
     else:
         print("No verified identity.")
+    if args.positive_solutions:
+        answer = result["exact_completion"]
+        if answer is None:
+            print("Divisor check skipped because no identity passed.")
+        else:
+            print("Solutions from exact divisor enumeration", answer["solutions"])
+            print("The arithmetic checker wrote proof.md.")
     print("Saved in", args.output.resolve())
+    if args.lean:
+        print("Lean solution set check", result["lean"]["status"])
+        if result["lean"]["status"] != "verified":
+            print("No formal verification. See result.json for details.")
+            return 1
     return 0
 
 

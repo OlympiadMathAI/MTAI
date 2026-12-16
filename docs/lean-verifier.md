@@ -95,6 +95,34 @@ wrong compiler), and `error` (local execution/storage failure). Only `verified`
 is formal acceptance. Compiler warnings and model confidence never count as
 proofs.
 
+## Factor identities
+
+The [identity command](architecture.md#complete-and-check-an-integer-solution-set)
+can construct a theorem from the original coefficients and the proposed
+solution set. It uses a fixed proof template. Only validated integers
+enter that template. For example, when the equation is
+$35xy-15x-14y=306$ with $x\ge 1$ and $y\ge 2$, the statement is
+
+```lean
+∀ x y : Nat, (1 ≤ x ∧ 2 ≤ y ∧ 35*x*y = 306 + 15*x + 14*y) ↔
+  (x,y) ∈ ([(2,6)] : List (Nat × Nat))
+```
+
+Writing the original equation with addition avoids truncated subtraction
+on natural numbers. The proof shows that both factors are positive under
+the bounds and establishes the equivalence to the product equation.
+Each solution gives a divisor no larger than the product. Lean checks
+that enumerating those possible divisors and testing both coordinates
+gives exactly the claimed list. The enumeration uses `decide +kernel`.
+
+For this example, $(16,1)$ would satisfy the equation but violates
+the bound on $y$. The compiler tests cover a missing solution, an
+extra pair below a bound, and complete lists including the empty list.
+
+Qwen supplies the factorization candidate. Python writes the explanation
+and constructs the Lean proof. A successful check applies to the displayed
+formal statement. It leaves the original model score unchanged.
+
 ## Bounded proof repair
 
 The `solve` command can ask Qwen to revise a failed proof using Lean's diagnostic

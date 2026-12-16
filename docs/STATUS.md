@@ -1,5 +1,15 @@
 # Project status
 
+[Coefficients 009](evaluations/coefficient-009.md) revisited the same
+two checkpoints on 24 new equations. In ordinary wording, 006 got the
+factors right in both variable orders on **11/24** and 007 on **12/24**.
+On the original prompts 007 gave 10 exact identities without help.
+Allowing a verified constant correction and one swap retry gave
+21 identities. An exact divisor search and a fixed Lean proof checked
+the corresponding solution sets, 17 of which were empty.
+The [new options](architecture.md#complete-and-check-an-integer-solution-set)
+are disabled by default.
+
 [Identity RL 007](evaluations/identity-rl-007.md) started with the
 paired supervised adapter. Half of its 48 rearranged training prompts
 produced both correct and mathematically wrong answers. On 24 fresh
