@@ -66,10 +66,17 @@ Complete stories went from 17/48 to 20/48. Next, measure whether the
 writer can generate the candidates, decline two wrong options and
 preserve the selected calculation in a complete answer.
 
-The next proof study tests factorization of a bounded family of
-integer equations. Change the lower bounds while keeping the equation
-fixed. Require the model to justify coverage of every factor pair
-and check its solution set independently by direct substitution.
+[Factor Proof 003](evaluations/factor-proof-003.md) used paired lower
+bounds and checked every proposed solution independently. Neither
+model solved any of the 48 questions. The supervised adapter produced
+42 complete, parseable attempts, all with incorrect factorizations.
+
+- Separate coefficient matching from the constant adjustment in
+  the first line. Check both by expanding the proposed product.
+- Give the correct identity on practice questions and measure
+  how often Qwen can complete the remaining proof.
+- Require contrasting valid and mathematically invalid attempts
+  before spending more GPU time on full-proof reinforcement learning.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

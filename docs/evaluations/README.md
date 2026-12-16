@@ -84,6 +84,14 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Factor Proof 003
+
+[Guided proofs with changing bounds](factor-proof-003.md) compares
+Pilot 004 and a supervised adapter on 48 questions. Both scored 0/48.
+The trained model finished every attempt, but all 42 parseable answers
+failed the algebraic identity check. The report includes the evidence
+for deferring further full-proof reinforcement learning.
+
 ### Selector RL 002
 
 [Paired expression choices before and after RL](selector-rl-002.md)

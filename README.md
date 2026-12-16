@@ -20,6 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**The first proof step still fails.** Pilot 004 and a new supervised
+adapter each scored **0/48** on guided factorization proofs. Training
+helped all 48 responses finish. Of the 42 that matched the required
+format, none gave the right identity. [Proof report and next steps](docs/evaluations/factor-proof-003.md)
+
 **Choosing between two calculations.** After a second reinforcement
 learning experiment, Qwen picked the right expression on all four
 variants of **20/48 stories**, up from **17/48**. Every changed answer
