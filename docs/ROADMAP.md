@@ -43,11 +43,13 @@ running totals reduced correct finals from 11 to 3 for Qwen and from
 9 to 3 for Pilot 004 out of 192 attempts each. Neither produced a fully
 correct calculation.
 
-With the [optional calculator](architecture.md#give-qwen-a-calculator),
-Pilot 004 selected the intended expression on [19 of 24 word problems](evaluations/calculator-001.md).
-All five errors involved irrelevant quantities. Measure the effect on
-final answers and test whether Qwen can distinguish relevant amounts
-before trying reinforcement learning.
+Pilot 004 gave **10/24 correct answers unaided and 11/24 with the
+[calculator](architecture.md#give-qwen-a-calculator)**. On nine of
+[19 problems with correct calculations](evaluations/calculator-001.md),
+the response stopped at 192 tokens without stating the answer. First
+compare 192 and 768 tokens with the same questions and requests. Then
+test quantity selection on fresh problems with irrelevant numbers
+before considering reinforcement learning.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
