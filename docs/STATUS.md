@@ -1,5 +1,13 @@
 # Project status
 
+[Planner RL 001](evaluations/planner-rl-001-after.md) is complete.
+The [planned prompt](evaluations/planner-rl-001-before.md) improved
+request selection from **59/72 to 64/72**. One Soup GRPO run on 96
+questions changed the weights but left every calculator action unchanged.
+Fully supported written solutions scored **17/24, 19/24 and 19/24**
+for the original prompt, planned prompt and trained planner respectively.
+The new adapter stays experimental and the default solver is unchanged.
+
 On [12 fresh pairs of word problems](evaluations/calculator-selection-001.md),
 adding one irrelevant numerical fact reduced correct calculator requests
 from **12/12 to 7/12**. With the extra fact, Pilot 004 produced **10/12
@@ -125,11 +133,11 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Check the sentence-order result on new questions. Keep the 768-token
-   answer budget and test both orders on every story.
-2. Compare the current calculator request with a prompt that asks Qwen
-   to identify the target quantity and justify its inputs first. Score
-   final answers and reasoning separately, and measure the extra cost.
+1. Collect fresh problems with irrelevant quantities in the same unit.
+   Balance both fact orders within each unit group for written evaluation.
+2. Test how often sampled expressions execute successfully yet select
+   different inputs. Compare the selected inputs with the requested
+   calculation and check the writer's arithmetic against the tool.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness

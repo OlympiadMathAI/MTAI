@@ -117,13 +117,12 @@ wording and length as well as introducing a number. This study cannot
 establish performance on Olympiad proofs or an overall benefit or harm
 from calculators. It stays separate from the [proof and solution chart](progress.md).
 
-## Next test
+## Follow-up
 
-On new problems, compare the existing request prompt with one that asks
-Qwen to identify the target quantity and justify which inputs belong
-before requesting a calculation. Test both sentence orders. Track
-correct requests, fully supported solutions and added inference time.
-Keep the current solver and model weights unchanged during the comparison.
+[Planner RL 001](planner-rl-001-before.md) compares the two request
+prompts with unchanged weights on new stories in both orders. The
+[training report](planner-rl-001-after.md) separates the effect of
+changing the prompt from updating the request adapter.
 
 ## Private evidence
 

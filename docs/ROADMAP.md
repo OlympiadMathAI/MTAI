@@ -52,9 +52,15 @@ Both assisted errors involved an irrelevant quantity.
 On [12 fresh pairs](evaluations/calculator-selection-001.md), adding an
 irrelevant fact reduced correct requests from 12 to 7. In an exploratory
 check, the same stories yielded 11 correct requests with that fact first
-and six with it last. Before considering reinforcement learning, test
-whether asking Qwen to explain which quantities belong improves selection
-and the resulting solution. Use new pairs in both orders.
+and six with it last.
+
+[Planner RL 001](evaluations/planner-rl-001-after.md) tested both orders
+on 24 new stories. The [prompt change](evaluations/planner-rl-001-before.md)
+fixed five requests. RL changed none of the resulting 72 calculator
+actions. Only ten training groups directly contrasted a correct request
+with an executable request using the irrelevant number. Before another
+update, measure this contrast on fresh problems, balance unit type and
+fact order, and check that the writer preserves correct calculations.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
