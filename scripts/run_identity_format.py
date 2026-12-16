@@ -30,10 +30,15 @@ def check_start(path):
 
 
 def check_splits(splits):
-    if splits.keys() != SIZES.keys():
+    validate_groups(splits, SIZES)
+
+
+def validate_groups(splits, sizes):
+    """Check the fixed study counts and keep each equation family in one split."""
+    if splits.keys() != sizes.keys():
         raise ValueError("Missing or extra splits")
     families, ids = set(), set()
-    for name, size in SIZES.items():
+    for name, size in sizes.items():
         rows = splits[name]
         check(rows, size, identity_study())
         groups = defaultdict(list)

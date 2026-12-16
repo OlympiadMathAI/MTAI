@@ -84,6 +84,20 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Identity RL 007
+
+[Reinforcement after paired training](identity-rl-007.md) produced
+24 rearranged training groups with a useful reward difference.
+On fresh equations, correct rearranged answers rose from 6/24 to
+7/24. With a consistent form and calculator, 20/24 passed.
+
+### Factor pair decisions
+
+[Why did valid pairs disappear?](factor-pair-decisions.md) revisits
+the earlier 24 practice prompts with a correct identity supplied.
+The proof writer rejected 20 of 24 observable valid pairs. This
+analysis does not add any questions to the original proof comparison.
+
 ### Identity Format 006
 
 [Five ways to ask the same question](identity-format-006.md)

@@ -20,6 +20,13 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Reinforcement after paired training.** On 24 fresh equations,
+unaided factorizations rose from 6 to 7 in rearranged form and
+from 8 to 12 in ordinary form. With a consistent prompt and verified
+arithmetic the system reached **20/24**. Only four equations passed
+in both forms unaided. [Identity RL 007](docs/evaluations/identity-rl-007.md)
+· [Why valid divisor pairs still disappear](docs/evaluations/factor-pair-decisions.md)
+
 **Training on two forms of the same equation helped, with a trade-off.**
 Qwen solved **5/24** rearranged equations, up from **0/24**. Across
 five ways of asking each question, it improved from **22 to 30 correct

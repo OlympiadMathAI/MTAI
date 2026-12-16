@@ -85,13 +85,19 @@ correct under both wordings.
 rearranged answers from 0/24 to 5/24. With a consistent format and
 calculator help the earlier model led 18/24 to 13/24.
 
-- Test reinforcement learning on paired prompts now that 9/16
-  rearranged practice groups contain both correct and incorrect
-  attempts. Check the order-only form and ordinary coefficient
-  accuracy for regressions.
-- Check false rejections separately from missed divisors. Hold off
-  on full-proof reinforcement learning until the model produces
-  enough contrasting mathematical attempts.
+[Identity RL 007](evaluations/identity-rl-007.md) produced 7/24
+unaided rearranged answers and 12/24 ordinary answers on another
+24 equations. With ordinary form and a calculator the system passed
+20/24. Only four passed in both original forms unaided.
+
+- Test the remaining coefficient errors on new equations. Keep
+  rearranged and ordinary prompts paired and report tool assistance
+  separately from model accuracy.
+- [False rejections](evaluations/factor-pair-decisions.md) persisted
+  with the correct factorization supplied. Test individual divisor
+  pairs under two bounds and swap the decision labels to check for
+  label bias. Hold off on full-proof reinforcement learning until the
+  model produces enough contrasting mathematical attempts.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

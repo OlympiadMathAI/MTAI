@@ -1,4 +1,4 @@
-"""One Soup GRPO pass starting at the supervised Identity 004 checkpoint."""
+"""One Soup GRPO pass starting at a verified supervised identity checkpoint."""
 
 import json
 from pathlib import Path
@@ -12,6 +12,7 @@ from scripts.planner_soup import (
 
 START_TENSORS = "cfcd7b22f1caa21eda24595e6f87f39533874e55eef2084d452756a2340161a4"
 MAX_TOKENS = 24
+FORMAT_TENSORS = "2ac9098b1e50b5b54c0785e97391f8a6c14e1a6fc97589f3835025125db83562"
 LR = 1e-5
 BATCH = GROUP_SIZE * GROUPS_PER_STEP
 INITIAL_SCALE = 1024.0
@@ -137,7 +138,7 @@ def _wrapper(model, tokenizer, dataset, directory, score):
     return engine
 
 
-def train(model, tokenizer, rows, output: Path) -> dict:
+def train(model, tokenizer, rows, output: Path, *, parent="identity-004") -> dict:
     """Update the approved LoRA copy on one free T4 and retain the adapter and sampled attempts."""
     import torch
 
@@ -152,8 +153,9 @@ def train(model, tokenizer, rows, output: Path) -> dict:
         if isinstance(layer, torch.nn.Dropout):
             layer.p = 0.0
     before, before_sha, n = _snapshot(model)
-    if before_sha != START_TENSORS:
-        raise ValueError("Expected the supervised Identity 004 weights")
+    expected = {"identity-004": START_TENSORS, "identity-format-006": FORMAT_TENSORS}
+    if parent not in expected or before_sha != expected[parent]:
+        raise ValueError("Unexpected supervised identity weights")
     output.mkdir(parents=True, exist_ok=True)
     adapter, path = output / "adapter", output / "rollouts.jsonl"
     if adapter.exists() or path.exists():

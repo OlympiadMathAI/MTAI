@@ -1,13 +1,21 @@
 # Project status
 
+[Identity RL 007](evaluations/identity-rl-007.md) started with the
+paired supervised adapter. Half of its 48 rearranged training prompts
+produced both correct and mathematically wrong answers. On 24 fresh
+equations, rearranged accuracy went from **6 to 7**, ordinary accuracy
+from **8 to 12**, and both forms correct from **2 to 4**. Rewriting
+to ordinary form and correcting the constant only after checking
+the factors gave **20/24**. The new checkpoint passed the preset
+criteria for further study. The default solver remains unchanged.
+
 [Identity Format 006](evaluations/identity-format-006.md) gave the
 same target for two versions of each training equation. New rearranged
 questions improved from **0/24 to 5/24**. Both original wordings passed
 on **2/24** equations. The instruction-only control fell from 11 to 8
 and the ordinary form with a calculator fell from 18 to 13. Nine of
 16 practice questions produced both a correct answer and a mathematical
-error. This meets the threshold for another reinforcement experiment.
-Keep both adapters available and the default solver unchanged.
+error. This met the threshold for the next reinforcement experiment.
 
 [Identity RL 005](evaluations/identity-rl-005.md) compared both wordings
 of the same 64 equations. Direct answers rose from **27/128 to 29/128**
@@ -37,6 +45,12 @@ coefficients and nine had the right coefficients but the wrong product.
 Just one of 24 practice questions produced both a valid proof and a
 substantive error across eight samples. The minimum for a new full-proof
 RL run was 12. That full-proof run remains on hold.
+
+[A closer look at divisor decisions](evaluations/factor-pair-decisions.md)
+found 20 false rejections among 24 observable valid pairs on the
+practice questions with a supplied identity. On 15 pairs where a
+change in bounds should change the decision, the writer changed its
+decision only once. The next diagnostic presents one pair at a time.
 
 [Selector RL 002](evaluations/selector-rl-002.md) improved from
 **17/48 to 20/48** stories correct in all four variants. On a separate
