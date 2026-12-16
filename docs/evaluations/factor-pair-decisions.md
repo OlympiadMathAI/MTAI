@@ -63,5 +63,11 @@ accept or reject decision before asking for coordinates. Score both
 the change in decision and the accuracy of the accepted coordinates.
 Keep full-certificate accuracy as a separate outcome.
 
+## Follow-up
+
+[Single-pair decisions 008](pair-decision-008.md) tests the 17 pairs
+whose status should change. It compares the same questions under
+two assignments of the answer labels.
+
 Private analysis SHA-256
 `df1f508a14c9753b657326e837032a5a881716196bc92c2369a54c96f9528b1c`.

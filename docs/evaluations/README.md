@@ -91,6 +91,13 @@ With that fact, fully supported solutions scored **10/12 unaided and
 On fresh equations, correct rearranged answers rose from 6/24 to
 7/24. With a consistent form and calculator, 20/24 passed.
 
+### Single-pair decisions 008
+
+[One divisor pair at a time](pair-decision-008.md) tests whether
+changing a bound changes the model's answer. The report separates
+what the model actually wrote from its preference between two
+specified labels. The checkpoint is Factor Proof 003.
+
 ### Factor pair decisions
 
 [Why did valid pairs disappear?](factor-pair-decisions.md) revisits
