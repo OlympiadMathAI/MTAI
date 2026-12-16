@@ -137,6 +137,15 @@ four remaining ordinary failures, three had only the shift $b$ wrong
 among the four coefficients. A calculator cannot correct a wrong
 factor by changing the constant alone.
 
+### A regression on the laptop example
+
+We also tried the [earlier illustration](identity-format-006.md)
+outside the scored comparison. After rewriting to ordinary form,
+Identity Format 006 solved $25xy-5x-10y=199$ unaided. Identity RL 007
+found the factors $(5x-2)(5y-1)$ but left the constant at 199. The
+calculator added $2\cdot 1$ and restored 201. This example shows why
+we keep both the model answer and any calculator correction.
+
 ## How we decided
 
 We required a strict improvement on rearranged equations and at least

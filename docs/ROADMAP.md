@@ -94,10 +94,11 @@ unaided rearranged answers and 12/24 ordinary answers on another
   rearranged and ordinary prompts paired and report tool assistance
   separately from model accuracy.
 - [False rejections](evaluations/factor-pair-decisions.md) persisted
-  with the correct factorization supplied. Test individual divisor
-  pairs under two bounds and swap the decision labels to check for
-  label bias. Hold off on full-proof reinforcement learning until the
-  model produces enough contrasting mathematical attempts.
+  with the correct factorization supplied. The [isolated check](evaluations/pair-decision-008.md)
+  returned no usable one-letter decisions on 68 prompts. Next compare
+  computing coordinates with receiving them, then score the bound
+  checks separately. Hold off on full-proof reinforcement learning
+  until the model produces enough contrasting mathematical attempts.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

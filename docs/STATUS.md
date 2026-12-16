@@ -50,7 +50,12 @@ RL run was 12. That full-proof run remains on hold.
 found 20 false rejections among 24 observable valid pairs on the
 practice questions with a supplied identity. On 15 pairs where a
 change in bounds should change the decision, the writer changed its
-decision only once. The next diagnostic presents one pair at a time.
+decision only once. In the [single-pair follow-up](evaluations/pair-decision-008.md),
+the earlier adapter returned no valid one-letter answers. When
+limited to two labels, it scored **0/17** on pairs requiring the
+right decision under both bounds. Swapping the labels also gave
+**0/17**. The next comparison should measure coordinates separately
+from bound checks.
 
 [Selector RL 002](evaluations/selector-rl-002.md) improved from
 **17/48 to 20/48** stories correct in all four variants. On a separate
