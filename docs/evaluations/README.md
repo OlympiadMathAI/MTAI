@@ -84,6 +84,13 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Identity Format 006
+
+[Five ways to ask the same question](identity-format-006.md)
+compares matched supervised training with the earlier adapter.
+Rearranged forms improved from 0/24 to 5/24. The report shows
+which controls regressed and separates rewriting from arithmetic.
+
 ### Identity RL 005
 
 [One equation, two wordings](identity-rl-005.md) compares the

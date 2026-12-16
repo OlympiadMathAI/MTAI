@@ -15,6 +15,7 @@ ROWS = (
     ("Factor Proof 003", "Complete certificates", 0, 0, 48),
     ("Identity 004", "Complete identities", 0, 8, 64),
     ("Identity RL 005", "Complete identities", 27, 29, 128),
+    ("Identity Format 006", "Rearranged equations", 0, 5, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

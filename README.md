@@ -20,6 +20,13 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Training on two forms of the same equation helped, with a trade-off.**
+Qwen solved **5/24** rearranged equations, up from **0/24**. Across
+five ways of asking each question, it improved from **22 to 30 correct
+answers out of 120**. Reversing just the order of the linear terms
+still gave only **2/24**. With ordinary wording and a calculator, the
+earlier adapter remains stronger. [Identity Format 006](docs/evaluations/identity-format-006.md)
+
 **Rearranging an equation still trips up Qwen.** On the same 128
 prompts, reinforcement learning raised correct factorizations from
 **27 to 29**. Qwen solved 28 of 64 equations in ordinary form and
