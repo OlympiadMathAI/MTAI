@@ -171,6 +171,13 @@ the constant adjustment separately, then measure what still goes
 wrong when the exact factorization is supplied. Use fresh evaluation
 problems for future weight changes.
 
+## Follow-up
+
+[Identity 004](identity-004.md) tests the first line on new equations.
+It also reports a matched laptop check on the 24 practice questions
+from this study. In one condition we supplied only the correct first
+line and asked the model to finish the proof.
+
 ## Evidence fingerprints
 
 The local audit verified the export, training mask, loss history,

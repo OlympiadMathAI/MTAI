@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Isolating the algebra step.** On new equations, Qwen produced
+**8/64** correct factorizations unaided and **11/64** with the
+calculator. All eight unaided successes used ordinary wording.
+[Identity 004](docs/evaluations/identity-004.md) also shows how
+often an earlier adapter could finish a proof when given that step.
+
 **The first proof step still fails.** Pilot 004 and a new supervised
 adapter each scored **0/48** on guided factorization proofs. Training
 helped all 48 responses finish. Of the 42 that matched the required

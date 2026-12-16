@@ -1,4 +1,4 @@
-"""Continue the Pilot 004 LoRA with one fixed, answer-only Soup SFT experiment."""
+"""Continue the Pilot 004 LoRA with answer-only Soup SFT for factorization tasks."""
 
 import hashlib
 import json
@@ -17,6 +17,15 @@ MAX_LENGTH = 1024
 LR = 1e-4
 SEED = 42
 INITIAL_SCALE = 1024.0
+
+
+def _schedule(name):
+    """Select the fixed split and optimizer count independently of the supplied data."""
+    if name == "certificate":
+        return ROWS, STEPS
+    if name == "identity":
+        return 256, 64
+    raise ValueError("Expected the certificate or identity schedule")
 
 
 def _config(directory):
@@ -38,9 +47,9 @@ def _config(directory):
     )
 
 
-def _chats(rows):
-    if len(rows) != ROWS:
-        raise ValueError(f"Expected {ROWS} training examples")
+def _chats(rows, *, expected_rows=ROWS):
+    if len(rows) != expected_rows:
+        raise ValueError(f"Expected {expected_rows} training examples")
     chats = []
     for row in rows:
         prompt, answer = row["prompt"], row["answer"]
@@ -121,7 +130,7 @@ def _wrapper(model, tokenizer, chats, directory, device="cuda"):
     return engine
 
 
-def _settings(trainer, model):
+def _settings(trainer, model, *, expected_rows=ROWS):
     args = trainer.args
     args.save_strategy = "no"
     args.save_only_model = True
@@ -137,7 +146,7 @@ def _settings(trainer, model):
         if getattr(args, k) != v:
             raise RuntimeError(f"Unexpected SFT setting for {k}")
     if (trainer.model is not model or args.max_steps > 0 or args.report_to
-            or len(trainer.train_dataset) != ROWS or trainer.eval_dataset is not None):
+            or len(trainer.train_dataset) != expected_rows or trainer.eval_dataset is not None):
         raise RuntimeError("Unexpected SFT model, split or training override")
     return {k: getattr(args, k) for k in expected}
 
@@ -153,12 +162,12 @@ def _scale(trainer):
         raise RuntimeError("Could not set the starting loss scale")
 
 
-def _metrics(state, optimizer_steps):
+def _metrics(state, optimizer_steps, *, expected_steps=STEPS):
     # Trainer.global_step advances on AMP overflows. The cosine scheduler only
     # advances after successful optimizer steps on a single GPU.
     rows = [r for r in state.log_history if "loss" in r]
-    if (optimizer_steps != STEPS or state.global_step != STEPS
-            or [r["step"] for r in rows] != list(range(1, STEPS + 1))
+    if (optimizer_steps != expected_steps or state.global_step != expected_steps
+            or [r["step"] for r in rows] != list(range(1, expected_steps + 1))
             or state.epoch != EPOCHS):
         raise RuntimeError("Incomplete SFT epochs, steps or loss history")
     losses = [float(r["loss"]) for r in rows]
@@ -169,11 +178,12 @@ def _metrics(state, optimizer_steps):
                 training_loss=final, step_losses=losses, lr=LR)
 
 
-def train(model, tokenizer, rows, output: Path) -> dict:
-    """Run Soup on a single free T4 and export only the candidate LoRA to output/adapter."""
+def train(model, tokenizer, rows, output: Path, *, schedule="certificate") -> dict:
+    """Run certificate (003) or identity (004) SFT and export the candidate LoRA to output/adapter."""
+    expected_rows, expected_steps = _schedule(schedule)
+    chats = _chats(rows, expected_rows=expected_rows)
     import torch
 
-    chats = _chats(rows)
     if (not torch.is_grad_enabled() or torch.cuda.device_count() != 1
             or "T4" not in torch.cuda.get_device_name(0)):
         raise RuntimeError("Expected one visible free T4 with gradients enabled")
@@ -192,14 +202,15 @@ def train(model, tokenizer, rows, output: Path) -> dict:
     try:
         with TemporaryDirectory(dir=output, prefix="soup-") as directory:
             engine = _wrapper(model, tokenizer, chats, directory)
-            settings = _settings(engine.trainer, model)
+            settings = _settings(engine.trainer, model, expected_rows=expected_rows)
             _scale(engine.trainer)
             evidence = _supervision(engine.trainer, tokenizer, chats)
             if _snapshot(model)[1] != before_sha:
                 raise RuntimeError("Trainer setup replaced the initial LoRA weights")
             print("Verified complete SFT supervision", evidence, flush=True)
             engine.train()
-            metrics = _metrics(engine.trainer.state, engine.trainer.lr_scheduler.state_dict()["last_epoch"])
+            metrics = _metrics(engine.trainer.state, engine.trainer.lr_scheduler.state_dict()["last_epoch"],
+                               expected_steps=expected_steps)
             del engine
     finally:
         tokenizer.padding_side, model.config.use_cache = side, cache

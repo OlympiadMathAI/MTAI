@@ -71,12 +71,17 @@ bounds and checked every proposed solution independently. Neither
 model solved any of the 48 questions. The supervised adapter produced
 42 complete, parseable attempts, all with incorrect factorizations.
 
-- Separate coefficient matching from the constant adjustment in
-  the first line. Check both by expanding the proposed product.
-- Give the correct identity on practice questions and measure
-  how often Qwen can complete the remaining proof.
-- Require contrasting valid and mathematically invalid attempts
-  before spending more GPU time on full-proof reinforcement learning.
+[Identity 004](evaluations/identity-004.md) separated coefficient
+matching from the constant adjustment. Correcting three products
+raised 8/64 valid identities to 11/64. In a separate paired comparison,
+giving the correct first line helped the earlier adapter complete
+four of 24 proofs. None with multiple solutions passed.
+
+- Test reinforcement learning on the identity alone. Use identical
+  equations in both wordings and count pairs correct in both.
+- Check false rejections separately from missed divisors. Hold off
+  on full-proof reinforcement learning until the model produces
+  enough contrasting mathematical attempts.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.

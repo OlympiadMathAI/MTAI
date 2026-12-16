@@ -47,6 +47,9 @@ so these diagnostics have their own tables.
 [Factor Proof 003](factor-proof-003.md) has a dedicated table for
 guided certificates. Its verifier accepts only a specified family
 of integer equations and the prompt supplies the method.
+[Identity 004](identity-004.md) isolates one algebra step and reports
+the effect of recalculating the constant. Its results are separate
+from the full-certificate and complete-solution scores.
 
 ## Automatic updates
 

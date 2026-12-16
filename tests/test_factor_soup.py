@@ -51,6 +51,34 @@ class FactorSoupTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sft._chats(rows)
 
+    def test_identity_requires_explicit_schedule(self):
+        for n, options in ((256, {}), (128, {"schedule": "identity"}), (256, {"schedule": "other"})):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                sft.train(None, None, [self.row]*n, None, **options)
+
+    def test_schedules_check_effective_split_and_successful_updates(self):
+        model = object()
+        args = SimpleNamespace(world_size=1, num_train_epochs=2, per_device_train_batch_size=2,
+            gradient_accumulation_steps=4, gradient_checkpointing=True, max_length=1024,
+            packing=False, learning_rate=1e-4, seed=42, data_seed=42, lr_scheduler_type="cosine",
+            warmup_steps=0, weight_decay=0, optim="adamw_torch", logging_steps=1, fp16=True,
+            bf16=False, dataloader_drop_last=False, max_steps=-1, report_to=[])
+        trainer = SimpleNamespace(args=args, model=model, eval_dataset=None)
+        for name, count, steps in (("identity", 256, 64), ("certificate", 128, 32)):
+            self.assertEqual(sft._schedule(name), (count, steps))
+            self.assertEqual(count*sft.EPOCHS, steps*sft.BATCH*sft.ACCUMULATION)
+            trainer.train_dataset = sft._chats([self.row]*count, expected_rows=count)
+            sft._settings(trainer, model, expected_rows=count)
+            trainer.train_dataset.pop()
+            with self.assertRaises(RuntimeError):
+                sft._settings(trainer, model, expected_rows=count)
+            logs = [{"step": i, "loss": .25} for i in range(1, steps+1)] + [{"train_loss": .25}]
+            state = SimpleNamespace(epoch=2., global_step=steps, log_history=logs)
+            result = sft._metrics(state, steps, expected_steps=steps)
+            self.assertEqual((result["optimizer_steps"], len(result["step_losses"])), (steps, steps))
+            with self.assertRaises(RuntimeError):
+                sft._metrics(state, steps-1, expected_steps=steps)
+
     def test_rejects_truncation_missing_labels_or_prompt_leakage(self):
         for change in (dict(input_ids=self.tok.full[:-1]), dict(attention_mask=[1]*9 + [0]),
                        dict(labels=[1]+self.source["labels"][1:]),

@@ -1,5 +1,17 @@
 # Project status
 
+[Identity 004](evaluations/identity-004.md) gave **8/64 correct
+identities**, up from 0/64 under the same budget. Recalculating the
+constant after verifying all coefficients raised the score to **11/64**.
+In a separate check, giving the earlier proof adapter the right
+identity raised complete practice proofs from 0/24 to 4/24. Most
+remaining errors involved deciding which pairs to keep.
+
+For identities alone, 20 of 32 practice groups had both a correct
+and a mathematically wrong attempt. This clears the requirement of
+16 to try a focused reinforcement update. We will compare the same
+equations under both wordings and keep the original solver unchanged.
+
 [Factor Proof 003](evaluations/factor-proof-003.md) tested whether
 Qwen could factor an equation and account for every possible solution.
 Both models scored **0/48**. After supervised training on 128 questions,
@@ -7,8 +19,7 @@ all responses finished. Six were malformed, 33 had incorrect factor
 coefficients and nine had the right coefficients but the wrong product.
 Just one of 24 practice questions produced both a valid proof and a
 substantive error across eight samples. The minimum for a new full-proof
-RL run was 12. Next, isolate the identity step from the work of listing
-and checking factor pairs. The ordinary solver is unchanged.
+RL run was 12. That full-proof run remains on hold.
 
 [Selector RL 002](evaluations/selector-rl-002.md) improved from
 **17/48 to 20/48** stories correct in all four variants. On a separate
