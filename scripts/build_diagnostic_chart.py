@@ -17,6 +17,7 @@ ROWS = (
     ("Identity RL 005", "Complete identities", 27, 29, 128),
     ("Identity Format 006", "Rearranged equations", 0, 5, 24),
     ("Identity RL 007", "Rearranged equations", 6, 7, 24),
+    ("Coefficients 009", "Correct factors in both variable orders", 11, 12, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

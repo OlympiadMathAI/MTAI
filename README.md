@@ -20,6 +20,15 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**A checked route from factors to integer solutions.** For a narrow
+family of equations, Qwen can propose factors, retry once with the
+variables exchanged and pass a verified identity to an exact divisor
+search. Lean checks whether the resulting list includes every solution.
+On 24 fresh equations, 007 gave **10/24** exact first answers in ordinary
+form. With the calculator and retry, the system verified **21/24**
+solution sets, including **17 empty sets**.
+[Results and limitations](docs/evaluations/coefficient-009.md) · [Run locally](docs/architecture.md#complete-and-check-an-integer-solution-set)
+
 **Reinforcement after paired training.** On 24 fresh equations,
 unaided factorizations rose from 6 to 7 in rearranged form and
 from 8 to 12 in ordinary form. With a consistent prompt and verified

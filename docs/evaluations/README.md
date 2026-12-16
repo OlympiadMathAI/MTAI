@@ -84,6 +84,13 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Coefficients 009
+
+[Does exchanging the variables help?](coefficient-009.md) compares
+006 and 007 on 24 new equations. Correct factors in both orders
+scored 11/24 and 12/24 respectively. The report also separates
+first answers, verified retries and solution sets checked by Lean.
+
 ### Identity RL 007
 
 [Reinforcement after paired training](identity-rl-007.md) produced
