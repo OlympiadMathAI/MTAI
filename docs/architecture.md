@@ -94,6 +94,12 @@ only the expression and its value. A valid expression may still target
 the wrong quantity. See the [comparison](evaluations/planner-rl-001-after.md)
 before using this option. The ordinary `--calculator` path is unchanged.
 
+After the experiment we added a warning when a single boxed integer
+differs from an integer calculator result. A calculation can be an
+intermediate step, so the runner preserves the answer. Agreement alone
+cannot verify the selected inputs. This warning never affected the
+reported scores.
+
 ### Use the calculator without a model
 
 ```sh

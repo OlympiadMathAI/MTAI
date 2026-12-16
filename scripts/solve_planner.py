@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +50,21 @@ def activate(model, name):
         raise RuntimeError(f"Could not isolate the {name} adapter for inference")
 
 
+def answer_warning(calculation, solution, eos):
+    """Compare one explicit integer answer to a tool result, without choosing a winner."""
+    if not eos or calculation["status"] != "computed" or solution.count(r"\boxed") != 1:
+        return None
+    value = calculation["value"]
+    box = re.search(r"\\boxed\s*\{\s*([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+))\s*\}", solution)
+    if not box or not re.fullmatch(r"-?[0-9]+", value):
+        return None
+    number = box[1].replace(",", "")
+    if max(len(number), len(value)) > 256 or int(number) == int(value):
+        return None
+    return (f"The writer gave {number} and the calculator returned {value}. "
+            "Check which quantity each number represents. The calculation may be an intermediate step.")
+
+
 def solve(*, writer, planner, policy, problem, output, threads=5, request_only=False):
     problem = problem.strip()
     if not problem or threads < 1 or policy not in POLICIES:
@@ -75,7 +91,7 @@ def solve(*, writer, planner, policy, problem, output, threads=5, request_only=F
                    else {"status": "rejected", "reason": "token_limit"})
     result = dict(run_dir=str(output.resolve()), writer=writer_info, planner=planner_info,
                   policy=policy, request_only=request_only, request_raw=raw, request_eos=request["eos"],
-                  calculator=calculation, solution=None, solution_eos=None, verified=False,
+                  calculator=calculation, solution=None, solution_eos=None, verified=False, warning=None,
                   artifacts={"calculator_request": "calculator-request.txt"})
     if not request_only:
         # A separate generation starts with a fresh cache and only the validated
@@ -86,6 +102,7 @@ def solve(*, writer, planner, policy, problem, output, threads=5, request_only=F
                         [qwen_messages(prompt)], ANSWER_TOKENS)
         (output / "solution.txt").write_text(answer["raw"], encoding="utf-8")
         result.update(solution=answer["raw"], solution_eos=answer["eos"])
+        result["warning"] = answer_warning(calculation, answer["raw"], answer["eos"])
         result["artifacts"]["solution"] = "solution.txt"
     save_json(output / "result.json", result)
     return result

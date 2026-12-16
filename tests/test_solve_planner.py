@@ -76,6 +76,26 @@ class PlannerSolverTests(unittest.TestCase):
         self.assertEqual((self.out / "solution.txt").read_text(), "There are 8 balls.")
         self.assertEqual(json.loads((self.out / "result.json").read_bytes()), result)
 
+    def test_disagreement_warns_without_changing_or_verifying_the_answer(self):
+        self.generate.side_effect = [[dict(raw=self.raw, eos=True)],
+                                     [dict(raw=r"Result \boxed{9}", eos=True)]]
+        result = self.solve()
+        self.assertIn("writer gave 9", result["warning"])
+        self.assertIn("calculator returned 8", result["warning"])
+        self.assertEqual(result["solution"], r"Result \boxed{9}")
+        self.assertFalse(result["verified"])
+        self.assertEqual(json.loads((self.out / "result.json").read_bytes()), result)
+
+    def test_warning_is_limited_to_comparable_completed_integers(self):
+        tool = dict(status="computed", value="1200")
+        for text in (r"\boxed{+1,200}", r"\boxed{01200}", r"\boxed{a}", r"\boxed{1.5}",
+                     r"\boxed{2}\boxed{3}", r"\boxed{12,34}", "No final number"):
+            self.assertIsNone(cli.answer_warning(tool, text, True))
+        self.assertIsNone(cli.answer_warning(tool, r"\boxed{1}", False))
+        self.assertIsNone(cli.answer_warning({"status": "skipped"}, r"\boxed{1}", True))
+        self.assertIsNone(cli.answer_warning(dict(tool, value="1/2"), r"\boxed{1}", True))
+        self.assertIn("-1200", cli.answer_warning(tool, r"\boxed{-1,200}", True))
+
     def test_original_policy_request_only_cli(self):
         self.raw = "calc(5+3)"
         stream = StringIO()
