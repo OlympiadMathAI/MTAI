@@ -79,6 +79,11 @@ to [**22/24 in each condition at 768 tokens**](calculator-budget-001.md).
 All 48 responses matched their original openings. Of 26 missing
 answers, 23 became correct and three became explicit wrong answers.
 
+On [12 fresh pairs of word problems](calculator-selection-001.md),
+one extra numerical fact reduced correct requests from **12/12 to 7/12**.
+With that fact, fully supported solutions scored **10/12 unaided and
+7/12 assisted**. The report also tests sentence order separately.
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

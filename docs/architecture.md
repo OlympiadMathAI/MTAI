@@ -73,9 +73,11 @@ to use the original workflow. Saved answers replay without a calculator.
 Only the original problem goes to Gemini if explicitly enabled. A reviewed
 Lean statement is never rewritten using a calculation.
 
-See the [word problem evaluation](evaluations/calculator-001.md) and
-[longer answer comparison](evaluations/calculator-budget-001.md) for
-how irrelevant quantities and the answer limit affected the result.
+The [word problem evaluation](evaluations/calculator-001.md) and
+[longer answer comparison](evaluations/calculator-budget-001.md) show
+how the answer limit affected the result. The [quantity selection
+study](evaluations/calculator-selection-001.md) checks how irrelevant
+facts affected the request and the explanation.
 
 ### Use the calculator without a model
 

@@ -1,5 +1,13 @@
 # Project status
 
+On [12 fresh pairs of word problems](evaluations/calculator-selection-001.md),
+adding one irrelevant numerical fact reduced correct calculator requests
+from **12/12 to 7/12**. With the extra fact, Pilot 004 produced **10/12
+fully supported solutions unaided and 7/12 with the calculator**.
+All 48 answers finished. In a separate exploratory check of the same
+stories, Qwen selected the right expression 11 times when the extra
+fact came first and six times when it came last.
+
 In the [longer answer study](evaluations/calculator-budget-001.md),
 Pilot 004 scored **22/24 both unaided and with the calculator**, up
 from [10/24 and 11/24 at 192 tokens](evaluations/calculator-001.md).
@@ -117,11 +125,11 @@ Gemini and Lean remain separate from the saved Qwen adapter.
 
 ## What we are trying next
 
-1. Use the 768-token budget as the comparison point on fresh single-step
-   problems. Track incorrect reasoning separately from unfinished answers.
-2. Test fresh pairs of questions with and without an irrelevant number.
-   Check the quantities chosen for the calculator, the arithmetic steps
-   and the final answer separately.
+1. Check the sentence-order result on new questions. Keep the 768-token
+   answer budget and test both orders on every story.
+2. Compare the current calculator request with a prompt that asks Qwen
+   to identify the target quantity and justify its inputs first. Score
+   final answers and reasoning separately, and measure the extra cost.
 3. Use those failure patterns to curate different proof-training problems, with
    explicit overlap exclusions and a controlled experiment on free T4 compute.
 4. Preserve the 12 reserved problems until a later fixed test. Keep correctness

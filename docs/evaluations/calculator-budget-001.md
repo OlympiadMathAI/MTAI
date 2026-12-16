@@ -72,13 +72,13 @@ correct final number. These results cannot establish proof quality or
 performance on fresh questions. They stay separate from the
 [complete-solution chart](progress.md).
 
-## Next test
+## Follow-up with fresh questions
 
-Use fresh pairs of problems that ask for the same quantity, with and
-without an irrelevant number. Hold the answer limit at 768 tokens.
-Check which quantities Qwen selects, whether each calculation is valid
-and whether the final answer follows from the steps. Keep these 24
-questions out of training.
+The [quantity selection study](calculator-selection-001.md) held the
+answer limit at 768 tokens and introduced an irrelevant number in each
+of 12 new stories. Correct calculator requests fell from 12 to 7. The
+study checked intermediate steps as well as final answers. The original
+24 questions remain excluded from training.
 
 ## Private evidence
 

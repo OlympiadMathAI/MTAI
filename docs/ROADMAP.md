@@ -47,9 +47,14 @@ Giving Pilot 004 [up to 768 tokens](evaluations/calculator-budget-001.md)
 raised final answers from [10/24 unaided and 11/24 assisted](evaluations/calculator-001.md)
 to **22/24 in both conditions**. All nine missing answers with correct
 [calculator](architecture.md#give-qwen-a-calculator) results became correct.
-Both assisted errors involved an irrelevant quantity. Before considering
-reinforcement learning, test fresh pairs that differ only by the presence
-of an extra number. Check each step even when the final value is right.
+Both assisted errors involved an irrelevant quantity.
+
+On [12 fresh pairs](evaluations/calculator-selection-001.md), adding an
+irrelevant fact reduced correct requests from 12 to 7. In an exploratory
+check, the same stories yielded 11 correct requests with that fact first
+and six with it last. Before considering reinforcement learning, test
+whether asking Qwen to explain which quantities belong improves selection
+and the resulting solution. Use new pairs in both orders.
 
 Synthetic geometry is a presentation preference;
 correctness and completeness remain the primary grading criteria.
