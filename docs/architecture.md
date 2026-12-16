@@ -79,6 +79,27 @@ how the answer limit affected the result. The [quantity selection
 study](evaluations/calculator-selection-001.md) checks how irrelevant
 facts affected the request and the explanation.
 
+### Experimental calculator planner
+
+The [two-adapter runner](../scripts/solve_planner.py) loads the pinned
+Qwen base once on CPU. It activates the planner to propose a calculation,
+then switches to the original Pilot 004 step 14 adapter for a fresh
+answer. The writer sees the problem and, if accepted, a calculation.
+It never sees the planning text or a reference answer. A malformed or
+unfinished request leaves the writer to answer unaided.
+
+The [training reward](../mtai/quantity_reward.py) can check the operation
+and operands against a known key. At inference the calculator can check
+only the expression and its value. A valid expression may still target
+the wrong quantity. See the [comparison](evaluations/planner-rl-001-after.md)
+before using this option. The ordinary `--calculator` path is unchanged.
+
+After the experiment we added a warning when a single boxed integer
+differs from an integer calculator result. A calculation can be an
+intermediate step, so the runner preserves the answer. Agreement alone
+cannot verify the selected inputs. This warning never affected the
+reported scores.
+
 ### Use the calculator without a model
 
 ```sh

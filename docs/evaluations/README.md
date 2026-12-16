@@ -84,6 +84,15 @@ one extra numerical fact reduced correct requests from **12/12 to 7/12**.
 With that fact, fully supported solutions scored **10/12 unaided and
 7/12 assisted**. The report also tests sentence order separately.
 
+### Planner RL 001
+
+| Report | What it answers |
+|---|---|
+| [Before training](planner-rl-001-before.md) | Why we isolated the calculator request, how we scored it and why the planned prompt won validation 30/36 to 27/36. |
+| [After training](planner-rl-001-after.md) | The prompt gained five correct requests, from 59/72 to 64/72. RL tied at 64/72. Supported solutions went from 17/24 to 19/24 and remained at 19/24. |
+
+### Broader evaluations and proof studies
+
 | Report | Scope | Base | Compared adapters |
 |---|---|---:|---|
 | [001](report-001.md) | Eight-question diagnostic | 2/8 | Run 001: 3/8 |

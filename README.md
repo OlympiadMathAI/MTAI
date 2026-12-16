@@ -20,6 +20,15 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Calculator planning improved, and the first RL run tied the prompt
+baseline.** On 72 held-out arithmetic questions, asking Qwen which
+inputs belong raised correct requests from **59 to 64**. With the
+same prompt, the trained planner scored **64** again. Fully supported
+solutions on a 24-question subset went from **17 to 19 to 19**.
+The new adapter is optional. [Before training](docs/evaluations/planner-rl-001-before.md)
+· [Results and error analysis](docs/evaluations/planner-rl-001-after.md)
+· [Offline use](docs/training.md#calculator-planner-experiment)
+
 **The Olympiad proof comparison is complete: both models scored 0/12 complete
 valid proofs.** [Proof evaluation 001](docs/evaluations/olympiad-proof-dev-001.md)
 reviewed all 24 responses, with 12 separate test problems still reserved.

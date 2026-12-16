@@ -9,6 +9,30 @@ run locally without a Gemini API key. This is fine-tuning an existing Qwen model
 not training a foundation model from scratch. Fine-tuning does not guarantee
 better mathematical accuracy; compare held-out outputs and review proofs.
 
+## Calculator planner experiment
+
+[Planner RL 001](evaluations/planner-rl-001-before.md) starts with a copy
+of Pilot 004 step 14 and updates the LoRA weights used to request one
+calculation. [Results and decision](evaluations/planner-rl-001-after.md)
+compare the new adapter against the original and planned prompts.
+The writer stays at Pilot 004. This experiment uses private synthetic
+arithmetic problems and a separate [Soup GRPO runner](../scripts/planner_soup.py).
+
+To try the [offline runner](../scripts/solve_planner.py) with the two
+local adapter directories, activate the inference environment and run
+the following from the repository root. It requires the cached base and
+each adapter's weights, configuration and `pilot-checkpoint.json`.
+
+```sh
+python scripts/solve_planner.py --writer PATH_TO_PILOT004_STEP14 --planner PATH_TO_PLANNER_RL_001 --policy planned --problem "YOUR_PROBLEM" --output outputs/new-planner-answer
+```
+
+Choose a new output directory for each answer. Add `--request-only` to
+inspect the proposed calculation without running the writer. To try
+planning alone, pass the Pilot 004 step 14 path to both `--writer` and
+`--planner` and keep `--policy planned`. Private
+checkpoints and evaluation records are excluded from this repository.
+
 ## Current model and results
 
 | Component | Current configuration |
