@@ -1,5 +1,12 @@
 # Project status
 
+[Mixed 010–018](evaluations/mixed-010-018.md) tested four subjects.
+Neither earlier adapter met the criteria for selection. On the latest
+24 questions, all three models produced just one complete proof each.
+Two fresh supervised adapters have since completed four updates each,
+including a checkpoint restart. Their reasoning quality is still unknown.
+The default solver is unchanged.
+
 [Coefficients 009](evaluations/coefficient-009.md) revisited the same
 two checkpoints on 24 new equations. In ordinary wording, 006 got the
 factors right in both variable orders on **11/24** and 007 on **12/24**.

@@ -20,6 +20,14 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Can learning to repair a flawed argument help Qwen write a proof?**
+On the latest development panel, the original model and both earlier
+adapters proved the same **1 of 24** problems. We trained two fresh
+adapters on the same 32 problems. One practiced direct proofs. The other
+also practiced explaining mistakes. Both finished training and passed
+reload checks. Proof quality remains unmeasured for these two adapters.
+[Mixed 010–018 results and study design](docs/evaluations/mixed-010-018.md)
+
 **A checked route from factors to integer solutions.** For a narrow
 family of equations, Qwen can propose factors, retry once with the
 variables exchanged and pass a verified identity to an exact divisor

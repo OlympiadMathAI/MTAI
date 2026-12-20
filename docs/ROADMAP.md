@@ -5,6 +5,15 @@ evidence: preserve a baseline, make one change, and evaluate the new result.
 
 ## Current priority: learn from Olympiad proof failures
 
+The next comparison asks whether practicing error correction helps
+Qwen write an unaided proof. [Mixed 018](evaluations/mixed-010-018.md)
+pairs original Qwen with two checkpoints from each of two training runs.
+Judge the same 24 questions blind, recording correct conclusions,
+complete proofs and compliance with required methods separately.
+Check for losses within each subject and for repeated or truncated text.
+Any gain needs replication on new families with comparable supervision
+before using a reserved evaluation.
+
 [Proof development evaluation 001](evaluations/olympiad-proof-dev-001.md) is
 complete: both original Qwen and unchanged Pilot 004 produced **0/12 complete
 valid proofs**. All 24 responses were reviewed twice with identities hidden;

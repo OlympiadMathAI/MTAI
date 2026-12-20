@@ -122,8 +122,7 @@ The instructions below describe the original 500-example workflow.
 1. Open a [new Kaggle notebook](https://www.kaggle.com/code/new) after signing in.
 2. Choose **File > Import Notebook** and upload `notebooks/train_soup_kaggle.ipynb`.
    It already contains the project source bundle; no separate ZIP upload is needed.
-   This configured Windows workspace also keeps a convenience copy at
-   `D:\MTAI\train_soup_kaggle.ipynb`.
+   Use the copy in the repository's `notebooks` directory to avoid stale exports.
 3. In **Settings / Session options**, enable **Internet** and select a free
    **GPU T4 x2** if available. Complete Kaggle's phone verification if requested.
    The notebook uses one GPU and checks that its CUDA and 4-bit kernels work.

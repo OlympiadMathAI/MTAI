@@ -111,7 +111,7 @@ The ready notebook is
 [`notebooks/train_soup_kaggle_pilot004.ipynb`](../notebooks/train_soup_kaggle_pilot004.ipynb).
 The local upload files are:
 
-- `D:\MTAI\train_soup_kaggle_pilot004.ipynb`
+- `D:\MTAI\math-core-solver\notebooks\train_soup_kaggle_pilot004.ipynb`
 - `D:\MTAI\math-core-solver\outputs\pilot004-kaggle-20261205\mtai-pilot004-data.zip`
 
 The prepared files were submitted once as a saved run; do not launch a duplicate

@@ -8,6 +8,12 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
+**[Mixed 010–018 · Four-subject proof studies](mixed-010-018.md)**
+documents the earlier regressions, two matched parent comparisons and
+a supervised pilot on 32 problems. The pilot has no proof scores yet.
+These studies use different panels and grading rules. The report keeps
+each comparison separate from the chart series.
+
 **Report 005 is complete after blinded assistant review:** unchanged Pilot 004
 step 14 produced **135/173 complete solutions (78.03%)**, versus **122/173
 (70.52%) for base**; correct answers were **146 versus 131**. Algebra accounts
