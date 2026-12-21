@@ -8,6 +8,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
+**[Mixed 026 · Digit replication](mixed-026.md)** compares three training
+seeds with original Qwen and the previous digit checker on the same
+sixteen new problem families.
+
 **[Mixed 025 · Binary verification](mixed-025.md)** compared verdict
 tokens with fixed and trainable binary layers. Digit prediction got
 both verdicts right on 5/16 held-out pairs. Both binary variants got

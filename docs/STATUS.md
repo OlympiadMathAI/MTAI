@@ -2,6 +2,10 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 026](evaluations/mixed-026.md) tests digit-based step verification
+across three random seeds. It doubles the number of held-out families
+and measures agreement on exactly the same new prompts.
+
 In [Mixed 025](evaluations/mixed-025.md), the new binary layer helped
 the checker fit training examples. Both frozen and trained output
 layers got **0/16 complete pairs** on held-out questions. Digit
