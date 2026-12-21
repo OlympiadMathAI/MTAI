@@ -14,11 +14,12 @@ versions correctly in 1/8 families, up from 0/8 for
 [Mixed 023](evaluations/mixed-023.md). Neither checker got every
 verdict right in any family.
 
-1. Build a small training set where each proposed step is sound under
-   one set of givens and faulty under another. Use new problems.
-2. Compare a binary classification head and the current verdict-token
-   objective on the same examples. Check whether either can learn the
-   training pairs before expanding the dataset.
+1. [Mixed 025](evaluations/mixed-025.md) uses eight new training families
+   and eight separate evaluation families. Each proposal is correct
+   under one set of givens and wrong under another.
+2. Compare the learnable binary layer with its frozen counterpart and
+   with digit prediction. Check whether each can learn all four verdicts
+   in a training family before expanding the dataset.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.

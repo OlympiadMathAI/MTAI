@@ -8,6 +8,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
+**[Mixed 025 · Binary verification](mixed-025.md)** compares verdict
+tokens, a fixed projection and a trainable binary layer on problems
+where changing one given reverses the correct step.
+
 **[Mixed 024 · One-token mistakes](mixed-024.md)** kept the two steps
 the same length. The checker correctly judged both steps on 0/36
 training pairs, 1/12 internal validation pairs and 0/12 local pairs.
