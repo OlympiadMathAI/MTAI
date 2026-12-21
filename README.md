@@ -20,18 +20,19 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**Can Qwen tell a sound step from a mistake?** We gave it two versions
-of the same step, one at a time. The Mixed 022 checker answered with a
-verdict digit on every validation prompt, yet it judged both versions
-correctly on just **1 of 12 problems** on each of two panels. We kept
-the default solver unchanged.
-[Mixed 019–022 results](docs/evaluations/mixed-019-022.md)
+**Did training on pairs help Qwen spot a mistake?** Mixed 023 caught
+eight faulty steps on internal validation, up from four in Mixed 022.
+It also rejected eight sound steps, up from five. It got both verdicts
+right on **0 of 12 problems** internally and **1 of 12** in a separate
+local check. The default solver remains unchanged.
+[Mixed 023 results](docs/evaluations/mixed-023.md)
 
 **Did repair practice help Qwen write proofs?** In Mixed 018, original
 Qwen and all four checkpoints completed the same **1 of 24** proofs.
 On a different set of 12 problems in Mixed 019, each model repaired one
 faulty step and completed zero independent proofs.
-[Earlier proof studies](docs/evaluations/mixed-010-018.md)
+[Early proof studies](docs/evaluations/mixed-010-018.md) ·
+[Repair and step checks](docs/evaluations/mixed-019-022.md)
 
 **A checked route from factors to integer solutions.** For a narrow
 family of equations, Qwen can propose factors, retry once with the
@@ -225,14 +226,14 @@ not a single accuracy trend. [Exact scores](docs/evaluations/progress-table.md) 
 
 ### Targeted training experiments
 
-![Correct answers before and after training within each diagnostic study](docs/assets/training-diagnostics.svg)
+![Correct answers for the reference and candidate models in each study](docs/assets/training-diagnostics.svg)
 
 Each row uses its own grading rule. The change column counts additional
 successes on the same questions. The identity studies score a single
-algebra step without calculator corrections. Mixed 022 counts individual
-verdicts. The [paired results](docs/evaluations/mixed-019-022.md) show
-how often the checker accepted the sound step and rejected its faulty
-alternative. [Study reports](docs/evaluations/README.md)
+algebra step without calculator corrections. [Mixed 023](docs/evaluations/mixed-023.md)
+compares individual verdicts and complete pairs against Mixed 022.
+A complete pair requires accepting the sound step and rejecting its
+faulty alternative. [Study reports](docs/evaluations/README.md)
 
 ### Complete solutions
 

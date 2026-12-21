@@ -5,16 +5,17 @@ evidence: preserve a baseline, make one change, and evaluate the new result.
 
 ## Current priority · Distinguish valid steps from plausible mistakes
 
-[Mixed 018](evaluations/mixed-010-018.md) and [019](evaluations/mixed-019-022.md)
-found no gain in unaided proofs after repair practice. Mixed 022 learned
-the requested answer format but gave the same verdict to both proposals
-on 11 of 12 local problems.
+[Mixed 022](evaluations/mixed-019-022.md) and [Mixed 023](evaluations/mixed-023.md)
+both gave the same verdict to both proposals on 11 of 12 local problems.
+The sound proposal was longer in 23 of 36 training pairs. We want to
+know whether the checker can detect a small mathematical change when
+length offers no clue.
 
-1. Compare a correct step directly with a plausible error after the
-   same proof prefix. Match length and writing style to reduce shortcuts.
-2. Compare rankings with original Qwen and a rule that favors the longer
-   proposal. Separately test whether the checker accepts or rejects each
-   step in isolation, including how often it rejects a sound step.
+1. In Mixed 024, replace one token in each sound training proposal
+   with a plausible error. Keep both versions the same length.
+2. Check that the model can distinguish the training pairs. Report
+   rankings, complete pairs, missed errors and false alarms separately.
+   Include sound steps phrased in different ways in follow-up tests.
 3. Replicate any improvement on new problem families. Check complete
    proofs independently before considering a reward for proof generation.
    Keep the reserved proof sets separate from model selection.
