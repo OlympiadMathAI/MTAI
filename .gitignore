@@ -229,6 +229,8 @@ debug_local_response.txt
 # Generated upload bundles and downloaded model exports
 *.zip
 *.safetensors
+*.bin
+*.ckpt
 *.gguf
 *.pt
 *.pth
