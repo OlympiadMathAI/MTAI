@@ -1,0 +1,764 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4431" width="1200" height="4431" role="img" aria-labelledby="title desc">
+<title id="title">Run register</title><desc id="desc">Study names, example counts, changes, scores and differences in percentage points. Source reports and additional variants are linked in the accessible table.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.0" y="0.0" width="1200.0" height="4431.0" rx="0" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1200.0" height="7.0" rx="0" fill="#215ccd"/>
+<text x="40.0" y="46.0" font-size="17" fill="#215ccd" font-weight="700" text-anchor="start">MTAI    /    EXPERIMENTS</text>
+<text x="40.0" y="95.0" font-size="38" fill="#132e48" font-weight="700" text-anchor="start">Run register</text>
+<text x="40.0" y="131.0" font-size="18" fill="#49617a" font-weight="400" text-anchor="start">Training sizes count examples, prompts or pairs as marked. Scores use each test’s own denominator.</text>
+<rect x="24.0" y="159.0" width="1152.0" height="54.0" rx="7" fill="#132e48"/>
+<text x="40.0" y="193.0" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">Runs, pilots and proof tests</text>
+<text x="353.0" y="193.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="start">Change and measure</text>
+<text x="804.0" y="193.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Reference</text>
+<text x="975.0" y="193.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Result</text>
+<text x="1110.0" y="193.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Δ points</text>
+<text x="40.0" y="258.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">R1</text>
+<text x="104.0" y="246.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Run 001</text>
+<text x="104.0" y="270.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 405 examples</text>
+<text x="353.0" y="246.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">First proof fine-tune on NuminaMath</text>
+<text x="353.0" y="270.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="246.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">2/8</text>
+<text x="804.0" y="270.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="246.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">3/8</text>
+<text x="975.0" y="270.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Run 001</text>
+<text x="1110.0" y="246.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+12.50</text>
+<line x1="1060.0" y1="264.0" x2="1160.0" y2="264.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="257.0" x2="1110.0" y2="271.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="264.0" x2="1122.5" y2="264.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1122.5" cy="264.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="289.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="330.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">R1b</text>
+<text x="104.0" y="318.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Run 001</text>
+<text x="104.0" y="342.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="318.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Retest on a larger mixed set</text>
+<text x="353.0" y="342.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="318.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">87/160</text>
+<text x="804.0" y="342.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="318.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">84/160</text>
+<text x="975.0" y="342.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Run 001</text>
+<text x="1110.0" y="318.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-1.88</text>
+<line x1="1060.0" y1="336.0" x2="1160.0" y2="336.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="329.0" x2="1110.0" y2="343.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="336.0" x2="1108.1" y2="336.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1108.1" cy="336.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="402.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">R2</text>
+<text x="104.0" y="390.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Run 002</text>
+<text x="104.0" y="414.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 10,125 examples</text>
+<text x="353.0" y="390.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Scale up training from base Qwen</text>
+<text x="353.0" y="414.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="390.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">87/160</text>
+<text x="804.0" y="414.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="390.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">61/160</text>
+<text x="975.0" y="414.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Run 002</text>
+<text x="1110.0" y="390.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-16.25</text>
+<line x1="1060.0" y1="408.0" x2="1160.0" y2="408.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="401.0" x2="1110.0" y2="415.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="408.0" x2="1093.8" y2="408.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1093.8" cy="408.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="433.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="474.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">P3</text>
+<text x="104.0" y="462.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Pilot 003</text>
+<text x="104.0" y="486.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 144 per run</text>
+<text x="353.0" y="462.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Compare two learning rates</text>
+<text x="353.0" y="486.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="462.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">28/32</text>
+<text x="804.0" y="486.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="462.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">27/32</text>
+<text x="975.0" y="486.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 003 step 12</text>
+<text x="1110.0" y="462.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-3.12</text>
+<line x1="1060.0" y1="480.0" x2="1160.0" y2="480.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="473.0" x2="1110.0" y2="487.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="480.0" x2="1106.9" y2="480.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1106.9" cy="480.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="546.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">P4</text>
+<text x="104.0" y="534.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Pilot 004</text>
+<text x="104.0" y="558.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 315 examples</text>
+<text x="353.0" y="534.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Select an earlier checkpoint</text>
+<text x="353.0" y="558.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="534.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">23/32</text>
+<text x="804.0" y="558.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="534.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">26/32</text>
+<text x="975.0" y="558.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004 step 14</text>
+<text x="1110.0" y="534.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+9.38</text>
+<line x1="1060.0" y1="552.0" x2="1160.0" y2="552.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="545.0" x2="1110.0" y2="559.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="552.0" x2="1119.4" y2="552.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1119.4" cy="552.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="577.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="618.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">B5</text>
+<text x="104.0" y="606.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Report 005</text>
+<text x="104.0" y="630.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="606.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Retest Pilot 004 on broader MATH tasks</text>
+<text x="353.0" y="630.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="606.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">122/173</text>
+<text x="804.0" y="630.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="606.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">135/173</text>
+<text x="975.0" y="630.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004 step 14</text>
+<text x="1110.0" y="606.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+7.51</text>
+<line x1="1060.0" y1="624.0" x2="1160.0" y2="624.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="617.0" x2="1110.0" y2="631.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="624.0" x2="1117.5" y2="624.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1117.5" cy="624.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="690.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">L5</text>
+<text x="104.0" y="678.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Report 005</text>
+<text x="104.0" y="702.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Subset</text>
+<text x="353.0" y="678.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Inspect the hardest difficulty label</text>
+<text x="353.0" y="702.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<text x="804.0" y="678.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">22/40</text>
+<text x="804.0" y="702.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="678.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">19/40</text>
+<text x="975.0" y="702.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004 step 14</text>
+<text x="1110.0" y="678.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-7.50</text>
+<line x1="1060.0" y1="696.0" x2="1160.0" y2="696.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="689.0" x2="1110.0" y2="703.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="696.0" x2="1102.5" y2="696.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1102.5" cy="696.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="721.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="762.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">OP</text>
+<text x="104.0" y="750.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Proof dev 001</text>
+<text x="104.0" y="774.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="750.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Require complete Olympiad proofs</text>
+<text x="353.0" y="774.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="750.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/12</text>
+<text x="804.0" y="774.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="750.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/12</text>
+<text x="975.0" y="774.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004 step 14</text>
+<text x="1110.0" y="750.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="768.0" x2="1160.0" y2="768.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="761.0" x2="1110.0" y2="775.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="768.0" x2="1110.0" y2="768.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="768.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="805.0" width="1152.0" height="54.0" rx="7" fill="#132e48"/>
+<text x="40.0" y="839.0" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">Diagnostic experiments</text>
+<text x="353.0" y="839.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="start">Change and measure</text>
+<text x="804.0" y="839.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Reference</text>
+<text x="975.0" y="839.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Result</text>
+<text x="1110.0" y="839.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Δ points</text>
+<text x="40.0" y="904.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D01</text>
+<text x="104.0" y="892.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Proof hints</text>
+<text x="104.0" y="916.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="892.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Give one hint on four failed proofs</text>
+<text x="353.0" y="916.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="892.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/4</text>
+<text x="804.0" y="916.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Unaided</text>
+<text x="975.0" y="892.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/4</text>
+<text x="975.0" y="916.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">One hint</text>
+<text x="1110.0" y="892.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="910.0" x2="1160.0" y2="910.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="903.0" x2="1110.0" y2="917.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="910.0" x2="1110.0" y2="910.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="910.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="935.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="976.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D02</text>
+<text x="104.0" y="964.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Single steps</text>
+<text x="104.0" y="988.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="964.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Give one hint on an Olympiad deduction</text>
+<text x="353.0" y="988.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Justified steps</text>
+<text x="804.0" y="964.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="804.0" y="988.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Unaided</text>
+<text x="975.0" y="964.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="975.0" y="988.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">One hint</text>
+<text x="1110.0" y="964.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="982.0" x2="1160.0" y2="982.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="975.0" x2="1110.0" y2="989.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="982.0" x2="1110.0" y2="982.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="982.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="40.0" y="1048.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D03</text>
+<text x="104.0" y="1036.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Finite revision</text>
+<text x="104.0" y="1060.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1036.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Give specific feedback on a draft</text>
+<text x="353.0" y="1060.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct answers</text>
+<text x="804.0" y="1036.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/18</text>
+<text x="804.0" y="1060.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Draft</text>
+<text x="975.0" y="1036.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/18</text>
+<text x="975.0" y="1060.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Specific feedback</text>
+<text x="1110.0" y="1036.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="1054.0" x2="1160.0" y2="1054.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1047.0" x2="1110.0" y2="1061.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1054.0" x2="1110.0" y2="1054.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="1054.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="1079.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="1120.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D04</text>
+<text x="104.0" y="1108.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Factor pair repair</text>
+<text x="104.0" y="1132.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1108.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Filter and reverse proposed factor pairs</text>
+<text x="353.0" y="1132.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete lists</text>
+<text x="804.0" y="1108.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/24</text>
+<text x="804.0" y="1132.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Draft</text>
+<text x="975.0" y="1108.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="975.0" y="1132.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Rule repair</text>
+<text x="1110.0" y="1108.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+33.33</text>
+<line x1="1060.0" y1="1126.0" x2="1160.0" y2="1126.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1119.0" x2="1110.0" y2="1133.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1126.0" x2="1143.3" y2="1126.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1143.3" cy="1126.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="1192.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D05</text>
+<text x="104.0" y="1180.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Step budget</text>
+<text x="104.0" y="1204.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1180.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Allow more tokens for a hinted deduction</text>
+<text x="353.0" y="1204.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Justified steps</text>
+<text x="804.0" y="1180.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="804.0" y="1204.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">256 tokens</text>
+<text x="975.0" y="1180.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">3/8</text>
+<text x="975.0" y="1204.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">768 tokens</text>
+<text x="1110.0" y="1180.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+37.50</text>
+<line x1="1060.0" y1="1198.0" x2="1160.0" y2="1198.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1191.0" x2="1110.0" y2="1205.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1198.0" x2="1147.5" y2="1198.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1147.5" cy="1198.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="1223.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="1264.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D06</text>
+<text x="104.0" y="1252.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Reward sampling</text>
+<text x="104.0" y="1276.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1252.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Sample eight answers per question</text>
+<text x="353.0" y="1276.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Any correct answer</text>
+<text x="804.0" y="1252.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">2/40</text>
+<text x="804.0" y="1276.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">First attempt</text>
+<text x="975.0" y="1252.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/40</text>
+<text x="975.0" y="1276.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Eight attempts</text>
+<text x="1110.0" y="1252.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+7.50</text>
+<line x1="1060.0" y1="1270.0" x2="1160.0" y2="1270.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1263.0" x2="1110.0" y2="1277.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1270.0" x2="1117.5" y2="1270.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1117.5" cy="1270.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="1336.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D07</text>
+<text x="104.0" y="1324.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Divisor steps</text>
+<text x="104.0" y="1348.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1324.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Write divisors before summing them</text>
+<text x="353.0" y="1348.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct sequences</text>
+<text x="804.0" y="1324.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/128</text>
+<text x="804.0" y="1348.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Direct</text>
+<text x="975.0" y="1324.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/128</text>
+<text x="975.0" y="1348.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Written divisors</text>
+<text x="1110.0" y="1324.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="1342.0" x2="1160.0" y2="1342.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1335.0" x2="1110.0" y2="1349.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1342.0" x2="1110.0" y2="1342.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="1342.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="1367.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="1408.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D08</text>
+<text x="104.0" y="1396.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Divisor skills</text>
+<text x="104.0" y="1420.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1396.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Test listing and adding separately</text>
+<text x="353.0" y="1420.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Exact divisor lists</text>
+<text x="804.0" y="1396.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
+<text x="804.0" y="1420.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">No reference</text>
+<text x="975.0" y="1396.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">62/192</text>
+<text x="975.0" y="1420.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004</text>
+<text x="1110.0" y="1408.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">—</text>
+<text x="40.0" y="1480.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D09</text>
+<text x="104.0" y="1468.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Addition format</text>
+<text x="104.0" y="1492.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1468.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Require a single integer for the sum</text>
+<text x="353.0" y="1492.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct sums</text>
+<text x="804.0" y="1468.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/192</text>
+<text x="804.0" y="1492.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Any length</text>
+<text x="975.0" y="1468.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">20/192</text>
+<text x="975.0" y="1492.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">One integer</text>
+<text x="1110.0" y="1468.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+7.81</text>
+<line x1="1060.0" y1="1486.0" x2="1160.0" y2="1486.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1479.0" x2="1110.0" y2="1493.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1486.0" x2="1117.8" y2="1486.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1117.8" cy="1486.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="1511.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="1552.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D10</text>
+<text x="104.0" y="1540.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Running totals</text>
+<text x="104.0" y="1564.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1540.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Request a total after each addition</text>
+<text x="353.0" y="1564.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct final sums</text>
+<text x="804.0" y="1540.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">9/192</text>
+<text x="804.0" y="1564.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Direct</text>
+<text x="975.0" y="1540.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">3/192</text>
+<text x="975.0" y="1564.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Running totals</text>
+<text x="1110.0" y="1540.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-3.12</text>
+<line x1="1060.0" y1="1558.0" x2="1160.0" y2="1558.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1551.0" x2="1110.0" y2="1565.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1558.0" x2="1106.9" y2="1558.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1106.9" cy="1558.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="1624.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D11</text>
+<text x="104.0" y="1612.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Calculator</text>
+<text x="104.0" y="1636.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1612.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Add a calculator at a 192-token limit</text>
+<text x="353.0" y="1636.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct final answers</text>
+<text x="804.0" y="1612.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">10/24</text>
+<text x="804.0" y="1636.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Unaided</text>
+<text x="975.0" y="1612.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">11/24</text>
+<text x="975.0" y="1636.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Calculator</text>
+<text x="1110.0" y="1612.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+4.17</text>
+<line x1="1060.0" y1="1630.0" x2="1160.0" y2="1630.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1623.0" x2="1110.0" y2="1637.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1630.0" x2="1114.2" y2="1630.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1114.2" cy="1630.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="1655.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="1696.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D12</text>
+<text x="104.0" y="1684.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Calculator budget</text>
+<text x="104.0" y="1708.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1684.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Allow more tokens with the calculator</text>
+<text x="353.0" y="1708.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct final answers</text>
+<text x="804.0" y="1684.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">11/24</text>
+<text x="804.0" y="1708.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">192 tokens</text>
+<text x="975.0" y="1684.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">22/24</text>
+<text x="975.0" y="1708.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">768 tokens</text>
+<text x="1110.0" y="1684.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+45.83</text>
+<line x1="1060.0" y1="1702.0" x2="1160.0" y2="1702.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1695.0" x2="1110.0" y2="1709.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1702.0" x2="1155.8" y2="1702.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1155.8" cy="1702.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="1768.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D13</text>
+<text x="104.0" y="1756.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Calculator selection</text>
+<text x="104.0" y="1780.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1756.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Add an irrelevant number to each problem</text>
+<text x="353.0" y="1780.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct expressions</text>
+<text x="804.0" y="1756.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">12/12</text>
+<text x="804.0" y="1780.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Plain</text>
+<text x="975.0" y="1756.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">7/12</text>
+<text x="975.0" y="1780.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Extra fact</text>
+<text x="1110.0" y="1756.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-41.67</text>
+<line x1="1060.0" y1="1774.0" x2="1160.0" y2="1774.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1767.0" x2="1110.0" y2="1781.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1774.0" x2="1068.3" y2="1774.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1068.3" cy="1774.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="1799.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="1840.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D14</text>
+<text x="104.0" y="1828.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Factor pair review</text>
+<text x="104.0" y="1852.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1828.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Recheck saved decisions after bounds change</text>
+<text x="353.0" y="1852.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Both contexts correct</text>
+<text x="804.0" y="1828.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
+<text x="804.0" y="1852.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">No reference</text>
+<text x="975.0" y="1828.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/15</text>
+<text x="975.0" y="1852.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Factor Proof 003</text>
+<text x="1110.0" y="1840.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">—</text>
+<rect x="24.0" y="1883.0" width="1152.0" height="54.0" rx="7" fill="#132e48"/>
+<text x="40.0" y="1917.0" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">Numbered studies</text>
+<text x="353.0" y="1917.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="start">Change and measure</text>
+<text x="804.0" y="1917.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Reference</text>
+<text x="975.0" y="1917.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Result</text>
+<text x="1110.0" y="1917.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Δ points</text>
+<text x="40.0" y="1982.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">001</text>
+<text x="104.0" y="1970.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Planner RL</text>
+<text x="104.0" y="1994.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 96 prompts</text>
+<text x="353.0" y="1970.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Reward correct calculator requests</text>
+<text x="353.0" y="1994.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Correct requests</text>
+<text x="804.0" y="1970.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">64/72</text>
+<text x="804.0" y="1994.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004 planned</text>
+<text x="975.0" y="1970.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">64/72</text>
+<text x="975.0" y="1994.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Planner RL 001</text>
+<text x="1110.0" y="1970.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="1988.0" x2="1160.0" y2="1988.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1981.0" x2="1110.0" y2="1995.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1988.0" x2="1110.0" y2="1988.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="1988.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2013.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2054.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">002</text>
+<text x="104.0" y="2042.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Selector RL</text>
+<text x="104.0" y="2066.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 384 prompts</text>
+<text x="353.0" y="2042.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Choose an expression across story variants</text>
+<text x="353.0" y="2066.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">All four choices right</text>
+<text x="804.0" y="2042.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">17/48</text>
+<text x="804.0" y="2066.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004</text>
+<text x="975.0" y="2042.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">20/48</text>
+<text x="975.0" y="2066.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Selector RL 002</text>
+<text x="1110.0" y="2042.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+6.25</text>
+<line x1="1060.0" y1="2060.0" x2="1160.0" y2="2060.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2053.0" x2="1110.0" y2="2067.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2060.0" x2="1116.2" y2="2060.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1116.2" cy="2060.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2126.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">003</text>
+<text x="104.0" y="2114.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Factor Proof</text>
+<text x="104.0" y="2138.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 128 examples</text>
+<text x="353.0" y="2114.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Write complete factorization certificates</text>
+<text x="353.0" y="2138.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete certificates</text>
+<text x="804.0" y="2114.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/48</text>
+<text x="804.0" y="2138.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004</text>
+<text x="975.0" y="2114.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/48</text>
+<text x="975.0" y="2138.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Factor Proof 003</text>
+<text x="1110.0" y="2114.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="2132.0" x2="1160.0" y2="2132.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2125.0" x2="1110.0" y2="2139.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2132.0" x2="1110.0" y2="2132.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="2132.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2157.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2198.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">004</text>
+<text x="104.0" y="2186.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Identity</text>
+<text x="104.0" y="2210.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 256 examples</text>
+<text x="353.0" y="2186.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Train on one algebraic identity at a time</text>
+<text x="353.0" y="2210.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete identities</text>
+<text x="804.0" y="2186.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/64</text>
+<text x="804.0" y="2210.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004</text>
+<text x="975.0" y="2186.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">8/64</text>
+<text x="975.0" y="2210.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity 004</text>
+<text x="1110.0" y="2186.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+12.50</text>
+<line x1="1060.0" y1="2204.0" x2="1160.0" y2="2204.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2197.0" x2="1110.0" y2="2211.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2204.0" x2="1122.5" y2="2204.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1122.5" cy="2204.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2270.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">005</text>
+<text x="104.0" y="2258.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Identity RL</text>
+<text x="104.0" y="2282.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 96 prompts</text>
+<text x="353.0" y="2258.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Reward identities that expand correctly</text>
+<text x="353.0" y="2282.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete identities</text>
+<text x="804.0" y="2258.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">27/128</text>
+<text x="804.0" y="2282.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity 004</text>
+<text x="975.0" y="2258.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">29/128</text>
+<text x="975.0" y="2282.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity RL 005</text>
+<text x="1110.0" y="2258.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+1.56</text>
+<line x1="1060.0" y1="2276.0" x2="1160.0" y2="2276.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2269.0" x2="1110.0" y2="2283.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2276.0" x2="1111.6" y2="2276.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1111.6" cy="2276.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2301.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2342.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">006</text>
+<text x="104.0" y="2330.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Identity Format</text>
+<text x="104.0" y="2354.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 128 prompts</text>
+<text x="353.0" y="2330.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Pair ordinary and rearranged equations</text>
+<text x="353.0" y="2354.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Identities across forms</text>
+<text x="804.0" y="2330.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">22/120</text>
+<text x="804.0" y="2354.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity RL 005</text>
+<text x="975.0" y="2330.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">30/120</text>
+<text x="975.0" y="2354.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity Format 006</text>
+<text x="1110.0" y="2330.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+6.67</text>
+<line x1="1060.0" y1="2348.0" x2="1160.0" y2="2348.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2341.0" x2="1110.0" y2="2355.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2348.0" x2="1116.7" y2="2348.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1116.7" cy="2348.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2414.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">007</text>
+<text x="104.0" y="2402.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Identity RL</text>
+<text x="104.0" y="2426.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 96 prompts</text>
+<text x="353.0" y="2402.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Reward exact answers after paired practice</text>
+<text x="353.0" y="2426.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Identities across forms</text>
+<text x="804.0" y="2402.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">21/120</text>
+<text x="804.0" y="2426.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity Format 006</text>
+<text x="975.0" y="2402.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">28/120</text>
+<text x="975.0" y="2426.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity RL 007</text>
+<text x="1110.0" y="2402.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+5.83</text>
+<line x1="1060.0" y1="2420.0" x2="1160.0" y2="2420.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2413.0" x2="1110.0" y2="2427.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2420.0" x2="1115.8" y2="2420.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1115.8" cy="2420.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2445.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2486.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">008</text>
+<text x="104.0" y="2474.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Pair Decision</text>
+<text x="104.0" y="2498.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="2474.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Swap the letters for yes and no</text>
+<text x="353.0" y="2498.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Both bounds correct</text>
+<text x="804.0" y="2474.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/17</text>
+<text x="804.0" y="2498.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">A means yes</text>
+<text x="975.0" y="2474.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/17</text>
+<text x="975.0" y="2498.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">R means yes</text>
+<text x="1110.0" y="2474.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="2492.0" x2="1160.0" y2="2492.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2485.0" x2="1110.0" y2="2499.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2492.0" x2="1110.0" y2="2492.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="2492.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2558.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">009</text>
+<text x="104.0" y="2546.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Coefficients</text>
+<text x="104.0" y="2570.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="2546.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Swap the order of the variables</text>
+<text x="353.0" y="2570.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Factors in both orders</text>
+<text x="804.0" y="2546.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">11/24</text>
+<text x="804.0" y="2570.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity Format 006</text>
+<text x="975.0" y="2546.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">12/24</text>
+<text x="975.0" y="2570.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Identity RL 007</text>
+<text x="1110.0" y="2546.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+4.17</text>
+<line x1="1060.0" y1="2564.0" x2="1160.0" y2="2564.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2557.0" x2="1110.0" y2="2571.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2564.0" x2="1114.2" y2="2564.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1114.2" cy="2564.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2589.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2630.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">010</text>
+<text x="104.0" y="2618.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="2642.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 256 problems</text>
+<text x="353.0" y="2618.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Train on 16 problem families</text>
+<text x="353.0" y="2642.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Sound conclusions</text>
+<text x="804.0" y="2618.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">14/96</text>
+<text x="804.0" y="2642.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004</text>
+<text x="975.0" y="2618.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">13/96</text>
+<text x="975.0" y="2642.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="1110.0" y="2618.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-1.04</text>
+<line x1="1060.0" y1="2636.0" x2="1160.0" y2="2636.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2629.0" x2="1110.0" y2="2643.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2636.0" x2="1109.0" y2="2636.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1109.0" cy="2636.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2702.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">011</text>
+<text x="104.0" y="2690.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Transfer</text>
+<text x="104.0" y="2714.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="2690.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Test Mixed 010 on different families</text>
+<text x="353.0" y="2714.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Sound conclusions</text>
+<text x="804.0" y="2690.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">4/48</text>
+<text x="804.0" y="2714.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Pilot 004</text>
+<text x="975.0" y="2690.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/48</text>
+<text x="975.0" y="2714.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="1110.0" y="2690.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+2.08</text>
+<line x1="1060.0" y1="2708.0" x2="1160.0" y2="2708.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2701.0" x2="1110.0" y2="2715.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2708.0" x2="1112.1" y2="2708.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1112.1" cy="2708.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2733.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2774.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">012</text>
+<text x="104.0" y="2762.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="2786.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 256 reused</text>
+<text x="353.0" y="2762.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Repeat training for two more passes</text>
+<text x="353.0" y="2786.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Sound conclusions</text>
+<text x="804.0" y="2762.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">26/48</text>
+<text x="804.0" y="2786.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="975.0" y="2762.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/48</text>
+<text x="975.0" y="2786.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 012</text>
+<text x="1110.0" y="2762.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-43.75</text>
+<line x1="1060.0" y1="2780.0" x2="1160.0" y2="2780.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2773.0" x2="1110.0" y2="2787.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2780.0" x2="1066.2" y2="2780.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1066.2" cy="2780.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2846.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">013</text>
+<text x="104.0" y="2834.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Transfer</text>
+<text x="104.0" y="2858.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="2834.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Test Mixed 012 on different families</text>
+<text x="353.0" y="2858.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Sound conclusions</text>
+<text x="804.0" y="2834.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">7/48</text>
+<text x="804.0" y="2858.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="975.0" y="2834.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">4/48</text>
+<text x="975.0" y="2858.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 012</text>
+<text x="1110.0" y="2834.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-6.25</text>
+<line x1="1060.0" y1="2852.0" x2="1160.0" y2="2852.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2845.0" x2="1110.0" y2="2859.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2852.0" x2="1103.8" y2="2852.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1103.8" cy="2852.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="2877.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="2918.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">014</text>
+<text x="104.0" y="2906.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="2930.0" font-size="15" fill="#85530b" font-weight="400" text-anchor="start">Provisional · 256 examples</text>
+<text x="353.0" y="2906.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Change data, answer style and learning rate</text>
+<text x="353.0" y="2930.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Sound solutions</text>
+<text x="804.0" y="2906.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">47/64</text>
+<text x="804.0" y="2930.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="975.0" y="2906.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">24/64</text>
+<text x="975.0" y="2930.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 014</text>
+<text x="1110.0" y="2906.0" font-size="19" fill="#85530b" font-weight="700" text-anchor="middle">-35.94</text>
+<line x1="1060.0" y1="2924.0" x2="1160.0" y2="2924.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2917.0" x2="1110.0" y2="2931.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2924.0" x2="1074.1" y2="2924.0" stroke="#85530b" stroke-width="5"/>
+<circle cx="1074.1" cy="2924.0" r="5" fill="#85530b" stroke="white" stroke-width="2"/>
+<text x="40.0" y="2990.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">015</text>
+<text x="104.0" y="2978.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Transfer</text>
+<text x="104.0" y="3002.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Unscored</text>
+<text x="353.0" y="2978.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Reserve a separate transfer test</text>
+<text x="353.0" y="3002.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Transfer questions</text>
+<text x="804.0" y="2978.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
+<text x="804.0" y="3002.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
+<text x="975.0" y="2978.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
+<text x="975.0" y="3002.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
+<text x="1110.0" y="2990.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">48 planned</text>
+<rect x="24.0" y="3021.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3062.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">016</text>
+<text x="104.0" y="3050.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3074.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="3050.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Compare three checkpoints across subjects</text>
+<text x="353.0" y="3074.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="3050.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/24</text>
+<text x="804.0" y="3074.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3050.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">7/24</text>
+<text x="975.0" y="3074.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="1110.0" y="3050.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+8.33</text>
+<line x1="1060.0" y1="3068.0" x2="1160.0" y2="3068.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3061.0" x2="1110.0" y2="3075.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3068.0" x2="1118.3" y2="3068.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1118.3" cy="3068.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="3134.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">017</text>
+<text x="104.0" y="3122.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3146.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="3122.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Repeat on a stricter development set</text>
+<text x="353.0" y="3146.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="3122.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/24</text>
+<text x="804.0" y="3146.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3122.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/24</text>
+<text x="975.0" y="3146.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 010</text>
+<text x="1110.0" y="3122.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="3140.0" x2="1160.0" y2="3140.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3133.0" x2="1110.0" y2="3147.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3140.0" x2="1110.0" y2="3140.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="3140.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="3165.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3206.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">018</text>
+<text x="104.0" y="3194.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3218.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 32 per arm</text>
+<text x="353.0" y="3194.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Compare direct proofs with proof repair</text>
+<text x="353.0" y="3218.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="3194.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/24</text>
+<text x="804.0" y="3218.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3194.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/24</text>
+<text x="975.0" y="3218.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Repair step 4</text>
+<text x="1110.0" y="3194.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="3212.0" x2="1160.0" y2="3212.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3205.0" x2="1110.0" y2="3219.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3212.0" x2="1110.0" y2="3212.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="3212.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="40.0" y="3278.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">019</text>
+<text x="104.0" y="3266.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3290.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 24 problems</text>
+<text x="353.0" y="3266.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Compare explaining and repairing steps</text>
+<text x="353.0" y="3290.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="3266.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/12</text>
+<text x="804.0" y="3290.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3266.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/12</text>
+<text x="975.0" y="3290.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Repair</text>
+<text x="1110.0" y="3266.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="3284.0" x2="1160.0" y2="3284.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3277.0" x2="1110.0" y2="3291.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3284.0" x2="1110.0" y2="3284.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="3284.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="3309.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3350.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">020</text>
+<text x="104.0" y="3338.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3362.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Unscored · 48 problems</text>
+<text x="353.0" y="3338.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Train Guided and Detect on argument reviews</text>
+<text x="353.0" y="3362.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
+<text x="804.0" y="3338.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
+<text x="804.0" y="3362.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
+<text x="975.0" y="3338.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
+<text x="975.0" y="3362.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
+<text x="1110.0" y="3350.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">16 planned</text>
+<text x="40.0" y="3422.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">021</text>
+<text x="104.0" y="3410.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3434.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 48 problems</text>
+<text x="353.0" y="3410.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Shorten first-error targets at two rates</text>
+<text x="353.0" y="3434.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">First-error decisions</text>
+<text x="804.0" y="3410.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">11/48</text>
+<text x="804.0" y="3434.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3410.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">12/48</text>
+<text x="975.0" y="3434.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Clean</text>
+<text x="1110.0" y="3410.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+2.08</text>
+<line x1="1060.0" y1="3428.0" x2="1160.0" y2="3428.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3421.0" x2="1110.0" y2="3435.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3428.0" x2="1112.1" y2="3428.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1112.1" cy="3428.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="3453.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3494.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">022</text>
+<text x="104.0" y="3482.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3506.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 36 pairs</text>
+<text x="353.0" y="3482.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Judge each proposed step with a digit</text>
+<text x="353.0" y="3506.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Local step verdicts</text>
+<text x="804.0" y="3482.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">12/24</text>
+<text x="804.0" y="3506.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3482.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="975.0" y="3506.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 022</text>
+<text x="1110.0" y="3482.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+4.17</text>
+<line x1="1060.0" y1="3500.0" x2="1160.0" y2="3500.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3493.0" x2="1110.0" y2="3507.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3500.0" x2="1114.2" y2="3500.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1114.2" cy="3500.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="40.0" y="3566.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">023</text>
+<text x="104.0" y="3554.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3578.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 36 pairs</text>
+<text x="353.0" y="3554.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Reward ranking the correct step higher</text>
+<text x="353.0" y="3578.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Local step verdicts</text>
+<text x="804.0" y="3554.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="804.0" y="3578.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 022</text>
+<text x="975.0" y="3554.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="975.0" y="3578.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 023</text>
+<text x="1110.0" y="3554.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="3572.0" x2="1160.0" y2="3572.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3565.0" x2="1110.0" y2="3579.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3572.0" x2="1110.0" y2="3572.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="3572.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="3597.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3638.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">024</text>
+<text x="104.0" y="3626.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3650.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 36 pairs</text>
+<text x="353.0" y="3626.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Change one token to create each mistake</text>
+<text x="353.0" y="3650.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Local step verdicts</text>
+<text x="804.0" y="3626.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="804.0" y="3650.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 023</text>
+<text x="975.0" y="3626.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">12/24</text>
+<text x="975.0" y="3650.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 024</text>
+<text x="1110.0" y="3626.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-4.17</text>
+<line x1="1060.0" y1="3644.0" x2="1160.0" y2="3644.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3637.0" x2="1110.0" y2="3651.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3644.0" x2="1105.8" y2="3644.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1105.8" cy="3644.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="3710.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">025</text>
+<text x="104.0" y="3698.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3722.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 32 prompts</text>
+<text x="353.0" y="3698.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Compare digit and binary step checkers</text>
+<text x="353.0" y="3722.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete held-out pairs</text>
+<text x="804.0" y="3698.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">0/16</text>
+<text x="804.0" y="3722.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="975.0" y="3698.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">5/16</text>
+<text x="975.0" y="3722.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Digit</text>
+<text x="1110.0" y="3698.0" font-size="19" fill="#007760" font-weight="700" text-anchor="middle">+31.25</text>
+<line x1="1060.0" y1="3716.0" x2="1160.0" y2="3716.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3709.0" x2="1110.0" y2="3723.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3716.0" x2="1141.2" y2="3716.0" stroke="#007760" stroke-width="5"/>
+<circle cx="1141.2" cy="3716.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
+<rect x="24.0" y="3741.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3782.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">026</text>
+<text x="104.0" y="3770.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3794.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Train · 32 per seed</text>
+<text x="353.0" y="3770.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Repeat digit training with three seeds</text>
+<text x="353.0" y="3794.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete held-out pairs</text>
+<text x="804.0" y="3770.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">23/32</text>
+<text x="804.0" y="3794.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Mixed 025 digit</text>
+<text x="975.0" y="3770.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">23/32</text>
+<text x="975.0" y="3794.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Majority vote</text>
+<text x="1110.0" y="3770.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="3788.0" x2="1160.0" y2="3788.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3781.0" x2="1110.0" y2="3795.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3788.0" x2="1110.0" y2="3788.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="3788.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="40.0" y="3857.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Δ points = 100 × (result − reference) / test size. An unscored test has no measured change.</text>
+<text x="40.0" y="3918.0" font-size="28" fill="#132e48" font-weight="700" text-anchor="start">Step checkers · each variant</text>
+<text x="40.0" y="3950.0" font-size="18" fill="#49617a" font-weight="400" text-anchor="start">The panels use different questions. Compare models within each panel.</text>
+<rect x="40.0" y="3974.0" width="550.0" height="252.0" rx="12" fill="#f2f6fa"/>
+<text x="62.0" y="4010.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">Mixed 025</text>
+<text x="286.0" y="4010.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Verdicts</text>
+<text x="404.0" y="4010.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Pairs</text>
+<text x="520.0" y="4010.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Families</text>
+<text x="62.0" y="4050.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Qwen</text>
+<text x="286.0" y="4050.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
+<text x="404.0" y="4050.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
+<text x="520.0" y="4050.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="62.0" y="4088.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Digit</text>
+<text x="286.0" y="4088.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">20/32</text>
+<text x="404.0" y="4088.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">5/16</text>
+<text x="520.0" y="4088.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">1/8</text>
+<text x="62.0" y="4126.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Fixed</text>
+<text x="286.0" y="4126.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
+<text x="404.0" y="4126.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
+<text x="520.0" y="4126.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="62.0" y="4164.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Binary</text>
+<text x="286.0" y="4164.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
+<text x="404.0" y="4164.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
+<text x="520.0" y="4164.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<rect x="610.0" y="3974.0" width="550.0" height="252.0" rx="12" fill="#f2f6fa"/>
+<text x="632.0" y="4010.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">Mixed 026</text>
+<text x="856.0" y="4010.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Verdicts</text>
+<text x="974.0" y="4010.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Pairs</text>
+<text x="1090.0" y="4010.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Families</text>
+<text x="632.0" y="4050.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Original Qwen</text>
+<text x="856.0" y="4050.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">32/64</text>
+<text x="974.0" y="4050.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/32</text>
+<text x="1090.0" y="4050.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/16</text>
+<text x="632.0" y="4088.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Mixed 025 digit</text>
+<text x="856.0" y="4088.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
+<text x="974.0" y="4088.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1090.0" y="4088.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">10/16</text>
+<text x="632.0" y="4126.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 42</text>
+<text x="856.0" y="4126.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
+<text x="974.0" y="4126.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1090.0" y="4126.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">11/16</text>
+<text x="632.0" y="4164.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 137</text>
+<text x="856.0" y="4164.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
+<text x="974.0" y="4164.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1090.0" y="4164.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">11/16</text>
+<text x="632.0" y="4202.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 2027</text>
+<text x="856.0" y="4202.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">50/64</text>
+<text x="974.0" y="4202.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">19/32</text>
+<text x="1090.0" y="4202.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">9/16</text>
+<text x="40.0" y="4273.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">What counts as a complete pair?</text>
+<text x="40.0" y="4308.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">Illustration · Each vertex of a convex octagon connects to five nonadjacent vertices.</text>
+<text x="40.0" y="4342.0" font-size="18" fill="#007760" font-weight="700" text-anchor="start">Accept</text>
+<text x="129.0" y="4342.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">8 × 5 ÷ 2 = 20 diagonals. Each diagonal has two endpoints.</text>
+<text x="40.0" y="4374.0" font-size="18" fill="#b43b25" font-weight="700" text-anchor="start">Reject</text>
+<text x="129.0" y="4374.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">8 × 5 = 40 diagonals. This counts each diagonal twice.</text>
+<text x="40.0" y="4413.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">A pair requires both decisions. A family requires both pairs after a change to the question.</text>
+</g>
+</svg>

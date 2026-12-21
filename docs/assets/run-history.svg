@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1369" width="1200" height="1369" role="img" aria-labelledby="title desc">
+<title id="title">How the scores changed</title><desc id="desc">Four line graphs compare checkpoints or methods on the same questions. Below them, each study has its own change in percentage points. See the linked run register for exact comparisons.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.0" y="0.0" width="1200.0" height="1369.0" rx="0" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1200.0" height="7.0" rx="0" fill="#215ccd"/>
+<text x="40.0" y="46.0" font-size="17" fill="#215ccd" font-weight="700" text-anchor="start">MTAI    /    EXPERIMENTS</text>
+<text x="40.0" y="95.0" font-size="38" fill="#132e48" font-weight="700" text-anchor="start">How the scores changed</text>
+<text x="40.0" y="130.0" font-size="19" fill="#49617a" font-weight="400" text-anchor="start">Each line uses one test. The labels show how many items each model or method got right.</text>
+<rect x="40.0" y="158.0" width="550.0" height="240.0" rx="14" fill="#f2f6fa"/>
+<text x="64.0" y="192.0" font-size="22" fill="#132e48" font-weight="700" text-anchor="start">Report 002</text>
+<text x="64.0" y="217.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Complete solutions</text>
+<line x1="120.0" y1="352.0" x2="552.0" y2="352.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="107.0" y="357.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">0%</text>
+<line x1="120.0" y1="302.0" x2="552.0" y2="302.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="107.0" y="307.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">50%</text>
+<line x1="120.0" y1="252.0" x2="552.0" y2="252.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="107.0" y="257.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">100%</text>
+<polyline points="140.0,297.6 334.0,299.5 528.0,313.9" fill="none" stroke="#215ccd" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="140.0" cy="297.6" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="140.0" y="284.6" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">87/160</text>
+<text x="140.0" y="382.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<circle cx="334.0" cy="299.5" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="334.0" y="286.5" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">84/160</text>
+<text x="334.0" y="382.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Run 001</text>
+<circle cx="528.0" cy="313.9" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="528.0" y="300.9" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">61/160</text>
+<text x="528.0" y="382.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Run 002</text>
+<rect x="610.0" y="158.0" width="550.0" height="240.0" rx="14" fill="#f2f6fa"/>
+<text x="634.0" y="192.0" font-size="22" fill="#132e48" font-weight="700" text-anchor="start">Planner RL 001</text>
+<text x="634.0" y="217.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Correct calculator requests</text>
+<line x1="690.0" y1="352.0" x2="1122.0" y2="352.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="677.0" y="357.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">0%</text>
+<line x1="690.0" y1="302.0" x2="1122.0" y2="302.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="677.0" y="307.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">50%</text>
+<line x1="690.0" y1="252.0" x2="1122.0" y2="252.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="677.0" y="257.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">100%</text>
+<polyline points="710.0,270.1 904.0,263.1 1098.0,263.1" fill="none" stroke="#215ccd" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="710.0" cy="270.1" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="710.0" y="257.1" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">59/72</text>
+<text x="710.0" y="382.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Original</text>
+<circle cx="904.0" cy="263.1" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="904.0" y="250.1" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">64/72</text>
+<text x="904.0" y="382.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Planned</text>
+<circle cx="1098.0" cy="263.1" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="1098.0" y="250.1" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">64/72</text>
+<text x="1098.0" y="382.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">After RL</text>
+<rect x="40.0" y="416.0" width="550.0" height="240.0" rx="14" fill="#f2f6fa"/>
+<text x="64.0" y="450.0" font-size="22" fill="#132e48" font-weight="700" text-anchor="start">Mixed 022–024</text>
+<text x="64.0" y="475.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Local step verdicts</text>
+<line x1="120.0" y1="610.0" x2="552.0" y2="610.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="107.0" y="615.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">0%</text>
+<line x1="120.0" y1="560.0" x2="552.0" y2="560.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="107.0" y="565.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">50%</text>
+<line x1="120.0" y1="510.0" x2="552.0" y2="510.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="107.0" y="515.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">100%</text>
+<polyline points="140.0,560.0 269.3,555.8 398.7,555.8 528.0,560.0" fill="none" stroke="#215ccd" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="140.0" cy="560.0" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="140.0" y="547.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">12/24</text>
+<text x="140.0" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<circle cx="269.3" cy="555.8" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="269.3" y="542.8" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="269.3" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">022</text>
+<circle cx="398.7" cy="555.8" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="398.7" y="542.8" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">13/24</text>
+<text x="398.7" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">023</text>
+<circle cx="528.0" cy="560.0" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="528.0" y="547.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">12/24</text>
+<text x="528.0" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">024</text>
+<rect x="610.0" y="416.0" width="550.0" height="240.0" rx="14" fill="#f2f6fa"/>
+<text x="634.0" y="450.0" font-size="22" fill="#132e48" font-weight="700" text-anchor="start">Mixed 026</text>
+<text x="634.0" y="475.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Complete pairs on the new test</text>
+<line x1="690.0" y1="610.0" x2="1122.0" y2="610.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="677.0" y="615.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">0%</text>
+<line x1="690.0" y1="560.0" x2="1122.0" y2="560.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="677.0" y="565.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">50%</text>
+<line x1="690.0" y1="510.0" x2="1122.0" y2="510.0" stroke="#cfdae5" stroke-width="1"/>
+<text x="677.0" y="515.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="end">100%</text>
+<polyline points="710.0,610.0 904.0,538.1 1098.0,538.1" fill="none" stroke="#215ccd" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="710.0" cy="610.0" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="710.0" y="597.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/32</text>
+<text x="710.0" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">Qwen</text>
+<circle cx="904.0" cy="538.1" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="904.0" y="525.1" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">23/32</text>
+<text x="904.0" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">025 digit</text>
+<circle cx="1098.0" cy="538.1" r="7" fill="#215ccd" stroke="white" stroke-width="2"/>
+<text x="1098.0" y="525.1" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1098.0" y="640.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">026 vote</text>
+<text x="40.0" y="720.0" font-size="30" fill="#132e48" font-weight="700" text-anchor="start">Change by study</text>
+<text x="40.0" y="752.0" font-size="18" fill="#49617a" font-weight="400" text-anchor="start">Percentage points relative to each study’s own reference. Question sets and grading rules vary.</text>
+<text x="40.0" y="801.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Runs and pilots, followed by diagnostic tests (D01 onward)</text>
+<text x="83.0" y="844.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">+50</text>
+<line x1="97.0" y1="839.0" x2="1162.0" y2="839.0" stroke="#dbe4ec" stroke-width="1"/>
+<text x="83.0" y="909.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">0</text>
+<line x1="97.0" y1="904.0" x2="1162.0" y2="904.0" stroke="#9cb1c6" stroke-width="1"/>
+<text x="83.0" y="974.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">-50</text>
+<line x1="97.0" y1="969.0" x2="1162.0" y2="969.0" stroke="#dbe4ec" stroke-width="1"/>
+<text x="122.2" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">R1</text>
+<line x1="122.2" y1="904.0" x2="122.2" y2="887.8" stroke="#007760" stroke-width="5"/>
+<circle cx="122.2" cy="887.8" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="122.2" y="875.8" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+12.5</text>
+<text x="170.5" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">R1b</text>
+<line x1="170.5" y1="904.0" x2="170.5" y2="906.4" stroke="#b43b25" stroke-width="5"/>
+<circle cx="170.5" cy="906.4" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="170.5" y="928.4" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-1.9</text>
+<text x="218.9" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">R2</text>
+<line x1="218.9" y1="904.0" x2="218.9" y2="925.1" stroke="#b43b25" stroke-width="5"/>
+<circle cx="218.9" cy="925.1" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="218.9" y="947.1" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-16.2</text>
+<text x="267.3" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">P3</text>
+<line x1="267.3" y1="904.0" x2="267.3" y2="908.1" stroke="#b43b25" stroke-width="5"/>
+<circle cx="267.3" cy="908.1" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="267.3" y="930.1" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-3.1</text>
+<text x="315.6" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">P4</text>
+<line x1="315.6" y1="904.0" x2="315.6" y2="891.8" stroke="#007760" stroke-width="5"/>
+<circle cx="315.6" cy="891.8" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="315.6" y="879.8" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+9.4</text>
+<text x="364.0" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">B5</text>
+<line x1="364.0" y1="904.0" x2="364.0" y2="894.2" stroke="#007760" stroke-width="5"/>
+<circle cx="364.0" cy="894.2" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="364.0" y="882.2" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+7.5</text>
+<text x="412.4" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">L5</text>
+<line x1="412.4" y1="904.0" x2="412.4" y2="913.8" stroke="#b43b25" stroke-width="5"/>
+<circle cx="412.4" cy="913.8" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="412.4" y="935.8" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-7.5</text>
+<text x="460.7" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">OP</text>
+<line x1="460.7" y1="904.0" x2="460.7" y2="904.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="460.7" cy="904.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="460.7" y="892.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="509.1" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D01</text>
+<line x1="509.1" y1="904.0" x2="509.1" y2="904.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="509.1" cy="904.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="509.1" y="892.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="557.5" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D02</text>
+<line x1="557.5" y1="904.0" x2="557.5" y2="904.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="557.5" cy="904.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="557.5" y="892.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="605.8" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D03</text>
+<line x1="605.8" y1="904.0" x2="605.8" y2="904.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="605.8" cy="904.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="605.8" y="892.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="654.2" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D04</text>
+<line x1="654.2" y1="904.0" x2="654.2" y2="860.7" stroke="#007760" stroke-width="5"/>
+<circle cx="654.2" cy="860.7" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="654.2" y="848.7" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+33.3</text>
+<text x="702.5" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D05</text>
+<line x1="702.5" y1="904.0" x2="702.5" y2="855.2" stroke="#007760" stroke-width="5"/>
+<circle cx="702.5" cy="855.2" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="702.5" y="843.2" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+37.5</text>
+<text x="750.9" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D06</text>
+<line x1="750.9" y1="904.0" x2="750.9" y2="894.2" stroke="#007760" stroke-width="5"/>
+<circle cx="750.9" cy="894.2" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="750.9" y="882.2" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+7.5</text>
+<text x="799.3" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D07</text>
+<line x1="799.3" y1="904.0" x2="799.3" y2="904.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="799.3" cy="904.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="799.3" y="892.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="847.6" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D08</text>
+<rect x="836.6" y="896.0" width="22.0" height="16.0" rx="0" fill="#ffffff"/>
+<text x="847.6" y="909.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">—</text>
+<text x="896.0" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D09</text>
+<line x1="896.0" y1="904.0" x2="896.0" y2="893.8" stroke="#007760" stroke-width="5"/>
+<circle cx="896.0" cy="893.8" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="896.0" y="881.8" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+7.8</text>
+<text x="944.4" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D10</text>
+<line x1="944.4" y1="904.0" x2="944.4" y2="908.1" stroke="#b43b25" stroke-width="5"/>
+<circle cx="944.4" cy="908.1" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="944.4" y="930.1" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-3.1</text>
+<text x="992.7" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D11</text>
+<line x1="992.7" y1="904.0" x2="992.7" y2="898.6" stroke="#007760" stroke-width="5"/>
+<circle cx="992.7" cy="898.6" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="992.7" y="886.6" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+4.2</text>
+<text x="1041.1" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D12</text>
+<line x1="1041.1" y1="904.0" x2="1041.1" y2="844.4" stroke="#007760" stroke-width="5"/>
+<circle cx="1041.1" cy="844.4" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="1041.1" y="832.4" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+45.8</text>
+<text x="1089.5" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D13</text>
+<line x1="1089.5" y1="904.0" x2="1089.5" y2="958.2" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1089.5" cy="958.2" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="1089.5" y="980.2" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-41.7</text>
+<text x="1137.8" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D14</text>
+<rect x="1126.8" y="896.0" width="22.0" height="16.0" rx="0" fill="#ffffff"/>
+<text x="1137.8" y="909.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">—</text>
+<text x="40.0" y="1059.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Numbered studies · training and evaluation</text>
+<text x="83.0" y="1102.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">+50</text>
+<line x1="97.0" y1="1097.0" x2="1162.0" y2="1097.0" stroke="#dbe4ec" stroke-width="1"/>
+<text x="83.0" y="1167.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">0</text>
+<line x1="97.0" y1="1162.0" x2="1162.0" y2="1162.0" stroke="#9cb1c6" stroke-width="1"/>
+<text x="83.0" y="1232.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">-50</text>
+<line x1="97.0" y1="1227.0" x2="1162.0" y2="1227.0" stroke="#dbe4ec" stroke-width="1"/>
+<text x="118.5" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">001</text>
+<line x1="118.5" y1="1162.0" x2="118.5" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="118.5" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="118.5" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="159.4" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">002</text>
+<line x1="159.4" y1="1162.0" x2="159.4" y2="1153.9" stroke="#007760" stroke-width="5"/>
+<circle cx="159.4" cy="1153.9" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="159.4" y="1141.9" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+6.2</text>
+<text x="200.3" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">003</text>
+<line x1="200.3" y1="1162.0" x2="200.3" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="200.3" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="200.3" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="241.2" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">004</text>
+<line x1="241.2" y1="1162.0" x2="241.2" y2="1145.8" stroke="#007760" stroke-width="5"/>
+<circle cx="241.2" cy="1145.8" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="241.2" y="1133.8" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+12.5</text>
+<text x="282.2" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">005</text>
+<line x1="282.2" y1="1162.0" x2="282.2" y2="1160.0" stroke="#007760" stroke-width="5"/>
+<circle cx="282.2" cy="1160.0" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="282.2" y="1148.0" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+1.6</text>
+<text x="323.1" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">006</text>
+<line x1="323.1" y1="1162.0" x2="323.1" y2="1153.3" stroke="#007760" stroke-width="5"/>
+<circle cx="323.1" cy="1153.3" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="323.1" y="1141.3" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+6.7</text>
+<text x="364.0" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">007</text>
+<line x1="364.0" y1="1162.0" x2="364.0" y2="1154.4" stroke="#007760" stroke-width="5"/>
+<circle cx="364.0" cy="1154.4" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="364.0" y="1142.4" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+5.8</text>
+<text x="404.9" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">008</text>
+<line x1="404.9" y1="1162.0" x2="404.9" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="404.9" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="404.9" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="445.8" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">009</text>
+<line x1="445.8" y1="1162.0" x2="445.8" y2="1156.6" stroke="#007760" stroke-width="5"/>
+<circle cx="445.8" cy="1156.6" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="445.8" y="1144.6" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+4.2</text>
+<text x="486.8" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">010</text>
+<line x1="486.8" y1="1162.0" x2="486.8" y2="1163.4" stroke="#b43b25" stroke-width="5"/>
+<circle cx="486.8" cy="1163.4" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="486.8" y="1185.4" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-1.0</text>
+<text x="527.7" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">011</text>
+<line x1="527.7" y1="1162.0" x2="527.7" y2="1159.3" stroke="#007760" stroke-width="5"/>
+<circle cx="527.7" cy="1159.3" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="527.7" y="1147.3" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+2.1</text>
+<text x="568.6" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">012</text>
+<line x1="568.6" y1="1162.0" x2="568.6" y2="1218.9" stroke="#b43b25" stroke-width="5"/>
+<circle cx="568.6" cy="1218.9" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="568.6" y="1240.9" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-43.8</text>
+<text x="609.5" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">013</text>
+<line x1="609.5" y1="1162.0" x2="609.5" y2="1170.1" stroke="#b43b25" stroke-width="5"/>
+<circle cx="609.5" cy="1170.1" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="609.5" y="1192.1" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-6.2</text>
+<text x="650.5" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">014</text>
+<line x1="650.5" y1="1162.0" x2="650.5" y2="1208.7" stroke="#85530b" stroke-width="5"/>
+<circle cx="650.5" cy="1208.7" r="6" fill="#85530b" stroke="white" stroke-width="2"/>
+<text x="650.5" y="1230.7" font-size="14" fill="#85530b" font-weight="700" text-anchor="middle">-35.9*</text>
+<text x="691.4" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">015</text>
+<rect x="680.4" y="1154.0" width="22.0" height="16.0" rx="0" fill="#ffffff"/>
+<text x="691.4" y="1167.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">—</text>
+<text x="732.3" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">016</text>
+<line x1="732.3" y1="1162.0" x2="732.3" y2="1151.2" stroke="#007760" stroke-width="5"/>
+<circle cx="732.3" cy="1151.2" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="732.3" y="1139.2" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+8.3</text>
+<text x="773.2" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">017</text>
+<line x1="773.2" y1="1162.0" x2="773.2" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="773.2" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="773.2" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="814.2" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">018</text>
+<line x1="814.2" y1="1162.0" x2="814.2" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="814.2" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="814.2" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="855.1" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">019</text>
+<line x1="855.1" y1="1162.0" x2="855.1" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="855.1" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="855.1" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="896.0" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">020</text>
+<rect x="885.0" y="1154.0" width="22.0" height="16.0" rx="0" fill="#ffffff"/>
+<text x="896.0" y="1167.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">—</text>
+<text x="936.9" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">021</text>
+<line x1="936.9" y1="1162.0" x2="936.9" y2="1159.3" stroke="#007760" stroke-width="5"/>
+<circle cx="936.9" cy="1159.3" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="936.9" y="1147.3" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+2.1</text>
+<text x="977.8" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">022</text>
+<line x1="977.8" y1="1162.0" x2="977.8" y2="1156.6" stroke="#007760" stroke-width="5"/>
+<circle cx="977.8" cy="1156.6" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="977.8" y="1144.6" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+4.2</text>
+<text x="1018.8" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">023</text>
+<line x1="1018.8" y1="1162.0" x2="1018.8" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1018.8" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="1018.8" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<text x="1059.7" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">024</text>
+<line x1="1059.7" y1="1162.0" x2="1059.7" y2="1167.4" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1059.7" cy="1167.4" r="6" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="1059.7" y="1189.4" font-size="14" fill="#b43b25" font-weight="700" text-anchor="middle">-4.2</text>
+<text x="1100.6" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">025</text>
+<line x1="1100.6" y1="1162.0" x2="1100.6" y2="1121.4" stroke="#007760" stroke-width="5"/>
+<circle cx="1100.6" cy="1121.4" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="1100.6" y="1109.4" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+31.2</text>
+<text x="1141.5" y="1266.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">026</text>
+<line x1="1141.5" y1="1162.0" x2="1141.5" y2="1162.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1141.5" cy="1162.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="1141.5" y="1150.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
+<line x1="40.0" y1="1304.0" x2="1160.0" y2="1304.0" stroke="#dbe4ec" stroke-width="1"/>
+<circle cx="46.0" cy="1334.0" r="7" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="63.0" y="1340.0" font-size="17" fill="#007760" font-weight="700" text-anchor="start">Gain</text>
+<circle cx="147.0" cy="1334.0" r="7" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="164.0" y="1340.0" font-size="17" fill="#b43b25" font-weight="700" text-anchor="start">Loss</text>
+<circle cx="247.0" cy="1334.0" r="7" fill="#51657a" stroke="white" stroke-width="2"/>
+<text x="264.0" y="1340.0" font-size="17" fill="#51657a" font-weight="700" text-anchor="start">Tie</text>
+<text x="340.0" y="1340.0" font-size="17" fill="#85530b" font-weight="700" text-anchor="start">* Provisional</text>
+<text x="501.0" y="1340.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">— No comparison</text>
+<text x="1160.0" y="1340.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="end">IDs match the run register</text>
+</g>
+</svg>

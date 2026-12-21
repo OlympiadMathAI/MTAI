@@ -1,5 +1,38 @@
 # Evaluation progress chart
 
+## Run history
+
+The [history page](run-history.md) links each result to its report.
+The [line graphs](../assets/run-history.svg) compare models and methods on
+four fixed tests. Read each line separately. A point in the lower panels
+shows the difference between the two scores in one row of the
+[run register](../assets/run-register.svg), in percentage points.
+The register distinguishes training, follow-up evaluations and subsets.
+It marks provisional results and leaves missing scores blank.
+
+For an example, [Mixed 025](mixed-025.md) completed 5/16 pairs with its
+digit checker. That same checker completed 23/32 on the new Mixed 026
+questions. The useful comparison on that second test is 23/32 for the
+old checker against 23/32 for the three-seed vote. The change was zero.
+
+To add an experiment, publish its aggregate report and append a row to
+[the numbered studies](history-studies.csv) or
+[the diagnostic tests](history-diagnostics.csv). Use the next ID in
+sequence. Record the named reference, result, shared test size and
+metric. Use the detail field for other variants and limitations. Leave
+both scores and model labels empty for an unscored test. Reserve a
+missing reference alone for a measured result without a comparison.
+Never copy private test questions into the registries.
+
+Run `python scripts/build_run_history.py` to rebuild the images and
+table. Add `--check` to verify the files without rewriting them. The
+[renderer](../../scripts/build_run_history.py) adds an entry to the
+overview for each new row. Extend the line graphs only when the
+questions, scoring and denominator match. Mixed 025 and 026 variant
+counts come directly from their public held-out tables.
+
+## Complete-solution comparisons
+
 ![Base and trained-model comparisons within each evaluation](../assets/evaluation-progress.svg)
 
 [Exact scores and report links](progress-table.md) · [All evaluation reports](README.md)
@@ -122,9 +155,9 @@ The test suite checks that the image matches the registered counts.
 ## Automatic updates
 
 The [Evaluation chart workflow](../../.github/workflows/evaluation-chart.yml)
-validates and renders the chart on relevant pull requests. When a result or its
-chart registration reaches `main`, it rebuilds the SVG and exact-score table,
-then commits changes to those two generated files if needed. Manual refresh is
+validates and renders both views on relevant pull requests. When a result or
+registration reaches `main`, it rebuilds the three SVGs and two Markdown
+tables, then commits changed outputs if needed. Manual refresh is
 also available from **Actions → Evaluation chart → Run workflow**.
 
 This uses the repository's built-in Actions token, standard CPU execution and
@@ -143,7 +176,9 @@ completed evaluation:
 2. Add its display label, scope, exact completed-status checks and JSON Pointer
    count/denominator paths to [progress-series.json](progress-series.json).
    Add one row per compared model; use locked-test results when applicable.
-3. Submit the result and registration together. CI rejects missing registrations,
+3. Add display metadata to `EARLY` in the history renderer for a new
+   complete-solution comparison. It reads counts from the same registry.
+4. Submit the result and registration together. CI rejects missing registrations,
    pending statuses, invalid counts and unequal denominators. The merged change
    triggers the chart update; do not edit the SVG or table manually.
 

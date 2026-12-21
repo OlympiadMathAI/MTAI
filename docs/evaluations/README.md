@@ -4,9 +4,10 @@ Each evaluation has a separate report identifier and an explicit status. Earlier
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
-![Automatically updated evaluation comparisons](../assets/evaluation-progress.svg)
+![Score history and gains or losses by study](../assets/run-history.svg)
 
-[Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
+[**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
+[First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
 **[Mixed 026 · Digit replication](mixed-026.md)** tested three seeds on
 sixteen fresh families. They completed 23, 23 and 19 of 32 pairs.
