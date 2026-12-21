@@ -1,14 +1,23 @@
 # Project status
 
-[Mixed 010–018](evaluations/mixed-010-018.md) tested four subjects.
-Neither earlier adapter met the criteria for selection. On the latest
-24 questions, all three models produced just one complete proof each.
-Two fresh supervised adapters have since completed four updates each,
-including a checkpoint restart. Their reasoning quality is still unknown.
-The default solver is unchanged.
+**The default solver still uses the Run 001 adapter.** The latest
+[proof and step checks](evaluations/mixed-019-022.md) found no reliable
+gain that would justify replacing it or using the checker as a reward.
 
-[Coefficients 009](evaluations/coefficient-009.md) revisited the same
-two checkpoints on 24 new equations. In ordinary wording, 006 got the
+Mixed 022 learned to give a digit first on all 24 prompts in each panel.
+Correct decisions fell from 12 to 11 on internal validation and rose
+from 12 to 13 on the separate local check. On each panel, the checker
+judged both versions of just **1/12** problems correctly. In Mixed 021,
+always blaming the first step tied the best unadjusted score of 12/48.
+The 16-problem Mixed 020 proof comparison remains unscored.
+
+In Mixed 019, each model completed **0/12** independent proofs and
+successfully replaced one faulty step. In [Mixed 018](evaluations/mixed-010-018.md),
+original Qwen, Direct and Repair all completed the same **1/24** proof
+on the reused Mixed 017 panel.
+
+[Coefficients 009](evaluations/coefficient-009.md) compared Identity
+Format 006 and RL 007 on 24 new equations. In ordinary wording, 006 got the
 factors right in both variable orders on **11/24** and 007 on **12/24**.
 On the original prompts 007 gave 10 exact identities without help.
 Allowing a verified constant correction and one swap retry gave

@@ -20,13 +20,18 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**Can learning to repair a flawed argument help Qwen write a proof?**
-On the latest development panel, the original model and both earlier
-adapters proved the same **1 of 24** problems. We trained two fresh
-adapters on the same 32 problems. One practiced direct proofs. The other
-also practiced explaining mistakes. Both finished training and passed
-reload checks. Proof quality remains unmeasured for these two adapters.
-[Mixed 010–018 results and study design](docs/evaluations/mixed-010-018.md)
+**Can Qwen tell a sound step from a mistake?** We gave it two versions
+of the same step, one at a time. The Mixed 022 checker answered with a
+verdict digit on every validation prompt, yet it judged both versions
+correctly on just **1 of 12 problems** on each of two panels. We kept
+the default solver unchanged.
+[Mixed 019–022 results](docs/evaluations/mixed-019-022.md)
+
+**Did repair practice help Qwen write proofs?** In Mixed 018, original
+Qwen and all four checkpoints completed the same **1 of 24** proofs.
+On a different set of 12 problems in Mixed 019, each model repaired one
+faulty step and completed zero independent proofs.
+[Earlier proof studies](docs/evaluations/mixed-010-018.md)
 
 **A checked route from factors to integer solutions.** For a narrow
 family of equations, Qwen can propose factors, retry once with the
@@ -224,7 +229,10 @@ not a single accuracy trend. [Exact scores](docs/evaluations/progress-table.md) 
 
 Each row uses its own grading rule. The change column counts additional
 successes on the same questions. The identity studies score a single
-algebra step. Calculator corrections are excluded. [Study reports](docs/evaluations/README.md)
+algebra step without calculator corrections. Mixed 022 counts individual
+verdicts. The [paired results](docs/evaluations/mixed-019-022.md) show
+how often the checker accepted the sound step and rejected its faulty
+alternative. [Study reports](docs/evaluations/README.md)
 
 ### Complete solutions
 

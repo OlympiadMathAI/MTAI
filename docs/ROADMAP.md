@@ -3,16 +3,23 @@
 MTAI is an experimental math workflow. Work is organized around reproducible
 evidence: preserve a baseline, make one change, and evaluate the new result.
 
-## Current priority: learn from Olympiad proof failures
+## Current priority · Distinguish valid steps from plausible mistakes
 
-The next comparison asks whether practicing error correction helps
-Qwen write an unaided proof. [Mixed 018](evaluations/mixed-010-018.md)
-pairs original Qwen with two checkpoints from each of two training runs.
-Judge the same 24 questions blind, recording correct conclusions,
-complete proofs and compliance with required methods separately.
-Check for losses within each subject and for repeated or truncated text.
-Any gain needs replication on new families with comparable supervision
-before using a reserved evaluation.
+[Mixed 018](evaluations/mixed-010-018.md) and [019](evaluations/mixed-019-022.md)
+found no gain in unaided proofs after repair practice. Mixed 022 learned
+the requested answer format but gave the same verdict to both proposals
+on 11 of 12 local problems.
+
+1. Compare a correct step directly with a plausible error after the
+   same proof prefix. Match length and writing style to reduce shortcuts.
+2. Compare rankings with original Qwen and a rule that favors the longer
+   proposal. Separately test whether the checker accepts or rejects each
+   step in isolation, including how often it rejects a sound step.
+3. Replicate any improvement on new problem families. Check complete
+   proofs independently before considering a reward for proof generation.
+   Keep the reserved proof sets separate from model selection.
+
+## Earlier proof and arithmetic diagnostics
 
 [Proof development evaluation 001](evaluations/olympiad-proof-dev-001.md) is
 complete: both original Qwen and unchanged Pilot 004 produced **0/12 complete
