@@ -60,6 +60,25 @@ measure which token Qwen would generate freely.
 | Training | 16/32 | 0/16 | 10/16 | 2/8 | 0/8 |
 | Held out | 16/32 | 0/16 | 8/16 | 0/8 | 0/8 |
 
-## Matched training and evaluation · Pending
+## Matched training · Complete
+
+All three conditions finished 64 updates on one free T4. We checked
+the starting LoRA weights, family order in every pass, learning rate
+and update count against the study plan. All three adapters have 224
+finite tensors each. The learned output layer has 1,536 weights and one
+bias. Its weights changed during training and matched the saved export.
+
+| Condition | First logged loss | Last logged loss | Mean logged loss |
+|---|---:|---:|---:|
+| Digit | 6.682 | 0.246 | 1.351 |
+| Fixed | 1.707 | 0.865 | 0.994 |
+| Binary | 1.707 | 0.739 | 0.878 |
+
+The binary layer had lower mean training loss than its frozen
+counterpart. Only those two conditions share the same objective.
+Loss alone cannot establish whether the new layer makes more correct
+decisions.
+
+## Local comparison · Pending
 
 The checker remains separate from the default solver and reward training.
