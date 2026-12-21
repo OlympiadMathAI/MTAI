@@ -31,7 +31,7 @@ not cover the full historical corpus or Qwen pretraining.
 | Model | Status |
 |---|---|
 | Original Qwen | Scored |
-| Mixed 025 digit | Local scoring pending |
+| Mixed 025 digit | Scored |
 | Seed 42 | Awaiting GPU result |
 | Seed 137 | Awaiting GPU result |
 | Seed 2027 | Awaiting GPU result |
@@ -53,12 +53,14 @@ cannot establish performance on full olympiad proofs.
 | Model | Right verdicts | Faults caught | Sound steps rejected | Complete pairs | Sound ranked higher | Both rankings | Complete families |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original Qwen | 32/64 | 0/32 | 0/32 | 0/32 | 20/32 | 4/16 | 0/16 |
+| Mixed 025 digit | 54/64 | 25/32 | 3/32 | 23/32 | 30/32 | 14/16 | 10/16 |
 
 ### Held-out verdicts by subject
 
 | Model | Algebra | Geometry | Number theory | Combinatorics |
 |---|---:|---:|---:|---:|
 | Original Qwen | 8/16 | 8/16 | 8/16 | 8/16 |
+| Mixed 025 digit | 16/16 | 14/16 | 13/16 | 11/16 |
 
 Each subject has four families. The four decisions within each family are related.
 
@@ -67,5 +69,6 @@ Each subject has four families. The four decisions within each family are relate
 | Model | Right verdicts | Faults caught | Sound steps rejected | Complete pairs | Sound ranked higher | Both rankings | Complete families |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original Qwen | 16/32 | 0/16 | 0/16 | 0/16 | 9/16 | 1/8 | 0/8 |
+| Mixed 025 digit | 27/32 | 12/16 | 1/16 | 11/16 | 15/16 | 7/8 | 5/8 |
 
 The default solver and reward pipeline remain unchanged.
