@@ -8,6 +8,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
+**[Mixed 023 · Training on paired steps](mixed-023.md)** tested whether
+rewarding the correct order helps the checker spot an error. It caught
+more faults and rejected more sound steps. Complete pairs fell from
+1/12 to 0/12 on internal validation and stayed at 1/12 locally.
+
 **[Mixed 019–022 · Proof repair and step checking](mixed-019-022.md)**
 follows the transition from full proofs to individual verdicts. Mixed 022
 scored 11/24 on internal validation and 13/24 locally, against 12/24 for

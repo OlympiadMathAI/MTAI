@@ -28,6 +28,10 @@ ROWS = (
     ("Mixed 021 · Stronger", "First-error decisions vs Qwen", 11, 11, 48),
     ("Mixed 022 · Internal", "Step verdicts vs Qwen", 12, 11, 24),
     ("Mixed 022 · Local", "Step verdicts vs Qwen", 12, 13, 24),
+    ("Mixed 023 · Internal", "Step verdicts vs 022", 11, 12, 24),
+    ("Mixed 023 · Internal", "Complete pairs vs 022", 1, 0, 12),
+    ("Mixed 023 · Local", "Step verdicts vs 022", 13, 13, 24),
+    ("Mixed 023 · Local", "Complete pairs vs 022", 1, 1, 12),
 )
 
 INK, MUTED = "#162d43", "#50647a"

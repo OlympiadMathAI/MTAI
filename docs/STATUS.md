@@ -1,10 +1,14 @@
 # Project status
 
-**The default solver still uses the Run 001 adapter.** The latest
-[proof and step checks](evaluations/mixed-019-022.md) found no reliable
-gain that would justify replacing it or using the checker as a reward.
+**The default solver still uses the Run 001 adapter.** In
+[Mixed 023](evaluations/mixed-023.md) we trained a checker to rank the
+sound version of a step above a mistake. It gave both versions the
+same verdict on all 12 internal problems and 11 of 12 local problems.
+Its only complete local pair was flagged for similarity to earlier
+material. We kept the checker out of solver training.
 
-Mixed 022 learned to give a digit first on all 24 prompts in each panel.
+[Mixed 022](evaluations/mixed-019-022.md) learned to give a digit first
+on all 24 prompts in each panel.
 Correct decisions fell from 12 to 11 on internal validation and rose
 from 12 to 13 on the separate local check. On each panel, the checker
 judged both versions of just **1/12** problems correctly. In Mixed 021,

@@ -78,6 +78,12 @@ on 1/12 problems**. The local and internal rows cover different
 questions. Read the [paired comparison](mixed-019-022.md) before
 interpreting the one-decision gain or loss.
 
+[Mixed 023](mixed-023.md) uses Mixed 022 as the reference in all four
+rows. Each panel appears twice because we counted both the 24 individual
+decisions and the 12 pairs those decisions form. Internally, the model
+got one more decision right but one fewer complete pair. The local
+totals stayed the same even though the successful problem changed.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.
