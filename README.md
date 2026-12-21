@@ -6,7 +6,7 @@
 
 A math research project connecting Gemini, a locally fine-tuned Qwen model, and Lean 4.
 
-[Project status](docs/STATUS.md) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [Evaluation](docs/evaluations/README.md) · [Roadmap](docs/ROADMAP.md)
+[Project status](docs/STATUS.md) · [Run history](#measured-progress) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Training](docs/training.md) · [Evaluation](docs/evaluations/README.md) · [Roadmap](docs/ROADMAP.md)
 
 ![Stage: experimental](https://img.shields.io/badge/stage-experimental-6c63ff)
 ![Qwen2.5-Math 1.5B](https://img.shields.io/badge/Qwen2.5--Math-1.5B-2563eb)
@@ -219,14 +219,30 @@ a proof assistant; neither is part of the saved LoRA weights.
 
 ## Measured progress
 
-![MTAI evaluation progress: base versus trained models within each test](docs/assets/evaluation-progress.svg)
+![Four line graphs on matched tests and the change in each study](docs/assets/run-history.svg)
 
-The chart updates automatically when registered evaluation results change on
-`main`. It shows gains and regressions within each test; different test sets are
-not a single accuracy trend. [Exact scores](docs/evaluations/progress-table.md) ·
-[How the chart updates](docs/evaluations/progress.md)
+Each line follows the same questions. The marks below show how much each
+study gained or lost against its own reference. For example, Pilot 004
+gained 13 complete solutions on 173 questions but lost three on the
+40 questions labeled level 5.
 
-### Targeted training experiments
+[**Every run and its source report**](docs/evaluations/run-history.md) ·
+[Full-size register](docs/assets/run-register.svg) ·
+[How the charts update](docs/evaluations/progress.md#run-history)
+
+<details>
+<summary>Run names, training examples, scores and checker variants</summary>
+
+![Training sizes, changes, reference scores, results and a worked step-checking example](docs/assets/run-register.svg)
+
+</details>
+
+<details>
+<summary>Complete solutions and targeted experiments by test</summary>
+
+![MTAI evaluation progress by test](docs/assets/evaluation-progress.svg)
+
+[Exact scores for the first runs and pilots](docs/evaluations/progress-table.md)
 
 ![Correct answers for the reference and candidate models in each study](docs/assets/training-diagnostics.svg)
 
@@ -241,6 +257,8 @@ layer with a frozen layer and with digit prediction on new questions.
 seeds with the previous digit checker on the same 32 held-out pairs.
 A complete pair requires accepting the sound step and rejecting its
 faulty alternative. [Study reports](docs/evaluations/README.md)
+
+</details>
 
 ### Complete solutions
 
