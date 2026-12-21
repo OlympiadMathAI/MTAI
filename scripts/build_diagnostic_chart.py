@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 
 OUTPUT = Path(__file__).resolve().parents[1] / "docs/assets/training-diagnostics.svg"
 
-# Append one matched comparison per study. Counts refer to the named measure.
+# Add one row per matched comparison. Counts refer to the named measure.
 # Study, measure, correct before, correct after, shared denominator.
 ROWS = (
     ("Planner RL 001", "Correct requests, planned prompt", 64, 64, 72),
@@ -18,6 +18,16 @@ ROWS = (
     ("Identity Format 006", "Rearranged equations", 0, 5, 24),
     ("Identity RL 007", "Rearranged equations", 6, 7, 24),
     ("Coefficients 009", "Correct factors in both variable orders", 11, 12, 24),
+    ("Mixed 010", "Sound conclusions vs Pilot 004", 14, 13, 96),
+    ("Transfer 011", "Pilot 004 vs 010, new families", 4, 5, 48),
+    ("Mixed 012", "Sound conclusions vs 010", 26, 5, 48),
+    ("Transfer 013", "010 vs 012, new families", 7, 4, 48),
+    ("Mixed 018 · Repair step 4", "Complete proofs vs Qwen", 1, 1, 24),
+    ("Mixed 019 · Repair", "Complete proofs vs Qwen", 0, 0, 12),
+    ("Mixed 021 · Clean", "First-error decisions vs Qwen", 11, 12, 48),
+    ("Mixed 021 · Stronger", "First-error decisions vs Qwen", 11, 11, 48),
+    ("Mixed 022 · Internal", "Step verdicts vs Qwen", 12, 11, 24),
+    ("Mixed 022 · Local", "Step verdicts vs Qwen", 12, 13, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"
@@ -43,8 +53,8 @@ def render(rows=ROWS):
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="title description" '
         'font-family="Arial, Helvetica, sans-serif">',
         '<title id="title">Training diagnostics by study</title>',
-        '<desc id="description">Each study compares the same questions before and after training. '
-        'The upper bar shows the share correct before training and the lower bar shows it afterward. '
+        '<desc id="description">Each row compares two models on the same questions. '
+        'The upper bar shows the reference model and the lower bar shows the candidate. '
         'Change counts additional correct results. ' + escape(" ".join(descriptions)) + '</desc>',
         f'<rect x="1" y="1" width="{WIDTH-2}" height="{height-2}" rx="16" '
         'fill="#ffffff" stroke="#d6e0ea"/>',
@@ -55,7 +65,7 @@ def render(rows=ROWS):
                    f'fill="{color}" text-anchor="{anchor}">{escape(value)}</text>')
 
     text(30, 42, "Training diagnostics", 28, weight=700)
-    text(30, 71, "Each row compares the same questions before and after training. Scoring differs by study.", 17, MUTED)
+    text(30, 71, "Each row compares two models on the same questions. Scoring differs by study.", 17, MUTED)
     out.append('<rect x="15" y="92" width="930" height="48" rx="6" fill="#f1f5f9"/>')
     text(30, 122, "Study and measure", 16, weight=700)
     for pct in (0, 25, 50, 75, 100):

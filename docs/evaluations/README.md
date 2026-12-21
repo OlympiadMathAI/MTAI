@@ -8,11 +8,17 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
+**[Mixed 019–022 · Proof repair and step checking](mixed-019-022.md)**
+follows the transition from full proofs to individual verdicts. Mixed 022
+scored 11/24 on internal validation and 13/24 locally, against 12/24 for
+the original model on each panel. It classified both steps correctly
+on just one of 12 pairs in each comparison.
+
 **[Mixed 010–018 · Four-subject proof studies](mixed-010-018.md)**
-documents the earlier regressions, two matched parent comparisons and
-a supervised pilot on 32 problems. The pilot has no proof scores yet.
-These studies use different panels and grading rules. The report keeps
-each comparison separate from the chart series.
+documents the earlier regressions and matched proof comparisons.
+In Mixed 018 all five conditions proved the same one of 24 problems.
+The [diagnostic chart](progress.md#targeted-training-experiments)
+keeps these measures separate from the complete-solution series.
 
 **Report 005 is complete after blinded assistant review:** unchanged Pilot 004
 step 14 produced **135/173 complete solutions (78.03%)**, versus **122/173

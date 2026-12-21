@@ -65,6 +65,19 @@ experiments score a single algebraic step without calculator corrections.
 their primary measure. Each study tests different equations.
 The four other forms appear in the individual reports.
 
+[Mixed 010–018](mixed-010-018.md) includes both familiar and new
+problem families. Transfer 011 and 013 compared existing checkpoints
+without any extra training. The chart omits provisional grades and
+unscored tests. In 018 and [019](mixed-019-022.md), the Repair adapter
+tied original Qwen on complete proofs, as did the other training arm.
+
+Mixed 021 counts correct verdicts with the first fault located when
+one exists. Its 48 inputs come from 12 questions. Mixed 022 counts
+individual decisions. On both panels it got **both versions right
+on 1/12 problems**. The local and internal rows cover different
+questions. Read the [paired comparison](mixed-019-022.md) before
+interpreting the one-decision gain or loss.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.
