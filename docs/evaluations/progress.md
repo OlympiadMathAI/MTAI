@@ -84,6 +84,11 @@ decisions and the 12 pairs those decisions form. Internally, the model
 got one more decision right but one fewer complete pair. The local
 totals stayed the same even though the successful problem changed.
 
+[Mixed 024](mixed-024.md) compares against Mixed 023. The internal
+score fell from 12 to 11 correct decisions out of 24, while complete
+pairs rose from zero to one. The training proposals changed, so only
+evaluation panels with identical prompts enter this comparison.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

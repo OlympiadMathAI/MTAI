@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2046" viewBox="0 0 960 2046" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="2218" viewBox="0 0 960 2218" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
 <title id="title">Training diagnostics by study</title>
-<desc id="description">Each row compares two models on the same questions. The upper bar shows the reference model and the lower bar shows the candidate. Change counts additional correct results. Planner RL 001. Correct requests, planned prompt. Before 64 of 72, after 64 of 72. Selector RL 002. Stories with all four variants correct. Before 17 of 48, after 20 of 48. Factor Proof 003. Complete certificates. Before 0 of 48, after 0 of 48. Identity 004. Complete identities. Before 0 of 64, after 8 of 64. Identity RL 005. Complete identities. Before 27 of 128, after 29 of 128. Identity Format 006. Rearranged equations. Before 0 of 24, after 5 of 24. Identity RL 007. Rearranged equations. Before 6 of 24, after 7 of 24. Coefficients 009. Correct factors in both variable orders. Before 11 of 24, after 12 of 24. Mixed 010. Sound conclusions vs Pilot 004. Before 14 of 96, after 13 of 96. Transfer 011. Pilot 004 vs 010, new families. Before 4 of 48, after 5 of 48. Mixed 012. Sound conclusions vs 010. Before 26 of 48, after 5 of 48. Transfer 013. 010 vs 012, new families. Before 7 of 48, after 4 of 48. Mixed 018 · Repair step 4. Complete proofs vs Qwen. Before 1 of 24, after 1 of 24. Mixed 019 · Repair. Complete proofs vs Qwen. Before 0 of 12, after 0 of 12. Mixed 021 · Clean. First-error decisions vs Qwen. Before 11 of 48, after 12 of 48. Mixed 021 · Stronger. First-error decisions vs Qwen. Before 11 of 48, after 11 of 48. Mixed 022 · Internal. Step verdicts vs Qwen. Before 12 of 24, after 11 of 24. Mixed 022 · Local. Step verdicts vs Qwen. Before 12 of 24, after 13 of 24. Mixed 023 · Internal. Step verdicts vs 022. Before 11 of 24, after 12 of 24. Mixed 023 · Internal. Complete pairs vs 022. Before 1 of 12, after 0 of 12. Mixed 023 · Local. Step verdicts vs 022. Before 13 of 24, after 13 of 24. Mixed 023 · Local. Complete pairs vs 022. Before 1 of 12, after 1 of 12.</desc>
-<rect x="1" y="1" width="958" height="2044" rx="16" fill="#ffffff" stroke="#d6e0ea"/>
+<desc id="description">Each row compares two models on the same questions. The upper bar shows the reference model and the lower bar shows the candidate. Change counts additional correct results. Planner RL 001. Correct requests, planned prompt. Before 64 of 72, after 64 of 72. Selector RL 002. Stories with all four variants correct. Before 17 of 48, after 20 of 48. Factor Proof 003. Complete certificates. Before 0 of 48, after 0 of 48. Identity 004. Complete identities. Before 0 of 64, after 8 of 64. Identity RL 005. Complete identities. Before 27 of 128, after 29 of 128. Identity Format 006. Rearranged equations. Before 0 of 24, after 5 of 24. Identity RL 007. Rearranged equations. Before 6 of 24, after 7 of 24. Coefficients 009. Correct factors in both variable orders. Before 11 of 24, after 12 of 24. Mixed 010. Sound conclusions vs Pilot 004. Before 14 of 96, after 13 of 96. Transfer 011. Pilot 004 vs 010, new families. Before 4 of 48, after 5 of 48. Mixed 012. Sound conclusions vs 010. Before 26 of 48, after 5 of 48. Transfer 013. 010 vs 012, new families. Before 7 of 48, after 4 of 48. Mixed 018 · Repair step 4. Complete proofs vs Qwen. Before 1 of 24, after 1 of 24. Mixed 019 · Repair. Complete proofs vs Qwen. Before 0 of 12, after 0 of 12. Mixed 021 · Clean. First-error decisions vs Qwen. Before 11 of 48, after 12 of 48. Mixed 021 · Stronger. First-error decisions vs Qwen. Before 11 of 48, after 11 of 48. Mixed 022 · Internal. Step verdicts vs Qwen. Before 12 of 24, after 11 of 24. Mixed 022 · Local. Step verdicts vs Qwen. Before 12 of 24, after 13 of 24. Mixed 023 · Internal. Step verdicts vs 022. Before 11 of 24, after 12 of 24. Mixed 023 · Internal. Complete pairs vs 022. Before 1 of 12, after 0 of 12. Mixed 023 · Local. Step verdicts vs 022. Before 13 of 24, after 13 of 24. Mixed 023 · Local. Complete pairs vs 022. Before 1 of 12, after 1 of 12. Mixed 024 · Internal. Step verdicts vs 023. Before 12 of 24, after 11 of 24. Mixed 024 · Internal. Complete pairs vs 023. Before 0 of 12, after 1 of 12.</desc>
+<rect x="1" y="1" width="958" height="2216" rx="16" fill="#ffffff" stroke="#d6e0ea"/>
 <text x="30" y="42" font-size="28" font-weight="700" fill="#162d43" text-anchor="start">Training diagnostics</text>
 <text x="30" y="71" font-size="17" font-weight="400" fill="#50647a" text-anchor="start">Each row compares two models on the same questions. Scoring differs by study.</text>
 <rect x="15" y="92" width="930" height="48" rx="6" fill="#f1f5f9"/>
@@ -271,5 +271,28 @@
 <rect x="340" y="1993" width="22.000" height="11" rx="4" fill="#08766d"/>
 <text x="796" y="1996" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">1/12</text>
 <text x="894" y="1996" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 2032H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="2068" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 024 · Internal</text>
+<text x="30" y="2093" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Step verdicts vs 023</text>
+<rect x="340" y="2060" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="2060" width="132.000" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="2082" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">12/24</text>
+<rect x="340" y="2079" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="2079" width="121.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="2082" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">11/24</text>
+<text x="894" y="2082" font-size="19" font-weight="700" fill="#a03b20" text-anchor="middle">-1</text>
+</g>
+<path d="M30 2118H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="2154" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 024 · Internal</text>
+<text x="30" y="2179" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Complete pairs vs 023</text>
+<rect x="340" y="2146" width="264" height="11" rx="4" fill="#e6edf4"/>
+<text x="687" y="2168" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">0/12</text>
+<rect x="340" y="2165" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="2165" width="22.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="2168" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">1/12</text>
+<text x="894" y="2168" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+1</text>
 </g>
 </svg>

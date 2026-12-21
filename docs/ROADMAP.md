@@ -5,20 +5,17 @@ evidence: preserve a baseline, make one change, and evaluate the new result.
 
 ## Current priority · Distinguish valid steps from plausible mistakes
 
-[Mixed 022](evaluations/mixed-019-022.md) and [Mixed 023](evaluations/mixed-023.md)
-both gave the same verdict to both proposals on 11 of 12 local problems.
-The sound proposal was longer in 23 of 36 training pairs. We want to
-know whether the checker can detect a small mathematical change when
-length offers no clue.
+[Mixed 024](evaluations/mixed-024.md) removed length as a clue by
+changing one token in each training step. The checker got both
+verdicts right on none of the 36 training pairs.
 
-1. In Mixed 024, replace one token in each sound training proposal
-   with a plausible error. Keep both versions the same length.
-2. Check that the model can distinguish the training pairs. Report
-   rankings, complete pairs, missed errors and false alarms separately.
-   Include sound steps phrased in different ways in follow-up tests.
-3. Replicate any improvement on new problem families. Check complete
-   proofs independently before considering a reward for proof generation.
-   Keep the reserved proof sets separate from model selection.
+1. Compare the new checker with [Mixed 023](evaluations/mixed-023.md)
+   when changing one fact reverses which of two steps is correct.
+2. Before expanding the dataset, test whether the checker can learn a
+   small set of verified contrasts. Track both verdicts and the ranking.
+3. Require gains on fresh problems and independently checked complete
+   proofs before using any checker to reward generation. Keep reserved
+   proof sets separate from model selection.
 
 ## Earlier proof and arithmetic diagnostics
 
