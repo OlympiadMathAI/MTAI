@@ -2,9 +2,12 @@
 
 **The default solver still uses the Run 001 adapter.**
 
-[Mixed 026](evaluations/mixed-026.md) tests digit-based step verification
-across three random seeds. It doubles the number of held-out families
-and measures agreement on exactly the same new prompts.
+[Mixed 026](evaluations/mixed-026.md) tested three new digit checkers
+on 16 fresh held-out problem families. Seeds 42 and 137 matched the
+previous checker at 54/64 verdicts and 23/32 complete pairs. Seed 2027
+scored 50/64 and 19/32. All three missed the same ten decisions.
+The next experiment will compare steps directly on fresh problems
+and measure standalone verdicts separately.
 
 In [Mixed 025](evaluations/mixed-025.md), the new binary layer helped
 the checker fit training examples. Both frozen and trained output

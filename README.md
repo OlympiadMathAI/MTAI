@@ -20,13 +20,14 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**Can Qwen tell when a given changes the answer?** We trained three
-step checkers on the same problems. Digit prediction accepted the
-valid step and rejected the mistake on **5 of 16 held-out pairs**.
-The fixed and trainable binary layers each got **0 of 16**. The
-default solver remains unchanged.
-[Mixed 025 results](docs/evaluations/mixed-025.md) ·
-[One-token errors](docs/evaluations/mixed-024.md)
+**Can Qwen spot a bad step when a given changes?** Three independently
+trained checkers each ranked the valid step higher in **30 of 32 pairs**.
+When judging steps one at a time, they accepted the valid step and rejected
+the mistake in **23, 23 and 19 pairs**. The previous checker got **23**
+on the same questions. All three repeated ten mistakes, so we kept the
+default solver unchanged.
+[Mixed 026 results](docs/evaluations/mixed-026.md) ·
+[Binary and digit checkers](docs/evaluations/mixed-025.md)
 
 **Did repair practice help Qwen write proofs?** In Mixed 018, original
 Qwen and all four checkpoints completed the same **1 of 24** proofs.
@@ -236,6 +237,8 @@ and [Mixed 024](docs/evaluations/mixed-024.md) compare each checker
 with its predecessor on the same evaluation prompts.
 [Mixed 025](docs/evaluations/mixed-025.md) compares the learned binary
 layer with a frozen layer and with digit prediction on new questions.
+[Mixed 026](docs/evaluations/mixed-026.md) compares three new training
+seeds with the previous digit checker on the same 32 held-out pairs.
 A complete pair requires accepting the sound step and rejecting its
 faulty alternative. [Study reports](docs/evaluations/README.md)
 

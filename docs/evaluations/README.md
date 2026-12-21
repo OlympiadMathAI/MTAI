@@ -8,9 +8,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
-**[Mixed 026 · Digit replication](mixed-026.md)** compares three training
-seeds with original Qwen and the previous digit checker on the same
-sixteen new problem families.
+**[Mixed 026 · Digit replication](mixed-026.md)** tested three seeds on
+sixteen fresh families. They completed 23, 23 and 19 of 32 pairs.
+The previous checker completed 23. All three repeated the same ten
+errors despite ranking the valid step higher in 30 of 32 pairs.
 
 **[Mixed 025 · Binary verification](mixed-025.md)** compared verdict
 tokens with fixed and trainable binary layers. Digit prediction got

@@ -19,10 +19,18 @@ seven of eight training families and one of eight held-out families.
 The frozen and trainable binary layers completed none on the held-out
 questions.
 
-1. Repeat the digit comparison across seeds with new families in
-   algebra, geometry, number theory and combinatorics.
-2. Check which verdicts fail when a given changes. Track complete
-   families, false alarms and missed faults alongside rankings.
+[Mixed 026](evaluations/mixed-026.md) repeated the digit recipe with
+three seeds. All three ranked the valid step higher in 30/32 pairs.
+Judging one step at a time, they completed 23, 23 and 19 pairs, against
+23 for the previous checker. A majority vote repeated the same ten errors.
+
+1. Compare two competing steps directly on new families across all four
+   subjects. Reverse the order of the candidates and check that the choice
+   follows the mathematics. Balance digit direction and length, and include
+   changes to mathematical conditions that leave the numbers alone.
+2. Evaluate standalone judgments separately. Use a development split
+   for calibration and freeze the rule before testing. Track complete
+   families, false alarms, missed faults and reversed rankings.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.
