@@ -1,6 +1,12 @@
 # Project status
 
 **The default solver still uses the Run 001 adapter.**
+
+[Mixed 025](evaluations/mixed-025.md) tests whether learning a binary
+output layer helps the checker change its verdict when a given changes.
+It uses the same training families for all three conditions. The new
+layer remains experimental.
+
 [Mixed 024](evaluations/mixed-024.md) changed one token per training
 pair. It got both verdicts right on 0/36 training pairs and 1/12
 internal pairs. It caught four faults and rejected five sound steps
