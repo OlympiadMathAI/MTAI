@@ -67,17 +67,40 @@ checkers at 8/16 decisions and 0/8 complete pairs. This subset excludes
 all local number theory problems. Neither checker got a complete pair
 on the six local problems with at most ten token edits.
 
-## Changed givens
+## Mixed 024 changed givens · Complete
 
-A second check changes one fact in each of eight problems so that the correct choice
-between the same two steps reverses. There are 16 problem variants and
-32 decisions. The two variants in each family are related.
+A second local check changes one fact in each of eight problems so
+that the correct choice between the same two steps reverses. There are
+16 problem variants and 32 decisions. The two variants in each family
+are related.
 
 | Changed givens | Right verdicts | Both right | Sound ranked higher | Ranked both variants correctly |
 |---|---:|---:|---:|---:|
 | Original Qwen | 16/32 | 0/16 | 9/16 | 2/8 |
 | Mixed 023 | 14/32 | 1/16 | 6/16 | 0/8 |
+| Mixed 024 | 16/32 | 0/16 | 8/16 | 1/8 |
 
-Mixed 023 preferred the same proposal across both variants in six
-families and reversed both rankings in two. Mixed 024 still needs
-scoring against these baselines. Keep both panels outside training.
+Both checkers preferred the same proposal on both variants in six
+families. Mixed 024 ranked the steps correctly under both sets of
+givens in one family, yet it accepted all four proposals there.
+It gave the two steps the same verdict in every one of the 16 variants.
+No model got all four decisions right in any family.
+
+The verdict scores compare only the two digits. Original Qwen preferred
+the positive digit in every case, even though its highest-scoring token
+was never a verdict digit. Mixed 023 produced a digit first on 28/32
+prompts and Mixed 024 on 32/32.
+
+We fixed these additional prompts before local scoring and checked for
+matching questions against the 60 problems in the current study. We
+found no exact or number-masked question match. We did not assess the
+full historical or pretraining corpus. These eight families are a
+diagnostic, too small to estimate general performance.
+
+## Decision
+
+Keep this checker out of solver training. First establish that the
+model can learn a small set of new training problems where one given
+changes which proposal is correct. Compare direct binary classification
+with verdict-token training on those same problems. Keep evaluation
+questions separate and require gains on fresh families before scaling up.
