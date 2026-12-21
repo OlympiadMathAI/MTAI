@@ -99,6 +99,15 @@ counts families where the sound proposal ranks higher in both versions.
 That stricter ranking test rose from 0/8 to 1/8. Neither model got all
 four verdicts right in any family.
 
+[Mixed 025](mixed-025.md) compares three checkers within a new study.
+The first two rows compare the fixed reference with a learned binary
+layer. Complete training pairs rose from 5 to 8 of 16, while held-out
+pairs stayed at 0 of 16. The last two rows use digit prediction as the
+reference and the learned binary layer as the candidate. On the same
+held-out problems the binary layer got four fewer verdicts and five
+fewer complete pairs right. None of these rows compares scores across
+different question sets.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

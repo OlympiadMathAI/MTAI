@@ -14,12 +14,15 @@ versions correctly in 1/8 families, up from 0/8 for
 [Mixed 023](evaluations/mixed-023.md). Neither checker got every
 verdict right in any family.
 
-1. [Mixed 025](evaluations/mixed-025.md) uses eight new training families
-   and eight separate evaluation families. Each proposal is correct
-   under one set of givens and wrong under another.
-2. Compare the learnable binary layer with its frozen counterpart and
-   with digit prediction. Check whether each can learn all four verdicts
-   in a training family before expanding the dataset.
+In [Mixed 025](evaluations/mixed-025.md), digit prediction completed
+seven of eight training families and one of eight held-out families.
+The frozen and trainable binary layers completed none on the held-out
+questions.
+
+1. Repeat the digit comparison across seeds with new families in
+   algebra, geometry, number theory and combinatorics.
+2. Check which verdicts fail when a given changes. Track complete
+   families, false alarms and missed faults alongside rankings.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.

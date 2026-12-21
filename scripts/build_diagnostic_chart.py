@@ -38,6 +38,10 @@ ROWS = (
     ("Mixed 024 · Local", "Complete pairs vs 023", 1, 0, 12),
     ("Mixed 024 · Changed givens", "Step verdicts vs 023", 14, 16, 32),
     ("Mixed 024 · Changed givens", "Both rankings correct vs 023", 0, 1, 8),
+    ("Mixed 025 · Training", "Binary vs fixed · complete pairs", 5, 8, 16),
+    ("Mixed 025 · Held out", "Binary vs fixed · complete pairs", 0, 0, 16),
+    ("Mixed 025 · Held out", "Binary vs digit · step verdicts", 20, 16, 32),
+    ("Mixed 025 · Held out", "Binary vs digit · complete pairs", 5, 0, 16),
 )
 
 INK, MUTED = "#162d43", "#50647a"
