@@ -33,7 +33,7 @@ not cover the full historical corpus or Qwen pretraining.
 | Original Qwen | Scored |
 | Mixed 025 digit | Scored |
 | Seed 42 | 64 updates, scored |
-| Seed 137 | 64 updates verified, local scoring pending |
+| Seed 137 | 64 updates, scored |
 | Seed 2027 | 64 updates verified, local scoring pending |
 
 ## How to read the scores
@@ -55,6 +55,7 @@ cannot establish performance on full olympiad proofs.
 | Original Qwen | 32/64 | 0/32 | 0/32 | 0/32 | 20/32 | 4/16 | 0/16 |
 | Mixed 025 digit | 54/64 | 25/32 | 3/32 | 23/32 | 30/32 | 14/16 | 10/16 |
 | Seed 42 | 54/64 | 25/32 | 3/32 | 23/32 | 30/32 | 14/16 | 11/16 |
+| Seed 137 | 54/64 | 25/32 | 3/32 | 23/32 | 30/32 | 14/16 | 11/16 |
 
 ### Held-out verdicts by subject
 
@@ -63,6 +64,7 @@ cannot establish performance on full olympiad proofs.
 | Original Qwen | 8/16 | 8/16 | 8/16 | 8/16 |
 | Mixed 025 digit | 16/16 | 14/16 | 13/16 | 11/16 |
 | Seed 42 | 16/16 | 13/16 | 13/16 | 12/16 |
+| Seed 137 | 16/16 | 13/16 | 13/16 | 12/16 |
 
 Each subject has four families. The four decisions within each family are related.
 
@@ -73,5 +75,6 @@ Each subject has four families. The four decisions within each family are relate
 | Original Qwen | 16/32 | 0/16 | 0/16 | 0/16 | 9/16 | 1/8 | 0/8 |
 | Mixed 025 digit | 27/32 | 12/16 | 1/16 | 11/16 | 15/16 | 7/8 | 5/8 |
 | Seed 42 | 32/32 | 16/16 | 0/16 | 16/16 | 16/16 | 8/8 | 8/8 |
+| Seed 137 | 32/32 | 16/16 | 0/16 | 16/16 | 16/16 | 8/8 | 8/8 |
 
 The default solver and reward pipeline remain unchanged.
