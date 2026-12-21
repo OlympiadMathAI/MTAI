@@ -32,9 +32,9 @@ not cover the full historical corpus or Qwen pretraining.
 |---|---|
 | Original Qwen | Scored |
 | Mixed 025 digit | Scored |
-| Seed 42 | 64 updates, archive check pending |
-| Seed 137 | 64 updates, archive check pending |
-| Seed 2027 | 64 updates, archive check pending |
+| Seed 42 | 64 updates verified, local scoring pending |
+| Seed 137 | 64 updates verified, local scoring pending |
+| Seed 2027 | 64 updates verified, local scoring pending |
 
 ## How to read the scores
 
