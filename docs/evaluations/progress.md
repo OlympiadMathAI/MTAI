@@ -84,6 +84,21 @@ decisions and the 12 pairs those decisions form. Internally, the model
 got one more decision right but one fewer complete pair. The local
 totals stayed the same even though the successful problem changed.
 
+[Mixed 024](mixed-024.md) compares against Mixed 023. The internal
+score fell from 12 to 11 correct decisions out of 24, while complete
+pairs rose from zero to one. Locally, the checker fell from 13 to 12
+correct decisions and from one to zero complete pairs.
+The training proposals changed, so only evaluation panels with
+identical prompts enter this comparison.
+
+The two rows for changed givens use a separate local diagnostic. Each
+of eight families contains two versions of a problem and two proposed
+steps. Changing one given reverses which proposal is sound. The first
+row counts correct decisions across the 32 combinations. The second
+counts families where the sound proposal ranks higher in both versions.
+That stricter ranking test rose from 0/8 to 1/8. Neither model got all
+four verdicts right in any family.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

@@ -1,7 +1,15 @@
 # Project status
 
-**The default solver still uses the Run 001 adapter.** In
-[Mixed 023](evaluations/mixed-023.md) we trained a checker to rank the
+**The default solver still uses the Run 001 adapter.**
+[Mixed 024](evaluations/mixed-024.md) changed one token per training
+pair. It got both verdicts right on 0/36 training pairs and 1/12
+internal pairs. It caught four faults and rejected five sound steps
+internally. On the separate local check it gave both steps the same
+verdict on all 12 problems. Changing one given reversed which step
+was correct in a separate test. The checker followed that change in
+only 1/8 families. It remains outside the solver and its reward system.
+
+In [Mixed 023](evaluations/mixed-023.md) we trained a checker to rank the
 sound version of a step above a mistake. It gave both versions the
 same verdict on all 12 internal problems and 11 of 12 local problems.
 Its only complete local pair was flagged for similarity to earlier

@@ -8,6 +8,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 
 [Exact chart scores](progress-table.md) · [Automatic updates and interpretation](progress.md)
 
+**[Mixed 024 · One-token mistakes](mixed-024.md)** kept the two steps
+the same length. The checker correctly judged both steps on 0/36
+training pairs, 1/12 internal validation pairs and 0/12 local pairs.
+
 **[Mixed 023 · Training on paired steps](mixed-023.md)** tested whether
 rewarding the correct order helps the checker spot an error. It caught
 more faults and rejected more sound steps. Complete pairs fell from

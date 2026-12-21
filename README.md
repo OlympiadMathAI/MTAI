@@ -20,12 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**Did training on pairs help Qwen spot a mistake?** Mixed 023 caught
-eight faulty steps on internal validation, up from four in Mixed 022.
-It also rejected eight sound steps, up from five. It got both verdicts
-right on **0 of 12 problems** internally and **1 of 12** in a separate
-local check. The default solver remains unchanged.
-[Mixed 023 results](docs/evaluations/mixed-023.md)
+**Can Qwen spot a one-token mistake?** In Mixed 024 the checker gave
+the same verdict to both versions on 35 of 36 training problems.
+It accepted the sound step and rejected the fault on **1 of 12**
+internal validation problems. The default solver remains unchanged.
+[Mixed 024 results](docs/evaluations/mixed-024.md)
 
 **Did repair practice help Qwen write proofs?** In Mixed 018, original
 Qwen and all four checkpoints completed the same **1 of 24** proofs.
@@ -231,7 +230,8 @@ not a single accuracy trend. [Exact scores](docs/evaluations/progress-table.md) 
 Each row uses its own grading rule. The change column counts additional
 successes on the same questions. The identity studies score a single
 algebra step without calculator corrections. [Mixed 023](docs/evaluations/mixed-023.md)
-compares individual verdicts and complete pairs against Mixed 022.
+and [Mixed 024](docs/evaluations/mixed-024.md) compare each checker
+with its predecessor on the same evaluation prompts.
 A complete pair requires accepting the sound step and rejecting its
 faulty alternative. [Study reports](docs/evaluations/README.md)
 
