@@ -34,6 +34,8 @@ ROWS = (
     ("Mixed 023 · Local", "Complete pairs vs 022", 1, 1, 12),
     ("Mixed 024 · Internal", "Step verdicts vs 023", 12, 11, 24),
     ("Mixed 024 · Internal", "Complete pairs vs 023", 0, 1, 12),
+    ("Mixed 024 · Local", "Step verdicts vs 023", 13, 12, 24),
+    ("Mixed 024 · Local", "Complete pairs vs 023", 1, 0, 12),
 )
 
 INK, MUTED = "#162d43", "#50647a"

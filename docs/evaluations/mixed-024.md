@@ -51,10 +51,25 @@ internal prompts. Even the best possible single cutoff on these scores
 could separate only 2 of 12 internal pairs. That ceiling uses the labels
 for diagnosis. We kept the decision threshold at zero.
 
-## Local checks
+## Mixed 024 local comparison · Complete
 
-The original local comparison is pending offline scoring. A second check
-changes one fact in each of eight problems so that the correct choice
+| Model | Right verdicts | Sound steps rejected | Faults caught | Both right | Sound ranked higher |
+|---|---:|---:|---:|---:|---:|
+| Original Qwen | 12/24 | 0/12 | 0/12 | 0/12 | 7/12 |
+| Mixed 023 | 13/24 | 6/12 | 7/12 | 1/12 | 6/12 |
+| Mixed 024 | 12/24 | 5/12 | 5/12 | 0/12 | 7/12 |
+
+Mixed 024 accepted both versions on seven problems and rejected both
+on five. It got one more ranking right than Mixed 023 without making
+the two correct decisions on any problem. Restricting the comparison
+to the eight questions without historical similarity flags left both
+checkers at 8/16 decisions and 0/8 complete pairs. This subset excludes
+all local number theory problems. Neither checker got a complete pair
+on the six local problems with at most ten token edits.
+
+## Changed givens
+
+A second check changes one fact in each of eight problems so that the correct choice
 between the same two steps reverses. There are 16 problem variants and
 32 decisions. The two variants in each family are related.
 

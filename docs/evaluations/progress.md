@@ -86,7 +86,9 @@ totals stayed the same even though the successful problem changed.
 
 [Mixed 024](mixed-024.md) compares against Mixed 023. The internal
 score fell from 12 to 11 correct decisions out of 24, while complete
-pairs rose from zero to one. The training proposals changed, so only
+pairs rose from zero to one. Locally, the checker fell from 13 to 12
+correct decisions and from one to zero complete pairs.
+The training proposals changed, so only
 evaluation panels with identical prompts enter this comparison.
 
 For a new matched study, record the two counts and shared denominator
