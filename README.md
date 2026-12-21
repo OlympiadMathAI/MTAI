@@ -20,11 +20,13 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**Can Qwen spot a one-token mistake?** In Mixed 024 the checker gave
-the same verdict to both versions on 35 of 36 training problems.
-It accepted the sound step and rejected the fault on **1 of 12**
-internal validation problems. The default solver remains unchanged.
-[Mixed 024 results](docs/evaluations/mixed-024.md)
+**Can Qwen tell when a given changes the answer?** We trained three
+step checkers on the same problems. Digit prediction accepted the
+valid step and rejected the mistake on **5 of 16 held-out pairs**.
+The fixed and trainable binary layers each got **0 of 16**. The
+default solver remains unchanged.
+[Mixed 025 results](docs/evaluations/mixed-025.md) ·
+[One-token errors](docs/evaluations/mixed-024.md)
 
 **Did repair practice help Qwen write proofs?** In Mixed 018, original
 Qwen and all four checkpoints completed the same **1 of 24** proofs.
@@ -232,6 +234,8 @@ successes on the same questions. The identity studies score a single
 algebra step without calculator corrections. [Mixed 023](docs/evaluations/mixed-023.md)
 and [Mixed 024](docs/evaluations/mixed-024.md) compare each checker
 with its predecessor on the same evaluation prompts.
+[Mixed 025](docs/evaluations/mixed-025.md) compares the learned binary
+layer with a frozen layer and with digit prediction on new questions.
 A complete pair requires accepting the sound step and rejecting its
 faulty alternative. [Study reports](docs/evaluations/README.md)
 

@@ -2,10 +2,11 @@
 
 **The default solver still uses the Run 001 adapter.**
 
-[Mixed 025](evaluations/mixed-025.md) tests whether learning a binary
-output layer helps the checker change its verdict when a given changes.
-It uses the same training families for all three conditions. The new
-layer remains experimental.
+In [Mixed 025](evaluations/mixed-025.md), the new binary layer helped
+the checker fit training examples. Both frozen and trained output
+layers got **0/16 complete pairs** on held-out questions. Digit
+prediction led with **5/16**, but got all four decisions right in
+just one of eight families. None of the checkers is used for rewards.
 
 [Mixed 024](evaluations/mixed-024.md) changed one token per training
 pair. It got both verdicts right on 0/36 training pairs and 1/12
