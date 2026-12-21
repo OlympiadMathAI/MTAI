@@ -108,6 +108,12 @@ held-out problems the binary layer got four fewer verdicts and five
 fewer complete pairs right. None of these rows compares scores across
 different question sets.
 
+[Mixed 026](mixed-026.md) scores the frozen Mixed 025 digit checker
+again on 32 new pairs. Its 23 complete pairs are the reference in
+each of the three rows. Seeds 42 and 137 matched it and seed 2027
+completed four fewer pairs. These rows reuse the same sixteen
+families. The earlier Mixed 025 study used different questions.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

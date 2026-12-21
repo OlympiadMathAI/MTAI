@@ -42,6 +42,9 @@ ROWS = (
     ("Mixed 025 · Held out", "Binary vs fixed · complete pairs", 0, 0, 16),
     ("Mixed 025 · Held out", "Binary vs digit · step verdicts", 20, 16, 32),
     ("Mixed 025 · Held out", "Binary vs digit · complete pairs", 5, 0, 16),
+    ("Mixed 026 · Seed 42", "Complete pairs vs 025 digit", 23, 23, 32),
+    ("Mixed 026 · Seed 137", "Complete pairs vs 025 digit", 23, 23, 32),
+    ("Mixed 026 · Seed 2027", "Complete pairs vs 025 digit", 23, 19, 32),
 )
 
 INK, MUTED = "#162d43", "#50647a"
