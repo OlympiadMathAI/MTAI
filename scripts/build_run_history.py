@@ -313,7 +313,12 @@ def render_history(groups):
     first, diagnostics, studies = (rows for _, rows in groups)
     series = [("Runs and pilots, followed by diagnostic tests (D01 onward)", first + diagnostics),
               ("Numbered studies · training and evaluation", studies)]
-    strips = [(title, rows[i:i+26]) for title, rows in series for i in range(0, len(rows), 26)]
+    # Balance the strips so the latest study never occupies a row by itself.
+    strips = []
+    for title, rows in series:
+        count = (len(rows) + 26) // 27
+        width = (len(rows) + count - 1) // count
+        strips.extend((title, rows[i:i+width]) for i in range(0, len(rows), width))
     peak = max(abs(e.delta or 0) for _, rows in groups for e in rows)
     scale = 50 if peak <= 50 else 100
     height = 853 + 258 * len(strips)

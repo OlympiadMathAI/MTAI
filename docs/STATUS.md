@@ -2,12 +2,17 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 027](evaluations/mixed-027.md) tested two ways of using the
+same frozen checker. Separate scores picked the valid step on 35/48
+questions. Direct comparison picked it in both orders on 11/48 and
+abstained on 29. The existing cutoff got both verdicts right on 20/48.
+Next we will test whether explicitly checking the relevant condition
+helps the model reject invalid steps.
+
 [Mixed 026](evaluations/mixed-026.md) tested three new digit checkers
 on 16 fresh held-out problem families. Seeds 42 and 137 matched the
 previous checker at 54/64 verdicts and 23/32 complete pairs. Seed 2027
 scored 50/64 and 19/32. All three missed the same ten decisions.
-The next experiment will compare steps directly on fresh problems
-and measure standalone verdicts separately.
 
 In [Mixed 025](evaluations/mixed-025.md), the new binary layer helped
 the checker fit training examples. Both frozen and trained output

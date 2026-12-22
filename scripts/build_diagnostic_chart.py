@@ -45,6 +45,8 @@ ROWS = (
     ("Mixed 026 · Seed 42", "Complete pairs vs 025 digit", 23, 23, 32),
     ("Mixed 026 · Seed 137", "Complete pairs vs 025 digit", 23, 23, 32),
     ("Mixed 026 · Seed 2027", "Complete pairs vs 025 digit", 23, 19, 32),
+    ("Mixed 027 · Choice", "Both orders vs separate scores", 35, 11, 48),
+    ("Mixed 027 · Cutoff", "Complete pairs vs zero", 20, 20, 48),
 )
 
 INK, MUTED = "#162d43", "#50647a"
@@ -70,7 +72,7 @@ def render(rows=ROWS):
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="title description" '
         'font-family="Arial, Helvetica, sans-serif">',
         '<title id="title">Training diagnostics by study</title>',
-        '<desc id="description">Each row compares two models on the same questions. '
+        '<desc id="description">Each row compares methods on the same questions. '
         'The upper bar shows the reference model and the lower bar shows the candidate. '
         'Change counts additional correct results. ' + escape(" ".join(descriptions)) + '</desc>',
         f'<rect x="1" y="1" width="{WIDTH-2}" height="{height-2}" rx="16" '
@@ -82,7 +84,7 @@ def render(rows=ROWS):
                    f'fill="{color}" text-anchor="{anchor}">{escape(value)}</text>')
 
     text(30, 42, "Training diagnostics", 28, weight=700)
-    text(30, 71, "Each row compares two models on the same questions. Scoring differs by study.", 17, MUTED)
+    text(30, 71, "Each row compares methods on the same questions. Scoring differs by study.", 17, MUTED)
     out.append('<rect x="15" y="92" width="930" height="48" rx="6" fill="#f1f5f9"/>')
     text(30, 122, "Study and measure", 16, weight=700)
     for pct in (0, 25, 50, 75, 100):

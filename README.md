@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Does seeing both steps help Qwen choose?** On 48 new questions,
+scoring each step separately ranked the valid step higher **35 times**.
+Direct comparison picked it in both orders **11 times**. On 29 questions
+the model picked the same position after the steps swapped. The checker
+remains experimental. [Mixed 027 results](docs/evaluations/mixed-027.md)
+
 **Can Qwen spot a bad step when a given changes?** Three independently
 trained checkers each ranked the valid step higher in **30 of 32 pairs**.
 When judging steps one at a time, they accepted the valid step and rejected
@@ -255,6 +261,8 @@ with its predecessor on the same evaluation prompts.
 layer with a frozen layer and with digit prediction on new questions.
 [Mixed 026](docs/evaluations/mixed-026.md) compares three new training
 seeds with the previous digit checker on the same 32 held-out pairs.
+[Mixed 027](docs/evaluations/mixed-027.md) compares two ways of choosing
+a step on 48 new questions, then tests a cutoff for standalone decisions.
 A complete pair requires accepting the sound step and rejecting its
 faulty alternative. [Study reports](docs/evaluations/README.md)
 

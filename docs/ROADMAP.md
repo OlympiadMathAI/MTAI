@@ -24,13 +24,18 @@ three seeds. All three ranked the valid step higher in 30/32 pairs.
 Judging one step at a time, they completed 23, 23 and 19 pairs, against
 23 for the previous checker. A majority vote repeated the same ten errors.
 
-1. Compare two competing steps directly on new families across all four
-   subjects. Reverse the order of the candidates and check that the choice
-   follows the mathematics. Balance digit direction and length, and include
-   changes to mathematical conditions that leave the numbers alone.
-2. Evaluate standalone judgments separately. Use a development split
-   for calibration and freeze the rule before testing. Track complete
-   families, false alarms, missed faults and reversed rankings.
+In [Mixed 027](evaluations/mixed-027.md), separate scores ranked the
+valid step higher in 35/48 cases. Direct choice got 11/48 right in
+both orders and abstained on 29. The development split selected the
+existing cutoff. It produced 20/48 complete pairs, including just 4/16
+when the wording changed but the numbers stayed fixed.
+
+1. Test whether naming the relevant condition and checking its consequence
+   before judging a step reduces false acceptances. Compare with the
+   frozen checker on fresh families, especially changes in wording.
+2. Include pairs where both steps are wrong or both are valid. Score
+   each verdict separately and count how often the checker accepts a
+   mistake or rejects a valid step. Keep tuning separate from testing.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.
