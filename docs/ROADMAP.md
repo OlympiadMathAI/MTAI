@@ -47,14 +47,15 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. On fresh development problems, compare a second attempt after
-   rejection with and without feedback. Give the reason for rejection
-   without revealing the target value, feasible count or worked answer.
-   Check every new proposal and measure how many correct steps we recover.
-2. Keep the separate experiment with free-form observations on hold.
-   If the generator meets the development criteria, test the step
-   checker with the original prompt and neutral text of matching length
-   as controls. Track false accepts and false rejects.
+1. [Mixed 031](evaluations/mixed-031.md) found no recoveries with either
+   retry. On fresh development problems, hide the rejected value and ask
+   Qwen to derive an arithmetic expression. Evaluate it with the exact
+   calculator and check the result against the original constraints.
+   Compare with a direct integer retry in the same fresh context.
+2. Keep the separate experiment with free-form observations on hold. If the
+   generator meets the development criteria, test the step checker with the
+   original prompt and neutral text of matching length as controls. Track
+   false accepts and false rejects.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.

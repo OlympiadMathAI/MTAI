@@ -174,6 +174,11 @@ second diagnostic row focuses on the 19 wrong proposals. Without
 checking, none were blocked. With the finite constraints, all 19
 were blocked. Those rejections do not count as correct answers.
 
+Mixed 031 compares two retry policies on the same 21 rejected steps.
+The recovery counts exclude the three initial successes. The overall totals
+include them. One hint led to a closer value, but that value still failed
+verification. Mixed 030 and 031 used different questions.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

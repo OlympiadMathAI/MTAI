@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Can Qwen fix a rejected step with a hint?** In [Mixed 031](docs/evaluations/mixed-031.md),
+Qwen got 3 of 24 intermediate integers right. On the other 21, a second
+attempt fixed none, even when the verifier said whether the guess was too
+high or too low. The verifier blocked every incorrect retry. Retries remain
+off by default.
+
 **Can we catch a wrong number before Qwen uses it?** On 24 new
 development questions, Qwen got five intermediate values right. A finite
 checker kept all five and blocked the other 19. The checker needs
@@ -287,6 +293,8 @@ correctly. In Mixed 028 both can be valid or both can be wrong.
 generated observations themselves on 24 development questions.
 [Mixed 030](docs/evaluations/mixed-030.md) tracks correct integer values
 passed on and incorrect ones blocked on a separate development set.
+[Mixed 031](docs/evaluations/mixed-031.md) compares two kinds of retry
+on exactly the same rejected values.
 [Study reports](docs/evaluations/README.md)
 
 </details>

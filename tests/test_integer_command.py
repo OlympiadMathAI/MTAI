@@ -51,3 +51,42 @@ class CheckIntegerCommandTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     command.check(case)
             load.assert_not_called()
+
+    def test_retry_is_optional_and_only_after_a_refutation(self):
+        with patch.object(command, "_load") as load:
+            with self.assertRaises(ValueError):
+                command.check(self.case, claim="t=7", retry="other")
+            for claim in ("t = 4", "t=4?", "incomplete"):
+                result = command.check(self.case, claim=claim, retry="feedback")
+                self.assertNotIn("initial", result)
+            load.assert_not_called()
+
+    def test_corrected_response_can_continue_without_exposing_the_witness(self):
+        with patch.object(command, "_load", return_value=("model", "tok")) as load, \
+             patch("mtai.integer_retry.revise") as revise, \
+             patch.object(command, "continue_solution", return_value={"text": "draft"}) as solve:
+            revise.return_value = [{"text": "t = 4", "stopped": True}]
+            out = command.check(self.case, claim="t=7", retry="feedback", continue_solution_if_verified=True)
+            load.assert_called_once()
+            q, t = self.case["problem"], self.case["quantity"]
+            revise.assert_called_once_with("model", "tok", [(q, t, 7, "too high")])
+            self.assertEqual(out["initial"]["verdict"]["status"], "refuted")
+            self.assertEqual(out["released"], "t = 4")
+            solve.assert_called_once_with("model", "tok", q, t, "t = 4")
+
+    def test_retry_reuses_model_and_stops_on_second_failure(self):
+        with patch.object(command, "_load", return_value=("model", "tok")) as load, \
+             patch.object(command, "propose") as first, \
+             patch("mtai.integer_retry.revise") as revise, \
+             patch.object(command, "continue_solution") as solve:
+            first.return_value = [{"text": "t = 2", "stopped": True}]
+            revise.return_value = [{"text": "t = 3", "stopped": True}]
+            out = command.check(self.case, retry="blind", continue_solution_if_verified=True)
+            load.assert_called_once()
+            first.assert_called_once()
+            revise.assert_called_once_with("model", "tok", [
+                (self.case["problem"], self.case["quantity"], 2, "not right")])
+            self.assertEqual(out["initial"]["proposal"]["text"], "t = 2")
+            self.assertEqual(out["proposal"]["text"], "t = 3")
+            self.assertIsNone(out["released"])
+            solve.assert_not_called()
