@@ -160,6 +160,14 @@ questions by the number of valid proposals. On questions with two
 valid steps, complete pairs fell from 9/12 to 1/12. With two invalid
 steps, they rose from 2/12 to 10/12. No step has to win by default.
 
+[Mixed 029](mixed-029.md) compares two prompts for generating a
+mathematical observation on the same 24 development questions. The
+first row counts useful observations and the second counts families
+where both versions received a useful observation. The new prompt also
+made 13 errors, up from zero under the review rubric. These rows measure
+the generated observations themselves. The study did not score any
+step verdicts or complete proofs.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

@@ -2,11 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 029](evaluations/mixed-029.md) tested starting with an equation.
+Qwen produced 10 useful observations on 24 development questions, up
+from 1, but made errors in 13. We kept the new prompt optional. The next
+experiment will ask for one intermediate step and check whether it
+follows from the conditions before passing it to the checker.
+
 [Mixed 028](evaluations/mixed-028.md) added a short observation before
 each judgment. Both verdicts were correct on 18/48 questions, down
 from 19/48. The checker rejected 33 valid steps instead of 9. We kept
-the method experimental. Next we will test whether a prompt that starts
-with a mathematical relation can produce a useful fact within budget.
+the method experimental.
 
 [Mixed 027](evaluations/mixed-027.md) tested two ways of using the
 same frozen checker. Separate scores picked the valid step on 35/48

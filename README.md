@@ -20,6 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Does starting with an equation help?** On 24 development questions,
+the original prompt produced one useful fact. The new prompt produced
+ten, but 13 responses contained a math error. We kept it optional.
+[Mixed 029 results](docs/evaluations/mixed-029.md)
+
 **Did a short observation help Qwen check a step?** On 48 new questions,
 the checker judged both proposals correctly 19 times on its own and
 18 times after reading an observation. It accepted fewer mistakes
@@ -272,6 +277,8 @@ a step on 48 new questions, then tests a cutoff for standalone decisions.
 [Mixed 028](docs/evaluations/mixed-028.md) adds a generated observation
 before each verdict. A complete pair means judging both proposals
 correctly. In Mixed 028 both can be valid or both can be wrong.
+[Mixed 029](docs/evaluations/mixed-029.md) measures the usefulness of the
+generated observations themselves on 24 development questions.
 [Study reports](docs/evaluations/README.md)
 
 </details>
