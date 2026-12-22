@@ -1,0 +1,84 @@
+"""Check one intermediate integer before optionally continuing a solution offline."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from mtai.finite_relation import check_relation
+from mtai.integer_step import gate, proposal_chat, propose
+
+
+def _load(threads):
+    from scripts.compare_steps import MODEL, REVISION
+    from scripts.sample_finite_rewards import load_base
+
+    return load_base({"model": MODEL, "revision": REVISION}, threads)
+
+
+def continue_solution(model, tokenizer, problem, quantity, released):
+    import torch
+
+    chat = [
+        {"role": "system", "content": "Solve the problem using the checked intermediate value. "
+         "Explain the remaining steps. Use synthetic reasoning in geometry."},
+        {"role": "user", "content": f"Problem\n{problem}\n\nLet t be {quantity}. "
+         f"The supplied finite constraints establish {released}."},
+    ]
+    ids = tokenizer.apply_chat_template(chat, tokenize=True, add_generation_prompt=True,
+                                        return_dict=False)
+    budget = 384
+    if len(ids) + budget > model.config.max_position_embeddings:
+        raise ValueError("Continuation exceeds context limit")
+    tokens = torch.tensor([ids], device=model.get_input_embeddings().weight.device)
+    with torch.inference_mode():
+        output = model.generate(input_ids=tokens, attention_mask=torch.ones_like(tokens),
+                                max_new_tokens=budget, do_sample=False, num_beams=1,
+                                pad_token_id=tokenizer.pad_token_id,
+                                eos_token_id=tokenizer.eos_token_id)
+    tail = output[0, len(ids):].tolist()
+    return {"text": tokenizer.decode(tail, skip_special_tokens=True),
+            "hit_limit": tokenizer.eos_token_id not in tail}
+
+
+def check(case, *, claim=None, threads=4, continue_solution_if_verified=False):
+    if not isinstance(case, dict) or set(case) != {"problem", "quantity", "spec"}:
+        raise ValueError("Supply a problem, an intermediate quantity and a finite spec")
+    if threads < 1:
+        raise ValueError("Expected a positive CPU thread count")
+    problem, quantity, spec = case["problem"], case["quantity"], case["spec"]
+    proposal_chat(problem, quantity)
+    check_relation(spec, None)  # Validate the trusted specification before loading weights.
+    loaded = None
+    if claim is None:
+        loaded = _load(threads)
+        proposal, = propose(*loaded, [(problem, quantity)])
+    else:
+        proposal = {"text": claim, "stopped": True}
+    decision = gate(spec, proposal)
+    result = {"source": "model" if claim is None else "supplied", "proposal": proposal,
+              **decision, "unchecked_continuation": None,
+              "scope": "Only the intermediate value under the supplied constraints is checked."}
+    if continue_solution_if_verified and decision["released"] is not None:
+        model, tokenizer = loaded if loaded is not None else _load(threads)
+        result["unchecked_continuation"] = continue_solution(
+            model, tokenizer, problem, quantity, decision["released"])
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", type=Path, required=True, help="Trusted problem and finite constraints in JSON")
+    parser.add_argument("--claim", help="Check a supplied relation such as 't = 4' instead of generating one")
+    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--continue", action="store_true", dest="continue_solution_if_verified",
+                        help="Only after verification, ask cached Qwen for an unchecked solution")
+    args = vars(parser.parse_args())
+    case = json.loads(args.pop("case").read_text(encoding="utf-8"))
+    print(json.dumps(check(case, **args), indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()

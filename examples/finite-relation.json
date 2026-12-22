@@ -1,0 +1,22 @@
+{
+  "problem": "A two-digit number has digit sum 11. Its tens digit is 3 less than its units digit. Find the square of the number.",
+  "quantity": "the tens digit",
+  "spec": {
+    "domains": {
+      "a": [
+        1,
+        9
+      ],
+      "b": [
+        0,
+        9
+      ]
+    },
+    "constraints": [
+      "a + b == 11",
+      "a + 3 == b"
+    ],
+    "mode": "value",
+    "target": "a"
+  }
+}

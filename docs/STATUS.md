@@ -2,11 +2,15 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 030](evaluations/mixed-030.md) tested one intermediate integer
+on each of 24 development questions. With explicit constraints, exhaustive
+checking caught all 19 wrong values and retained all five correct ones.
+The checker is optional. Next we will test whether feedback after a
+rejection helps Qwen recover more correct values than a blind retry.
+
 [Mixed 029](evaluations/mixed-029.md) tested starting with an equation.
 Qwen produced 10 useful observations on 24 development questions, up
-from 1, but made errors in 13. We kept the new prompt optional. The next
-experiment will ask for one intermediate step and check whether it
-follows from the conditions before passing it to the checker.
+from 1, but made errors in 13. We kept the new prompt optional.
 
 [Mixed 028](evaluations/mixed-028.md) added a short observation before
 each judgment. Both verdicts were correct on 18/48 questions, down

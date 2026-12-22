@@ -54,6 +54,8 @@ ROWS = (
     ("Mixed 028 · Both invalid", "Complete pairs vs plain", 2, 10, 12),
     ("Mixed 029 · Development", "Useful facts vs original", 1, 10, 24),
     ("Mixed 029 · Development", "Both versions useful", 0, 3, 12),
+    ("Mixed 030 · Correct values", "Passed to next step", 5, 5, 24),
+    ("Mixed 030 · Wrong values", "Blocked before next step", 0, 19, 19),
 )
 
 INK, MUTED = "#162d43", "#50647a"

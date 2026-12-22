@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 030 · Checking an intermediate integer](mixed-030.md)**
+tested 24 proposals against independently specified finite constraints.
+The check blocked 19 wrong values and kept five correct ones. No
+incorrect value was replaced or counted as a solved question.
+
 **[Mixed 029 · Starting with a mathematical relation](mixed-029.md)**
 compared two prompts on 24 development questions. Useful observations
 rose from 1 to 10, but 13 new responses contained a math error. The
