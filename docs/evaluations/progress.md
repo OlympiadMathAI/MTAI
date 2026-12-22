@@ -153,6 +153,13 @@ both orders. Abstentions count as misses. The second row requires two
 correct verdicts per question. Calibration on 24 development questions
 selected the existing cutoff, so both methods scored 20/48 on the test.
 
+[Mixed 028](mixed-028.md) adds a short observation from base Qwen.
+Both methods judge the same 96 proposals. The first two rows count
+correct verdicts and complete pairs. The other three split the 48
+questions by the number of valid proposals. On questions with two
+valid steps, complete pairs fell from 9/12 to 1/12. With two invalid
+steps, they rose from 2/12 to 10/12. No step has to win by default.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

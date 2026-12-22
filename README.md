@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Did a short observation help Qwen check a step?** On 48 new questions,
+the checker judged both proposals correctly 19 times on its own and
+18 times after reading an observation. It accepted fewer mistakes
+(28 → 9) but rejected more valid steps (9 → 33). All 48 observations
+hit the token limit. [Mixed 028 results](docs/evaluations/mixed-028.md)
+
 **Does seeing both steps help Qwen choose?** On 48 new questions,
 scoring each step separately ranked the valid step higher **35 times**.
 Direct comparison picked it in both orders **11 times**. On 29 questions
@@ -263,8 +269,10 @@ layer with a frozen layer and with digit prediction on new questions.
 seeds with the previous digit checker on the same 32 held-out pairs.
 [Mixed 027](docs/evaluations/mixed-027.md) compares two ways of choosing
 a step on 48 new questions, then tests a cutoff for standalone decisions.
-A complete pair requires accepting the sound step and rejecting its
-faulty alternative. [Study reports](docs/evaluations/README.md)
+[Mixed 028](docs/evaluations/mixed-028.md) adds a generated observation
+before each verdict. A complete pair means judging both proposals
+correctly. In Mixed 028 both can be valid or both can be wrong.
+[Study reports](docs/evaluations/README.md)
 
 </details>
 
