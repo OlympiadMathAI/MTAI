@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 029 · Starting with a mathematical relation](mixed-029.md)**
+compared two prompts on 24 development questions. Useful observations
+rose from 1 to 10, but 13 new responses contained a math error. The
+prompt did not qualify for a fresh test with the step checker.
+
 **[Mixed 028 · Checking the condition](mixed-028.md)** compared the
 same standalone checker with and without an observation from base Qwen.
 Complete pairs fell from 19/48 to 18/48. False acceptances fell from

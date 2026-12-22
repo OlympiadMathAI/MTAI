@@ -36,12 +36,18 @@ to 33. Complete pairs fell from 19/48 to 18/48. All 48 observations
 used the full budget and only five contained a clear, useful fact
 specific to the changed condition.
 
-1. On a small development set, ask for the mathematical relation first.
-   Check whether it is complete, correct and specific to the condition
-   before spending another test set on the prompt.
-2. Compare that prompt with the original and with neutral text of
-   matching length on fresh families. Track both error directions,
-   including questions where both proposals have the same truth value.
+In [Mixed 029](evaluations/mixed-029.md), asking for a relation first
+raised useful observations from 1/24 to 10/24 on development questions.
+Thirteen responses contained an error, including all six number theory
+responses. The prompt missed three of the four criteria for testing
+it with the checker.
+
+1. Try just one intermediate step on separate development problems.
+   Check it by substitution or a counterexample where possible. Focus on
+   number theory and counting. Track wrong claims alongside useful ones.
+2. If the generator meets the development criteria, test the checker
+   on fresh families with the original prompt and neutral text of
+   matching length as controls. Track false accepts and false rejects.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.
