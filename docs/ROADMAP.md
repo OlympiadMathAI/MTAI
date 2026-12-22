@@ -42,12 +42,19 @@ Thirteen responses contained an error, including all six number theory
 responses. The prompt missed three of the four criteria for testing
 it with the checker.
 
-1. Try just one intermediate step on separate development problems.
-   Check it by substitution or a counterexample where possible. Focus on
-   number theory and counting. Track wrong claims alongside useful ones.
-2. If the generator meets the development criteria, test the checker
-   on fresh families with the original prompt and neutral text of
-   matching length as controls. Track false accepts and false rejects.
+In [Mixed 030](evaluations/mixed-030.md), the finite checker retained
+five correct intermediate integers and blocked all 19 wrong proposals.
+It required an independently supplied mathematical model for each
+question. Those 19 questions remained unresolved.
+
+1. On fresh development problems, compare a second attempt after
+   rejection with and without feedback. Give the reason for rejection
+   without revealing the target value, feasible count or worked answer.
+   Check every new proposal and measure how many correct steps we recover.
+2. Keep the separate experiment with free-form observations on hold.
+   If the generator meets the development criteria, test the step
+   checker with the original prompt and neutral text of matching length
+   as controls. Track false accepts and false rejects.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.

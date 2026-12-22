@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Can we catch a wrong number before Qwen uses it?** On 24 new
+development questions, Qwen got five intermediate values right. A finite
+checker kept all five and blocked the other 19. The checker needs
+explicit constraints for each problem. It cannot verify an entire proof.
+[Mixed 030 results and local example](docs/evaluations/mixed-030.md)
+
 **Does starting with an equation help?** On 24 development questions,
 the original prompt produced one useful fact. The new prompt produced
 ten, but 13 responses contained a math error. We kept it optional.
@@ -279,6 +285,8 @@ before each verdict. A complete pair means judging both proposals
 correctly. In Mixed 028 both can be valid or both can be wrong.
 [Mixed 029](docs/evaluations/mixed-029.md) measures the usefulness of the
 generated observations themselves on 24 development questions.
+[Mixed 030](docs/evaluations/mixed-030.md) tracks correct integer values
+passed on and incorrect ones blocked on a separate development set.
 [Study reports](docs/evaluations/README.md)
 
 </details>

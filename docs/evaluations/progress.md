@@ -168,6 +168,12 @@ made 13 errors, up from zero under the review rubric. These rows measure
 the generated observations themselves. The study did not score any
 step verdicts or complete proofs.
 
+[Mixed 030](mixed-030.md) uses the same 24 integer proposals twice.
+The history shows five correct values passed on in each case. The
+second diagnostic row focuses on the 19 wrong proposals. Without
+checking, none were blocked. With the finite constraints, all 19
+were blocked. Those rejections do not count as correct answers.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.
