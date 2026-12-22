@@ -56,6 +56,9 @@ ROWS = (
     ("Mixed 029 · Development", "Both versions useful", 0, 3, 12),
     ("Mixed 030 · Correct values", "Passed to next step", 5, 5, 24),
     ("Mixed 030 · Wrong values", "Blocked before next step", 0, 19, 19),
+    ("Mixed 031 · Recoveries", "High or low vs rejection only", 0, 0, 21),
+    ("Mixed 031 · Closer on retry", "Reduced absolute error", 0, 1, 21),
+    ("Mixed 031 · Verified total", "Including first successes", 3, 3, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

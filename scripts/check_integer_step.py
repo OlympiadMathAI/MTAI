@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from mtai.finite_relation import check_relation
+from mtai.integer_retry import MODES, retry_once
 from mtai.integer_step import gate, proposal_chat, propose
 
 
@@ -43,11 +44,13 @@ def continue_solution(model, tokenizer, problem, quantity, released):
             "hit_limit": tokenizer.eos_token_id not in tail}
 
 
-def check(case, *, claim=None, threads=4, continue_solution_if_verified=False):
+def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, retry=None):
     if not isinstance(case, dict) or set(case) != {"problem", "quantity", "spec"}:
         raise ValueError("Supply a problem, an intermediate quantity and a finite spec")
     if threads < 1:
         raise ValueError("Expected a positive CPU thread count")
+    if retry is not None and retry not in MODES:
+        raise ValueError("Expected blind or feedback")
     problem, quantity, spec = case["problem"], case["quantity"], case["spec"]
     proposal_chat(problem, quantity)
     check_relation(spec, None)  # Validate the trusted specification before loading weights.
@@ -61,10 +64,19 @@ def check(case, *, claim=None, threads=4, continue_solution_if_verified=False):
     result = {"source": "model" if claim is None else "supplied", "proposal": proposal,
               **decision, "unchecked_continuation": None,
               "scope": "Only the intermediate value under the supplied constraints is checked."}
-    if continue_solution_if_verified and decision["released"] is not None:
+    if retry is not None and decision["verdict"]["status"] == "refuted":
+        if loaded is None:
+            loaded = _load(threads)
+        revision = retry_once(*loaded, problem, quantity, spec, proposal, retry)
+        if revision is None:
+            raise RuntimeError("Refutation changed on recheck")
+        # Preserve the initial evidence. Only the final proposal may reach the solver.
+        result["initial"] = {"source": result["source"], "proposal": proposal, **decision}
+        result.update(revision, source="model retry")
+    if continue_solution_if_verified and result["released"] is not None:
         model, tokenizer = loaded if loaded is not None else _load(threads)
         result["unchecked_continuation"] = continue_solution(
-            model, tokenizer, problem, quantity, decision["released"])
+            model, tokenizer, problem, quantity, result["released"])
     return result
 
 
@@ -73,6 +85,8 @@ def main():
     parser.add_argument("--case", type=Path, required=True, help="Trusted problem and finite constraints in JSON")
     parser.add_argument("--claim", help="Check a supplied relation such as 't = 4' instead of generating one")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--retry", choices=MODES,
+                        help="After a refutation, retry once with rejection alone or a high/low hint")
     parser.add_argument("--continue", action="store_true", dest="continue_solution_if_verified",
                         help="Only after verification, ask cached Qwen for an unchecked solution")
     args = vars(parser.parse_args())

@@ -2,11 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 031](evaluations/mixed-031.md) tested one retry on the same 21
+rejected intermediate integers. Rejection alone recovered 0. Adding a high
+or low hint also recovered 0. Both policies finished at 3/24 verified steps.
+The next test will hide the rejected value and compare a direct retry with
+an expression evaluated by the exact calculator.
+
 [Mixed 030](evaluations/mixed-030.md) tested one intermediate integer
 on each of 24 development questions. With explicit constraints, exhaustive
 checking caught all 19 wrong values and retained all five correct ones.
-The checker is optional. Next we will test whether feedback after a
-rejection helps Qwen recover more correct values than a blind retry.
+The checker is optional.
 
 [Mixed 029](evaluations/mixed-029.md) tested starting with an equation.
 Qwen produced 10 useful observations on 24 development questions, up

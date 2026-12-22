@@ -9,6 +9,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 031 · Can Qwen repair a rejected integer?](mixed-031.md)** Both
+retry policies recovered 0/21. Qwen repeated the rejected integer 17 times
+after a plain rejection and 18 times with a high or low hint.
+
 **[Mixed 030 · Checking an intermediate integer](mixed-030.md)**
 tested 24 proposals against independently specified finite constraints.
 The check blocked 19 wrong values and kept five correct ones. No
