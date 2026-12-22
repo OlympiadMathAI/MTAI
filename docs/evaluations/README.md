@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 027 · Comparing two proposed steps](mixed-027.md)** used
+the same frozen checker on 48 fresh questions. Separate scores picked
+the valid step 35 times. Direct comparison picked it in both orders
+11 times and abstained 29 times. Calibration left the cutoff unchanged.
+
 **[Mixed 026 · Digit replication](mixed-026.md)** tested three seeds on
 sixteen fresh families. They completed 23, 23 and 19 of 32 pairs.
 The previous checker completed 23. All three repeated the same ten

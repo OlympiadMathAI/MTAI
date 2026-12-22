@@ -147,6 +147,12 @@ each of the three rows. Seeds 42 and 137 matched it and seed 2027
 completed four fewer pairs. These rows reuse the same sixteen
 families. The earlier Mixed 025 study used different questions.
 
+[Mixed 027](mixed-027.md) keeps the weights fixed. The first row
+compares the higher standalone score with choosing the valid step in
+both orders. Abstentions count as misses. The second row requires two
+correct verdicts per question. Calibration on 24 development questions
+selected the existing cutoff, so both methods scored 20/48 on the test.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.
