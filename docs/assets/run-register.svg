@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4503" width="1200" height="4503" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4575" width="1200" height="4575" role="img" aria-labelledby="title desc">
 <title id="title">Run register</title><desc id="desc">Study names, example counts, changes, scores and differences in percentage points. Source reports and additional variants are linked in the accessible table.</desc>
 <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<rect x="0.0" y="0.0" width="1200.0" height="4503.0" rx="0" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1200.0" height="4575.0" rx="0" fill="#ffffff"/>
 <rect x="0.0" y="0.0" width="1200.0" height="7.0" rx="0" fill="#215ccd"/>
 <text x="40.0" y="46.0" font-size="17" fill="#215ccd" font-weight="700" text-anchor="start">MTAI    /    EXPERIMENTS</text>
 <text x="40.0" y="95.0" font-size="38" fill="#132e48" font-weight="700" text-anchor="start">Run register</text>
@@ -718,61 +718,76 @@
 <line x1="1110.0" y1="3853.0" x2="1110.0" y2="3867.0" stroke="#8da4b9" stroke-width="1"/>
 <line x1="1110.0" y1="3860.0" x2="1060.0" y2="3860.0" stroke="#b43b25" stroke-width="5"/>
 <circle cx="1060.0" cy="3860.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
-<text x="40.0" y="3929.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Δ points = 100 × (result − reference) / test size. An unscored test has no measured change.</text>
-<text x="40.0" y="3990.0" font-size="28" fill="#132e48" font-weight="700" text-anchor="start">Step checkers · each variant</text>
-<text x="40.0" y="4022.0" font-size="18" fill="#49617a" font-weight="400" text-anchor="start">The panels use different questions. Compare models within each panel.</text>
-<rect x="40.0" y="4046.0" width="550.0" height="252.0" rx="12" fill="#f2f6fa"/>
-<text x="62.0" y="4082.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">Mixed 025</text>
-<text x="286.0" y="4082.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Verdicts</text>
-<text x="404.0" y="4082.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Pairs</text>
-<text x="520.0" y="4082.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Families</text>
-<text x="62.0" y="4122.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Qwen</text>
-<text x="286.0" y="4122.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
-<text x="404.0" y="4122.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
-<text x="520.0" y="4122.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
-<text x="62.0" y="4160.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Digit</text>
-<text x="286.0" y="4160.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">20/32</text>
-<text x="404.0" y="4160.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">5/16</text>
-<text x="520.0" y="4160.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">1/8</text>
-<text x="62.0" y="4198.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Fixed</text>
-<text x="286.0" y="4198.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
-<text x="404.0" y="4198.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
-<text x="520.0" y="4198.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
-<text x="62.0" y="4236.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Binary</text>
-<text x="286.0" y="4236.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
-<text x="404.0" y="4236.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
-<text x="520.0" y="4236.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
-<rect x="610.0" y="4046.0" width="550.0" height="252.0" rx="12" fill="#f2f6fa"/>
-<text x="632.0" y="4082.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">Mixed 026</text>
-<text x="856.0" y="4082.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Verdicts</text>
-<text x="974.0" y="4082.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Pairs</text>
-<text x="1090.0" y="4082.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Families</text>
-<text x="632.0" y="4122.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Original Qwen</text>
-<text x="856.0" y="4122.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">32/64</text>
-<text x="974.0" y="4122.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/32</text>
-<text x="1090.0" y="4122.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/16</text>
-<text x="632.0" y="4160.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Mixed 025 digit</text>
-<text x="856.0" y="4160.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
-<text x="974.0" y="4160.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
-<text x="1090.0" y="4160.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">10/16</text>
-<text x="632.0" y="4198.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 42</text>
-<text x="856.0" y="4198.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
-<text x="974.0" y="4198.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
-<text x="1090.0" y="4198.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">11/16</text>
-<text x="632.0" y="4236.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 137</text>
-<text x="856.0" y="4236.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
-<text x="974.0" y="4236.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
-<text x="1090.0" y="4236.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">11/16</text>
-<text x="632.0" y="4274.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 2027</text>
-<text x="856.0" y="4274.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">50/64</text>
-<text x="974.0" y="4274.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">19/32</text>
-<text x="1090.0" y="4274.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">9/16</text>
-<text x="40.0" y="4345.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">What counts as a complete pair?</text>
-<text x="40.0" y="4380.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">Illustration · Each vertex of a convex octagon connects to five nonadjacent vertices.</text>
-<text x="40.0" y="4414.0" font-size="18" fill="#007760" font-weight="700" text-anchor="start">Accept</text>
-<text x="129.0" y="4414.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">8 × 5 ÷ 2 = 20 diagonals. Each diagonal has two endpoints.</text>
-<text x="40.0" y="4446.0" font-size="18" fill="#b43b25" font-weight="700" text-anchor="start">Reject</text>
-<text x="129.0" y="4446.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">8 × 5 = 40 diagonals. This counts each diagonal twice.</text>
-<text x="40.0" y="4485.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">A pair requires both decisions. A family requires both pairs after a change to the question.</text>
+<rect x="24.0" y="3885.0" width="1152.0" height="72.0" rx="6" fill="#f2f6fa"/>
+<text x="40.0" y="3926.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">028</text>
+<text x="104.0" y="3914.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Mixed</text>
+<text x="104.0" y="3938.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="3914.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Add an observation before step checks</text>
+<text x="353.0" y="3938.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete pairs</text>
+<text x="804.0" y="3914.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">19/48</text>
+<text x="804.0" y="3938.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Plain checker</text>
+<text x="975.0" y="3914.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">18/48</text>
+<text x="975.0" y="3938.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">With observation</text>
+<text x="1110.0" y="3914.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-2.08</text>
+<line x1="1060.0" y1="3932.0" x2="1160.0" y2="3932.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="3925.0" x2="1110.0" y2="3939.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="3932.0" x2="1107.9" y2="3932.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1107.9" cy="3932.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
+<text x="40.0" y="4001.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">Δ points = 100 × (result − reference) / test size. An unscored test has no measured change.</text>
+<text x="40.0" y="4062.0" font-size="28" fill="#132e48" font-weight="700" text-anchor="start">Step checkers · each variant</text>
+<text x="40.0" y="4094.0" font-size="18" fill="#49617a" font-weight="400" text-anchor="start">The panels use different questions. Compare models within each panel.</text>
+<rect x="40.0" y="4118.0" width="550.0" height="252.0" rx="12" fill="#f2f6fa"/>
+<text x="62.0" y="4154.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">Mixed 025</text>
+<text x="286.0" y="4154.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Verdicts</text>
+<text x="404.0" y="4154.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Pairs</text>
+<text x="520.0" y="4154.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Families</text>
+<text x="62.0" y="4194.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Qwen</text>
+<text x="286.0" y="4194.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
+<text x="404.0" y="4194.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
+<text x="520.0" y="4194.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="62.0" y="4232.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Digit</text>
+<text x="286.0" y="4232.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">20/32</text>
+<text x="404.0" y="4232.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">5/16</text>
+<text x="520.0" y="4232.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">1/8</text>
+<text x="62.0" y="4270.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Fixed</text>
+<text x="286.0" y="4270.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
+<text x="404.0" y="4270.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
+<text x="520.0" y="4270.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<text x="62.0" y="4308.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Binary</text>
+<text x="286.0" y="4308.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">16/32</text>
+<text x="404.0" y="4308.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/16</text>
+<text x="520.0" y="4308.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/8</text>
+<rect x="610.0" y="4118.0" width="550.0" height="252.0" rx="12" fill="#f2f6fa"/>
+<text x="632.0" y="4154.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">Mixed 026</text>
+<text x="856.0" y="4154.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Verdicts</text>
+<text x="974.0" y="4154.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Pairs</text>
+<text x="1090.0" y="4154.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">Families</text>
+<text x="632.0" y="4194.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Original Qwen</text>
+<text x="856.0" y="4194.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">32/64</text>
+<text x="974.0" y="4194.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">0/32</text>
+<text x="1090.0" y="4194.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">0/16</text>
+<text x="632.0" y="4232.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Mixed 025 digit</text>
+<text x="856.0" y="4232.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
+<text x="974.0" y="4232.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1090.0" y="4232.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">10/16</text>
+<text x="632.0" y="4270.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 42</text>
+<text x="856.0" y="4270.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
+<text x="974.0" y="4270.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1090.0" y="4270.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">11/16</text>
+<text x="632.0" y="4308.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 137</text>
+<text x="856.0" y="4308.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">54/64</text>
+<text x="974.0" y="4308.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">23/32</text>
+<text x="1090.0" y="4308.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">11/16</text>
+<text x="632.0" y="4346.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Seed 2027</text>
+<text x="856.0" y="4346.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">50/64</text>
+<text x="974.0" y="4346.0" font-size="18" fill="#215ccd" font-weight="700" text-anchor="middle">19/32</text>
+<text x="1090.0" y="4346.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="middle">9/16</text>
+<text x="40.0" y="4417.0" font-size="21" fill="#132e48" font-weight="700" text-anchor="start">What counts as a complete pair?</text>
+<text x="40.0" y="4452.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">Illustration · Each vertex of a convex octagon connects to five nonadjacent vertices.</text>
+<text x="40.0" y="4486.0" font-size="18" fill="#007760" font-weight="700" text-anchor="start">Accept</text>
+<text x="129.0" y="4486.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">8 × 5 ÷ 2 = 20 diagonals. Each diagonal has two endpoints.</text>
+<text x="40.0" y="4518.0" font-size="18" fill="#b43b25" font-weight="700" text-anchor="start">Reject</text>
+<text x="129.0" y="4518.0" font-size="18" fill="#132e48" font-weight="400" text-anchor="start">8 × 5 = 40 diagonals. This counts each diagonal twice.</text>
+<text x="40.0" y="4557.0" font-size="17" fill="#49617a" font-weight="400" text-anchor="start">A pair requires both decisions. A family requires both pairs after a change to the question.</text>
 </g>
 </svg>

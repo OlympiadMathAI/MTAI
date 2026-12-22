@@ -30,12 +30,18 @@ both orders and abstained on 29. The development split selected the
 existing cutoff. It produced 20/48 complete pairs, including just 4/16
 when the wording changed but the numbers stayed fixed.
 
-1. Test whether naming the relevant condition and checking its consequence
-   before judging a step reduces false acceptances. Compare with the
-   frozen checker on fresh families, especially changes in wording.
-2. Include pairs where both steps are wrong or both are valid. Score
-   each verdict separately and count how often the checker accepts a
-   mistake or rejects a valid step. Keep tuning separate from testing.
+In [Mixed 028](evaluations/mixed-028.md), a generated observation
+reduced false accepts from 28 to 9 but increased false rejects from 9
+to 33. Complete pairs fell from 19/48 to 18/48. All 48 observations
+used the full budget and only five contained a clear, useful fact
+specific to the changed condition.
+
+1. On a small development set, ask for the mathematical relation first.
+   Check whether it is complete, correct and specific to the condition
+   before spending another test set on the prompt.
+2. Compare that prompt with the original and with neutral text of
+   matching length on fresh families. Track both error directions,
+   including questions where both proposals have the same truth value.
 3. Require gains on fresh problems and independently checked complete
    proofs before using any checker to reward generation. Keep reserved
    proof sets separate from model selection.

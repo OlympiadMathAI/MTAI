@@ -2,12 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 028](evaluations/mixed-028.md) added a short observation before
+each judgment. Both verdicts were correct on 18/48 questions, down
+from 19/48. The checker rejected 33 valid steps instead of 9. We kept
+the method experimental. Next we will test whether a prompt that starts
+with a mathematical relation can produce a useful fact within budget.
+
 [Mixed 027](evaluations/mixed-027.md) tested two ways of using the
 same frozen checker. Separate scores picked the valid step on 35/48
 questions. Direct comparison picked it in both orders on 11/48 and
 abstained on 29. The existing cutoff got both verdicts right on 20/48.
-Next we will test whether explicitly checking the relevant condition
-helps the model reject invalid steps.
 
 [Mixed 026](evaluations/mixed-026.md) tested three new digit checkers
 on 16 fresh held-out problem families. Seeds 42 and 137 matched the

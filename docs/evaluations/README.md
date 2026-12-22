@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 028 · Checking the condition](mixed-028.md)** compared the
+same standalone checker with and without an observation from base Qwen.
+Complete pairs fell from 19/48 to 18/48. False acceptances fell from
+28 to 9 while false rejections rose from 9 to 33.
+
 **[Mixed 027 · Comparing two proposed steps](mixed-027.md)** used
 the same frozen checker on 48 fresh questions. Separate scores picked
 the valid step 35 times. Direct comparison picked it in both orders

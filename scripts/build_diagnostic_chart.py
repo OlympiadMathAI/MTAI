@@ -47,6 +47,11 @@ ROWS = (
     ("Mixed 026 · Seed 2027", "Complete pairs vs 025 digit", 23, 19, 32),
     ("Mixed 027 · Choice", "Both orders vs separate scores", 35, 11, 48),
     ("Mixed 027 · Cutoff", "Complete pairs vs zero", 20, 20, 48),
+    ("Mixed 028 · Verdicts", "With observation vs plain", 59, 54, 96),
+    ("Mixed 028 · Complete pairs", "With observation vs plain", 19, 18, 48),
+    ("Mixed 028 · One valid", "Complete pairs vs plain", 8, 7, 24),
+    ("Mixed 028 · Both valid", "Complete pairs vs plain", 9, 1, 12),
+    ("Mixed 028 · Both invalid", "Complete pairs vs plain", 2, 10, 12),
 )
 
 INK, MUTED = "#162d43", "#50647a"
