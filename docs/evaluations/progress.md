@@ -210,6 +210,13 @@ be read separately from unaided accuracy. The operation row checks the
 choice against a reference expression. The pair and total rows include
 nine correct first attempts.
 
+Mixed 037 compares two assisted calculations on the same 20 mistakes.
+The phrase and planned operation stayed fixed. Only the second method
+received an explanation. The baseline row separately compares a
+self-selected phrase with a supplied phrase. The operation row counts
+expressions that ended in the planned operation. Pair and total rows
+retain four correct first attempts.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

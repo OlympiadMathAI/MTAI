@@ -20,6 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Did a conceptual hint help Qwen?** In [Mixed 037](docs/evaluations/mixed-037.md),
+Qwen verified **10/24** intermediate integers with its own plan, **11/24**
+with a supplied phrase and **12/24** with a short explanation added.
+The explanation changed nine calculations and fixed one additional step.
+
 **Can Qwen use a supplied hint?** In [Mixed 036](docs/evaluations/mixed-036.md),
 Qwen verified **12/24** intermediate integers with its own choice of phrase.
 An evaluator-supplied phrase raised the assisted total to **13/24**.
@@ -351,6 +356,9 @@ from the quoted phrase helps Qwen identify the condition.
 
 [Mixed 036](docs/evaluations/mixed-036.md) separates Qwen's own choice of
 phrase from a retry with a supplied phrase.
+
+[Mixed 037](docs/evaluations/mixed-037.md) holds the supplied plan fixed
+and adds a conceptual explanation before calculation.
 
 [Study reports](docs/evaluations/README.md)
 

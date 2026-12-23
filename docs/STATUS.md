@@ -2,11 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 037](evaluations/mixed-037.md) tested conceptual hints after planning.
+Qwen recovered 6 of 20 mistakes with its own phrase, 7 with a supplied
+phrase and 8 with the same supplied plan plus an explanation. All four
+geometry expressions changed, yet the values stayed the same. The next
+test will ask Qwen to identify what changes before calculating.
+
 [Mixed 036](evaluations/mixed-036.md) tested whether supplying a phrase
 from the question would help Qwen use the relevant condition. The
 self-selected planner recovered 3/15 misses. The assisted planner recovered
-4/15. The two wrote identical formulas in 14 cases. The next comparison
-will test whether explaining the mathematical relation adds value.
+4/15. The two wrote identical formulas in 14 cases.
 
 [Mixed 035](evaluations/mixed-035.md) added an optional planner that
 excludes digits from the selected phrase. The number of quotes containing
