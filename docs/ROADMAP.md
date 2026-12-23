@@ -47,12 +47,11 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. [Mixed 034](evaluations/mixed-034.md) found that every selected phrase
-   contained a number. Test whether excluding digits from the quoted phrase
-   helps Qwen identify the condition. Compare against the current planner
-   and the expression alone on fresh pairs. Keep all numbers visible for
-   calculation, keep the changed word hidden from the planner as a label,
-   and count losses alongside gains.
+1. [Mixed 035](evaluations/mixed-035.md) found that excluding digits changed
+   the selected phrases but recovered no extra steps. On fresh questions,
+   compare Qwen's own phrase with a human-selected phrase from the problem.
+   Supply no operation, formula or value. Publish the assisted results
+   separately to distinguish finding the condition from using it.
 2. Keep the separate experiment with free-form observations on hold. If the
    generator meets the development criteria, test the step checker with the
    original prompt and neutral text of matching length as controls. Track
