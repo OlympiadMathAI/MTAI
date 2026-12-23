@@ -20,6 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Can Qwen adapt a formula when the problem changes?** In [Mixed 033](docs/evaluations/mixed-033.md),
+writing an expression recovered **8 of 18** mistakes. A fresh integer guess
+recovered **0**. The expression method finished at **14/24** verified steps,
+but got all four versions right in just **2 of 6** problem families.
+
 **Does writing the calculation help?** In [Mixed 032](docs/evaluations/mixed-032.md),
 Qwen wrote an expression for the exact calculator and recovered **6 of 19**
 rejected steps. A fresh integer guess recovered **2 of 19**. Including the
@@ -320,6 +325,8 @@ passed on and incorrect ones blocked on a separate development set.
 on exactly the same rejected values.
 [Mixed 032](docs/evaluations/mixed-032.md) compares fresh attempts with
 and without the exact calculator.
+[Mixed 033](docs/evaluations/mixed-033.md) checks what happens when the numbers
+and the condition change independently.
 [Study reports](docs/evaluations/README.md)
 
 </details>

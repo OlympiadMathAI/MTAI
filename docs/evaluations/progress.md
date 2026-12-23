@@ -185,6 +185,12 @@ The verified totals include five correct first attempts. The two methods
 finished at 7/24 and 11/24. These are intermediate values on a new panel of
 questions. They do not measure complete solutions or a change in weights.
 
+Mixed 033 compares a direct retry and an expression retry on the same 18
+mistakes. The condition and number rows each require both questions in a
+pair to pass. The family row requires all four versions. These totals keep
+first-pass successes. The panel contains 12 number theory questions and
+four each in the other three subjects.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

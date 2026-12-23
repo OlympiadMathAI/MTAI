@@ -2,12 +2,18 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 033](evaluations/mixed-033.md) varied the condition and the numbers
+independently. Writing a calculation recovered 8 of 18 rejected steps.
+A direct guess recovered none. The two methods finished at 14/24 and 6/24
+respectively. The expression method solved all four variants in two families
+out of six. Next we will test whether identifying the decisive condition
+before choosing an operation helps on fresh pairs.
+
 [Mixed 032](evaluations/mixed-032.md) compared two fresh retries after
 hiding the rejected value. A direct integer guess recovered 2 of 19 errors.
 Writing an expression for the calculator recovered 6. The verifier released
 7/24 and 11/24 intermediate values respectively, including five initial
-successes. Neither method solved the six number theory steps. Next we will
-check the formulas on fresh pairs with different conditions and numbers.
+successes. Neither method solved the six number theory steps.
 
 [Mixed 031](evaluations/mixed-031.md) tested one retry on the same 21
 rejected intermediate integers. Rejection alone recovered 0. Adding a high
