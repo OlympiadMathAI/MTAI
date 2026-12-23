@@ -37,12 +37,15 @@ def build_parser() -> argparse.ArgumentParser:
     solve.add_argument("--max-new-tokens", type=int, default=1024)
     solve.add_argument("--calculator", action="store_true",
                        help="Let Qwen request one exact local calculation before writing its answer")
-    solve.add_argument("--gemini", action="store_true", help="Explicitly enable one Gemini API ideas request")
+    solve.add_argument("--gemini", action="store_true", help="Enable Gemini ideas (one request by default)")
+    solve.add_argument("--gemini-replans", type=int, default=0,
+                       help="Extra Gemini strategies after failed local repairs (0-3). Requires --gemini "
+                            "and --statement-file. Sends the problem, previous ideas and a failure category.")
     solve.add_argument("--gemini-model", help="Available model ID, or set GEMINI_MODEL")
     solve.add_argument("--gemini-max-tokens", type=int, default=768)
     solve.add_argument("--solution-file", type=Path, help="Replay an existing informal candidate instead of generating one")
     solve.add_argument("--proof-repair-attempts", type=int, default=0,
-                       help="Additional Qwen proof attempts after Lean rejection (0-3; default 0)")
+                       help="Additional local Qwen repairs per strategy after rejection (0-3, default 0)")
     verify = commands.add_parser("verify", help="Check supplied Lean statement and proof without model/API use")
     for command in (solve, verify):
         command.add_argument("--statement-file", type=Path, required=command is verify,
@@ -88,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
                 device=args.device, max_new_tokens=args.max_new_tokens, threads=args.threads,
                 use_calculator=args.calculator,
                 use_gemini=args.gemini, gemini_model=args.gemini_model,
+                gemini_replans=args.gemini_replans,
                 gemini_max_tokens=args.gemini_max_tokens, statement=statement, proof=proof,
                 solution=_read(args.solution_file), lean_command=command,
                 timeout_seconds=args.lean_timeout,

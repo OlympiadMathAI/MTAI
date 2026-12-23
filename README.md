@@ -155,8 +155,8 @@ accuracy. [Completed work and next steps](docs/STATUS.md) ·
 
 | Component | Role | Output |
 |---|---|---|
-| **Gemini** · optional | Suggest approaches, useful lemmas, and constructions | Ideas for the solver |
-| **Qwen** · local | Draft a solution and, when requested, propose a Lean proof | Unverified candidate |
+| **Gemini** · optional | Suggest an approach and, when enabled, rethink it after a failed proof | Ideas for the solver |
+| **Qwen** · local | Draft a solution, propose a Lean proof and use diagnostics to repair it | Unverified candidate |
 | **Lean 4** · local | Check the proof against an explicit formal statement | Compiler result and axiom audit |
 
 ```mermaid
@@ -164,16 +164,17 @@ flowchart LR
     P[Problem] --> Q[Qwen solution]
     P -. optional .-> G[Gemini ideas]
     G --> Q
-    S[Human-reviewed Lean statement] --> F[Candidate Lean proof]
+    S[Human-reviewed Lean statement] --> F[Qwen proposes a Lean proof]
     Q --> F
     F --> L[Lean kernel + axiom audit]
-    L --> R[Verified statement or rejection]
+    L --> R[Verification result]
+    L -. local repair .-> F
+    L -. optional new approach .-> G
 ```
 
-**Verification has a precise scope:** Lean checks the supplied formal theorem.
-A person must confirm that theorem represents the original problem. An English
-answer, a model's confidence, or successful generation alone is never a verified
-proof. The current verifier uses Lean's bundled `Std` library; Mathlib integration
+**Lean checks the supplied formal theorem.** A person must confirm that the
+theorem represents the original problem. The English solution remains
+unverified. The verifier uses Lean's bundled `Std` library. Mathlib integration
 and broader automatic formalization are future work.
 
 ## Quick start
@@ -214,11 +215,11 @@ your own. The first local inference downloads the pinned base weights; add
 
 To request a formal proof, add `--statement-file` with a reviewed Lean proposition.
 To check an existing proof alongside a solution, also add `--proof-file`.
-Generated proof attempts can fail: the current Qwen adapter was trained on
-natural-language mathematics, not Lean proof data.
+The current Qwen adapter was trained on natural-language mathematics and
+can struggle to produce valid Lean syntax.
 Add `--proof-repair-attempts 2` to let Qwen revise rejected proofs using Lean's
 diagnostics while keeping the supplied theorem unchanged. Repairs are disabled
-by default; see the [bounded repair guide](docs/lean-verifier.md#bounded-proof-repair).
+by default. See the [bounded repair guide](docs/lean-verifier.md#bounded-proof-repair).
 
 ### 3. Add Gemini ideas
 
@@ -229,9 +230,25 @@ python -m mtai solve --gemini --adapter outputs/math-soup --problem "Your math p
 ```
 
 Choose a Gemini model available to your account using `GEMINI_MODEL` or
-`--gemini-model`. Gemini is explicitly enabled per run; the local Qwen and Lean
-paths do not need its key. Keep API use within your account's free quota. MTAI
+`--gemini-model`. The local Qwen and Lean paths work without a Gemini key.
+Keep API use within your account's free quota. MTAI
 does not buy compute, start training, or enable billing.
+
+### 4. Let Qwen repair a proof and Gemini suggest a new approach
+
+With the dependencies above, try the [addition theorem](lean/examples/add_zero.statement)
+using the pinned Qwen base model. This example works without a trained adapter.
+
+```sh
+python -m mtai solve --base-model Qwen/Qwen2.5-Math-1.5B-Instruct --revision aafeb0fc6f22cbf0eaeed126eff8be45b0360a35 --problem "Prove that adding zero to a natural number leaves it unchanged." --statement-file lean/examples/add_zero.statement --gemini --proof-repair-attempts 1 --gemini-replans 1
+```
+
+Gemini suggests a strategy. Qwen writes a solution and a proof. If Lean rejects
+the proof, Qwen gets one local repair. If that fails or repeats a proposal,
+Gemini can suggest a different strategy and Qwen starts over on the same theorem.
+This example allows at most **two Gemini requests and four proof attempts**.
+With `--gemini` alone, MTAI requests ideas once. See the
+[loop diagram](docs/architecture.md) and [what Gemini receives](docs/lean-verifier.md#asking-gemini-for-a-new-plan).
 
 Each run saves its inputs, candidate text, verification evidence, and `result.json`
 in a new directory under `outputs/mtai/`. See [architecture and result semantics](docs/architecture.md).
