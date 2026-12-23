@@ -126,39 +126,68 @@ formal statement. It leaves the original model score unchanged.
 ## Bounded proof repair
 
 The `solve` command can ask Qwen to revise a failed proof using Lean's diagnostic
-text. Enable this explicitly with `--proof-repair-attempts 2`:
+text. This example allows two local repairs.
 
 ```sh
 python -m mtai solve --adapter outputs/math-soup --offline --problem "Prove that adding zero to a natural number leaves it unchanged." --statement-file lean/examples/add_zero.statement --proof-repair-attempts 2
 ```
 
 The default is zero repairs. The allowed budget is zero to three **additional**
-proposals after the initial proof, for at most four checks in total. A supplied
+proposals per plan, for at most four checks on each plan. A supplied
 `--proof-file` can also be repaired when this option is explicitly enabled.
 The standalone `verify` command never loads Qwen or repairs the supplied proof.
 
 Every attempt uses the exact original formal statement and records its SHA-256.
-The model receives the previous proposal and bounded diagnostic text as data; it
-cannot replace the statement, introduce assumptions, or choose a compiler command.
+For a local repair, Qwen receives the previous proposal and bounded diagnostics
+as data. It cannot replace the statement, introduce assumptions, or choose a compiler command.
 Only optional feedback is shortened to fit the model context. The theorem is
 never shortened. If it and the output budget cannot fit, generation fails.
 
-The loop stops on verified acceptance, budget exhaustion, a repeated proposal,
-a timeout, an unavailable compiler, or an execution/generation error. Rejected
-proofs and malformed proof output can receive a repair attempt. Gemini is not
-called again for repairs. A failed proof does not establish that its theorem is
-false.
+### Asking Gemini for a new plan
+
+Add `--gemini --proof-repair-attempts 1 --gemini-replans 1` to a solve with a
+reviewed `--statement-file`. The [quick start](../README.md#4-let-qwen-repair-a-proof-and-gemini-suggest-a-new-approach)
+shows a complete command. Leave out `--offline` when using the Gemini API.
+
+1. Gemini proposes a strategy. Qwen drafts a solution and a Lean proof body.
+2. If Lean rejects the proof or the output is malformed, Qwen tries a local
+   repair when one is available. This step makes no Gemini request.
+3. When the local repairs run out or a proof repeats, the solver can ask Gemini
+   for a different strategy. Qwen drafts a fresh solution and proof for the
+   same theorem. A repeated proof never triggers another compiler call.
+4. A successful Lean check ends the run immediately. A repeated strategy,
+   timeout, unavailable compiler, provider or execution error, or exhaustion
+   of all attempts ends the run without verification. A failed attempt
+   cannot establish that the theorem is false.
+
+The initial Gemini request sends the original problem. A replan adds a bounded
+excerpt of Gemini's prior suggestions and a failure category chosen from a
+fixed list. The local solution, statement file, proof and raw compiler
+diagnostics stay local. Avoid including private information in the problem.
+
+`--gemini-replans` accepts **0 to 3** additional strategies and defaults to
+zero. A positive value requires both `--gemini` and `--statement-file`.
+With *N* replans and *R* local repairs, the limits are **N + 1** Gemini
+requests when enabled and **(N + 1) × (R + 1)** proof attempts. One replan and
+one repair per plan allow two requests and four attempts. With `--gemini`
+alone, the solver asks Gemini once.
+
+### Inspecting a run
+
+For a run with replanning enabled, start with `result.json`. Open
+`plans/plan-001/ideas.txt` and `plans/plan-001/solution.txt` for the first
+strategy and candidate. Later plans have their own directories.
 
 The run retains `proof-attempts/attempt-001/`, `attempt-002/`, and so on, with
 the raw proposal, extracted proof when available, feedback, verification evidence,
 and an attempt `result.json`. The main result includes `proof_attempts` and
 `proof_repair`, including the stop reason and number of repairs used. The usual
-root proof files identify the latest proposal; earlier attempt files remain.
+root proof files identify the latest proposal. Earlier attempt files remain.
 
-This adds a repair mechanism, not evidence that Qwen can solve hard formal
-problems. Integration tests use controlled proposals and the real Lean kernel
-to test transitions. Model proof success must be measured separately, and
-`original_problem_verified` remains false even after successful repair.
+Integration tests use controlled proposals and the real Lean kernel to test
+transitions. Model proof success must be measured separately. Even after a
+successful repair, `original_problem_verified` remains false. A person must
+check that the reviewed formal statement matches the original problem.
 
 ## Tests and current limits
 

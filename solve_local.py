@@ -1,6 +1,8 @@
 """Run the open math model or a trained LoRA adapter without Gemini."""
 
 import argparse
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import sys
 from pathlib import Path
@@ -43,11 +45,34 @@ def read_problem(args: argparse.Namespace) -> str:
     return problem.strip()
 
 
-def generate(args: argparse.Namespace, problem: str, *,
-             messages: list[dict[str, str]] | None = None, message_builder=None) -> str:
-    """Generate using the training chat format, or an explicit workflow prompt."""
-    if messages is not None and message_builder is not None:
-        raise ValueError("Choose explicit messages or a tokenizer-aware message builder, not both.")
+_session = ContextVar("mtai_model_session", default=None)
+
+
+@contextmanager
+def model_session():
+    """Share one loaded model across the calls of a single solve."""
+    cache = {}
+    token = _session.set(cache)
+    try:
+        yield
+    finally:
+        cache.clear()
+        _session.reset(token)
+
+
+def _session_model(args: argparse.Namespace):
+    cache = _session.get()
+    if cache is None:
+        return _load_model(args)
+    key = (args.adapter, args.base_model, args.revision, args.device, args.offline)
+    if key not in cache:
+        # Release the old weights before loading another configuration.
+        cache.clear()
+        cache[key] = _load_model(args)
+    return cache[key]
+
+
+def _load_model(args: argparse.Namespace):
     import torch
     from peft import PeftConfig, PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -89,7 +114,17 @@ def generate(args: argparse.Namespace, problem: str, *,
     if adapter:
         model = PeftModel.from_pretrained(model, str(adapter), local_files_only=True)
     model.eval()
+    return model, tokenizer, device
 
+
+def generate(args: argparse.Namespace, problem: str, *,
+             messages: list[dict[str, str]] | None = None, message_builder=None) -> str:
+    """Generate using the training chat format, or an explicit workflow prompt."""
+    if messages is not None and message_builder is not None:
+        raise ValueError("Choose explicit messages or a tokenizer-aware message builder, not both.")
+    import torch
+
+    model, tokenizer, device = _session_model(args)
     context_limit = getattr(model.config, "max_position_embeddings", 4096)
     if message_builder is not None:
         messages = message_builder(tokenizer, context_limit)

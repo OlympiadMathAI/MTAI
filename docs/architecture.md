@@ -4,30 +4,36 @@ MTAI uses a local Qwen model to write candidate solutions. Qwen can request
 an exact calculation before drafting its answer. Gemini can optionally suggest
 an approach, and Lean 4 can check a proof against an explicit theorem statement.
 
-The stages have different responsibilities. A fluent answer is a candidate;
-only a successful Lean check can establish the supplied formal theorem.
+Only a successful Lean check establishes the supplied formal theorem. The
+solver can send a failed proof back to Qwen for a local repair or ask Gemini
+for a new strategy. Both paths keep the reviewed statement fixed.
 
 ```mermaid
-flowchart LR
-    P[Problem] --> Q[Qwen: candidate solution]
-    P --> T[Qwen: optional calculation request]
-    T -- arithmetic expression --> C[Exact local calculator]
-    C -- expression and value --> Q
-    P --> G[Gemini: optional ideas]
+flowchart TD
+    P[Problem] --> Q[Qwen drafts a solution]
+    P -. optional .-> G[Gemini proposes a strategy]
+    P -. optional .-> C[Qwen requests exact arithmetic]
+    C --> Q
     G --> Q
-    Q --> F[Candidate Lean proof]
-    S[User-reviewed Lean statement] --> F
-    S --> L[Lean 4 checker]
+    Q --> F[Qwen writes a Lean proof]
+    S[Fixed reviewed statement] --> F
+    S --> L[Lean checks proof and axioms]
     F --> L
-    L --> R[Formal status and diagnostics]
-    L -- rejected, bounded repair enabled --> F
+    L -->|Accepted| V[Verified formal statement]
+    L -->|Rejected| D{Local repair left?}
+    D -->|Yes, use diagnostics| F
+    D -->|No| A{New plan left?}
+    F -->|Repeated proof| A
+    A -->|Yes, send failure category| G
+    A -->|No| X[Stop without verification]
+    L -->|Timeout or unavailable| X
 ```
 
 ## Components
 
 | Component | Input | Output | Role |
 |---|---|---|---|
-| Gemini | Problem, when explicitly enabled | Suggested approach | Optional external API assistance; does not certify correctness. |
+| Gemini | Problem and, on a replan, previous suggestions and a failure category | Suggested approach | Optional external API assistance. |
 | Qwen | Problem, optional ideas and optional arithmetic | Candidate solution and, when requested, a candidate Lean proof | Local generation with the saved adapter. Works without Gemini. |
 | Calculator | One expression selected by Qwen | Integer or reduced fraction | Evaluate the arithmetic exactly. Qwen must still choose the right quantities. |
 | Lean 4 | Reviewed formal statement and proof body | Formal result, diagnostics, and reported assumptions | Check the exact formal theorem in a controlled Lean environment. |
@@ -70,8 +76,9 @@ reported as an error.
 
 The extra pass takes time and can load the model again. Omit `--calculator`
 to use the original workflow. Saved answers replay without a calculator.
-Only the original problem goes to Gemini if explicitly enabled. A reviewed
-Lean statement is never rewritten using a calculation.
+The first Gemini request contains the original problem. The local calculator
+output stays out of subsequent requests. A calculation never changes the
+reviewed Lean statement.
 
 The [word problem evaluation](evaluations/calculator-001.md) and
 [longer answer comparison](evaluations/calculator-budget-001.md) show
@@ -313,10 +320,15 @@ Each run receives a unique directory under `outputs/mtai/` by default. It contai
 The `--offline` solve mode excludes Gemini and uses only local model files or
 cached weights.
 
-Proof repair is explicit: `--proof-repair-attempts 0..3` permits a bounded number
-of additional Qwen proposals after rejection. The original formal statement is
-immutable throughout. Each proposal and check is retained separately; timeout,
-setup failure, repeated output, or exhausted budget stops the loop. See the
+Set `--proof-repair-attempts` to allow up to three local Qwen repairs per
+plan. Set `--gemini-replans` with `--gemini` and `--statement-file` to allow up
+to three additional strategies. Both limits default to zero. A repeated proof
+skips compilation and ends that plan. A repeated strategy, timeout, setup error
+or exhausted overall budget ends the run without verification.
+
+When replanning is enabled, `plans/plan-001/` and subsequent plan directories
+preserve each strategy and candidate. `proof-attempts/attempt-001/` and later
+attempts preserve individual proposals and checks. See the
 [repair behavior and evidence](lean-verifier.md#bounded-proof-repair).
 
 Source and concise evaluation summaries are public. Local weights, downloaded
