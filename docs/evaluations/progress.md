@@ -179,6 +179,12 @@ The recovery counts exclude the three initial successes. The overall totals
 include them. One hint led to a closer value, but that value still failed
 verification. Mixed 030 and 031 used different questions.
 
+Mixed 032 compares a fresh integer guess with a fresh expression evaluated
+by the calculator. The recovery denominator is the same 19 rejected steps.
+The verified totals include five correct first attempts. The two methods
+finished at 7/24 and 11/24. These are intermediate values on a new panel of
+questions. They do not measure complete solutions or a change in weights.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

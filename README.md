@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Does writing the calculation help?** In [Mixed 032](docs/evaluations/mixed-032.md),
+Qwen wrote an expression for the exact calculator and recovered **6 of 19**
+rejected steps. A fresh integer guess recovered **2 of 19**. Including the
+five initial successes, that gives **11/24 vs 7/24** verified intermediate
+values. Both methods missed all six number theory steps.
+
 **Can Qwen fix a rejected step with a hint?** In [Mixed 031](docs/evaluations/mixed-031.md),
 Qwen got 3 of 24 intermediate integers right. On the other 21, a second
 attempt fixed none, even when the verifier said whether the guess was too
@@ -295,6 +301,8 @@ generated observations themselves on 24 development questions.
 passed on and incorrect ones blocked on a separate development set.
 [Mixed 031](docs/evaluations/mixed-031.md) compares two kinds of retry
 on exactly the same rejected values.
+[Mixed 032](docs/evaluations/mixed-032.md) compares fresh attempts with
+and without the exact calculator.
 [Study reports](docs/evaluations/README.md)
 
 </details>
