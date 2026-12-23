@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 from mtai.condition_retry import condition_once
 from mtai.finite_relation import check_relation
 from mtai.fresh_retry import MODES as FRESH_MODES, fresh_once
+from mtai.hint_retry import hint_once, validate_hint
 from mtai.integer_retry import MODES, retry_once
 from mtai.integer_step import gate, proposal_chat, propose
 from mtai.words_retry import words_once
@@ -48,18 +49,22 @@ def continue_solution(model, tokenizer, problem, quantity, released):
 
 
 RETRIES = {**dict.fromkeys(MODES, retry_once), **dict.fromkeys(FRESH_MODES, fresh_once),
-           "condition": condition_once, "words": words_once}
+           "condition": condition_once, "words": words_once, "hint": hint_once}
 
 
-def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, retry=None):
+def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, retry=None, hint=None):
     if not isinstance(case, dict) or set(case) != {"problem", "quantity", "spec"}:
         raise ValueError("Supply a problem, an intermediate quantity and a finite spec")
     if threads < 1:
         raise ValueError("Expected a positive CPU thread count")
     if retry is not None and retry not in RETRIES:
-        raise ValueError("Expected blind, feedback, direct, expression, condition or words")
+        raise ValueError("Unknown retry mode")
     problem, quantity, spec = case["problem"], case["quantity"], case["spec"]
     proposal_chat(problem, quantity)
+    if retry == "hint":
+        validate_hint(problem, hint)
+    elif hint is not None:
+        raise ValueError("A supplied phrase requires --retry hint")
     check_relation(spec, None)  # Validate the trusted specification before loading weights.
     loaded = None
     if claim is None:
@@ -75,7 +80,8 @@ def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, r
         if loaded is None:
             loaded = _load(threads)
         attempt = RETRIES[retry]
-        revision = attempt(*loaded, problem, quantity, spec, proposal, retry)
+        options = {"hint": hint} if retry == "hint" else {}
+        revision = attempt(*loaded, problem, quantity, spec, proposal, retry, **options)
         if revision is None:
             raise RuntimeError("Refutation changed on recheck")
         # Preserve the initial evidence. Only the final proposal may reach the solver.
@@ -97,7 +103,9 @@ def main():
                         help="Retry a refutation once. Blind and feedback show the old number. "
                              "The other modes start fresh. Condition and words select a phrase "
                              "and operation before calculation. Words excludes digits from the "
-                             "quoted phrase while keeping the full problem visible.")
+                             "quoted phrase. Hint uses a supplied phrase for an assisted retry.")
+    parser.add_argument("--hint", help="With --retry hint, quote up to six words from the problem "
+                        "without numbers or operations. The full problem stays visible.")
     parser.add_argument("--continue", action="store_true", dest="continue_solution_if_verified",
                         help="Only after verification, ask cached Qwen for an unchecked solution")
     args = vars(parser.parse_args())

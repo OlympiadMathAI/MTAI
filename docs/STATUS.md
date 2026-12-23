@@ -2,11 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 036](evaluations/mixed-036.md) tested whether supplying a phrase
+from the question would help Qwen use the relevant condition. The
+self-selected planner recovered 3/15 misses. The assisted planner recovered
+4/15. The two wrote identical formulas in 14 cases. The next comparison
+will test whether explaining the mathematical relation adds value.
+
 [Mixed 035](evaluations/mixed-035.md) added an optional planner that
 excludes digits from the selected phrase. The number of quotes containing
 the changed word rose from 0/18 to 2/18. Both planners recovered the same
-one mistake. The next diagnostic will supply the relevant phrase to
-test whether Qwen can use it to construct a calculation.
+one mistake.
 
 [Mixed 034](evaluations/mixed-034.md) added an optional planning step to
 the local integer checker. Qwen fixed 8 of 22 misses with a plan and 7

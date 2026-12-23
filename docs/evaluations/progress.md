@@ -204,6 +204,12 @@ selected the changed word. It does not count correct answers. The total
 and pair rows preserve six first-pass successes. Both planners recovered
 the same one of 18 misses.
 
+Mixed 036 compares self-selected phrases with evaluator-supplied phrases
+on the same 15 rejected steps. The assisted score includes help and should
+be read separately from unaided accuracy. The operation row checks the
+choice against a reference expression. The pair and total rows include
+nine correct first attempts.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.
