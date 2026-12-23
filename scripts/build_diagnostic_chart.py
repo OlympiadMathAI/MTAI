@@ -62,6 +62,11 @@ ROWS = (
     ("Mixed 032 · Recoveries", "Expression vs direct integer", 2, 6, 19),
     ("Mixed 032 · Closer on retry", "Reduced absolute error", 3, 11, 19),
     ("Mixed 032 · Verified total", "Including first successes", 7, 11, 24),
+    ("Mixed 033 · Recoveries", "Expression vs direct integer", 0, 8, 18),
+    ("Mixed 033 · Conditions", "Both conditions verified", 2, 4, 12),
+    ("Mixed 033 · Numbers", "Both number sets verified", 2, 6, 12),
+    ("Mixed 033 · Full families", "All four variants verified", 1, 2, 6),
+    ("Mixed 033 · Verified total", "Including first successes", 6, 14, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

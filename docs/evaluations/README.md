@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 033 · Does Qwen adapt its calculations?](mixed-033.md)**
+The calculator method recovered 8/18 and the direct retry recovered 0/18.
+Six of the eight successful expressions also worked after literal substitution
+of the other input numbers.
+
 **[Mixed 032 · Can Qwen fix a step by writing an expression?](mixed-032.md)**
 A fresh direct retry recovered 2/19. An expression retry recovered 6/19.
 The calculator evaluated every expression exactly. Thirteen expressions

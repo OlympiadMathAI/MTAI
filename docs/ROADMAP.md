@@ -47,11 +47,11 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. [Mixed 032](evaluations/mixed-032.md) found four more verified steps
-   with an expression retry than with a direct retry. Test this again on
-   fresh development pairs. Vary the numbers as well as the condition and
-   check whether the formula follows both changes. Include number theory,
-   where neither retry recovered a step. Keep retries optional.
+1. [Mixed 033](evaluations/mixed-033.md) found that Qwen sometimes reused
+   the same calculation after the condition changed. Test whether naming
+   the decisive condition and the operation it calls for helps Qwen choose
+   a formula. Compare against the expression alone on fresh paired problems,
+   especially in number theory. Keep the calculator and verifier fixed.
 2. Keep the separate experiment with free-form observations on hold. If the
    generator meets the development criteria, test the step checker with the
    original prompt and neutral text of matching length as controls. Track
