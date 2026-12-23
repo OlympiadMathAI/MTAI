@@ -85,6 +85,13 @@ ROWS = (
     ("Mixed 036 · Numbers", "Both number sets verified", 5, 6, 12),
     ("Mixed 036 · Full families", "All four variants verified", 1, 2, 6),
     ("Mixed 036 · Verified total", "Including first successes", 12, 13, 24),
+    ("Mixed 037 · Baseline", "Phrase vs self-selected", 6, 7, 20),
+    ("Mixed 037 · Recoveries", "Concept vs phrase alone", 7, 8, 20),
+    ("Mixed 037 · Operation", "Used the planned operation", 5, 5, 20),
+    ("Mixed 037 · Conditions", "Both conditions verified", 2, 2, 12),
+    ("Mixed 037 · Numbers", "Both number sets verified", 5, 5, 12),
+    ("Mixed 037 · Full families", "All four variants verified", 1, 1, 6),
+    ("Mixed 037 · Verified total", "Including first successes", 11, 12, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

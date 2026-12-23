@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 037 · Does a conceptual hint change the calculation?](mixed-037.md)**
+Qwen recovered 6/20 mistakes independently. With a supplied phrase it
+recovered 7/20. Adding an explanation to that plan recovered 8/20.
+The extra recovery came from algebra.
+
 **[Mixed 036 · Can Qwen use a supplied condition?](mixed-036.md)**
 Qwen recovered 3 of 15 mistakes with its own choice of phrase and 4 with
 a supplied phrase. The one additional recovery came from number theory.
