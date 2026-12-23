@@ -47,11 +47,11 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. [Mixed 031](evaluations/mixed-031.md) found no recoveries with either
-   retry. On fresh development problems, hide the rejected value and ask
-   Qwen to derive an arithmetic expression. Evaluate it with the exact
-   calculator and check the result against the original constraints.
-   Compare with a direct integer retry in the same fresh context.
+1. [Mixed 032](evaluations/mixed-032.md) found four more verified steps
+   with an expression retry than with a direct retry. Test this again on
+   fresh development pairs. Vary the numbers as well as the condition and
+   check whether the formula follows both changes. Include number theory,
+   where neither retry recovered a step. Keep retries optional.
 2. Keep the separate experiment with free-form observations on hold. If the
    generator meets the development criteria, test the step checker with the
    original prompt and neutral text of matching length as controls. Track

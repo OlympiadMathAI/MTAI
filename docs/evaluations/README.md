@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 032 · Can Qwen fix a step by writing an expression?](mixed-032.md)**
+A fresh direct retry recovered 2/19. An expression retry recovered 6/19.
+The calculator evaluated every expression exactly. Thirteen expressions
+still gave the wrong number.
+
 **[Mixed 031 · Can Qwen repair a rejected integer?](mixed-031.md)** Both
 retry policies recovered 0/21. Qwen repeated the rejected integer 17 times
 after a plain rejection and 18 times with a high or low hint.

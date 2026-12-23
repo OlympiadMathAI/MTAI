@@ -2,11 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 032](evaluations/mixed-032.md) compared two fresh retries after
+hiding the rejected value. A direct integer guess recovered 2 of 19 errors.
+Writing an expression for the calculator recovered 6. The verifier released
+7/24 and 11/24 intermediate values respectively, including five initial
+successes. Neither method solved the six number theory steps. Next we will
+check the formulas on fresh pairs with different conditions and numbers.
+
 [Mixed 031](evaluations/mixed-031.md) tested one retry on the same 21
 rejected intermediate integers. Rejection alone recovered 0. Adding a high
 or low hint also recovered 0. Both policies finished at 3/24 verified steps.
-The next test will hide the rejected value and compare a direct retry with
-an expression evaluated by the exact calculator.
 
 [Mixed 030](evaluations/mixed-030.md) tested one intermediate integer
 on each of 24 development questions. With explicit constraints, exhaustive
