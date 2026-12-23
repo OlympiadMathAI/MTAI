@@ -20,6 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Can Qwen use a supplied hint?** In [Mixed 036](docs/evaluations/mixed-036.md),
+Qwen verified **12/24** intermediate integers with its own choice of phrase.
+An evaluator-supplied phrase raised the assisted total to **13/24**.
+Qwen wrote identical calculations on 14 of 15 retries.
+
 **Did excluding digits help Qwen identify the right condition?** In
 [Mixed 035](docs/evaluations/mixed-035.md), Qwen quoted the decisive word
 in **2 of 18** retries, up from **0**. Both planners recovered the same
@@ -343,6 +348,9 @@ with a short plan before calculation.
 
 [Mixed 035](docs/evaluations/mixed-035.md) tests whether excluding digits
 from the quoted phrase helps Qwen identify the condition.
+
+[Mixed 036](docs/evaluations/mixed-036.md) separates Qwen's own choice of
+phrase from a retry with a supplied phrase.
 
 [Study reports](docs/evaluations/README.md)
 

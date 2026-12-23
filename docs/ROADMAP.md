@@ -47,11 +47,11 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. [Mixed 035](evaluations/mixed-035.md) found that excluding digits changed
-   the selected phrases but recovered no extra steps. On fresh questions,
-   compare Qwen's own phrase with a human-selected phrase from the problem.
-   Supply no operation, formula or value. Publish the assisted results
-   separately to distinguish finding the condition from using it.
+1. [Mixed 036](evaluations/mixed-036.md) found that supplying the decisive
+   phrase changed just one calculation in 15 retries. On fresh matched
+   questions, compare that phrase with a short conceptual hint explaining
+   the relation it implies. Omit the formula, numerical work and answer.
+   Keep a self-selected baseline and report both assisted results separately.
 2. Keep the separate experiment with free-form observations on hold. If the
    generator meets the development criteria, test the step checker with the
    original prompt and neutral text of matching length as controls. Track

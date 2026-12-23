@@ -9,6 +9,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 036 · Can Qwen use a supplied condition?](mixed-036.md)**
+Qwen recovered 3 of 15 mistakes with its own choice of phrase and 4 with
+a supplied phrase. The one additional recovery came from number theory.
+
 **[Mixed 035 · Can Qwen pick the decisive word when it cannot quote digits?](mixed-035.md)**
 The expression alone recovered 0/18 misses. Each planner recovered the same
 1/18. Digit-free selection picked the changed word twice, with one correct
