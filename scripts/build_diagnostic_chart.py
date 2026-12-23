@@ -67,6 +67,11 @@ ROWS = (
     ("Mixed 033 · Numbers", "Both number sets verified", 2, 6, 12),
     ("Mixed 033 · Full families", "All four variants verified", 1, 2, 6),
     ("Mixed 033 · Verified total", "Including first successes", 6, 14, 24),
+    ("Mixed 034 · Recoveries", "Plan vs expression alone", 7, 8, 22),
+    ("Mixed 034 · Conditions", "Both conditions verified", 2, 2, 12),
+    ("Mixed 034 · Numbers", "Both number sets verified", 4, 4, 12),
+    ("Mixed 034 · Full families", "All four variants verified", 1, 1, 6),
+    ("Mixed 034 · Verified total", "Including first successes", 9, 10, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

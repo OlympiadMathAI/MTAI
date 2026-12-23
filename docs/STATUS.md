@@ -2,12 +2,17 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 034](evaluations/mixed-034.md) added an optional planning step to
+the local integer checker. Qwen fixed 8 of 22 misses with a plan and 7
+without one. The plan gained three answers and lost two. Neither method
+improved on the other in number theory. Next we will test whether asking
+for a phrase without digits helps Qwen identify the condition.
+
 [Mixed 033](evaluations/mixed-033.md) varied the condition and the numbers
 independently. Writing a calculation recovered 8 of 18 rejected steps.
 A direct guess recovered none. The two methods finished at 14/24 and 6/24
 respectively. The expression method solved all four variants in two families
-out of six. Next we will test whether identifying the decisive condition
-before choosing an operation helps on fresh pairs.
+out of six.
 
 [Mixed 032](evaluations/mixed-032.md) compared two fresh retries after
 hiding the rejected value. A direct integer guess recovered 2 of 19 errors.
