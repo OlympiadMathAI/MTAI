@@ -20,6 +20,11 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Does a short plan help Qwen choose a formula?** In [Mixed 034](docs/evaluations/mixed-034.md),
+Qwen recovered **8 of 22** mistakes with a plan and **7 of 22** with the
+calculation alone. Every plan quoted a number. None quoted the word that
+changed the problem. Planning remains optional.
+
 **Can Qwen adapt a formula when the problem changes?** In [Mixed 033](docs/evaluations/mixed-033.md),
 writing an expression recovered **8 of 18** mistakes. A fresh integer guess
 recovered **0**. The expression method finished at **14/24** verified steps,
@@ -327,6 +332,9 @@ on exactly the same rejected values.
 and without the exact calculator.
 [Mixed 033](docs/evaluations/mixed-033.md) checks what happens when the numbers
 and the condition change independently.
+[Mixed 034](docs/evaluations/mixed-034.md) compares that expression retry
+with a short plan before calculation.
+
 [Study reports](docs/evaluations/README.md)
 
 </details>

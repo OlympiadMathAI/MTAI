@@ -7,6 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from mtai.condition_retry import condition_once
 from mtai.finite_relation import check_relation
 from mtai.fresh_retry import MODES as FRESH_MODES, fresh_once
 from mtai.integer_retry import MODES, retry_once
@@ -45,13 +46,17 @@ def continue_solution(model, tokenizer, problem, quantity, released):
             "hit_limit": tokenizer.eos_token_id not in tail}
 
 
+RETRIES = {**dict.fromkeys(MODES, retry_once), **dict.fromkeys(FRESH_MODES, fresh_once),
+           "condition": condition_once}
+
+
 def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, retry=None):
     if not isinstance(case, dict) or set(case) != {"problem", "quantity", "spec"}:
         raise ValueError("Supply a problem, an intermediate quantity and a finite spec")
     if threads < 1:
         raise ValueError("Expected a positive CPU thread count")
-    if retry is not None and retry not in MODES + FRESH_MODES:
-        raise ValueError("Expected blind, feedback, direct or expression")
+    if retry is not None and retry not in RETRIES:
+        raise ValueError("Expected blind, feedback, direct, expression or condition")
     problem, quantity, spec = case["problem"], case["quantity"], case["spec"]
     proposal_chat(problem, quantity)
     check_relation(spec, None)  # Validate the trusted specification before loading weights.
@@ -68,7 +73,7 @@ def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, r
     if retry is not None and decision["verdict"]["status"] == "refuted":
         if loaded is None:
             loaded = _load(threads)
-        attempt = fresh_once if retry in FRESH_MODES else retry_once
+        attempt = RETRIES[retry]
         revision = attempt(*loaded, problem, quantity, spec, proposal, retry)
         if revision is None:
             raise RuntimeError("Refutation changed on recheck")
@@ -87,9 +92,10 @@ def main():
     parser.add_argument("--case", type=Path, required=True, help="Trusted problem and finite constraints in JSON")
     parser.add_argument("--claim", help="Check a supplied relation such as 't = 4' instead of generating one")
     parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--retry", choices=MODES + FRESH_MODES,
+    parser.add_argument("--retry", choices=tuple(RETRIES),
                         help="Retry a refutation once. Blind and feedback show the old number. "
-                             "Direct and expression start fresh, with exact arithmetic for expression.")
+                             "Direct, expression and condition start fresh. Condition selects a "
+                             "phrase and operation before the exact calculation.")
     parser.add_argument("--continue", action="store_true", dest="continue_solution_if_verified",
                         help="Only after verification, ask cached Qwen for an unchecked solution")
     args = vars(parser.parse_args())

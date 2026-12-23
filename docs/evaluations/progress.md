@@ -191,6 +191,12 @@ pair to pass. The family row requires all four versions. These totals keep
 first-pass successes. The panel contains 12 number theory questions and
 four each in the other three subjects.
 
+Mixed 034 compares expression-only retries with retries that add a plan.
+Both addressed the same 22 mistakes. The total and pair rows include
+the two correct first attempts. Planning gained three steps and lost two.
+The questions differ from Mixed 033, so the two scores cannot measure
+improvement over time on a fixed test.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

@@ -47,11 +47,12 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. [Mixed 033](evaluations/mixed-033.md) found that Qwen sometimes reused
-   the same calculation after the condition changed. Test whether naming
-   the decisive condition and the operation it calls for helps Qwen choose
-   a formula. Compare against the expression alone on fresh paired problems,
-   especially in number theory. Keep the calculator and verifier fixed.
+1. [Mixed 034](evaluations/mixed-034.md) found that every selected phrase
+   contained a number. Test whether excluding digits from the quoted phrase
+   helps Qwen identify the condition. Compare against the current planner
+   and the expression alone on fresh pairs. Keep all numbers visible for
+   calculation, keep the changed word hidden from the planner as a label,
+   and count losses alongside gains.
 2. Keep the separate experiment with free-form observations on hold. If the
    generator meets the development criteria, test the step checker with the
    original prompt and neutral text of matching length as controls. Track
