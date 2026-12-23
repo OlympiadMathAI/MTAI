@@ -197,6 +197,13 @@ the two correct first attempts. Planning gained three steps and lost two.
 The questions differ from Mixed 033, so the two scores cannot measure
 improvement over time on a fixed test.
 
+Mixed 035 compares the original planner with a version that excludes
+digits from its quotes. The expression row separately compares no plan
+with the digit-free planner. The quoted-word row checks whether Qwen
+selected the changed word. It does not count correct answers. The total
+and pair rows preserve six first-pass successes. Both planners recovered
+the same one of 18 misses.
+
 For a new matched study, record the two counts and shared denominator
 in `ROWS` in [the renderer](../../scripts/build_diagnostic_chart.py).
 Run `python scripts/build_diagnostic_chart.py` to refresh the SVG.

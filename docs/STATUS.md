@@ -2,11 +2,16 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Mixed 035](evaluations/mixed-035.md) added an optional planner that
+excludes digits from the selected phrase. The number of quotes containing
+the changed word rose from 0/18 to 2/18. Both planners recovered the same
+one mistake. The next diagnostic will supply the relevant phrase to
+test whether Qwen can use it to construct a calculation.
+
 [Mixed 034](evaluations/mixed-034.md) added an optional planning step to
 the local integer checker. Qwen fixed 8 of 22 misses with a plan and 7
 without one. The plan gained three answers and lost two. Neither method
-improved on the other in number theory. Next we will test whether asking
-for a phrase without digits helps Qwen identify the condition.
+improved on the other in number theory.
 
 [Mixed 033](evaluations/mixed-033.md) varied the condition and the numbers
 independently. Writing a calculation recovered 8 of 18 rejected steps.

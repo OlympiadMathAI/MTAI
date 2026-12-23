@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**Did excluding digits help Qwen identify the right condition?** In
+[Mixed 035](docs/evaluations/mixed-035.md), Qwen quoted the decisive word
+in **2 of 18** retries, up from **0**. Both planners recovered the same
+single step, finishing at **7/24** verified integers. Without planning,
+Qwen finished at **6/24**.
+
 **Does a short plan help Qwen choose a formula?** In [Mixed 034](docs/evaluations/mixed-034.md),
 Qwen recovered **8 of 22** mistakes with a plan and **7 of 22** with the
 calculation alone. Every plan quoted a number. None quoted the word that
@@ -334,6 +340,9 @@ and without the exact calculator.
 and the condition change independently.
 [Mixed 034](docs/evaluations/mixed-034.md) compares that expression retry
 with a short plan before calculation.
+
+[Mixed 035](docs/evaluations/mixed-035.md) tests whether excluding digits
+from the quoted phrase helps Qwen identify the condition.
 
 [Study reports](docs/evaluations/README.md)
 

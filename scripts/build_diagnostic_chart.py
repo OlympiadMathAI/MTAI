@@ -72,6 +72,13 @@ ROWS = (
     ("Mixed 034 · Numbers", "Both number sets verified", 4, 4, 12),
     ("Mixed 034 · Full families", "All four variants verified", 1, 1, 6),
     ("Mixed 034 · Verified total", "Including first successes", 9, 10, 24),
+    ("Mixed 035 · Expression", "Digit-free vs no plan", 0, 1, 18),
+    ("Mixed 035 · Recoveries", "Digit-free vs original plan", 1, 1, 18),
+    ("Mixed 035 · Quoted word", "Changed word in quote", 0, 2, 18),
+    ("Mixed 035 · Conditions", "Both conditions verified", 2, 2, 12),
+    ("Mixed 035 · Numbers", "Both number sets verified", 3, 3, 12),
+    ("Mixed 035 · Full families", "All four variants verified", 1, 1, 6),
+    ("Mixed 035 · Verified total", "Including first successes", 7, 7, 24),
 )
 
 INK, MUTED = "#162d43", "#50647a"

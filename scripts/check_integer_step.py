@@ -12,6 +12,7 @@ from mtai.finite_relation import check_relation
 from mtai.fresh_retry import MODES as FRESH_MODES, fresh_once
 from mtai.integer_retry import MODES, retry_once
 from mtai.integer_step import gate, proposal_chat, propose
+from mtai.words_retry import words_once
 
 
 def _load(threads):
@@ -47,7 +48,7 @@ def continue_solution(model, tokenizer, problem, quantity, released):
 
 
 RETRIES = {**dict.fromkeys(MODES, retry_once), **dict.fromkeys(FRESH_MODES, fresh_once),
-           "condition": condition_once}
+           "condition": condition_once, "words": words_once}
 
 
 def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, retry=None):
@@ -56,7 +57,7 @@ def check(case, *, claim=None, threads=4, continue_solution_if_verified=False, r
     if threads < 1:
         raise ValueError("Expected a positive CPU thread count")
     if retry is not None and retry not in RETRIES:
-        raise ValueError("Expected blind, feedback, direct, expression or condition")
+        raise ValueError("Expected blind, feedback, direct, expression, condition or words")
     problem, quantity, spec = case["problem"], case["quantity"], case["spec"]
     proposal_chat(problem, quantity)
     check_relation(spec, None)  # Validate the trusted specification before loading weights.
@@ -94,8 +95,9 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--retry", choices=tuple(RETRIES),
                         help="Retry a refutation once. Blind and feedback show the old number. "
-                             "Direct, expression and condition start fresh. Condition selects a "
-                             "phrase and operation before the exact calculation.")
+                             "The other modes start fresh. Condition and words select a phrase "
+                             "and operation before calculation. Words excludes digits from the "
+                             "quoted phrase while keeping the full problem visible.")
     parser.add_argument("--continue", action="store_true", dest="continue_solution_if_verified",
                         help="Only after verification, ask cached Qwen for an unchecked solution")
     args = vars(parser.parse_args())

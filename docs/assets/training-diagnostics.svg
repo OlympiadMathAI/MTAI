@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="5486" viewBox="0 0 960 5486" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="6088" viewBox="0 0 960 6088" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
 <title id="title">Training diagnostics by study</title>
-<desc id="description">Each row compares methods on the same questions. The upper bar shows the reference model and the lower bar shows the candidate. Change counts additional correct results. Planner RL 001. Correct requests, planned prompt. Before 64 of 72, after 64 of 72. Selector RL 002. Stories with all four variants correct. Before 17 of 48, after 20 of 48. Factor Proof 003. Complete certificates. Before 0 of 48, after 0 of 48. Identity 004. Complete identities. Before 0 of 64, after 8 of 64. Identity RL 005. Complete identities. Before 27 of 128, after 29 of 128. Identity Format 006. Rearranged equations. Before 0 of 24, after 5 of 24. Identity RL 007. Rearranged equations. Before 6 of 24, after 7 of 24. Coefficients 009. Correct factors in both variable orders. Before 11 of 24, after 12 of 24. Mixed 010. Sound conclusions vs Pilot 004. Before 14 of 96, after 13 of 96. Transfer 011. Pilot 004 vs 010, new families. Before 4 of 48, after 5 of 48. Mixed 012. Sound conclusions vs 010. Before 26 of 48, after 5 of 48. Transfer 013. 010 vs 012, new families. Before 7 of 48, after 4 of 48. Mixed 018 · Repair step 4. Complete proofs vs Qwen. Before 1 of 24, after 1 of 24. Mixed 019 · Repair. Complete proofs vs Qwen. Before 0 of 12, after 0 of 12. Mixed 021 · Clean. First-error decisions vs Qwen. Before 11 of 48, after 12 of 48. Mixed 021 · Stronger. First-error decisions vs Qwen. Before 11 of 48, after 11 of 48. Mixed 022 · Internal. Step verdicts vs Qwen. Before 12 of 24, after 11 of 24. Mixed 022 · Local. Step verdicts vs Qwen. Before 12 of 24, after 13 of 24. Mixed 023 · Internal. Step verdicts vs 022. Before 11 of 24, after 12 of 24. Mixed 023 · Internal. Complete pairs vs 022. Before 1 of 12, after 0 of 12. Mixed 023 · Local. Step verdicts vs 022. Before 13 of 24, after 13 of 24. Mixed 023 · Local. Complete pairs vs 022. Before 1 of 12, after 1 of 12. Mixed 024 · Internal. Step verdicts vs 023. Before 12 of 24, after 11 of 24. Mixed 024 · Internal. Complete pairs vs 023. Before 0 of 12, after 1 of 12. Mixed 024 · Local. Step verdicts vs 023. Before 13 of 24, after 12 of 24. Mixed 024 · Local. Complete pairs vs 023. Before 1 of 12, after 0 of 12. Mixed 024 · Changed givens. Step verdicts vs 023. Before 14 of 32, after 16 of 32. Mixed 024 · Changed givens. Both rankings correct vs 023. Before 0 of 8, after 1 of 8. Mixed 025 · Training. Binary vs fixed · complete pairs. Before 5 of 16, after 8 of 16. Mixed 025 · Held out. Binary vs fixed · complete pairs. Before 0 of 16, after 0 of 16. Mixed 025 · Held out. Binary vs digit · step verdicts. Before 20 of 32, after 16 of 32. Mixed 025 · Held out. Binary vs digit · complete pairs. Before 5 of 16, after 0 of 16. Mixed 026 · Seed 42. Complete pairs vs 025 digit. Before 23 of 32, after 23 of 32. Mixed 026 · Seed 137. Complete pairs vs 025 digit. Before 23 of 32, after 23 of 32. Mixed 026 · Seed 2027. Complete pairs vs 025 digit. Before 23 of 32, after 19 of 32. Mixed 027 · Choice. Both orders vs separate scores. Before 35 of 48, after 11 of 48. Mixed 027 · Cutoff. Complete pairs vs zero. Before 20 of 48, after 20 of 48. Mixed 028 · Verdicts. With observation vs plain. Before 59 of 96, after 54 of 96. Mixed 028 · Complete pairs. With observation vs plain. Before 19 of 48, after 18 of 48. Mixed 028 · One valid. Complete pairs vs plain. Before 8 of 24, after 7 of 24. Mixed 028 · Both valid. Complete pairs vs plain. Before 9 of 12, after 1 of 12. Mixed 028 · Both invalid. Complete pairs vs plain. Before 2 of 12, after 10 of 12. Mixed 029 · Development. Useful facts vs original. Before 1 of 24, after 10 of 24. Mixed 029 · Development. Both versions useful. Before 0 of 12, after 3 of 12. Mixed 030 · Correct values. Passed to next step. Before 5 of 24, after 5 of 24. Mixed 030 · Wrong values. Blocked before next step. Before 0 of 19, after 19 of 19. Mixed 031 · Recoveries. High or low vs rejection only. Before 0 of 21, after 0 of 21. Mixed 031 · Closer on retry. Reduced absolute error. Before 0 of 21, after 1 of 21. Mixed 031 · Verified total. Including first successes. Before 3 of 24, after 3 of 24. Mixed 032 · Recoveries. Expression vs direct integer. Before 2 of 19, after 6 of 19. Mixed 032 · Closer on retry. Reduced absolute error. Before 3 of 19, after 11 of 19. Mixed 032 · Verified total. Including first successes. Before 7 of 24, after 11 of 24. Mixed 033 · Recoveries. Expression vs direct integer. Before 0 of 18, after 8 of 18. Mixed 033 · Conditions. Both conditions verified. Before 2 of 12, after 4 of 12. Mixed 033 · Numbers. Both number sets verified. Before 2 of 12, after 6 of 12. Mixed 033 · Full families. All four variants verified. Before 1 of 6, after 2 of 6. Mixed 033 · Verified total. Including first successes. Before 6 of 24, after 14 of 24. Mixed 034 · Recoveries. Plan vs expression alone. Before 7 of 22, after 8 of 22. Mixed 034 · Conditions. Both conditions verified. Before 2 of 12, after 2 of 12. Mixed 034 · Numbers. Both number sets verified. Before 4 of 12, after 4 of 12. Mixed 034 · Full families. All four variants verified. Before 1 of 6, after 1 of 6. Mixed 034 · Verified total. Including first successes. Before 9 of 24, after 10 of 24.</desc>
-<rect x="1" y="1" width="958" height="5484" rx="16" fill="#ffffff" stroke="#d6e0ea"/>
+<desc id="description">Each row compares methods on the same questions. The upper bar shows the reference model and the lower bar shows the candidate. Change counts additional correct results. Planner RL 001. Correct requests, planned prompt. Before 64 of 72, after 64 of 72. Selector RL 002. Stories with all four variants correct. Before 17 of 48, after 20 of 48. Factor Proof 003. Complete certificates. Before 0 of 48, after 0 of 48. Identity 004. Complete identities. Before 0 of 64, after 8 of 64. Identity RL 005. Complete identities. Before 27 of 128, after 29 of 128. Identity Format 006. Rearranged equations. Before 0 of 24, after 5 of 24. Identity RL 007. Rearranged equations. Before 6 of 24, after 7 of 24. Coefficients 009. Correct factors in both variable orders. Before 11 of 24, after 12 of 24. Mixed 010. Sound conclusions vs Pilot 004. Before 14 of 96, after 13 of 96. Transfer 011. Pilot 004 vs 010, new families. Before 4 of 48, after 5 of 48. Mixed 012. Sound conclusions vs 010. Before 26 of 48, after 5 of 48. Transfer 013. 010 vs 012, new families. Before 7 of 48, after 4 of 48. Mixed 018 · Repair step 4. Complete proofs vs Qwen. Before 1 of 24, after 1 of 24. Mixed 019 · Repair. Complete proofs vs Qwen. Before 0 of 12, after 0 of 12. Mixed 021 · Clean. First-error decisions vs Qwen. Before 11 of 48, after 12 of 48. Mixed 021 · Stronger. First-error decisions vs Qwen. Before 11 of 48, after 11 of 48. Mixed 022 · Internal. Step verdicts vs Qwen. Before 12 of 24, after 11 of 24. Mixed 022 · Local. Step verdicts vs Qwen. Before 12 of 24, after 13 of 24. Mixed 023 · Internal. Step verdicts vs 022. Before 11 of 24, after 12 of 24. Mixed 023 · Internal. Complete pairs vs 022. Before 1 of 12, after 0 of 12. Mixed 023 · Local. Step verdicts vs 022. Before 13 of 24, after 13 of 24. Mixed 023 · Local. Complete pairs vs 022. Before 1 of 12, after 1 of 12. Mixed 024 · Internal. Step verdicts vs 023. Before 12 of 24, after 11 of 24. Mixed 024 · Internal. Complete pairs vs 023. Before 0 of 12, after 1 of 12. Mixed 024 · Local. Step verdicts vs 023. Before 13 of 24, after 12 of 24. Mixed 024 · Local. Complete pairs vs 023. Before 1 of 12, after 0 of 12. Mixed 024 · Changed givens. Step verdicts vs 023. Before 14 of 32, after 16 of 32. Mixed 024 · Changed givens. Both rankings correct vs 023. Before 0 of 8, after 1 of 8. Mixed 025 · Training. Binary vs fixed · complete pairs. Before 5 of 16, after 8 of 16. Mixed 025 · Held out. Binary vs fixed · complete pairs. Before 0 of 16, after 0 of 16. Mixed 025 · Held out. Binary vs digit · step verdicts. Before 20 of 32, after 16 of 32. Mixed 025 · Held out. Binary vs digit · complete pairs. Before 5 of 16, after 0 of 16. Mixed 026 · Seed 42. Complete pairs vs 025 digit. Before 23 of 32, after 23 of 32. Mixed 026 · Seed 137. Complete pairs vs 025 digit. Before 23 of 32, after 23 of 32. Mixed 026 · Seed 2027. Complete pairs vs 025 digit. Before 23 of 32, after 19 of 32. Mixed 027 · Choice. Both orders vs separate scores. Before 35 of 48, after 11 of 48. Mixed 027 · Cutoff. Complete pairs vs zero. Before 20 of 48, after 20 of 48. Mixed 028 · Verdicts. With observation vs plain. Before 59 of 96, after 54 of 96. Mixed 028 · Complete pairs. With observation vs plain. Before 19 of 48, after 18 of 48. Mixed 028 · One valid. Complete pairs vs plain. Before 8 of 24, after 7 of 24. Mixed 028 · Both valid. Complete pairs vs plain. Before 9 of 12, after 1 of 12. Mixed 028 · Both invalid. Complete pairs vs plain. Before 2 of 12, after 10 of 12. Mixed 029 · Development. Useful facts vs original. Before 1 of 24, after 10 of 24. Mixed 029 · Development. Both versions useful. Before 0 of 12, after 3 of 12. Mixed 030 · Correct values. Passed to next step. Before 5 of 24, after 5 of 24. Mixed 030 · Wrong values. Blocked before next step. Before 0 of 19, after 19 of 19. Mixed 031 · Recoveries. High or low vs rejection only. Before 0 of 21, after 0 of 21. Mixed 031 · Closer on retry. Reduced absolute error. Before 0 of 21, after 1 of 21. Mixed 031 · Verified total. Including first successes. Before 3 of 24, after 3 of 24. Mixed 032 · Recoveries. Expression vs direct integer. Before 2 of 19, after 6 of 19. Mixed 032 · Closer on retry. Reduced absolute error. Before 3 of 19, after 11 of 19. Mixed 032 · Verified total. Including first successes. Before 7 of 24, after 11 of 24. Mixed 033 · Recoveries. Expression vs direct integer. Before 0 of 18, after 8 of 18. Mixed 033 · Conditions. Both conditions verified. Before 2 of 12, after 4 of 12. Mixed 033 · Numbers. Both number sets verified. Before 2 of 12, after 6 of 12. Mixed 033 · Full families. All four variants verified. Before 1 of 6, after 2 of 6. Mixed 033 · Verified total. Including first successes. Before 6 of 24, after 14 of 24. Mixed 034 · Recoveries. Plan vs expression alone. Before 7 of 22, after 8 of 22. Mixed 034 · Conditions. Both conditions verified. Before 2 of 12, after 2 of 12. Mixed 034 · Numbers. Both number sets verified. Before 4 of 12, after 4 of 12. Mixed 034 · Full families. All four variants verified. Before 1 of 6, after 1 of 6. Mixed 034 · Verified total. Including first successes. Before 9 of 24, after 10 of 24. Mixed 035 · Expression. Digit-free vs no plan. Before 0 of 18, after 1 of 18. Mixed 035 · Recoveries. Digit-free vs original plan. Before 1 of 18, after 1 of 18. Mixed 035 · Quoted word. Changed word in quote. Before 0 of 18, after 2 of 18. Mixed 035 · Conditions. Both conditions verified. Before 2 of 12, after 2 of 12. Mixed 035 · Numbers. Both number sets verified. Before 3 of 12, after 3 of 12. Mixed 035 · Full families. All four variants verified. Before 1 of 6, after 1 of 6. Mixed 035 · Verified total. Including first successes. Before 7 of 24, after 7 of 24.</desc>
+<rect x="1" y="1" width="958" height="6086" rx="16" fill="#ffffff" stroke="#d6e0ea"/>
 <text x="30" y="42" font-size="28" font-weight="700" fill="#162d43" text-anchor="start">Training diagnostics</text>
 <text x="30" y="71" font-size="17" font-weight="400" fill="#50647a" text-anchor="start">Each row compares methods on the same questions. Scoring differs by study.</text>
 <rect x="15" y="92" width="930" height="48" rx="6" fill="#f1f5f9"/>
@@ -739,5 +739,87 @@
 <rect x="340" y="5433" width="110.000" height="11" rx="4" fill="#08766d"/>
 <text x="796" y="5436" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">10/24</text>
 <text x="894" y="5436" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+1</text>
+</g>
+<path d="M30 5472H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="5508" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Expression</text>
+<text x="30" y="5533" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Digit-free vs no plan</text>
+<rect x="340" y="5500" width="264" height="11" rx="4" fill="#e6edf4"/>
+<text x="687" y="5522" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">0/18</text>
+<rect x="340" y="5519" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5519" width="14.667" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="5522" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">1/18</text>
+<text x="894" y="5522" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+1</text>
+</g>
+<path d="M30 5558H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="5594" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Recoveries</text>
+<text x="30" y="5619" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Digit-free vs original plan</text>
+<rect x="340" y="5586" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5586" width="14.667" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="5608" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">1/18</text>
+<rect x="340" y="5605" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5605" width="14.667" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="5608" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">1/18</text>
+<text x="894" y="5608" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 5644H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="5680" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Quoted word</text>
+<text x="30" y="5705" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Changed word in quote</text>
+<rect x="340" y="5672" width="264" height="11" rx="4" fill="#e6edf4"/>
+<text x="687" y="5694" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">0/18</text>
+<rect x="340" y="5691" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5691" width="29.333" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="5694" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">2/18</text>
+<text x="894" y="5694" font-size="19" font-weight="700" fill="#08766d" text-anchor="middle">+2</text>
+</g>
+<path d="M30 5730H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="5766" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Conditions</text>
+<text x="30" y="5791" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Both conditions verified</text>
+<rect x="340" y="5758" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5758" width="44.000" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="5780" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">2/12</text>
+<rect x="340" y="5777" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5777" width="44.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="5780" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">2/12</text>
+<text x="894" y="5780" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 5816H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="5852" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Numbers</text>
+<text x="30" y="5877" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Both number sets verified</text>
+<rect x="340" y="5844" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5844" width="66.000" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="5866" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">3/12</text>
+<rect x="340" y="5863" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5863" width="66.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="5866" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">3/12</text>
+<text x="894" y="5866" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 5902H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="5938" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Full families</text>
+<text x="30" y="5963" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">All four variants verified</text>
+<rect x="340" y="5930" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5930" width="44.000" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="5952" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">1/6</text>
+<rect x="340" y="5949" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="5949" width="44.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="5952" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">1/6</text>
+<text x="894" y="5952" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
+</g>
+<path d="M30 5988H930" stroke="#dfe7ef"/>
+<g>
+<text x="30" y="6024" font-size="19" font-weight="700" fill="#162d43" text-anchor="start">Mixed 035 · Verified total</text>
+<text x="30" y="6049" font-size="16" font-weight="400" fill="#50647a" text-anchor="start">Including first successes</text>
+<rect x="340" y="6016" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="6016" width="77.000" height="11" rx="4" fill="#526d91"/>
+<text x="687" y="6038" font-size="20" font-weight="700" fill="#526d91" text-anchor="middle">7/24</text>
+<rect x="340" y="6035" width="264" height="11" rx="4" fill="#e6edf4"/>
+<rect x="340" y="6035" width="77.000" height="11" rx="4" fill="#08766d"/>
+<text x="796" y="6038" font-size="20" font-weight="700" fill="#08766d" text-anchor="middle">7/24</text>
+<text x="894" y="6038" font-size="19" font-weight="700" fill="#50647a" text-anchor="middle">0</text>
 </g>
 </svg>

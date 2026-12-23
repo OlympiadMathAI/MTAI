@@ -9,6 +9,11 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Mixed 035 · Can Qwen pick the decisive word when it cannot quote digits?](mixed-035.md)**
+The expression alone recovered 0/18 misses. Each planner recovered the same
+1/18. Digit-free selection picked the changed word twice, with one correct
+calculation and one error.
+
 **[Mixed 034 · Does a plan help Qwen choose a formula?](mixed-034.md)**
 The expression alone recovered 7/22. Quoting a phrase and choosing an
 operation first recovered 8/22. None of the 22 quotes included the
