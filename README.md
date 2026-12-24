@@ -20,6 +20,12 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
+**[Proof 001](docs/evaluations/proof-001.md) · Run 001 remains the default.**
+On 100 new problems, the selected adapter earned **3 complete proofs**
+and the original Qwen model earned **2**. Both scored 0/32 at level 5.
+The gain fell short of the five required for promotion. The comparison
+used no calculator, checker, exact completion or Lean assistance.
+
 **Did a conceptual hint help Qwen?** In [Mixed 037](docs/evaluations/mixed-037.md),
 Qwen verified **10/24** intermediate integers with its own plan, **11/24**
 with a supplied phrase and **12/24** with a short explanation added.

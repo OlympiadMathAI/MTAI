@@ -5,10 +5,16 @@ evidence: preserve a baseline, make one change, and evaluate the new result.
 
 ## Current priority · Complete mathematical proofs
 
-[Proof 001](evaluations/proof-001.md) uses a reviewed curriculum and a
-single comparison against Qwen's pinned base. The [decision rule](evaluations/proof-001-protocol.md)
-requires an improvement in complete proofs and protects level 5 within
-each topic. Tool-assisted results stay separate.
+[Proof 001](evaluations/proof-001.md) closed with 3/100 complete proofs
+for step 20 and 2/100 for the original base. Both scored 0/32 at level 5.
+The adapter failed the [promotion criteria](evaluations/proof-001-protocol.md).
+Run 001 stays in use and the locked panel is retired.
+
+Two design issues remain for any future proposal. The development tie-break
+selected a checkpoint before the first level-5 training example. Reviewers
+also differed on whether an implicit argument established a theorem's
+hypotheses. A future protocol should address both before allocating fresh
+questions. No follow-up training is scheduled.
 
 ## Earlier work · Distinguishing valid steps from plausible mistakes
 
