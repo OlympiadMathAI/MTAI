@@ -64,11 +64,35 @@ and each other. It found zero normalized or lexical matches.
 
 | Stage | Status | Evidence or next action |
 | --- | --- | --- |
-| Proof 001 training | Pending | One ordered pass, checkpoints at updates 10, 20 and 29 |
+| Training v1 | Setup failed | 0 optimizer updates, 0 checkpoints and no comparison with the base |
+| Training v2 | Pending | Retry setup with the same one-pass plan and checkpoint steps 10, 20 and 29 |
 | Development | Pending | 50 problems, original base and all three checkpoints |
 | Locked test | Sealed | 100 problems, including 32 at level 5. Only the selected checkpoint can enter |
 | Decision | Pending | Retain Run 001 until all gates pass |
 
-The unaided column will contain only model generations. This experiment runs
-no assisted arm. Calculator, finite-checker, exact completion and Lean outcomes
-stay separate.
+### Training v1 · Setup failure and runtime correction
+
+The T4 worker reported the registered input digest and device 0. At 119.5
+seconds the job ended in failure. Soup was constructing an Arrow dataset
+when the dataset fingerprinting code raised a Python pickling error for
+`MonthDayNano`. The traceback ends inside trainer setup before the call
+to train. No optimizer update or evaluation took place. There is no
+accuracy result for this attempt.
+
+The Kaggle wrapper I prepared installed dependencies into a temporary
+`packages` directory. A local check with the same synthetic row, PyArrow
+24.0.0, Datasets 5.2.0 and dill 0.4.1 reproduced the error with that
+module path. With `site-packages` the same row round-tripped successfully.
+The correction changes that directory name alone. A byte comparison
+confirmed that the embedded bundle and the entire remainder of the
+notebook are unchanged. The original registration stays on record.
+
+| Runtime commitment | SHA-256 |
+| --- | --- |
+| Original training notebook | `603c004dea87cf18d26079293505488b7fde17484e83c7281842f3ebf460d610` |
+| Corrected training notebook | `684e9c810633062c6d786771603544d394ad3d207d45dd102f3149f84b323b95` |
+| Runtime addendum | `d601282fee5c6cde55912ee1f7dacb7b757eedd6e84d7b5ee746b9d58c134cda` |
+| Unchanged training plan | `9523ebe2048dfab4ca742b321d6464f24d2889c7c6e308284f7b261a722b9ced` |
+
+The only model comparison in this experiment is unaided. Calculator,
+finite-checker, exact completion and Lean outcomes stay separate.
