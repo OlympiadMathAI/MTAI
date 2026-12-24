@@ -6,6 +6,8 @@
 algebra, combinatorics, synthetic geometry and number theory. Its
 [protocol](evaluations/proof-001-protocol.md) separates checkpoint
 selection from a single locked comparison against the original base.
+Training v1 stopped in dataset setup with zero updates. A local test
+reproduced the error and confirmed the dependency path correction.
 
 [Mixed 037](evaluations/mixed-037.md) tested conceptual hints after planning.
 Qwen recovered 6 of 20 mistakes with its own phrase, 7 with a supplied
