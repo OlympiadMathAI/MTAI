@@ -185,8 +185,9 @@
 <circle cx="1095.5" cy="904.0" r="6" fill="#51657a" stroke="white" stroke-width="2"/>
 <text x="1095.5" y="892.0" font-size="14" fill="#51657a" font-weight="700" text-anchor="middle">0</text>
 <text x="1139.8" y="1008.0" font-size="15" fill="#132e48" font-weight="700" text-anchor="middle">D16</text>
-<rect x="1128.8" y="896.0" width="22.0" height="16.0" rx="0" fill="#ffffff"/>
-<text x="1139.8" y="909.0" font-size="17" fill="#49617a" font-weight="700" text-anchor="middle">—</text>
+<line x1="1139.8" y1="904.0" x2="1139.8" y2="902.7" stroke="#007760" stroke-width="5"/>
+<circle cx="1139.8" cy="902.7" r="6" fill="#007760" stroke="white" stroke-width="2"/>
+<text x="1139.8" y="890.7" font-size="14" fill="#007760" font-weight="700" text-anchor="middle">+1.0</text>
 <text x="40.0" y="1059.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Numbered studies · training and evaluation</text>
 <text x="83.0" y="1102.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="end">+50</text>
 <line x1="97.0" y1="1097.0" x2="1162.0" y2="1097.0" stroke="#dbe4ec" stroke-width="1"/>

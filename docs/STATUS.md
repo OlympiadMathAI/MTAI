@@ -9,7 +9,10 @@ selection from a single locked comparison against the original base.
 After a setup failure with zero updates, training v2 completed one pass
 over 116 proofs. On development, step 20 tied the base at 2/50 complete
 proofs and 0/14 on level 5. The frozen tie-break selected it over step 29.
-Both models answered all 100 locked questions. Blind grading is pending.
+On the locked test, step 20 earned **3/100 complete proofs versus 2/100**
+for the base. The paired p-value was 0.50 and both scored 0/32 at level 5.
+One identical answer received different completeness grades. Resolving it
+consistently would still leave the gain below five. The experiment is closed.
 
 [Mixed 037](evaluations/mixed-037.md) tested conceptual hints after planning.
 Qwen recovered 6 of 20 mistakes with its own phrase, 7 with a supplied
