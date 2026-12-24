@@ -65,7 +65,7 @@ and each other. It found zero normalized or lexical matches.
 | Stage | Status | Evidence or next action |
 | --- | --- | --- |
 | Training v1 | Setup failed | 0 optimizer updates, 0 checkpoints and no comparison with the base |
-| Training v2 | Pending | Retry setup with the same one-pass plan and checkpoint steps 10, 20 and 29 |
+| Training v2 | Completed | One pass, 29 optimizer updates, three checkpoints. Proof scores pending |
 | Development | Pending | 50 problems, original base and all three checkpoints |
 | Locked test | Sealed | 100 problems, including 32 at level 5. Only the selected checkpoint can enter |
 | Decision | Pending | Retain Run 001 until all gates pass |
@@ -93,6 +93,25 @@ notebook are unchanged. The original registration stays on record.
 | Corrected training notebook | `684e9c810633062c6d786771603544d394ad3d207d45dd102f3149f84b323b95` |
 | Runtime addendum | `d601282fee5c6cde55912ee1f7dacb7b757eedd6e84d7b5ee746b9d58c134cda` |
 | Unchanged training plan | `9523ebe2048dfab4ca742b321d6464f24d2889c7c6e308284f7b261a722b9ced` |
+
+### Training v2 · One pass completed
+
+The corrected private worker completed all 29 optimizer updates on one
+visible Tesla T4. The input sequence and supervision hashes matched the
+preflight, with 22,052 supervised tokens across 116 proofs. The reported
+training loss was 2.003566. This measures the training objective. Proof
+accuracy and the difference from the original base remain unknown.
+
+The 52,395,708-byte download matched the worker's SHA-256. A separate
+local audit checked archive integrity, step counts, the base revision,
+LoRA settings and all 224 tensors per checkpoint. Each of the 112
+B matrices at each checkpoint was nonzero. All tensors were finite.
+
+| Update | Adapter weights SHA-256 |
+| ---: | --- |
+| 10 | `a67c1505af34b6697267f7924e6e06afb1e1d6f97f6b0ab1079d07131d585b3d` |
+| 20 | `b13a4845454bdab42390000117d46856f4042af8b63cdb2420fc65635c4c1e52` |
+| 29 | `6ef59c241a345906b168752eefac50c95bb71b64bc955dcff5f5305b58b6ab9f` |
 
 The only model comparison in this experiment is unaided. Calculator,
 finite-checker, exact completion and Lean outcomes stay separate.
