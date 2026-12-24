@@ -66,7 +66,7 @@ and each other. It found zero normalized or lexical matches.
 | --- | --- | --- |
 | Training v1 | Setup failed | 0 optimizer updates, 0 checkpoints and no comparison with the base |
 | Training v2 | Completed | One pass, 29 optimizer updates, three checkpoints. Proof scores pending |
-| Development v1 | Generated | All 200 responses audited. Blind grading pending |
+| Development v1 | Graded | 200 responses, 400 independent assessments and 33 adjudications. Step 20 selected |
 | Locked test | Sealed | 100 problems, including 32 at level 5. Only the selected checkpoint can enter |
 | Decision | Pending | Retain Run 001 until all gates pass |
 
@@ -119,8 +119,34 @@ The original base and all three checkpoints each produced 50 responses.
 The independent import check matched all 200 token sequences to their
 decoded text and all prompt hashes to the frozen panel. Four responses
 reached the generation limit. They cannot earn complete-proof credit.
-All 200 anonymous records go to review, including repeated outputs.
-No score or checkpoint choice is available before blind adjudication.
+All responses received separate anonymous judgments, including repeats.
+
+### Development v1 · Selection committed before the locked test
+
+| Arm | Correct conclusion / 50 | Complete proof / 50 | Style / 50 | Complete at level 5 / 14 |
+| --- | ---: | ---: | ---: | ---: |
+| Original base | 29 | 2 | 10 | 0 |
+| Step 10 | 30 | 1 | 8 | 0 |
+| **Step 20** | **29** | **2** | **10** | **0** |
+| Step 29 | 28 | 2 | 9 | 0 |
+
+Steps 20 and 29 produced complete proofs on the same two problems as the
+base, one in algebra and one in number theory. Step 10 lost the number
+theory proof. All arms scored zero complete proofs in geometry and
+combinatorics and at levels 4 and 5. Since steps 20 and 29 tied on both
+selection counts, the earlier checkpoint enters the locked comparison.
+This selection provides no evidence of improvement.
+
+The two blind judgments agreed on 200/200 completeness grades, 191/200
+conclusion grades and 176/200 style grades before adjudication. A separate
+blind adjudicator ruled on all 33 disputed responses. Two of 44 groups
+of identical responses to the same problem received different final style
+grades. Conclusion and completeness were consistent across all repeats.
+The review sessions used the same underlying AI model family.
+
+- [Paired development counts by arm, level and topic](proof-001-dev-aggregate.json)
+- Selected step 20 weights SHA-256 `b13a4845454bdab42390000117d46856f4042af8b63cdb2420fc65635c4c1e52`
+- Selection receipt SHA-256 `214fe5072ea9149319934e8788c42aeada9a741aa8262d883a638e2c1be63b84`
 
 The only model comparison in this experiment is unaided. Calculator,
 finite-checker, exact completion and Lean outcomes stay separate.

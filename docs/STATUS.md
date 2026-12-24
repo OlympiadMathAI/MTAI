@@ -7,8 +7,9 @@ algebra, combinatorics, synthetic geometry and number theory. Its
 [protocol](evaluations/proof-001-protocol.md) separates checkpoint
 selection from a single locked comparison against the original base.
 After a setup failure with zero updates, training v2 completed one pass
-over 116 proofs. All three checkpoints passed integrity checks. All 200
-development responses are awaiting blind grading and adjudication.
+over 116 proofs. On development, step 20 tied the base at 2/50 complete
+proofs and 0/14 on level 5. The frozen tie-break selected it over step 29.
+The locked comparison is pending.
 
 [Mixed 037](evaluations/mixed-037.md) tested conceptual hints after planning.
 Qwen recovered 6 of 20 mistakes with its own phrase, 7 with a supplied

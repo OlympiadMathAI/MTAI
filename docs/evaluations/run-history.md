@@ -50,7 +50,7 @@ The codes match both figures. The D series covers diagnostic tests. Training siz
 | [D12 · Calculator budget](calculator-budget-001.md) · Test | Allow more tokens with the calculator | Correct final answers | 192 tokens 11/24 | 768 tokens 22/24 | +45.83 pp | Pilot 004 also improved from 10/24 to 22/24 on the same word problems without a calculator. |
 | [D13 · Calculator selection](calculator-selection-001.md) · Test | Add an irrelevant number to each problem | Correct expressions | Plain 12/12 | Extra fact 7/12 | -41.67 pp | Pilot 004 used the extra number in all five wrong expressions and supported calculator solutions fell from 11/12 to 7/12. |
 | [D14 · Factor pair review](factor-pair-decisions.md) · Test | Recheck saved decisions after bounds change | Both contexts correct | — | Factor Proof 003 0/15 | — | Of 17 affected pairs, 15 had two readable decisions. The model rejected 20/24 valid pairs and 46/50 invalid pairs across all observed decisions. This reused saved practice answers. |
-| [D15 · Proof 001](proof-001.md) · Unscored | Train Qwen on 116 complete proofs | Complete proofs | — | 100 planned | — | Training v2 completed 29 updates after v1 stopped in setup. Development v1 generated 200 responses. Scores pending blind review. All 100 locked problems remain untested. |
+| [D15 · Proof 001 dev](proof-001.md) · Test | Select one checkpoint on 50 proofs | Complete proofs | Original Qwen 2/50 | Step 20 2/50 | 0.00 pp | Step 10 scored 1/50. Steps 20 and 29 tied at 2/50 and 0/14 at level 5. The earlier step won the tie. These are selection results only. |
 
 ### Numbered studies
 
