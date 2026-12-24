@@ -67,7 +67,7 @@ and each other. It found zero normalized or lexical matches.
 | Training v1 | Setup failed | 0 optimizer updates, 0 checkpoints and no comparison with the base |
 | Training v2 | Completed | One pass, 29 optimizer updates, three checkpoints. Proof scores pending |
 | Development v1 | Graded | 200 responses, 400 independent assessments and 33 adjudications. Step 20 selected |
-| Locked test | Sealed | 100 problems, including 32 at level 5. Only the selected checkpoint can enter |
+| Locked v1 | Generated | 200 audited responses on 100 problems, including 32 level-5 problems. Blind grading pending |
 | Decision | Pending | Retain Run 001 until all gates pass |
 
 ### Training v1 · Setup failure and runtime correction
@@ -147,6 +147,15 @@ The review sessions used the same underlying AI model family.
 - [Paired development counts by arm, level and topic](proof-001-dev-aggregate.json)
 - Selected step 20 weights SHA-256 `b13a4845454bdab42390000117d46856f4042af8b63cdb2420fc65635c4c1e52`
 - Selection receipt SHA-256 `214fe5072ea9149319934e8788c42aeada9a741aa8262d883a638e2c1be63b84`
+
+### Locked v1 · Generation
+
+The original base and step 20 each answered all 100 problems once. The
+archive matched the worker's SHA-256. A local audit checked the locked plan,
+question order, prompt hashes, stop conditions and decoded text against the
+saved tokens for every response. Of 200 anonymous responses, 188 had distinct
+text. All 200 enter review. Thirteen reached the 2,048-token limit and are
+ineligible for complete-proof credit under the protocol.
 
 The only model comparison in this experiment is unaided. Calculator,
 finite-checker, exact completion and Lean outcomes stay separate.
