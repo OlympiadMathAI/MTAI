@@ -330,15 +330,19 @@
 <text x="975.0" y="1852.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Factor Proof 003</text>
 <text x="1110.0" y="1840.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">—</text>
 <text x="40.0" y="1912.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D15</text>
-<text x="104.0" y="1900.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Proof 001</text>
-<text x="104.0" y="1924.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Unscored</text>
-<text x="353.0" y="1900.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Train Qwen on 116 complete proofs</text>
+<text x="104.0" y="1900.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Proof 001 dev</text>
+<text x="104.0" y="1924.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
+<text x="353.0" y="1900.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Select one checkpoint on 50 proofs</text>
 <text x="353.0" y="1924.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
-<text x="804.0" y="1900.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
-<text x="804.0" y="1924.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
-<text x="975.0" y="1900.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
-<text x="975.0" y="1924.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
-<text x="1110.0" y="1912.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">100 planned</text>
+<text x="804.0" y="1900.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">2/50</text>
+<text x="804.0" y="1924.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Original Qwen</text>
+<text x="975.0" y="1900.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">2/50</text>
+<text x="975.0" y="1924.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Step 20</text>
+<text x="1110.0" y="1900.0" font-size="19" fill="#51657a" font-weight="700" text-anchor="middle">0.00</text>
+<line x1="1060.0" y1="1918.0" x2="1160.0" y2="1918.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="1911.0" x2="1110.0" y2="1925.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="1918.0" x2="1110.0" y2="1918.0" stroke="#51657a" stroke-width="5"/>
+<circle cx="1110.0" cy="1918.0" r="5" fill="#51657a" stroke="white" stroke-width="2"/>
 <rect x="24.0" y="1955.0" width="1152.0" height="54.0" rx="7" fill="#132e48"/>
 <text x="40.0" y="1989.0" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">Numbered studies</text>
 <text x="353.0" y="1989.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="start">Change and measure</text>
