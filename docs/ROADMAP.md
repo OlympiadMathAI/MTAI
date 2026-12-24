@@ -3,7 +3,14 @@
 MTAI is an experimental math workflow. Work is organized around reproducible
 evidence: preserve a baseline, make one change, and evaluate the new result.
 
-## Current priority · Distinguish valid steps from plausible mistakes
+## Current priority · Complete mathematical proofs
+
+[Proof 001](evaluations/proof-001.md) uses a reviewed curriculum and a
+single comparison against Qwen's pinned base. The [decision rule](evaluations/proof-001-protocol.md)
+requires an improvement in complete proofs and protects level 5 within
+each topic. Tool-assisted results stay separate.
+
+## Earlier work · Distinguishing valid steps from plausible mistakes
 
 [Mixed 024](evaluations/mixed-024.md) removed length as a clue by
 changing one token in each training step. The checker got both

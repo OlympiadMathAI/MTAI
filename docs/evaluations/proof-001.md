@@ -1,0 +1,74 @@
+# Proof 001 · Can Qwen produce more complete proofs?
+
+The primary outcome is a complete, valid proof judged blind. The comparison uses
+[Qwen2.5-Math-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/tree/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35)
+and one fresh adapter. Run 001 remains the default.
+
+[Preregistered rules](proof-001-protocol.md) · [Admission checks](../../mtai/proof_data.py) ·
+[Blind scoring and decision](../../mtai/proof_trial.py) · [Soup training](../../scripts/proof001_soup.py) ·
+[Unaided inference](../../scripts/proof001_generate.py)
+
+## Why change the data?
+
+The earlier Pilot 004 optimizer split contained 315 word problems and no
+proof-labelled questions. Its answer gain on Report 005 came with a level-5
+drop from 22/40 to 19/40. Neither the original base nor Pilot 004 produced
+a complete proof on the earlier 12-question Olympiad panel. That panel is
+excluded here. Its score is historical context only.
+
+## Proof admission
+
+Two separate AI reviewers judged each prompt and all 456 solution steps.
+One reviewer flagged an ambiguity in a permutation argument and a missed
+isosceles case. Either rejection was sufficient. The similarity screen
+removed two further candidates. This left 438 steps in 116 proofs.
+
+| Topic | Proposed | Review exclusions | Similarity exclusions | Admitted |
+| --- | ---: | ---: | ---: | ---: |
+| Algebra | 30 | 0 | 1 | 29 |
+| Combinatorics | 30 | 1 | 0 | 29 |
+| Synthetic geometry | 30 | 1 | 0 | 29 |
+| Number theory | 30 | 0 | 1 | 29 |
+| Total | 120 | 2 | 2 | 116 |
+
+The historical manifest contains 19,379 normalized questions and 19,339
+lexical fingerprints. It covers the frozen suites, the 25-entry Olympiad
+register and the 12 reserved questions. All 14 previously hash-only exclusions
+were recovered by matching the original cached dataset. No admitted question
+matched either exact screen. Reworded problems and shared reviewer mistakes
+remain possible.
+
+The local Soup setup checked 22,052 supervised tokens, including 116 ends of
+sequence. The longest complete example used 572 tokens. The setup changed no
+weights. The proposed rank-16 adapter exposes 4,358,144 trainable parameters.
+
+## Frozen evaluation
+
+The evaluation bank contained 204 new proposals. Reviewers excluded 25 for
+overlap or topic mismatch. Four triggered the automated similarity screen,
+one of them already excluded by review. Of 176 eligible problems, the
+fixed allocation selected 50 for development and 100 for the locked test.
+The remaining 26 are outside this trial. A second implementation checked
+all 266 admitted training and evaluation statements against the archive
+and each other. It found zero normalized or lexical matches.
+
+| Private artifact | SHA-256 commitment |
+| --- | --- |
+| Registration | `41bda58c5bf73ddb3fde487952d19985e817f4215119b1e640290048d06fc76e` |
+| Historical exclusions | `f66877a1f0f01b36dce742071647e304f4db3ac38cf395f7f926735c0334381f` |
+| Training curriculum | `ef57550b19737c25ac1cc028d23e93a9a7fc71d88a93f5a5926da80d5f725d48` |
+| Development prompts | `16d3bb164c12b6489df6f133b060cbca33424dfd2a3c7e7fd9061082c8d3223c` |
+| Locked prompts | `23a57ab3141adcdcf487dbed06d3f9ed0bfab7aa5b23aefe73d1b81c6fcae9cb` |
+
+## Run ledger
+
+| Stage | Status | Evidence or next action |
+| --- | --- | --- |
+| Proof 001 training | Pending | One ordered pass, checkpoints at updates 10, 20 and 29 |
+| Development | Pending | 50 problems, original base and all three checkpoints |
+| Locked test | Sealed | 100 problems, including 32 at level 5. Only the selected checkpoint can enter |
+| Decision | Pending | Retain Run 001 until all gates pass |
+
+The unaided column will contain only model generations. This experiment runs
+no assisted arm. Calculator, finite-checker, exact completion and Lean outcomes
+stay separate.

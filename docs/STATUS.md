@@ -2,11 +2,15 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Proof 001](evaluations/proof-001.md) studies complete proofs across
+algebra, combinatorics, synthetic geometry and number theory. Its
+[protocol](evaluations/proof-001-protocol.md) separates checkpoint
+selection from a single locked comparison against the original base.
+
 [Mixed 037](evaluations/mixed-037.md) tested conceptual hints after planning.
 Qwen recovered 6 of 20 mistakes with its own phrase, 7 with a supplied
 phrase and 8 with the same supplied plan plus an explanation. All four
-geometry expressions changed, yet the values stayed the same. The next
-test will ask Qwen to identify what changes before calculating.
+geometry expressions changed, yet the values stayed the same.
 
 [Mixed 036](evaluations/mixed-036.md) tested whether supplying a phrase
 from the question would help Qwen use the relevant condition. The
