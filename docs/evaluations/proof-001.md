@@ -66,7 +66,7 @@ and each other. It found zero normalized or lexical matches.
 | --- | --- | --- |
 | Training v1 | Setup failed | 0 optimizer updates, 0 checkpoints and no comparison with the base |
 | Training v2 | Completed | One pass, 29 optimizer updates, three checkpoints. Proof scores pending |
-| Development | Pending | 50 problems, original base and all three checkpoints |
+| Development v1 | Generated | All 200 responses audited. Blind grading pending |
 | Locked test | Sealed | 100 problems, including 32 at level 5. Only the selected checkpoint can enter |
 | Decision | Pending | Retain Run 001 until all gates pass |
 
@@ -112,6 +112,15 @@ B matrices at each checkpoint was nonzero. All tensors were finite.
 | 10 | `a67c1505af34b6697267f7924e6e06afb1e1d6f97f6b0ab1079d07131d585b3d` |
 | 20 | `b13a4845454bdab42390000117d46856f4042af8b63cdb2420fc65635c4c1e52` |
 | 29 | `6ef59c241a345906b168752eefac50c95bb71b64bc955dcff5f5305b58b6ab9f` |
+
+### Development v1 · Generation
+
+The original base and all three checkpoints each produced 50 responses.
+The independent import check matched all 200 token sequences to their
+decoded text and all prompt hashes to the frozen panel. Four responses
+reached the generation limit. They cannot earn complete-proof credit.
+All 200 anonymous records go to review, including repeated outputs.
+No score or checkpoint choice is available before blind adjudication.
 
 The only model comparison in this experiment is unaided. Calculator,
 finite-checker, exact completion and Lean outcomes stay separate.
