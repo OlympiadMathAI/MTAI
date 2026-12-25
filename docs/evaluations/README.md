@@ -9,6 +9,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Step 001 · When does a deduction apply?](step-001.md)**
+Study design, an [Olympiad feedback guide](step-001.md#how-to-contribute-an-olympiad-idea)
+and a CPU data check. No evaluation scores yet.
+
 **[Proof 002 · Scaling proof supervision](proof-002.md)**
 The base earned 25 complete proofs, the best checkpoint one. The locked
 test stayed closed. See [all eight checkpoints](proof-002.md#development-results),
