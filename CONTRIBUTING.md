@@ -4,14 +4,41 @@ Useful contributions include reproducible solver failures, small Lean proof
 examples, better evaluation references, and carefully documented dataset filters.
 Keep model generation and proof verification separate in code and reporting.
 
+## Share an Olympiad idea
+
+[Step 001](docs/evaluations/step-001.md) asks whether Qwen can learn
+when a deduction applies. [Propose a mathematical idea](https://github.com/OlympiadMathAI/MTAI/issues/new?template=math-idea.yml)
+in plain language or LaTeX. A few lines are enough to start.
+
+1. Give an original problem and change one hypothesis.
+2. Identify the last line of reasoning that works in both versions.
+3. Explain which step follows in each version and why it fails in the other.
+
+For example, an internal angle bisector splits a side into two lengths
+that add to the side length. With an external bisector, the difference
+of the lengths matters. See the [worked triangle example](docs/evaluations/step-001.md#one-mathematical-example)
+for the exact conditions. A diagram, counterexample or full proof can
+help reviewers check your idea.
+
+Issues are public. Credit any inspiration and share only material you
+have permission to post. Label invented mistakes as examples. Keep
+private problems and model responses out of issues. Public examples
+stay out of the study's training and evaluation sets.
+
 ## Development
 
 Use Python 3.11–3.13. The standard-library unit tests do not require model weights
-or API keys:
+or API keys.
 
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+For the two proof studies, `python scripts/check_proof_results.py`
+checks the public counts using only the standard library. The optional
+cached-sampling test uses the inference dependencies in
+[`requirements-inference.txt`](requirements-inference.txt). An environment
+with Transformers 4.57.1 lacks the cache interface that test exercises.
 
 Install the pinned Lean toolchain before enabling the real compiler integration
 checks with `MTAI_RUN_LEAN_INTEGRATION=1`. See [the verifier guide](docs/lean-verifier.md).
@@ -30,7 +57,7 @@ data separation. Do not silently relax the axiom audit, replace formal statement
 or label natural-language answers as verified.
 
 Never commit API keys, downloaded weights, datasets, generated run artifacts, or
-the private report archive. Preserve existing numbered evaluation reports; a new
+the private report archive. Preserve existing numbered evaluation reports. Each
 experiment belongs in a new report. Training uses only explicitly selected free
 compute. Do not add workflows that purchase compute or run model training on push.
 
@@ -47,10 +74,15 @@ The Evaluation chart workflow renders pull requests and commits refreshed SVG
 and score-table files after relevant changes reach `main`. It does not train or
 evaluate a model. See [chart maintenance](docs/evaluations/progress.md).
 
-## Reporting a problem
+## Report a reproducibility issue
 
-Include the command, Python/Lean versions, expected result, actual result, and a
-small non-sensitive example. For a verifier issue, include the formal statement,
-proof body, and diagnostics. Remove credentials and private problem text before
-posting. A rejected valid proof can reflect this verifier's deliberately limited
-syntax rather than a flaw in Lean.
+Link the report or code at the commit you checked. Include the command,
+relevant Python or Lean versions, expected result and what you observed.
+For a score discrepancy, identify the study, split, metric, numerator
+and denominator. A short calculation from public data can be enough
+to reproduce the issue. Distinguish unaided and tool-assisted results.
+
+For a verifier issue, include a small public formal statement, proof
+body and diagnostics. The verifier accepts a limited subset of Lean
+syntax. Remove credentials, private problem text and personal paths
+before posting.
