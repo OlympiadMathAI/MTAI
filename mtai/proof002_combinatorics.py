@@ -263,7 +263,7 @@ def _fixed(n, k):
         d.append((j - 1) * (d[-2] + d[-1]))
     return _Proof(
         f"How many permutations of the integers 1 through {n} have exactly {k} "
-        "fixed points? Prove your count, including any recurrence you use.",
+        f"fixed {'point' if k == 1 else 'points'}? Prove your count, including any recurrence you use.",
         [
             f"Choose the full set of fixed points in C({n},{k}) = {choose} ways. "
             f"Their images are already used, so the remaining {m} symbols must "

@@ -2,6 +2,12 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Proof 002](evaluations/proof-002.md) has a frozen bank of 2,240 proof
+problems. Of those, 128 came from NuminaMath and 2,112 from 60
+parameterized families. The two-epoch preflight checked 1,166,352
+supervised tokens. All eight checkpoint boundaries include all four
+levels in every topic. No training has started.
+
 [Proof 001](evaluations/proof-001.md) studies complete proofs across
 algebra, combinatorics, synthetic geometry and number theory. Its
 [protocol](evaluations/proof-001-protocol.md) separates checkpoint

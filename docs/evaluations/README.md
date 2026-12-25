@@ -9,6 +9,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
+**[Proof 002 · Scaling proof supervision](proof-002.md)**
+See the [preregistered decision rules](proof-002-protocol.md) and
+[training exposure](proof-002.md#four-checkpoints-per-epoch).
+
 **[Proof 001 · Complete proofs across four topics](proof-001.md)**
 See the [frozen scoring and checkpoint rules](proof-001-protocol.md).
 Track admission, training, development and the locked decision separately.
