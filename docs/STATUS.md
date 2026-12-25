@@ -2,6 +2,13 @@
 
 **The default solver still uses the Run 001 adapter.**
 
+[Step 001](evaluations/step-001.md) is preparing a study of first-error
+preferences. A change of hypothesis reverses which proof step is valid.
+The CPU check passed 16 example pairs through Soup with the prefix and
+stop tokens excluded from the objective. There were no weight updates
+or model predictions. The [worked geometry example](evaluations/step-001.md#one-mathematical-example)
+shows the feedback we want to collect.
+
 [Proof 002](evaluations/proof-002.md) **stopped at the development gate**.
 Original Qwen earned 25 complete proofs on 100 problems. The best two
 checkpoints earned one each. The frozen tie-break selected step 140,
