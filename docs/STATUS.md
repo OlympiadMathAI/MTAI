@@ -9,7 +9,7 @@ supervised tokens. All eight checkpoint boundaries include all four
 levels in every topic. The [100 development and 150 locked questions](evaluations/proof-002.md#one-blind-comparison-per-stage)
 are frozen. The [single training run](evaluations/proof-002.md#training-audit)
 completed all 1,120 updates. The eight exports passed local integrity checks.
-Development scores are pending. The locked test requires at least four
+All 900 development responses await blind grading. The locked test requires at least four
 additional complete proofs over the base on development.
 
 [Proof 001](evaluations/proof-001.md) studies complete proofs across

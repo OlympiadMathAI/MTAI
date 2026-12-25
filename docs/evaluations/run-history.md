@@ -52,6 +52,7 @@ The codes match both figures. The D series covers diagnostic tests. Training siz
 | [D14 · Factor pair review](factor-pair-decisions.md) · Test | Recheck saved decisions after bounds change | Both contexts correct | — | Factor Proof 003 0/15 | — | Of 17 affected pairs, 15 had two readable decisions. The model rejected 20/24 valid pairs and 46/50 invalid pairs across all observed decisions. This reused saved practice answers. |
 | [D15 · Proof 001 dev](proof-001.md) · Test | Select one checkpoint on 50 proofs | Complete proofs | Original Qwen 2/50 | Step 20 2/50 | 0.00 pp | Step 10 scored 1/50. Steps 20 and 29 tied at 2/50 and 0/14 at level 5. The earlier step won the tie. These are selection results only. |
 | [D16 · Proof 001 locked](proof-001.md) · Test | Compare base and frozen step 20 | Complete proofs | Original Qwen 2/100 | Step 20 3/100 | +1.00 pp | Two wins and one loss. The loss involved identical text graded differently. Paired p = 0.50. Both scored 0/32 at level 5. Run 001 stays the default. |
+| [D17 · Proof 002 dev](proof-002.md) · Unscored | Select on 100 proof problems | Complete proofs | — | 100 planned | — | 900 outputs collapsed into 885 blind grading groups. Scores pending adjudication. |
 
 ### Numbered studies
 
