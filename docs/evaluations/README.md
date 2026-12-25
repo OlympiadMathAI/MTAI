@@ -10,8 +10,10 @@ Completion dates and exact timestamps are retained in the local report archive.
 [First runs and pilots](progress-table.md) · [How to read the charts](progress.md)
 
 **[Proof 002 · Scaling proof supervision](proof-002.md)**
-See the [preregistered decision rules](proof-002-protocol.md) and
-[training exposure](proof-002.md#four-checkpoints-per-epoch).
+The base earned 25 complete proofs, the best checkpoint one. The locked
+test stayed closed. See [all eight checkpoints](proof-002.md#development-results),
+[training exposure](proof-002.md#four-checkpoints-per-epoch) and
+[preregistered rules](proof-002-protocol.md).
 
 **[Proof 001 · Complete proofs across four topics](proof-001.md)**
 See the [frozen scoring and checkpoint rules](proof-001-protocol.md).

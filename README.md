@@ -20,7 +20,15 @@ Lean proof without loading either language model.
 
 ## Where the project stands
 
-**[Proof 001](docs/evaluations/proof-001.md) · Run 001 remains the default.**
+**[Proof 002](docs/evaluations/proof-002.md) · Stopped at development.**
+Across two passes over 2,240 proofs, the best checkpoints tied at
+**1/100** complete proofs. Original Qwen earned **25/100** on the same
+questions. Step 140, one quarter into the first pass, lost 24 proofs and gained none.
+Every model scored 0/40 at levels 4 and 5 combined. The locked test stayed
+closed and Run 001 remains the default.
+[All paired results](docs/evaluations/proof-002.md#development-results)
+
+**[Proof 001](docs/evaluations/proof-001.md) · Earlier locked comparison.**
 On 100 new problems, the selected adapter earned **3 complete proofs**
 and the original Qwen model earned **2**. Both scored 0/32 at level 5.
 The gain fell short of the five required for promotion. The comparison
