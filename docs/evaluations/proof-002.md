@@ -1,6 +1,6 @@
 # Proof 002 · Does more proof supervision help Qwen?
 
-**Status · Registered before training.** Run 001 remains the default.
+**Status · Training complete. Development scores pending.** Run 001 remains the default.
 [Protocol](proof-002-protocol.md) · [Admission](../../mtai/proof002_bank.py) ·
 [Ordering and gates](../../mtai/proof002_trial.py) · [Soup](../../scripts/proof002_soup.py) ·
 [Unaided generation](../../scripts/proof002_generate.py)
@@ -131,6 +131,42 @@ The notebook has SHA-256
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
-| Training | Pending | No optimizer updates yet |
+| Training | Complete | 1,120 updates and eight distinct exports |
 | Development | Sealed | Base and all eight checkpoints |
 | Locked | Sealed | Requires the development gate |
+
+## Training audit
+
+The single private Kaggle job finished in 1,797.7 seconds. The trainer
+checked all 4,480 batches against the scheduled rows and masks. All 1,120
+optimizer steps advanced the scheduler. The downloaded 139,740,099-byte
+archive matched the worker digest. The local audit checked the plan, base
+revision, eight distinct weight files and all 224 FP32 tensors per checkpoint.
+Each adapter contained 4,358,144 finite parameters, with nonzero entries
+in all 112 B projections.
+
+Mean training loss was 0.637409. Each row below averages the preceding 140
+updates. Loss measures fit to the training examples. Complete proofs,
+correct conclusions, style and paired wins and losses against the base
+remain unmeasured at this milestone.
+
+| Step | Mean loss for the quarter | Adapter weights SHA-256 |
+| ---: | ---: | --- |
+| 140 | 1.7403 | `2726fa0d0132a40c2fed5cd9302f77fd126269bd57c48bf568c7a30f2f9bac89` |
+| 280 | 1.1498 | `86679ca38f388be0744c1ff076366dcb7fa675a7745486227db4c7afa509b7c9` |
+| 420 | 0.7165 | `a48c634bb27d304789b404503e9a23ae14129c0c5927a2b6689ca7df6eaf2418` |
+| 560 | 0.4725 | `f07588bc7473d6ec2cf37341bc5a035c5b85f384b2ff20864d8ae27ec4cb04e4` |
+| 700 | 0.3190 | `534d1050faf05a74199041a0cad5c2c764595d64640477a2b7b02bfb4295b3dc` |
+| 840 | 0.2635 | `220fa76d67991c66278afc1dcc10c1578b3d55c2fa354ccc84df4332dcfa3937` |
+| 980 | 0.2199 | `32449b0fe8def2a09cc2a2667bb029db6f2bde5d4c89c50fb1a6c5383c7ebc3c` |
+| 1120 | 0.2178 | `7189301c48acd1dea0da3f2b99c3bd278aca2d3261c180e684425478f2e08f5d` |
+
+| Record | SHA-256 |
+| --- | --- |
+| Training archive | `62baf2ebd339063724ec0813ea970c9fce72efbc19a9913948adda74f849044d` |
+| Local audit | `910e19264f3d9dcfa20ad21f1fcd557d2e3d59909909625ce8ac95219290df4e` |
+| Development plan | `29911503862aa49debde72625643c4611285adf919d964818be97666007b0186` |
+| Development notebook | `6f946b64cc2130ff855e9ababd22a7bf0815c3ea0b5a795053cc12143b8af15e` |
+
+The development package contains 100 prompts with no answers or locked
+items. It requires the original archive and all eight checkpoint digests.
