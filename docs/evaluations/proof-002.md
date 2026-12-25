@@ -1,6 +1,12 @@
 # Proof 002 · Does more proof supervision help Qwen?
 
-**Status · Training complete. Development scores pending.** Run 001 remains the default.
+**Stopped at development.** The larger dose failed at this scale.
+Original Qwen earned **25/100** complete proofs. The best checkpoint earned
+**1/100**, with no wins and 24 losses. The 150 locked questions stayed
+closed. Run 001 remains the default.
+
+[Development scores](#development-results) · [Decision](#decision-and-interpretation) ·
+[Paired counts](proof-002-dev-aggregate.json)
 [Protocol](proof-002-protocol.md) · [Admission](../../mtai/proof002_bank.py) ·
 [Ordering and gates](../../mtai/proof002_trial.py) · [Soup](../../scripts/proof002_soup.py) ·
 [Unaided generation](../../scripts/proof002_generate.py)
@@ -132,8 +138,8 @@ The notebook has SHA-256
 | Stage | Status | Evidence |
 | --- | --- | --- |
 | Training | Complete | 1,120 updates and eight distinct exports |
-| Development | Awaiting grades | 900 responses in 885 blind groups |
-| Locked | Sealed | Requires the development gate |
+| Development | Failed gate | 25/100 base, 1/100 at step 140, required 29/100 |
+| Locked | Never run | No notebook built, no scores or promotion test |
 
 ## Training audit
 
@@ -146,9 +152,8 @@ Each adapter contained 4,358,144 finite parameters, with nonzero entries
 in all 112 B projections.
 
 Mean training loss was 0.637409. Each row below averages the preceding 140
-updates. Loss measures fit to the training examples. Complete proofs,
-correct conclusions, style and paired wins and losses against the base
-remain unmeasured at this milestone.
+updates. The training loss fell even as complete proofs on development
+fell to zero. Loss played no part in checkpoint selection.
 
 | Step | Mean loss for the quarter | Adapter weights SHA-256 |
 | ---: | ---: | --- |
@@ -188,3 +193,125 @@ the identities are joined.
 | --- | --- |
 | Development archive | `9b9051af41e221571763c244197102164000c5f344492f7659235c7465e2f895` |
 | Anonymous grading packet | `0d10aebdffb9ddb72f0d996ada79599bf0510cec7da08db8da5980e1941dcfa8` |
+
+## Development results
+
+Each cell for a checkpoint shows its score followed by paired wins/losses against the original base on the same problems. Only complete proofs determine the decision.
+
+| Model | Complete | Conclusion | Style |
+| --- | ---: | ---: | ---: |
+| Base | 25 | 61 | 43 |
+| Step 140 | 1 (0/24) | 23 (2/40) | 20 (9/32) |
+| Step 280 | 1 (0/24) | 21 (3/43) | 10 (3/36) |
+| Step 420 | 0 (0/25) | 15 (1/47) | 8 (0/35) |
+| Step 560 | 0 (0/25) | 19 (3/45) | 6 (1/38) |
+| Step 700 | 0 (0/25) | 14 (3/50) | 3 (0/40) |
+| Step 840 | 0 (0/25) | 17 (5/49) | 4 (1/40) |
+| Step 980 | 0 (0/25) | 17 (5/49) | 8 (3/38) |
+| Step 1120 | 0 (0/25) | 19 (4/46) | 8 (2/37) |
+
+### Step 140 complete proofs by level and topic
+
+| Group | n | Base | Step 140 | Wins | Losses | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Level 2 | 25 | 15 | 1 | 0 | 14 | -14 |
+| Level 3 | 35 | 10 | 0 | 0 | 10 | -10 |
+| Level 4 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Level 5 | 15 | 0 | 0 | 0 | 0 | 0 |
+| Algebra | 25 | 9 | 1 | 0 | 8 | -8 |
+| Combinatorics | 25 | 4 | 0 | 0 | 4 | -4 |
+| Geometry | 25 | 5 | 0 | 0 | 5 | -5 |
+| Number theory | 25 | 7 | 0 | 0 | 7 | -7 |
+
+### Complete proof changes for every development checkpoint
+
+Each entry is the change in count against the same base. A negative value is a regression.
+
+| Step | L2 | L3 | L4 | L5 | Algebra | Counting | Geometry | Number theory |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 140 | -14 | -10 | 0 | 0 | -8 | -4 | -5 | -7 |
+| 280 | -14 | -10 | 0 | 0 | -8 | -4 | -5 | -7 |
+| 420 | -15 | -10 | 0 | 0 | -9 | -4 | -5 | -7 |
+| 560 | -15 | -10 | 0 | 0 | -9 | -4 | -5 | -7 |
+| 700 | -15 | -10 | 0 | 0 | -9 | -4 | -5 | -7 |
+| 840 | -15 | -10 | 0 | 0 | -9 | -4 | -5 | -7 |
+| 980 | -15 | -10 | 0 | 0 | -9 | -4 | -5 | -7 |
+| 1120 | -15 | -10 | 0 | 0 | -9 | -4 | -5 | -7 |
+
+### Development grading audit
+
+Two independent blind judgments per group produced 1,770 reviews. The reviewers agreed on proof validity for 885/885, conclusions for 862/885 and style for 861/885. A third blind review resolved all 47 groups with a disagreement on any axis. These AI reviewers share a model family and may share errors. These are judgments of English solutions.
+
+The grade file was frozen before matching arms. A second count checked all 900 assignments against the generated records. Across 15 repeated groups, identical text on the same problem received the same credit. [All paired counts](proof-002-dev-aggregate.json) include every topic, level and their intersections on all three axes.
+
+Frozen grades SHA-256 `428a251edd4c2ff99b3e9271ee62be273ee6a6dbfdf24af2e7818a43a7abf808`.
+Selection receipt SHA-256 `b8a22f9d9bddf8d3dc81b070bf30cd86912b4d1bde521a5d704959c65b712af6`.
+
+## Decision and interpretation
+
+**The dose hypothesis failed at this scale.** Steps 140 and 280 tied at
+one complete proof. The registered earliest tie-break selected step 140.
+It needed 29 complete proofs to proceed. On the same 100 prompts, both
+models succeeded once, base alone succeeded 24 times, the adapter alone
+never succeeded, and neither succeeded 75 times. The six later checkpoints
+earned zero. No checkpoint solved a level-4 or level-5 problem. The base
+also scored zero there, so these 40 questions cannot show any further
+decline from base.
+
+The decision used the development set only. Proof 001 used different
+panels, so its raw scores cannot be used as a before-and-after trend for
+this trial. We never built or ran a locked notebook. There is no locked
+score or promotion p-value. No adapter qualified for promotion.
+No reselection, retraining or default change followed.
+
+### What broke
+
+These are descriptive checks on the saved development outputs after the
+decision. They had no role in selection.
+
+- Of the 24 lost proofs, **20 also lost the correct conclusion**. Four still
+  reached the right conclusion but failed to justify it. The decline affected
+  all four topics and both levels where the base had successes.
+- Just **three of the 24** losses hit the length cap. In the other 21, the
+  adapter generated fewer tokens than the base on 20. Median lengths on
+  those 21 were 675 tokens for base and 190 for step 140, counting the stop
+  token. Those 21 outputs reached the model's stop token with budget
+  remaining.
+- Across all 100 prompts, median output length fell from 725.5 to 226
+  tokens. The cap affected 3 base responses and 12 at step 140. Step 280
+  had **no** capped responses and still earned just one complete proof.
+- Inspecting every third loss starting with the first in sorted problem-ID
+  order exposed mathematical mistakes such as reversing a sign in a
+  recurrence, assuming signs in an absolute-value expression and inferring
+  equal lengths from perpendicularity. The examples illustrate errors and
+  do not estimate their prevalence.
+
+The strongest evidence against a simple scheduling explanation is that
+step 140 had already seen all 16 strata. It also saw **524 synthetic
+instances out of 560**, spanning all 60 families. Training solutions
+averaged 260.3 supervised tokens including EOS. The shorter generations and
+falling loss are consistent with fitting a narrow set of solution patterns
+at the expense of transfer. This trial cannot establish that mechanism.
+The mix of examples, update size, schedule and model capacity were not
+varied independently. Regressions were visible at the first measurement,
+so the second epoch alone cannot explain them.
+
+The [training label checks](../../scripts/factor_soup.py) compare the
+generation prefix to the masked training sequence. The [inference worker](../../scripts/proof002_generate.py)
+reloads the pinned base for each arm, compares all 224 adapter tensors
+to the stored weights and uses the same prompt order and decoder.
+No mismatch surfaced. There was no separate zero-update adapter arm,
+and the assessment did not repeat inference.
+
+### Product recommendation
+
+Keep Run 001 as the writer. Retain the calculator, explicit finite checks,
+exact completion and expression retry as separate tools. In [Mixed 030](mixed-030.md)
+the finite checker caught 19 of 19 wrong intermediate integers. Expression
+retry recovered 6 of 19 rejected values in [Mixed 032](mixed-032.md) and
+8 of 18 in [Mixed 033](mixed-033.md). Those results cover intermediate
+steps. They confer no credit on this unaided proof trial.
+
+Any future assessment of that workflow should measure assisted end-to-end
+proofs separately. No assisted study ran here. Only a Lean-checked formal
+statement can receive formal verification credit, relative to that statement.

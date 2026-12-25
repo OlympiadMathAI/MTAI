@@ -2,15 +2,20 @@
 
 **The default solver still uses the Run 001 adapter.**
 
-[Proof 002](evaluations/proof-002.md) has a frozen bank of 2,240 proof
-problems. Of those, 128 came from NuminaMath and 2,112 from 60
-parameterized families. The two-epoch preflight checked 1,166,352
-supervised tokens. All eight checkpoint boundaries include all four
-levels in every topic. The [100 development and 150 locked questions](evaluations/proof-002.md#one-blind-comparison-per-stage)
-are frozen. The [single training run](evaluations/proof-002.md#training-audit)
-completed all 1,120 updates. The eight exports passed local integrity checks.
-All 900 development responses await blind grading. The locked test requires at least four
-additional complete proofs over the base on development.
+[Proof 002](evaluations/proof-002.md) **stopped at the development gate**.
+Original Qwen earned 25 complete proofs on 100 problems. The best two
+checkpoints earned one each. The frozen tie-break selected step 140,
+with zero paired wins and 24 losses. No model completed a level-4 or
+level-5 proof. The 150 locked questions stayed closed. Run 001 remains
+the default.
+
+The [single training run](evaluations/proof-002.md#training-audit) covered
+2,240 proofs twice, including 128 from NuminaMath and 2,112 from 60
+parameterized families. All eight checkpoints saw every topic and level.
+See [the full development results](evaluations/proof-002.md#development-results)
+and [the decision](evaluations/proof-002.md#decision-and-interpretation).
+Keep the calculator, finite checker and expression retry outside the
+unaided model scores.
 
 [Proof 001](evaluations/proof-001.md) studies complete proofs across
 algebra, combinatorics, synthetic geometry and number theory. Its

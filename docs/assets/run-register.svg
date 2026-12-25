@@ -360,14 +360,18 @@
 <circle cx="1111.0" cy="1990.0" r="5" fill="#007760" stroke="white" stroke-width="2"/>
 <text x="40.0" y="2056.0" font-size="16" fill="#215ccd" font-weight="700" text-anchor="start">D17</text>
 <text x="104.0" y="2044.0" font-size="18" fill="#132e48" font-weight="700" text-anchor="start">Proof 002 dev</text>
-<text x="104.0" y="2068.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Unscored</text>
+<text x="104.0" y="2068.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Test</text>
 <text x="353.0" y="2044.0" font-size="17" fill="#132e48" font-weight="400" text-anchor="start">Select on 100 proof problems</text>
 <text x="353.0" y="2068.0" font-size="15" fill="#49617a" font-weight="400" text-anchor="start">Complete proofs</text>
-<text x="804.0" y="2044.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
-<text x="804.0" y="2068.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
-<text x="975.0" y="2044.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">—</text>
-<text x="975.0" y="2068.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle"></text>
-<text x="1110.0" y="2056.0" font-size="16" fill="#49617a" font-weight="400" text-anchor="middle">100 planned</text>
+<text x="804.0" y="2044.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">25/100</text>
+<text x="804.0" y="2068.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Original Qwen</text>
+<text x="975.0" y="2044.0" font-size="19" fill="#132e48" font-weight="700" text-anchor="middle">1/100</text>
+<text x="975.0" y="2068.0" font-size="14" fill="#49617a" font-weight="400" text-anchor="middle">Step 140</text>
+<text x="1110.0" y="2044.0" font-size="19" fill="#b43b25" font-weight="700" text-anchor="middle">-24.00</text>
+<line x1="1060.0" y1="2062.0" x2="1160.0" y2="2062.0" stroke="#dbe4ec" stroke-width="1"/>
+<line x1="1110.0" y1="2055.0" x2="1110.0" y2="2069.0" stroke="#8da4b9" stroke-width="1"/>
+<line x1="1110.0" y1="2062.0" x2="1086.0" y2="2062.0" stroke="#b43b25" stroke-width="5"/>
+<circle cx="1086.0" cy="2062.0" r="5" fill="#b43b25" stroke="white" stroke-width="2"/>
 <rect x="24.0" y="2099.0" width="1152.0" height="54.0" rx="7" fill="#132e48"/>
 <text x="40.0" y="2133.0" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">Numbered studies</text>
 <text x="353.0" y="2133.0" font-size="16" fill="#ffffff" font-weight="700" text-anchor="start">Change and measure</text>
