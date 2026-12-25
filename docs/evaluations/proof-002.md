@@ -132,7 +132,7 @@ The notebook has SHA-256
 | Stage | Status | Evidence |
 | --- | --- | --- |
 | Training | Complete | 1,120 updates and eight distinct exports |
-| Development | Sealed | Base and all eight checkpoints |
+| Development | Awaiting grades | 900 responses in 885 blind groups |
 | Locked | Sealed | Requires the development gate |
 
 ## Training audit
@@ -170,3 +170,21 @@ remain unmeasured at this milestone.
 
 The development package contains 100 prompts with no answers or locked
 items. It requires the original archive and all eight checkpoint digests.
+
+## Development generation
+
+The single development run finished in 5,267.9 seconds. All nine arms
+produced one response to each of the 100 prompts. The local audit matched
+the notebook plan, input hashes, token sequences, stop flags and decoded
+texts. Generation used greedy decoding and a 2,048-token limit with no tools.
+
+Grouping identical responses to the same question left 885 anonymous
+groups, including 32 at the length limit. No identical responses differed
+in stop status. The 15 repeat occurrences share their group's grades. The
+reviewers see neither the arm nor the group size. Grades freeze before
+the identities are joined.
+
+| Record | SHA-256 |
+| --- | --- |
+| Development archive | `9b9051af41e221571763c244197102164000c5f344492f7659235c7465e2f895` |
+| Anonymous grading packet | `0d10aebdffb9ddb72f0d996ada79599bf0510cec7da08db8da5980e1941dcfa8` |
