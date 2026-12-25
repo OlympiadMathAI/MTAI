@@ -1,6 +1,6 @@
 # Proof 002 · Does more proof supervision help Qwen?
 
-**Status · Training bank audited. The new evaluation panels are in preparation.** Run 001 remains the default.
+**Status · Registered before training.** Run 001 remains the default.
 [Protocol](proof-002-protocol.md) · [Admission](../../mtai/proof002_bank.py) ·
 [Ordering and gates](../../mtai/proof002_trial.py) · [Soup](../../scripts/proof002_soup.py) ·
 [Unaided generation](../../scripts/proof002_generate.py)
@@ -56,9 +56,9 @@ The historic exclusion list contained 19,379 normalized statements,
 including the 25-question Olympiad register and 12 reserved tests. Adding
 all 266 Proof 001 admissions and 58 other drafts raised the total to
 19,703 normalized statements and 19,663 lexical fingerprints.
-The training bank had zero matches on either exact screen against that
-list or within the bank. The evaluation screens are pending. Paraphrases
-and exposure during base pretraining remain possible.
+Independent reconstruction found zero matches on either screen against
+the exclusion list or between the three new splits. Paraphrases and
+exposure during base pretraining remain possible.
 
 ## Four checkpoints per epoch
 
@@ -88,6 +88,19 @@ device 0 of the free Kaggle T4 allocation can execute training.
 
 ## One blind comparison per stage
 
+Four AI authors drafted 94 proposals apiece. A separate AI reviewer for each
+topic checked all 376 questions and reference arguments. Reviewers excluded
+18 items and the similarity screen excluded four others. The fixed ordering
+selected 250 of the 354 eligible questions. A separate implementation
+reproduced every assignment. The 104 surplus questions are outside this trial.
+
+| Panel | L2 | L3 | L4 | L5 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development | 25 | 35 | 25 | 15 | 100 |
+| Locked | 30 | 45 | 45 | 30 | 150 |
+
+The training bundle contains neither panel nor its reference material.
+
 The earliest checkpoint tied for the most complete development proofs
 advances only if it beats the base by at least four. Otherwise the locked
 test stays closed. On the locked test, require eight additional complete
@@ -99,16 +112,25 @@ a model family. All scores are unaided. External tools earn no credit.
 
 | Private record | SHA-256 |
 | --- | --- |
+| Registration | `ccc8e3a50cd562431b4897b200eab639fc509568836cfe13ddc46484bde0b009` |
 | Data manifest | `d9e9a3c23f5a39c822bcd79b3113c8b6abb2bc3acc4a479b3e5e80af1832282a` |
 | Source and certificate audit | `8f80df573780957dc4a6842722da1a1bf6a0b871c2f15bac45f18d1f12dd7bcb` |
 | Training statements and solutions | `0df8b97dbada052557987028b22596ac20e17113f820f68aa21eb903888c702a` |
 | Epoch orders | `d922e80e0a340d9219f58f38be4185c989dfa81692a8ee3a18eb516bceb2a5e4` |
 | Exclusions | `fc90660344c0e2af69db97d3579ce5614c14ae56afdabc12546743a2c8ed244f` |
+| Evaluation admission | `3d8e614d1d3989e5626f363708aac59222f7263ab30b0ad5a02fffa3a4bc996d` |
+| Development prompts | `a203735bbb78fd704e6054592c0bea902d7c333bc1be3103144ef86b03eab28d` |
+| Locked prompts | `ed1a6b0223e5e6a62a296e5115f9e62daef72492ab27b469c64376a211b2138b` |
+
+The private training plan has SHA-256
+`a02b6ecd151fa77d23b0bf32627a11665314b71a34683c57d60721d739bccaa8`.
+The notebook has SHA-256
+`5e0ca181aeafd04a2575dc50f7b94bbf4b5f06619683a40e417e6b9edbea7b8e`.
 
 ## Run ledger
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
 | Training | Pending | No optimizer updates yet |
-| Development | In preparation | Base and all eight checkpoints |
-| Locked | Closed | Requires the development gate |
+| Development | Sealed | Base and all eight checkpoints |
+| Locked | Sealed | Requires the development gate |
