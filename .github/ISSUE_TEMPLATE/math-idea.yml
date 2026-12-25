@@ -1,0 +1,29 @@
+name: Share a mathematical idea
+description: Show how changing one hypothesis changes a proof step in Step 001.
+title: "[Step 001] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A few lines in plain language or LaTeX are enough. See the [worked example](https://github.com/OlympiadMathAI/MTAI/blob/main/docs/evaluations/step-001.md#one-mathematical-example).
+        This issue is public. Share only original or permitted material, credit your sources and keep private questions and responses out.
+  - type: textarea
+    id: condition
+    attributes:
+      label: What changes in the problem?
+      description: State the problem, change one hypothesis and give the last step that works in both versions.
+      placeholder: In triangle ABC with AB > AC, change the internal bisector at A to the external one. Both meet line BC at D and give BD/CD = AB/AC.
+    validations:
+      required: true
+  - type: textarea
+    id: deduction
+    attributes:
+      label: Which next step works in each version, and why?
+      placeholder: With the internal bisector, D lies between B and C, so BD + CD = BC. With the external one, D lies beyond C since BD > CD, so BD − CD = BC.
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Proof, counterexample or source
+      description: Add any supporting reasoning, exceptional cases or links you want reviewers to see.

@@ -1,22 +1,70 @@
-# MTAI roadmap
+# MTAI research agenda
 
-MTAI is an experimental math workflow. Work is organized around reproducible
-evidence: preserve a baseline, make one change, and evaluate the new result.
+**Can training on the first invalid deduction help a small language model
+finish unfamiliar proofs?** Our first test bed is Qwen2.5-Math-1.5B-Instruct.
+We would like to identify a training method that also works on larger models.
+
+[Active study](evaluations/step-001.md) · [Project status](STATUS.md) ·
+[Study reports](evaluations/README.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Current priority · Complete mathematical proofs
 
-[Proof 001](evaluations/proof-001.md) closed with 3/100 complete proofs
-for step 20 and 2/100 for the original base. Both scored 0/32 at level 5.
-The adapter failed the [promotion criteria](evaluations/proof-001-protocol.md).
-Run 001 stays in use and the locked panel is retired.
+[Step 001](evaluations/step-001.md) is in data preparation. Consider two
+problems that share a proof up to one line. Changing one hypothesis
+reverses which next step is valid. A model that always prefers the shorter
+step will fail at least one version.
+[See the angle bisector example](evaluations/step-001.md#one-mathematical-example).
 
-Two design issues remain for any future proposal. The development tie-break
-selected a checkpoint before the first level-5 training example. Reviewers
-also differed on whether an implicit argument established a theorem's
-hypotheses. A future protocol should address both before allocating fresh
-questions. No follow-up training is scheduled.
+| Question | Comparison | Evidence needed |
+| --- | --- | --- |
+| Does contrasting a valid step with a real mistake improve proof writing? | Step-DPO against both original Qwen and supervised training on the same correct steps | More complete unaided proofs on unseen families, with paired gains and losses |
+| Does the gain reach harder problems? | Compare the same models by topic and level | Report levels 4 and 5 separately, including regressions and any groups where all models failed |
+| Does the method transfer to a larger model? | After a successful locked comparison, repeat the procedure with fresh problems and that model’s own baselines | An independent result at the larger scale |
 
-## Earlier work · Distinguishing valid steps from plausible mistakes
+These comparisons would test the training methods as a whole. Isolating
+the effect of reversing the hypothesis would require another control.
+No result on a larger model has been established.
+
+### Work in order
+
+1. **Collect actual errors.** Start with the 24 training questions.
+   Retain successes and unusable attempts in the counts. Identify the
+   first invalid inference after a sound argument. Label any invented
+   alternative explicitly. Ask two reviewers to check both versions.
+2. **Register the experiment.** Keep related problem families together.
+   Freeze the data, checkpoint rules, compute budget and minimum gains
+   before training. The design calls for at least 100 fresh development
+   problems and 150 separate locked problems. Numerical thresholds remain
+   open until registration.
+3. **Measure full proofs.** Give each model only the problem and the
+   same generation budget. Blind the reviews, grade identical texts
+   consistently and resolve disagreements before revealing identities.
+   Use development results to decide whether to open the locked test.
+4. **Publish the decision.** Report paired counts, uncertainty, failure
+   cases and topic and level breakdowns even when a trial stops early.
+   Keep calculator, finite checker and Lean results separate.
+
+### Why change the training signal?
+
+[Proof 001](evaluations/proof-001.md) gave 3/100 complete proofs against
+2/100 for the original model on its locked test. The selected checkpoint
+had yet to see a level-5 example. [Proof 002](evaluations/proof-002.md)
+gave every checkpoint exposure to every level and topic and increased
+the training set to 2,240 proofs. Its best candidate scored 1/100 against
+25/100 on a different development panel. The study stopped there.
+
+These results leave open whether the model failed to find a useful idea,
+apply a theorem correctly or finish a proof it had started. Step 001
+targets the second possibility. Both earlier studies are closed and
+Run 001 remains the default solver.
+
+## Earlier work
+
+The sections below record prior experiments and potential follow-ups.
+The active research sequence is the one above. For exact counts and
+protocols, use the [evaluation index](evaluations/README.md).
+
+### Distinguishing valid steps from plausible mistakes
 
 [Mixed 024](evaluations/mixed-024.md) removed length as a clue by
 changing one token in each training step. The checker got both
@@ -60,18 +108,11 @@ five correct intermediate integers and blocked all 19 wrong proposals.
 It required an independently supplied mathematical model for each
 question. Those 19 questions remained unresolved.
 
-1. [Mixed 037](evaluations/mixed-037.md) found that changing an expression
-   often left the mathematical error intact. On fresh paired questions,
-   ask Qwen to identify what changes and what stays fixed before calculating.
-   Compare this with the explanation alone and a neutral prompt of matching
-   length. Keep assisted and self-selected results separate.
-2. Keep the separate experiment with free-form observations on hold. If the
-   generator meets the development criteria, test the step checker with the
-   original prompt and neutral text of matching length as controls. Track
-   false accepts and false rejects.
-3. Require gains on fresh problems and independently checked complete
-   proofs before using any checker to reward generation. Keep reserved
-   proof sets separate from model selection.
+[Mixed 037](evaluations/mixed-037.md) found that changing an expression
+often left the mathematical error intact. An explanation corrected one
+additional calculation compared with a supplied phrase alone.
+The checker studies remain on hold. Their step-level results do not
+establish that using a checker to reward generation would improve proofs.
 
 ## Earlier proof and arithmetic diagnostics
 
@@ -251,8 +292,8 @@ Its free-T4 training and separate test are complete. [Report 004](evaluations/re
 selected step 14 on development, then measured 26/32 complete test solutions
 versus 23/32 for base; on 13 harder test questions it scored 8/13 versus 7/13.
 The different harder development subset was weaker under the primary rubric.
-Keep the checkpoint experimental while testing broader fresh questions; no
-checkpoint reselection or default-model change followed this small comparison.
+The [broader follow-up](evaluations/report-005.md) found a level-5 decline
+from 22/40 to 19/40. The checkpoint remains experimental.
 
 | Candidate dataset | Published scale | Intended use |
 |---|---|---|

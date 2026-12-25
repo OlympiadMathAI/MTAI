@@ -146,7 +146,7 @@ never shortened. If it and the output budget cannot fit, generation fails.
 ### Asking Gemini for a new plan
 
 Add `--gemini --proof-repair-attempts 1 --gemini-replans 1` to a solve with a
-reviewed `--statement-file`. The [quick start](../README.md#4-let-qwen-repair-a-proof-and-gemini-suggest-a-new-approach)
+reviewed `--statement-file`. The [quick start](getting-started.md#4-let-qwen-repair-a-proof-and-gemini-suggest-a-new-approach)
 shows a complete command. Leave out `--offline` when using the Gemini API.
 
 1. Gemini proposes a strategy. Qwen drafts a solution and a Lean proof body.

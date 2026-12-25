@@ -312,7 +312,7 @@ adapter. Report scores use different question sets; compare models within each
 report. Natural-language solutions were reviewed by assistants, not certified
 by a human panel or Lean.
 
-## The model under evaluation
+## Historical candidate · Pilot 004
 
 - **Base:** `Qwen/Qwen2.5-Math-1.5B-Instruct`, approximately 1.5 billion parameters.
 - **Pinned revision:** `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35`.
@@ -335,17 +335,7 @@ Report 005's complete-solution gains were uneven: Algebra rose from 57/75 to
 this prevents a general claim of improvement across harder math or all topics.
 Gemini and Lean remain separate from the saved Qwen adapter.
 
-## What we are trying next
-
-1. Collect fresh problems with irrelevant quantities in the same unit.
-   Balance both fact orders within each unit group for written evaluation.
-2. Test how often sampled expressions execute successfully yet select
-   different inputs. Compare the selected inputs with the requested
-   calculation and check the writer's arithmetic against the tool.
-3. Use those failure patterns to curate different proof-training problems, with
-   explicit overlap exclusions and a controlled experiment on free T4 compute.
-4. Preserve the 12 reserved problems until a later fixed test. Keep correctness
-   separate from elegance and method preference; leave the default adapter unchanged.
+### Report 005 diagnostic review
 
 The four level-5 regressions were inspected: missed factorization, a divisor-sum
 exponent error, discarded valid cases, and an unnecessary extra operation. These
@@ -365,14 +355,28 @@ include correct-answer sources with typos, domain ambiguity or proof gaps;
 they are not 19 wrong answers. See the [frozen protocol](evaluations/broader-evaluation-plan.md)
 and [roadmap](ROADMAP.md) for context and future work.
 
+## What we are trying next
+
+1. Gather unaided attempts from the original Qwen model on the 24 proposed
+   Step 001 training questions. Keep reviewer suggestions separate from
+   actual model errors.
+2. Find the earliest invalid step in each usable response. Check the
+   preceding argument and both alternative deductions under the changed
+   hypothesis. Track how many attempts survive review.
+3. Freeze a fresh family-disjoint comparison and its decision rules before
+   training. See the [research agenda](ROADMAP.md) for the proposed
+   controls, stopping rules and larger-model replication.
+
+The reserved Olympiad problems and both previous proof panels stay outside
+the new study. Tool-assisted measurements remain separate.
+
 ## Where the evidence lives
 
-Start with the [evaluation index](evaluations/README.md) for five numbered
-reports and the separate [completed proof comparison](evaluations/olympiad-proof-dev-001.md).
-Its [aggregate manifest](evaluations/olympiad-proof-dev-001-results.json) preserves
-counts and evidence hashes. The broader [Report 005](evaluations/report-005.md)
-remains separate. Report 004 and every earlier report retain their own questions,
-results and denominators.
+Start with the [evaluation index](evaluations/README.md). It links to
+the proof studies, the earlier numbered reports and specialized diagnostics.
+The [offline count check](../scripts/check_proof_results.py) recomputes
+the Proof 001 and Proof 002 decisions from published aggregate tables.
+It cannot reproduce the underlying mathematical judgments.
 
 Private questions, complete generations, review records, adapters, datasets,
 result archives and exact completion times remain under

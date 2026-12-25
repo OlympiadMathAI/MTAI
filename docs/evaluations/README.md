@@ -4,6 +4,23 @@ Each evaluation has a separate report identifier and an explicit status. Earlier
 model versions, questions, settings and grading method.
 Completion dates and exact timestamps are retained in the local report archive.
 
+## Reproduce the proof comparisons
+
+Run `python scripts/check_proof_results.py` from the project root. This
+[offline check](../../scripts/check_proof_results.py) sums the 16 topic and
+difficulty groups for each checkpoint, checks paired wins and losses and
+applies each study’s checkpoint rule. It also recalculates the Proof 001
+locked sign test and the Proof 002 development decision. The published
+counts let readers check the arithmetic. Individual responses and reviews
+remain private.
+
+| Study | Registration | Development | Locked test |
+| --- | --- | --- | --- |
+| Proof 001 | [Rules](proof-001-protocol.md) | [Three checkpoints](proof-001-dev-aggregate.json) | [Paired counts](proof-001-locked-aggregate.json) |
+| Proof 002 | [Rules](proof-002-protocol.md) | [Eight checkpoints](proof-002-dev-aggregate.json) | [Stopped on development](proof-002.md#decision-and-interpretation) |
+
+## Reports and charts
+
 ![Score history and gains or losses by study](../assets/run-history.svg)
 
 [**Run history and exact scores**](run-history.md) · [Illustrated register](../assets/run-register.svg) ·
