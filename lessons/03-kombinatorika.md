@@ -1,80 +1,109 @@
-[MTAI darslari](README.md)
+[MTAI lessons](README.md)
 
-# 03 · Dirixle prinsipi
+# 03 · The pigeonhole principle
 
-Stolda 14 ta karta bor. Ularga 1 dan 14 gacha bo‘lgan sonlar bittadan yozilgan.
-Do‘stingiz istalgan 8 ta kartani olib, sizga beradi. Shu kartalar orasidan
-yig‘indisi 15 ga teng bo‘lgan ikkita sonni har doim topa olasizmi?
+A deck has 14 cards, one for each number from 1 through 14. A friend hands
+you any eight cards. Can you always find two of them whose numbers add up
+to 15?
 
-Avval 7 ta karta olib, bunday juftlikdan qochib ko‘ring. Sakkizinchi kartani
-ham olsangiz, nima o‘zgaradi?
+Try picking seven cards that avoid such a pair. What happens when you take
+one more card?
 
-Yig‘indisi 15 ga teng bo‘lgan har bir juftlikni alohida guruhga joylaymiz.
+## Finding the right groups
 
-| 1-guruh | 2-guruh | 3-guruh | 4-guruh | 5-guruh | 6-guruh | 7-guruh |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 va 14 | 2 va 13 | 3 va 12 | 4 va 11 | 5 va 10 | 6 va 9 | 7 va 8 |
+Only 14 can pair with 1 to make 15. Put those two cards in a group.
+Then pair 2 with 13 and keep going until every card has a partner.
 
-Har bir karta aynan bitta guruhga kiradi. Bir guruhning ikkala kartasini topish kifoya.
+| Group | Cards |
+| --- | --- |
+| 1 | 1 and 14 |
+| 2 | 2 and 13 |
+| 3 | 3 and 12 |
+| 4 | 4 and 11 |
+| 5 | 5 and 10 |
+| 6 | 6 and 9 |
+| 7 | 7 and 8 |
 
-**Isbot.** Faraz qilaylik, olgan kartalaringiz orasida bunday juftlik yo‘q. Unda har bir
-guruhdan ko‘pi bilan bittadan karta olgansiz. Jami ko‘pi bilan 7 ta karta
-olishingiz mumkin edi. Sizda esa 8 ta karta bor. Demak, biror guruhning ikkala kartasi ham sizda.
+Every card belongs to exactly one group. If you have both cards from any
+group, you have a pair that adds up to 15.
 
-**Dirixle prinsipi.** $n+1$ ta buyumni $n$ ta qutiga joylasak, kamida bir qutida ikkita yoki undan ko‘p buyum bo‘ladi.
+**Proof.** Suppose your eight cards contain no such pair. Then you have at
+most one card from each of the seven groups. That gives you at most seven
+cards, contradicting the fact that you have eight. So **every choice of
+eight cards** contains a pair that adds up to 15.
 
-**Ko‘p uchraydigan xato.** “7 ta karta ham yetadi, masalan, 1 bilan 14 ni
-olsak bo‘ldi”, deyish mumkin. Ammo do‘stingiz 1 dan 7 gacha bo‘lgan
-kartalarni bersa, ikki sonning yig‘indisi ko‘pi bilan $6+7=13$ bo‘ladi.
+**The pigeonhole principle.** Suppose you have $n$ boxes, where $n$
+is a positive integer. If you put more than $n$ objects into those boxes,
+at least one box must hold two or more objects. Here the eight cards are
+the objects, and the seven groups are the boxes.
 
-## 1-mashq · Yolg‘iz qolgan karta
+**Common mistake.** You might think seven cards are enough because you
+could pick 1 and 14. But your friend gets to choose the cards.
+If you get the numbers 1 through 7, the largest possible sum is $6+7=13$.
+One example like this rules out a guarantee for seven cards.
 
-Endi kartalar 1 dan 15 gacha raqamlangan. Yig‘indisi 16 ga teng juftlik albatta topilishi uchun kamida nechta karta olish kerak?
+## Practice
+
+In both exercises, draw cards without putting any back.
+
+**Exercise 1.** A new deck has one card for each number from 1 through 15.
+What is the smallest number of cards you must draw to guarantee that two
+of them add up to 16?
 
 <details>
-<summary>Ishora</summary>
+<summary>Hint for exercise 1</summary>
 
-8 ga qaysi sonni qo‘shsangiz, 16 chiqadi? Shu raqamli kartadan nechta bor?
+What number would you need to pair with 8 to make 16? How many cards
+show that number?
 
 </details>
 
 <details>
-<summary>To‘liq yechim</summary>
+<summary>Solution to exercise 1</summary>
 
-$(1,15), (2,14), \ldots, (7,9)$ juftliklari yettita guruhni tashkil qiladi.
-8 raqamli karta esa o‘zi alohida guruh bo‘ladi.
-9 ta karta olsak, kamida bir guruhdan ikkita karta chiqadi. Ularning
-yig‘indisi 16 ga teng. 8 ta karta yetmasligi mumkin. Masalan, 1 dan 8 gacha
-olsak, eng katta yig‘indi $7+8=15$. Demak, javob **9 ta karta**.
+Make seven pairs $(1,15), (2,14), \ldots, (7,9)$. The only number that
+pairs with 8 to make 16 is 8 itself. There is just one card numbered 8,
+so it forms a group of its own.
+
+There are now eight groups. If you draw nine cards, you must get two from
+one group. The group containing 8 has only one card. So you must have
+one of the seven pairs, and its numbers add up to 16.
+
+Eight cards can fall short. If you draw the numbers 1 through 8, the
+largest possible sum is $7+8=15$. The minimum is **nine cards**.
 
 </details>
 
-## 2-mashq · Ketma-ket uchta son
-
-1 dan 24 gacha raqamlangan kartalardan kamida nechtasini olsak, ular orasida albatta uchta ketma-ket son bo‘ladi?
+**Exercise 2.** A deck has one card for each number from 1 through 24.
+What is the smallest number of cards you must draw to guarantee that
+your hand contains three consecutive numbers?
 
 <details>
-<summary>Ishora</summary>
+<summary>Hint for exercise 2</summary>
 
-Kartalarni $(1,2,3), (4,5,6), \ldots, (22,23,24)$ guruhlariga ajrating.
-Har bir guruhdan ko‘pi bilan ikkitadan olsangiz, jami nechta bo‘ladi?
+Group the cards into triples $(1,2,3), (4,5,6), \ldots, (22,23,24)$.
+How many cards can you take without taking a whole group?
 
 </details>
 
 <details>
-<summary>To‘liq yechim</summary>
+<summary>Solution to exercise 2</summary>
 
-Sakkizta guruhning har biridan ko‘pi bilan ikkitadan olsak, jami ko‘pi
-bilan $8\cdot2=16$ ta karta olamiz. Demak, 17 ta karta olsak, kamida bitta
-guruhdagi uchala ketma-ket son ham tanlanadi.
+Split the cards into eight groups $(1,2,3), (4,5,6), \ldots, (22,23,24)$.
+Taking at most two cards from each group gives at most $8\cdot 2=16$
+cards. With 17 cards you must have all three cards from at least one
+group. Those three numbers are consecutive.
 
-16 ta kartani esa uchta ketma-ket son chiqmaydigan qilib tanlash mumkin.
-3 ga karrali sakkizta sonni qoldirib, qolganlarini olamiz. Har qanday uchta ketma-ket
-sonning bittasi 3 ga karrali bo‘lgani uchun bunday uchlik to‘liq tanlanmaydi. Javob **17 ta karta**.
+Can you avoid three consecutive numbers with 16 cards? Leave out the eight
+multiples of 3 and take all the other cards. Any three consecutive
+numbers have different remainders when divided by 3, so one of them
+must have remainder 0. You have left out that card in every possible
+triple of consecutive numbers. The minimum is **17 cards**.
 
 </details>
 
-**O‘qituvchi uchun savol.** Nega 2-mashqda har bir guruhdan istalgan ikkita
-kartani olish xavfli? Ikki qo‘shni guruhdan uchta ketma-ket son tanlab ko‘ring.
+**Teacher discussion.** Choose two cards from each of the first two
+groups in exercise 2. Can you make a run of three consecutive numbers?
+Why does it matter which card you leave out of each group?
 
-[Keyingi dars · Geometriya →](04-geometriya.md)
+[Next lesson · Geometry →](04-geometriya.md)

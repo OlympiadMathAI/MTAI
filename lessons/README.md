@@ -1,31 +1,29 @@
-[MTAI bosh sahifasi](../README.md) · [O‘qituvchilar uchun](oqituvchi.md) · [Yo‘l xaritasi](../docs/ROADMAP.md)
+[Project home](../README.md) · [Teacher guide](oqituvchi.md) · [Roadmap](../docs/ROADMAP.md)
 
-# MTAI · Isbotga ilk qadamlar
+# MTAI · First steps in proof
 
-Olimpiada masalasida javobni topdingiz. Endi uni boshqalarga qanday
-tushuntirasiz? Bu to‘rtta darsda har safar bitta usulni sinab ko‘rasiz.
-Darslarni tartib bilan o‘qishingiz yoki o‘zingizga qiziq mavzudan boshlashingiz mumkin.
+Finding an answer is a start. Can you convince a friend that your method
+works in every case? These four math lessons are in English and are designed for
+students in the Uzbek community preparing for Olympiads. Start anywhere.
 
-| Dars | Oldindan nimani bilish kerak? | Dars oxirida nima qila olasiz? |
+| Lesson | What you’ll need | What you’ll learn to prove |
 | --- | --- | --- |
-| [01 · To‘la kvadrat ajratish](01-algebra.md) | Qavslarni ochish, to‘g‘ri to‘rtburchak yuzi | Eng katta yoki eng kichik qiymatni topib, unga qachon erishilishini isbotlaysiz. |
-| [02 · Kvadrat son qanday qoldiq beradi?](02-sonlar-nazariyasi.md) | Juft va toq sonlar, qoldiqli bo‘lish | Ayrim tenglamalarning butun sonlarda yechimi yo‘qligini ko‘rsatasiz. |
-| [03 · Dirixle prinsipi](03-kombinatorika.md) | Natural sonlar, guruhlash | Kerakli juftlik har qanday tanlovda topilishini isbotlaysiz. |
-| [04 · Teng yonli uchburchakda burchaklar](04-geometriya.md) | Uchburchak burchaklari yig‘indisi, bissektrisa | Teng burchaklardan foydalanib, kesmalar tengligini asoslay olasiz. |
+| [01 · Completing the square](01-algebra.md) | Expanding brackets and finding the area of a rectangle | The greatest or least possible value and when it occurs |
+| [02 · Remainders of squares](02-sonlar-nazariyasi.md) | Even and odd numbers, division with remainders | Why some equations have no integer solutions |
+| [03 · The pigeonhole principle](03-kombinatorika.md) | Counting and grouping objects | How many cards guarantee a pattern and why one fewer can fail |
+| [04 · Angles in an isosceles triangle](04-geometriya.md) | Triangle angle sums, angle bisectors and the link between sides and opposite angles | Which lengths must be equal and how the conclusion changes with the angle |
 
-## Mustaqil ishlash usuli
+## How to practice
 
-1. Masalani o‘qing va berilgan shartlarni o‘z so‘zlaringiz bilan yozing.
-2. Avval o‘zingiz urinib ko‘ring. Qiynalsangiz, mashq ostidagi “Ishora” bo‘limini oching.
-3. To‘liq yechimni o‘qishdan oldin har bir qadamingiz yoniga uning sababini yozing.
-4. Yechimlarni solishtiring. Agar boshqa usul topgan bo‘lsangiz, u ham barcha
-   holatlarni qamrab olishini tekshiring.
+1. Restate the problem in your own words. Which facts are given? What do you have to show?
+2. Try the problem on paper. If you get stuck on an exercise, open its hint.
+3. Write a reason beside each step before opening the solution.
+4. Compare the arguments. If you found another method, check that it covers every case.
 
-## O‘zingizni tekshiring
+## Check your reasoning
 
-- Bitta misol bilan umumiy isbot orasida qanday farq bor?
-- Isbotning qaysi qadamida masala shartining har bir qismidan foydalandingiz?
-- Birgina shartni o‘zgartirsangiz, xulosangiz saqlanadimi?
+- Does your example settle the question, or could a different example change the answer?
+- Where did you use each assumption?
+- If you change one assumption, which step would you have to reconsider first?
 
-[Dars haqida savol berish](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml) ·
-[1-darsni boshlash →](01-algebra.md)
+[Start lesson 1 →](01-algebra.md) · [Ask a lesson question](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)

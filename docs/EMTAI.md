@@ -4,7 +4,7 @@
 
 **Can a small language model learn when a proof step is valid?**
 
-[O‘zbekcha darslar](../lessons/README.md) · [Current study](evaluations/step-001.md) · [Findings](#where-the-project-stands) · [Run history](#measured-progress) · [Research agenda](EMTAI-ROADMAP.md) · [Quick start](#quick-start) · [Contribute](../CONTRIBUTING.md)
+[MTAI lessons](../lessons/README.md) · [Current study](evaluations/step-001.md) · [Findings](#where-the-project-stands) · [Run history](#measured-progress) · [Research agenda](EMTAI-ROADMAP.md) · [Quick start](#quick-start) · [Contribute](../CONTRIBUTING.md)
 
 </div>
 

@@ -1,72 +1,66 @@
 <div align="center">
 
-# MTAI · Olimpiada matematikasi
+# MTAI · Math Olympiad lessons
 
-**Masalani qanday yechamiz? Har bir qadamni qanday asoslaymiz?**
-
-[Ilk dars](lessons/01-algebra.md) · [Barcha darslar](lessons/README.md) · [O‘qituvchilar uchun](lessons/oqituvchi.md) · [Yo‘l xaritasi](docs/ROADMAP.md) · [EMTAI research](docs/EMTAI.md)
+[First lesson](lessons/01-algebra.md) · [All lessons](lessons/README.md) · [Teacher guide](lessons/oqituvchi.md) · [Roadmap](docs/ROADMAP.md) · [EMTAI research](docs/EMTAI.md)
 
 </div>
 
-**MTAI** matematika olimpiadalariga tayyorlanayotgan o‘quvchilar va ularning
-ustozlari uchun o‘zbek tilida bepul darslar tayyorlaydi. Darslarni shu yerda
-o‘qishingiz mumkin. Mashqlar uchun qog‘oz va qalam yetarli.
+**MTAI** offers free math Olympiad lessons for students and teachers in
+the Uzbek community. The lessons are in English. All you need is a pencil
+and paper.
 
-## Birinchi masala
+## Try a problem
 
-Ikki haqiqiy sonning yig‘indisi 10 ga teng. Ularning ko‘paytmasi 25 dan
-katta bo‘lishi mumkinmi?
+Two real numbers add up to 10. Can their product be greater than 25?
 
 <details>
-<summary>Ishora</summary>
+<summary>Show a hint</summary>
 
-Sonlarni $5+t$ va $5-t$ ko‘rinishida yozing. Ularning ko‘paytmasi $t$
-o‘zgarganda qanday o‘zgaradi?
+If one number is 2 above 5, the other is 2 below 5. Try replacing 2
+with a variable. What happens when you multiply the two expressions?
 
 </details>
 
 <details>
-<summary>Isbotni ko‘rish</summary>
+<summary>Read the proof</summary>
 
-Birinchi son $5+t$ bo‘lsa, ikkinchisi $10-(5+t)=5-t$ bo‘ladi. Demak,
+Call the numbers $x$ and $y$. Let $t=x-5$. Then $x=5+t$ and
+$y=10-x=5-t$. This works for every real value of $x$.
 
 $$
-(5+t)(5-t)=25-t^2\leq 25.
+xy=(5+t)(5-t)=25-t^2.
 $$
 
-Har qanday haqiqiy sonning kvadrati manfiy bo‘lmaydi. Shuning uchun
-ko‘paytma 25 dan katta bo‘la olmaydi. U faqat $t=0$ bo‘lganda, ya’ni
-ikkala son ham 5 ga teng bo‘lganda 25 ga teng bo‘ladi.
+A real number squared is always nonnegative, so the product can never
+exceed 25. It reaches 25 exactly when $t=0$, which means $x=y=5$.
 
 </details>
 
-[1-darsda](lessons/01-algebra.md) shu g‘oyani boshqa tengsizliklarda ham sinab ko‘ring.
+[Lesson 1](lessons/01-algebra.md) uses the same idea to find the largest
+rectangular garden you can enclose with a fixed length of fencing.
 
-## Darslar
+## Choose a lesson
 
-| Dars | Asosiy savol |
+| Topic | Question |
 | --- | --- |
-| [01 · Algebra](lessons/01-algebra.md) | Kvadrat yordamida tengsizlikni qanday isbotlaymiz? |
-| [02 · Sonlar nazariyasi](lessons/02-sonlar-nazariyasi.md) | Qoldiqlar yordamida nimani aniqlay olamiz? |
-| [03 · Kombinatorika](lessons/03-kombinatorika.md) | Qanday qilib barcha imkoniyatlarni sanamasdan xulosa chiqaramiz? |
-| [04 · Geometriya](lessons/04-geometriya.md) | Teng burchaklardan teng kesmalarga qanday o‘tamiz? |
+| [01 · Algebra](lessons/01-algebra.md) | Which rectangle has the greatest area for a given perimeter? |
+| [02 · Number theory](lessons/02-sonlar-nazariyasi.md) | What do remainders tell us about writing 82 and 83 as sums of two squares? |
+| [03 · Combinatorics](lessons/03-kombinatorika.md) | How many cards from 1 through 14 guarantee a pair that adds up to 15? |
+| [04 · Geometry](lessons/04-geometriya.md) | How can equal angles reveal three equal lengths? |
 
-Darsda tushunarsiz joy bormi? [Savol bering yoki mavzu taklif qiling](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
+Each lesson includes a worked proof, a common mistake and two exercises
+with separate hints and solutions. For a math club, try the
+[45-minute card activity](lessons/oqituvchi.md).
 
-## Ikki yo‘nalish
+[Ask a question or suggest a topic](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
+Issues are public. Please leave out personal details.
 
-**[MTAI](lessons/README.md)** — o‘zbek tilida darslar, mustaqil mashqlar
-va matematika to‘garaklari uchun qo‘llanmalar.
+## EMTAI · Experimental MTAI
 
-**[EMTAI](docs/EMTAI.md)** — loyihaning tajriba va tadqiqot yo‘nalishi.
-Bu yerda **E** harfi *Experimental* so‘zini bildiradi. Kichik til modeli
-isbotning qaysi qadami qachon to‘g‘ri ekanini o‘rgana oladimi?
+Our research branch asks whether a small language model can learn to
+recognize when a proof step applies and use it to finish an unfamiliar
+proof. [Step 001](docs/evaluations/step-001.md) studies what happens when
+changing one assumption makes a previously valid deduction fail.
 
-### EMTAI · Experimental MTAI
-
-EMTAI develops and tests methods for mathematical reasoning. The current
-study asks whether learning from a first incorrect deduction helps Qwen
-write complete proofs on unfamiliar problems. The technical work includes
-model training, controlled comparisons, and formal proof checking with Lean 4.
-
-[Research question](docs/EMTAI.md) · [Experiments and results](docs/evaluations/README.md) · [Run the solver](docs/getting-started.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[Research overview](docs/EMTAI.md) · [Results](docs/evaluations/README.md) · [Run the solver](docs/getting-started.md) · [Project status](docs/STATUS.md) · [Contribute](CONTRIBUTING.md)

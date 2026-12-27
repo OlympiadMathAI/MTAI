@@ -1,6 +1,6 @@
 # EMTAI · Solver architecture
 
-[Research overview](EMTAI.md) · [Run locally](getting-started.md) · [MTAI darslari](../lessons/README.md)
+[Research overview](EMTAI.md) · [Run locally](getting-started.md) · [MTAI lessons](../lessons/README.md)
 
 The experimental solver uses a local Qwen model to write candidate solutions. Qwen can request
 an exact calculation before drafting its answer. Gemini can optionally suggest
