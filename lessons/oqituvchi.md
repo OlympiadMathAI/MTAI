@@ -1,57 +1,75 @@
-[MTAI darslari](README.md) · [03 · Dirixle prinsipi](03-kombinatorika.md)
+[MTAI lessons](README.md) · [03 · The pigeonhole principle](03-kombinatorika.md)
 
-# To‘garak mashg‘uloti · Sakkizinchi karta
+# Teacher guide · The eighth card
 
-**Maqsad** — o‘quvchi “ba’zan topiladi” bilan “har doim topiladi” degan
-xulosalarni farqlaydi va eng kichik chegarani ikki tomondan asoslaydi.
+**Goal.** Students explain the difference between finding a pair in one
+hand and guaranteeing a pair in every hand. They prove that a given
+number of cards is enough and show why one fewer can fail.
 
-**Vaqt** — 45 daqiqa. Har bir juftlikka 1 dan 14 gacha raqamlangan
-14 ta qog‘oz karta bering. 30-daqiqagacha 15 raqamli kartani
-alohida saqlang.
+**Preparation.** Allow 45 minutes. Give each pair of students 14 cards
+numbered 1 through 14, one of each number. Keep a card numbered 15 for
+each pair until minute 30. Students choose cards without replacement.
+They can return all the cards and start again between attempts.
 
-## Mashg‘ulot rejasi
+## Lesson plan
 
-| Vaqt | O‘quvchilar nima qiladi? | O‘qituvchi qanday savol beradi? |
+| Minutes | Student activity | Question to ask |
 | --- | --- | --- |
-| 0–5 daqiqa | Har bir juftlik yettita karta tanlaydi. | Yig‘indisi 15 bo‘ladigan juftlikdan qochish mumkinmi? |
-| 5–12 daqiqa | Juftliklar kartalarini almashib, tanlovlarni tekshiradi. | Siz topgan misol nimani isbotlaydi? |
-| 12–20 daqiqa | Sakkizinchi kartani qo‘shib, yana urinib ko‘radi. | Barcha tanlovlarni sanamasdan qanday xulosa qilamiz? |
-| 20–30 daqiqa | Kartalarni ikki sonning yig‘indisiga qarab guruhlaydi va isbot yozadi. | Har bir guruhdan bittadan olsak, jami nechta karta olamiz? |
-| 30–38 daqiqa | 15 raqamli kartani ham qo‘shadi. Endi maqsad yig‘indi 16 bo‘lishi. | Qaysi karta juftsiz qoladi? Bu chegarani qanday o‘zgartiradi? |
-| 38–45 daqiqa | Har kim quyidagi yakuniy savolni mustaqil yechadi. | Nega bitta kam karta yetarli bo‘lmaydi? |
+| 0–5 | Choose seven cards. | Can you avoid having two cards that add up to 15? |
+| 5–12 | Exchange hands with another pair of students and check their choices. | What does one example prove? |
+| 12–20 | Choose eight cards. Try to avoid a sum of 15 again. | How could we check every possible hand without listing them all? |
+| 20–30 | Group all 14 cards into pairs that add up to 15. Write a proof. | How many cards can you take if you choose at most one from each pair? |
+| 30–38 | Start again with cards 1 through 15. Change the target sum to 16. | Which card has no partner? How many cards now guarantee a pair? |
+| 38–45 | Work individually on the exit question below, using pencil and paper. | What example shows that one fewer card can fail? |
 
-## Doskada muhokama qilish uchun
+## Board discussion
 
-“Men 7 ta karta oldim va ulardan 1 bilan 14 ni topdim. Demak, 7 ta karta
-yetarli.” Ushbu misol har qanday tanlov uchun yetarlimi?
+> I chose seven cards and got both 1 and 14. So seven cards are enough.
 
-O‘quvchilardan boshqa tanlov ko‘rsatishni so‘rang. 1 dan 7 gacha bo‘lgan
-kartalar bunga qarshi misol bo‘ladi. So‘ng 14 ta kartani yig‘indisi 15
-bo‘lgan yettita juftlikka ajrating. Sakkizta karta tanlansa, kamida bitta
-juftlikning ikkala kartasi ham olinadi. Har bir tanlovda juftlik topilishi
-uchun 8 ta karta zarur va yetarli.
+Ask students to challenge the claim. The hand containing 1 through 7
+avoids the target because even $6+7=13$ falls short. One such hand
+disproves the guarantee.
 
-## Yakuniy savol
+Now pair the cards as $(1,14),(2,13),\ldots,(7,8)$. A hand with no
+complete pair takes at most one card from each of the seven pairs.
+Every hand of eight cards therefore contains a pair that adds up to 15.
+The minimum is **eight cards**.
 
-1 dan 20 gacha raqamlangan kartalardan kamida nechtasini olsak, ular
-orasida ustidagi sonlar yig‘indisi 21 ga teng bo‘lgan ikkita karta albatta topiladi?
+## What changes at minute 30?
+
+The new pairs are $(1,15),(2,14),\ldots,(7,9)$. The only possible
+partner for 8 would be another 8, and the deck contains just one.
+A hand can avoid a complete pair by taking at most one card from
+each of the seven pairs, plus the 8. That gives at most eight cards.
+
+The hand containing 1 through 8 has no pair that adds up to 16.
+Even its two largest numbers add up to only $7+8=15$.
+Every hand of nine cards must contain a complete pair, so the new
+minimum is **nine cards**.
+
+## Exit question
+
+Imagine a deck with one card for each number from 1 through 20. What is
+the smallest number of cards you must draw without replacement to
+guarantee that two of them add up to 21? Prove your answer.
 
 <details>
-<summary>Javob va isbotni baholash mezoni</summary>
+<summary>Solution and grading guide</summary>
 
-**Javob 11 ta.** $(1,20),(2,19),\ldots,(10,11)$ juftliklarning har
-biridan ko‘pi bilan bittadan olsak, 10 tadan ortiq karta yig‘a olmaymiz.
-Shuning uchun 11 ta kartadan biror juftlik to‘liq chiqadi. 1 dan 10 gacha
-bo‘lgan kartalarda eng katta yig‘indi $9+10=19$, demak, 10 ta karta
-yetarli emas.
+**Eleven cards.** Pair the cards as $(1,20),(2,19),\ldots,(10,11)$.
+Taking at most one card from each pair gives at most ten cards. Any
+eleven cards must therefore include a full pair. Ten can fail because
+the largest sum of two distinct cards from 1 through 10 is $9+10=19$.
 
-- O‘quvchi barcha kartani takrorlamasdan juftliklarga ajratdimi?
-- Nega **har qanday** 11 ta kartada kerakli juftlik borligini tushuntirdimi?
-- Nega 10 ta karta yetmasligini aniq misol bilan ko‘rsatdimi?
+Check whether the student did all three things.
 
-Agar oxirgi qadam tushib qolsa, “Siz 11 ta yetishini isbotladingiz.
-10 ta ham yetishi mumkinmi?” deb so‘rang.
+- Used each card exactly once in the ten pairs.
+- Explained why every hand of eleven cards contains a full pair.
+- Gave a hand of ten cards that avoids the target sum and explained why.
+
+If the last step is missing, ask “You’ve shown that eleven cards work.
+Could ten cards also guarantee a pair?”
 
 </details>
 
-[Mashg‘ulot bo‘yicha taklif yuborish](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)
+[Share feedback on the activity](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)

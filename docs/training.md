@@ -1,6 +1,6 @@
 # EMTAI · Training and local model guide
 
-[Research overview](EMTAI.md) · [Research plan](EMTAI-ROADMAP.md) · [MTAI darslari](../lessons/README.md)
+[Research overview](EMTAI.md) · [Research plan](EMTAI-ROADMAP.md) · [MTAI lessons](../lessons/README.md)
 
 This guide covers the experimental solver. The lessons run directly on GitHub. The existing scripts, Python package and artifact paths keep their original names.
 

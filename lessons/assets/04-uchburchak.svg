@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 470" width="472" height="470" role="img" aria-labelledby="title desc">
-  <title id="title">Teng yonli uchburchak va bissektrisa</title>
-  <desc id="desc">AB va AC teng. A burchagi 36°. BD kesma ABC burchagini teng ikkiga bo‘ladi. D nuqta AC tomonda yotadi.</desc>
+  <title id="title">An isosceles triangle with an angle bisector</title>
+  <desc id="desc">Sides AB and AC are equal. Angle BAC measures 36°. Segment BD bisects angle ABC and meets side AC at D.</desc>
   <rect width="472" height="470" rx="20" fill="#f6f9ff"/>
   <g stroke-linejoin="round" stroke-linecap="round">
     <path d="M236 46 L116 415.322 L310.164 274.254 Z" fill="#e0ebfe"/>
