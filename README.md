@@ -4,7 +4,7 @@
 
 **Can a small language model learn when a proof step applies and use it to finish an unfamiliar proof?**
 
-[Research plan](docs/EMTAI-ROADMAP.md) · [Results](docs/evaluations/README.md) · [Implementation](docs/architecture.md) · [MTAI darslari](https://github.com/OlympiadMathAI/MTAI/tree/MTAI/lessons)
+[Research plan](docs/EMTAI-ROADMAP.md) · [Results](docs/evaluations/README.md) · [Implementation](docs/architecture.md) · [MTAI lessons](https://github.com/OlympiadMathAI/MTAI/tree/MTAI/lessons)
 
 </div>
 
@@ -12,9 +12,10 @@
 *Experimental*. We study mathematical reasoning in algebra, combinatorics,
 geometry and number theory with **Qwen2.5-Math-1.5B-Instruct**.
 
-O‘zbek tilida olimpiada masalalarini o‘rganmoqchimisiz?
-[MTAI darslari](https://github.com/OlympiadMathAI/MTAI/tree/MTAI/lessons) ·
-[O‘qituvchilar uchun](https://github.com/OlympiadMathAI/MTAI/blob/MTAI/lessons/oqituvchi.md)
+For students and teachers in the Uzbek community, MTAI offers
+[free Olympiad lessons](https://github.com/OlympiadMathAI/MTAI/tree/MTAI/lessons)
+and a [teacher guide](https://github.com/OlympiadMathAI/MTAI/blob/MTAI/lessons/oqituvchi.md)
+in English.
 
 ## Current experiment · Step 001
 
@@ -24,8 +25,8 @@ illustrates the idea. We plan to compare the pinned base, supervised training
 on correct steps and step-level preference training. The primary outcome is
 a complete unaided proof on a new problem, graded blind.
 
-**In preparation.** The 24 proposed training questions are ready for collecting
-original model attempts. Step 001 has no model scores yet. A larger-model
+**In preparation.** We have drafted 24 training questions. The next step is
+to collect Qwen’s first attempt at each one. Step 001 has no model scores yet. A larger-model
 replication depends on a successful locked comparison.
 
 [Study design](docs/evaluations/step-001.md) · [Worked examples](examples/step001.jsonl) ·
@@ -33,7 +34,7 @@ replication depends on a successful locked comparison.
 
 ## Evidence
 
-| Study | Complete proofs on the same questions within each study | Decision |
+| Study | Complete proofs on each study’s panel | Decision |
 | --- | --- | --- |
 | [Proof 001](docs/evaluations/proof-001.md#locked-results) | Original 2/100, adapter 3/100 on the locked panel | Missed promotion |
 | [Proof 002](docs/evaluations/proof-002.md#development-results) | Original 25/100, adapter 1/100 on a different development panel | Stopped before the locked test |

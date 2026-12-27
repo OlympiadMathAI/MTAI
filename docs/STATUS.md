@@ -1,16 +1,17 @@
-# MTAI va EMTAI · Loyiha holati
+# MTAI and EMTAI · Project status
 
-[Yo‘l xaritasi](ROADMAP.md) · [Darslar](../lessons/README.md) · [Research overview](EMTAI.md)
+[Roadmap](ROADMAP.md) · [Lessons](../lessons/README.md) · [Research overview](EMTAI.md)
 
-## MTAI · Ta’lim
+## MTAI · Education
 
-O‘zbek tilidagi [ilk to‘rtta dars](../lessons/README.md) algebra, sonlar
-nazariyasi, kombinatorika va geometriyaga bag‘ishlangan. Ularda sakkizta
-mustaqil mashq, ishoralar va to‘liq yechimlar bor. Ustozlar uchun
-[45 daqiqalik mashg‘ulot rejasi](../lessons/oqituvchi.md) ham tayyor.
+The [first four lessons](../lessons/README.md) cover algebra, number theory,
+combinatorics and geometry. Students can try eight exercises with separate
+hints and solutions. Teachers can use the [45-minute card activity](../lessons/oqituvchi.md)
+to explore the pigeonhole principle. All materials are in English for now.
 
-Navbatdagi ishimiz o‘quvchi va o‘qituvchilarning [savol va takliflari](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)
-asosida tushuntirishlarni yaxshilash va yangi darslarni tanlashdir.
+Next, we’ll use [questions and suggestions](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)
+from students and teachers in the Uzbek community to improve the explanations
+and choose the next topics.
 
 ## EMTAI · Research and engineering
 

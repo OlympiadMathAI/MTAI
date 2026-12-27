@@ -1,83 +1,112 @@
-[MTAI darslari](README.md)
+[MTAI lessons](README.md)
 
-# 02 · Kvadrat son qanday qoldiq beradi?
+# 02 · Remainders of squares
 
-**Masala.** $82=9^2+1^2$. 83 ni ham ikkita butun sonning kvadratlari yig‘indisi shaklida yozish mumkinmi?
+**Problem.** We can write 82 as a sum of two squares because
+$82=9^2+1^2$. Can we also write 83 as the sum of the squares of
+two integers?
 
-## G‘oya
+## Idea
 
-83 toq, demak, kvadratlardan biri juft, ikkinchisi toq bo‘lishi kerak.
-Endi ularni 4 ga bo‘lganda qanday qoldiqlar chiqishini tekshiramiz.
+Since 83 is odd, one square would have to be even and the other odd.
+Can we learn more by dividing each square by 4?
 
-| Son | Uning kvadrati | Kvadratni 4 ga bo‘lgandagi qoldiq |
+Every integer is either $2k$ or $2k+1$ for some integer $k$. This
+includes zero and negative integers. Squaring both forms gives the
+following table.
+
+| Integer | Square | Remainder of the square on division by 4 |
 | --- | --- | --- |
-| Juft son $2k$ | $4k^2$ | 0 |
-| Toq son $2k+1$ | $4k(k+1)+1$ | 1 |
+| Even, $2k$ | $4k^2$ | 0 |
+| Odd, $2k+1$ | $4k^2+4k+1=4k(k+1)+1$ | 1 |
 
-Bu yerda $k$ istalgan butun son. Jadval juft va toq sonlarning barchasini qamrab oladi.
+## Proof by contradiction
 
-## Teskarisini faraz qilib isbotlash
+Suppose that $x^2+y^2=83$ for some integers $x$ and $y$. Write
+$x^2=4m+r$ and $y^2=4n+s$, where $m$ and $n$ are integers and $r$
+and $s$ are the remainders. Then
 
-Faraz qilaylik, shunday $x$ va $y$ butun sonlar borki, $x^2+y^2=83$.
-Kvadratlarni $x^2=4m+r$ va $y^2=4n+s$ deb yozsak, ularning yig‘indisi
-$x^2+y^2=4(m+n)+(r+s)$ bo‘ladi. Jadvalga ko‘ra, $r$ va $s$ ning har biri
-0 yoki 1 ga teng. Demak, yig‘indini 4 ga bo‘lgandagi qoldiq
-$0+0=0$, $0+1=1$ yoki $1+1=2$ bo‘lishi mumkin.
+$$
+x^2+y^2=4(m+n)+(r+s).
+$$
 
-Lekin $83=4\cdot20+3$, ya’ni qoldiq 3. Bitta sonni 4 ga bo‘lganda
-ikki xil qoldiq chiqishi mumkin emas. Ziddiyatga keldik. Demak,
-**83 ni bunday yig‘indi shaklida yozib bo‘lmaydi**.
+The table shows that each remainder is either 0 or 1. Their sum
+can only be 0, 1, or 2. Each is less than 4, so this sum is itself
+the remainder when we divide $x^2+y^2$ by 4.
 
-**Ko‘p uchraydigan xato.** Qoldiq 0, 1 yoki 2 bo‘lsa, yechim albatta bor deb o‘ylamang.
-Masalan, 6 ni 4 ga bo‘lganda qoldiq 2. Lekin 6 dan oshmaydigan kvadratlar faqat 0, 1 va 4.
-Ulardan ikkitasini qo‘shib, hatto bir xil kvadratni ikki marta olib ham 6 ni hosil qila olmaymiz.
+But $83=4\cdot 20+3$, which gives a remainder of 3. The same number
+cannot have two different remainders on division by 4. This
+contradiction proves that **83 cannot be a sum of two integer squares**.
 
-## Mustaqil mashqlar
+**Common mistake.** A remainder of 0, 1, or 2 does not guarantee a
+solution. For instance, 6 leaves a remainder of 2 when divided by 4.
+Both squares would have to be at most 6 because squares are nonnegative. The only choices
+are 0, 1, and 4. No two of them add up to 6, even if we use the same
+square twice.
 
-**1.** $x^2-y^2=58$ tenglamaning butun sonlarda yechimi yo‘qligini isbotlang.
+## Practice
+
+**Exercise 1.** Prove that the equation $x^2-y^2=58$ has no integer
+solutions.
 
 <details>
-<summary>1-mashq uchun ishora</summary>
+<summary>Hint for exercise 1</summary>
 
-Ikkita kvadratning qoldiqlarini bir-biridan ayiring. $-1=4\cdot(-1)+3$ ekanini unutmang.
+Subtract the possible remainders of the two squares. What happens
+when the subtraction gives $-1$? Try writing $-1$ as a multiple of 4
+plus one of the remainders 0, 1, 2, or 3.
 
 </details>
 
 <details>
-<summary>1-mashqning yechimi</summary>
+<summary>Solution to exercise 1</summary>
 
-Yechim bor deb faraz qilaylik. Kvadratlarning qoldiqlari bir xil bo‘lsa,
-ayirmani 4 ga bo‘lganda qoldiq 0 bo‘ladi. Har xil bo‘lsa, ikki hol bor.
-$1-0=1$ uchun qoldiq 1, $0-1=-1$ uchun esa 3 bo‘ladi. Ammo $58=4\cdot14+2$.
-Qoldiq 2 bo‘lishi mumkin emas. Demak, butun sonlarda yechim yo‘q.
+Using the same notation as in the proof, we have
+$x^2-y^2=4(m-n)+(r-s)$. If $r=s$, the remainder is 0. Otherwise,
+$1-0=1$ gives a remainder of 1, and $0-1=-1$ gives a remainder of 3
+because $-1=4\cdot(-1)+3$.
+
+Since $58=4\cdot 14+2$, we would need a remainder of 2. That is
+impossible, so the equation has **no integer solutions**.
 
 </details>
 
-**2.** 143 ni uchta butun sonning kvadratlari yig‘indisi shaklida yozib bo‘lmasligini isbotlang.
+**Exercise 2.** Prove that 143 cannot be written as the sum of the
+squares of three integers.
 
 <details>
-<summary>2-mashq uchun ishora</summary>
+<summary>Hint for exercise 2</summary>
 
-Bu safar 8 ga bo‘ling. Toq son kvadrati uchun jadvaldagi $k(k+1)$
-ko‘paytmaga e’tibor bering. Ketma-ket ikkita butun sondan biri albatta juft.
+Try dividing by 8. For an odd square, look at the factor $k(k+1)$
+in the table. One of any two consecutive integers is even. For an
+even square, consider separately what happens when $k$ is even and
+when $k$ is odd.
 
 </details>
 
 <details>
-<summary>2-mashqning yechimi</summary>
+<summary>Solution to exercise 2</summary>
 
-Bunday yig‘indi mavjud deb faraz qilaylik. Toq sonning kvadrati
-$4k(k+1)+1$ ga teng. $k(k+1)$ juft, demak, bu kvadratni 8 ga bo‘lganda
-qoldiq 1 bo‘ladi. Juft sonning kvadrati $4k^2$ bo‘lib, $k$ juft bo‘lsa
-qoldiq 0, toq bo‘lsa qoldiq 4 bo‘ladi.
+Suppose three integer squares add up to 143. First find the possible
+remainders of each square on division by 8.
 
-143 toq, demak, kvadratlardan yo bittasi, yo uchtasi toq. Uchtasi ham toq bo‘lsa,
-qoldiqlar yig‘indisi 3. Bittasi toq bo‘lsa, qoldiqlar yig‘indisi 1, 5 yoki 9 bo‘ladi.
-9 ni 8 ga bo‘lganda qoldiq 1. Shunday qilib, 8 ga bo‘lganda faqat 1, 3 yoki 5 qoldiq
-chiqishi mumkin. Ammo $143=8\cdot17+7$. Bu ziddiyat farazimizni rad etadi.
+- An odd square is $4k(k+1)+1$. Since $k(k+1)$ is even, $4k(k+1)$ is
+  divisible by 8. The remainder is 1.
+- An even square is $4k^2$. If $k$ is even, $k^2$ is even and the
+  remainder is 0. If $k$ is odd, $k^2$ is odd, so $4k^2$ is 4 more
+  than a multiple of 8. The remainder is 4.
+
+Because 143 is odd, either all three squares are odd or exactly one
+is odd. Three odd squares give a remainder of $1+1+1=3$. With one
+odd square, the three remainders can add up to $1+0+0=1$, $1+0+4=5$,
+or $1+4+4=9$. The last sum leaves a remainder of 1 on division by 8.
+
+So the only possible remainders are 1, 3, and 5. But $143=8\cdot 17+7$.
+This contradiction proves that **no such three squares exist**.
 
 </details>
 
-**O‘qituvchi uchun savol.** Nega ikkinchi mashqda 4 ga bo‘lib ko‘rishning o‘zi yetarli emas?
+**Teacher discussion.** Why is division by 4 alone inconclusive in
+exercise 2? What remainder would three odd squares give?
 
-[Keyingi dars · Kombinatorika →](03-kombinatorika.md)
+[Next lesson · Combinatorics →](03-kombinatorika.md)

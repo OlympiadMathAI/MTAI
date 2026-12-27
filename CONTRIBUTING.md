@@ -1,18 +1,19 @@
-# MTAI va EMTAI · Hissa qo‘shish
+# Contributing to MTAI and EMTAI
 
-## MTAI · Darslar uchun
+## MTAI · Lessons and teaching materials
 
-[Dars bo‘yicha savol yoki taklif yuboring](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
-Qaysi qadam tushunarsiz bo‘lganini ayting. Boshqa yechim topsangiz,
-uning nima uchun ishlashini yozing. Xabarlar hammaga ko‘rinadi. Shaxsiy
-ma’lumotlarni kiritmang.
+[Ask a question, flag a mistake or suggest a topic](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
+Name the lesson and point to the first step that was unclear. If you found
+another solution, explain why it works. Issues are public, so please leave
+out personal information.
 
-Yangi dars uchun [darslar ro‘yxati](lessons/README.md)dagi biror misolni
-namuna sifatida oling. Masala shartini o‘zbek tilida aniq yozing, asosiy
-g‘oyani tushuntiring va har bir qadamni asoslang. O‘quvchi o‘zi urinib
-ko‘rishi uchun mashqlarni ishora va to‘liq yechimdan alohida bering.
-O‘zingiz tuzgan yoki ulashish huquqiga ega bo‘lgan materiallarni yuboring.
-Foydalanilgan manbalarni ko‘rsating.
+We publish lessons in English for students and teachers in the Uzbek
+community. Use an [existing lesson](lessons/README.md) as a guide.
+
+- State the problem and its assumptions. Explain how a student might discover the key idea.
+- Justify each step. Include equality cases, counterexamples or a diagram when they help.
+- Explain a common mistake. Give two exercises with hints and solutions that readers can open separately.
+- Credit your sources. Share only original work or material you have permission to publish.
 
 ## EMTAI · Research and implementation
 
@@ -32,9 +33,11 @@ in plain language or LaTeX. A few lines are enough to start.
 2. Identify the last line of reasoning that works in both versions.
 3. Explain which step follows in each version and why it fails in the other.
 
-For example, an internal angle bisector splits a side into two lengths
-that add to the side length. With an external bisector, the difference
-of the lengths matters. See the [worked triangle example](docs/evaluations/step-001.md#one-mathematical-example)
+In a triangle with unequal sides adjacent to a vertex, the internal angle
+bisector meets the opposite side between its endpoints. The two distances
+to those endpoints add up to the side length. The external bisector meets
+the extended line outside the side, so the larger distance minus the
+smaller one equals the side length. See the [worked triangle example](docs/evaluations/step-001.md#one-mathematical-example)
 for the exact conditions. A diagram, counterexample or full proof can
 help reviewers check your idea.
 
@@ -47,7 +50,7 @@ stay out of the study's training and evaluation sets.
 
 | Branch | Purpose | Start here |
 | --- | --- | --- |
-| [MTAI](https://github.com/OlympiadMathAI/MTAI/tree/MTAI) | Uzbek lessons, exercises and teaching materials | [Darslar](lessons/README.md) |
+| [MTAI](https://github.com/OlympiadMathAI/MTAI/tree/MTAI) | English lessons for the Uzbek community, exercises and teaching materials | [Lessons](lessons/README.md) |
 | [EMTAI](https://github.com/OlympiadMathAI/MTAI/tree/EMTAI) | Solver implementation, experimental methods and reports | [Research guide](docs/EMTAI.md) |
 | [main](https://github.com/OlympiadMathAI/MTAI) | Shared public homepage and reviewed releases | [Roadmap](docs/ROADMAP.md) |
 
