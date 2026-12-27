@@ -28,9 +28,7 @@ with a variable. What happens when you multiply the two expressions?
 Call the numbers $x$ and $y$. Let $t=x-5$. Then $x=5+t$ and
 $y=10-x=5-t$. This works for every real value of $x$.
 
-$$
-xy=(5+t)(5-t)=25-t^2.
-$$
+$xy=(5+t)(5-t)=25-t^2$.
 
 A real number squared is always nonnegative, so the product can never
 exceed 25. It reaches 25 exactly when $t=0$, which means $x=y=5$.
