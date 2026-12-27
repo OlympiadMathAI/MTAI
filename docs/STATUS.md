@@ -1,4 +1,21 @@
-# Project status
+# MTAI va EMTAI · Loyiha holati
+
+[Yo‘l xaritasi](ROADMAP.md) · [Darslar](../lessons/README.md) · [Research overview](EMTAI.md)
+
+## MTAI · Ta’lim
+
+O‘zbek tilidagi [ilk to‘rtta dars](../lessons/README.md) algebra, sonlar
+nazariyasi, kombinatorika va geometriyaga bag‘ishlangan. Ularda sakkizta
+mustaqil mashq, ishoralar va to‘liq yechimlar bor. Ustozlar uchun
+[45 daqiqalik mashg‘ulot rejasi](../lessons/oqituvchi.md) ham tayyor.
+
+Navbatdagi ishimiz o‘quvchi va o‘qituvchilarning [savol va takliflari](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)
+asosida tushuntirishlarni yaxshilash va yangi darslarni tanlashdir.
+
+## EMTAI · Research and engineering
+
+The following results describe the experimental solver. They do not measure
+student learning. Historical study names, scores and test decisions stay intact.
 
 **The default solver still uses the Run 001 adapter.**
 
@@ -364,7 +381,7 @@ and [roadmap](ROADMAP.md) for context and future work.
    preceding argument and both alternative deductions under the changed
    hypothesis. Track how many attempts survive review.
 3. Freeze a fresh family-disjoint comparison and its decision rules before
-   training. See the [research agenda](ROADMAP.md) for the proposed
+   training. See the [research agenda](EMTAI-ROADMAP.md) for the proposed
    controls, stopping rules and larger-model replication.
 
 The reserved Olympiad problems and both previous proof panels stay outside

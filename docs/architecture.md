@@ -1,6 +1,8 @@
-# MTAI architecture
+# EMTAI · Solver architecture
 
-MTAI uses a local Qwen model to write candidate solutions. Qwen can request
+[Research overview](EMTAI.md) · [Run locally](getting-started.md) · [MTAI darslari](../lessons/README.md)
+
+The experimental solver uses a local Qwen model to write candidate solutions. Qwen can request
 an exact calculation before drafting its answer. Gemini can optionally suggest
 an approach, and Lean 4 can check a proof against an explicit theorem statement.
 

@@ -1,6 +1,8 @@
-# Run MTAI locally
+# EMTAI · Run the solver locally
 
-[Research overview](../README.md) · [Architecture](architecture.md) · [Training](training.md)
+[MTAI darslari](../lessons/README.md) · [Research overview](EMTAI.md) · [Architecture](architecture.md) · [Training](training.md)
+
+The command-line package retains the name `mtai`. The [Uzbek lessons](../lessons/README.md) require no setup.
 
 Clone the repository and use Python 3.11–3.13 in a virtual environment.
 
