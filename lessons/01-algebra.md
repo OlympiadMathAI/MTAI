@@ -64,9 +64,7 @@ is left over?
 
 Since $-2a=-14$ gives $a=7$, split 53 into $7^2+4$.
 
-$$
-x^2-14x+53=(x-7)^2+4\ge 4.
-$$
+$x^2-14x+53=(x-7)^2+4\ge 4$.
 
 The square is zero only when $x=7$. The **minimum is 4** and occurs
 at that value of $x$.
@@ -90,9 +88,7 @@ be if their sum is odd?
 If $a=b$, their sum would be the even number $2a$. Since 23 is odd,
 the integers must differ by at least 1. Thus $(a-b)^2\ge 1$, and
 
-$$
-4ab=(a+b)^2-(a-b)^2\le 23^2-1=528.
-$$
+$4ab=(a+b)^2-(a-b)^2\le 23^2-1=528$.
 
 Dividing by 4 gives $ab\le 132$. Equality requires the two integers
 to differ by exactly 1. If the smaller is $n$, then $n+(n+1)=23$,
