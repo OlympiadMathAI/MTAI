@@ -1,72 +1,66 @@
 <div align="center">
 
-# MTAI · Olimpiada matematikasi
+# EMTAI · Experimental MTAI
 
-**Masalani qanday yechamiz? Har bir qadamni qanday asoslaymiz?**
+**Can a small language model learn when a proof step applies and use it to finish an unfamiliar proof?**
 
-[Ilk dars](lessons/01-algebra.md) · [Barcha darslar](lessons/README.md) · [O‘qituvchilar uchun](lessons/oqituvchi.md) · [Yo‘l xaritasi](docs/ROADMAP.md) · [EMTAI research](docs/EMTAI.md)
+[Research plan](docs/EMTAI-ROADMAP.md) · [Results](docs/evaluations/README.md) · [Implementation](docs/architecture.md) · [MTAI darslari](https://github.com/OlympiadMathAI/MTAI/tree/MTAI/lessons)
 
 </div>
 
-**MTAI** matematika olimpiadalariga tayyorlanayotgan o‘quvchilar va ularning
-ustozlari uchun o‘zbek tilida bepul darslar tayyorlaydi. Darslarni shu yerda
-o‘qishingiz mumkin. Mashqlar uchun qog‘oz va qalam yetarli.
+**EMTAI** is the experimental branch of MTAI. The **E** stands for
+*Experimental*. We study mathematical reasoning in algebra, combinatorics,
+geometry and number theory with **Qwen2.5-Math-1.5B-Instruct**.
 
-## Birinchi masala
+O‘zbek tilida olimpiada masalalarini o‘rganmoqchimisiz?
+[MTAI darslari](https://github.com/OlympiadMathAI/MTAI/tree/MTAI/lessons) ·
+[O‘qituvchilar uchun](https://github.com/OlympiadMathAI/MTAI/blob/MTAI/lessons/oqituvchi.md)
 
-Ikki haqiqiy sonning yig‘indisi 10 ga teng. Ularning ko‘paytmasi 25 dan
-katta bo‘lishi mumkinmi?
+## Current experiment · Step 001
 
-<details>
-<summary>Ishora</summary>
+Changing a hypothesis can reverse which deduction is valid.
+[An angle bisector example](docs/EMTAI.md#current-study--one-changed-hypothesis)
+illustrates the idea. We plan to compare the pinned base, supervised training
+on correct steps and step-level preference training. The primary outcome is
+a complete unaided proof on a new problem, graded blind.
 
-Sonlarni $5+t$ va $5-t$ ko‘rinishida yozing. Ularning ko‘paytmasi $t$
-o‘zgarganda qanday o‘zgaradi?
+**In preparation.** The 24 proposed training questions are ready for collecting
+original model attempts. Step 001 has no model scores yet. A larger-model
+replication depends on a successful locked comparison.
 
-</details>
+[Study design](docs/evaluations/step-001.md) · [Worked examples](examples/step001.jsonl) ·
+[Propose a pair](https://github.com/OlympiadMathAI/MTAI/issues/new?template=math-idea.yml)
 
-<details>
-<summary>Isbotni ko‘rish</summary>
+## Evidence
 
-Birinchi son $5+t$ bo‘lsa, ikkinchisi $10-(5+t)=5-t$ bo‘ladi. Demak,
+| Study | Complete proofs on the same questions within each study | Decision |
+| --- | --- | --- |
+| [Proof 001](docs/evaluations/proof-001.md#locked-results) | Original 2/100, adapter 3/100 on the locked panel | Missed promotion |
+| [Proof 002](docs/evaluations/proof-002.md#development-results) | Original 25/100, adapter 1/100 on a different development panel | Stopped before the locked test |
 
-$$
-(5+t)(5-t)=25-t^2\leq 25.
-$$
+Run 001 remains the default solver. The two trials used different panels.
+The [research overview](docs/EMTAI.md) explains the paired counts, reviewer
+limitations and separate results for tool-assisted steps.
 
-Har qanday haqiqiy sonning kvadrati manfiy bo‘lmaydi. Shuning uchun
-ko‘paytma 25 dan katta bo‘la olmaydi. U faqat $t=0$ bo‘lganda, ya’ni
-ikkala son ham 5 ga teng bo‘lganda 25 ga teng bo‘ladi.
+Check the aggregate arithmetic offline with Python 3.11–3.13.
 
-</details>
+```sh
+python scripts/check_proof_results.py
+```
 
-[1-darsda](lessons/01-algebra.md) shu g‘oyani boshqa tengsizliklarda ham sinab ko‘ring.
+## Implementation
 
-## Darslar
-
-| Dars | Asosiy savol |
+| Task | Start here |
 | --- | --- |
-| [01 · Algebra](lessons/01-algebra.md) | Kvadrat yordamida tengsizlikni qanday isbotlaymiz? |
-| [02 · Sonlar nazariyasi](lessons/02-sonlar-nazariyasi.md) | Qoldiqlar yordamida nimani aniqlay olamiz? |
-| [03 · Kombinatorika](lessons/03-kombinatorika.md) | Qanday qilib barcha imkoniyatlarni sanamasdan xulosa chiqaramiz? |
-| [04 · Geometriya](lessons/04-geometriya.md) | Teng burchaklardan teng kesmalarga qanday o‘tamiz? |
+| Run Qwen locally | [Setup and examples](docs/getting-started.md) · [Python package](mtai/) |
+| Prepare paired deductions | [Step 001 compiler](mtai/step001.py) · [Offline tests](tests/test_step001.py) |
+| Understand training | [Soup and LoRA](docs/training.md) · [Notebooks](notebooks/) |
+| Inspect tool use | [Calculator and solver workflow](docs/architecture.md) · [Lean 4 checks](docs/lean-verifier.md) |
+| Review prior runs | [Run history](docs/evaluations/run-history.md) · [Project status](docs/STATUS.md) |
 
-Darsda tushunarsiz joy bormi? [Savol bering yoki mavzu taklif qiling](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
+![Matched comparisons and changes relative to each baseline](docs/assets/run-history.svg)
 
-## Ikki yo‘nalish
+The original package name `mtai`, study identifiers and archive paths remain
+stable. Published lessons stay outside held-out evaluations.
 
-**[MTAI](lessons/README.md)** — o‘zbek tilida darslar, mustaqil mashqlar
-va matematika to‘garaklari uchun qo‘llanmalar.
-
-**[EMTAI](docs/EMTAI.md)** — loyihaning tajriba va tadqiqot yo‘nalishi.
-Bu yerda **E** harfi *Experimental* so‘zini bildiradi. Kichik til modeli
-isbotning qaysi qadami qachon to‘g‘ri ekanini o‘rgana oladimi?
-
-### EMTAI · Experimental MTAI
-
-EMTAI develops and tests methods for mathematical reasoning. The current
-study asks whether learning from a first incorrect deduction helps Qwen
-write complete proofs on unfamiliar problems. The technical work includes
-model training, controlled comparisons, and formal proof checking with Lean 4.
-
-[Research question](docs/EMTAI.md) · [Experiments and results](docs/evaluations/README.md) · [Run the solver](docs/getting-started.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[Shared roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
