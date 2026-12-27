@@ -1,17 +1,21 @@
 cff-version: 1.2.0
-message: "Please cite MTAI as software. For a specific result, also cite the study report and the Git revision you used."
+message: "Cite MTAI and EMTAI as software. For a lesson or study, also link to its page at the Git revision you used."
 type: software
-title: "MTAI: Mathematical reasoning research"
+title: "MTAI and EMTAI: Uzbek Olympiad mathematics lessons and experimental AI research"
 authors:
   - name: "OlympiadMathAI"
 repository-code: "https://github.com/OlympiadMathAI/MTAI"
 abstract: >-
-  MTAI studies the generation of complete mathematical proofs with small
-  language models. It includes proof training and evaluation code, public
-  aggregate results, and tools for checking formal proofs in Lean 4.
+  MTAI provides Uzbek-language mathematics lessons, exercises and teaching
+  resources for Olympiad preparation. EMTAI (Experimental MTAI) develops
+  and evaluates mathematical reasoning methods for small language models.
+  The repository includes training code, public aggregate results and tools
+  for checking formal proofs in Lean 4.
 keywords:
+  - mathematics education
+  - mathematical olympiad
+  - Uzbek
   - mathematical reasoning
   - proof generation
   - language models
   - Lean 4
-  - preference learning

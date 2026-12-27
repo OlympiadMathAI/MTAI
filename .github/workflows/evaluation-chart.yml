@@ -14,7 +14,7 @@ on:
       - 'requirements-charts.txt'
       - '.github/workflows/evaluation-chart.yml'
   pull_request:
-    branches: [main]
+    branches: [main, MTAI, EMTAI]
     paths:
       - 'docs/evaluations/**'
       - 'scripts/build_evaluation_chart.py'

@@ -1,0 +1,30 @@
+name: MTAI · Dars haqida savol yoki taklif
+description: Tushunarsiz qadamni ko‘rsating, xato haqida yozing yoki yangi mavzu taklif qiling.
+title: "[MTAI] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Darslar ro‘yxati](https://github.com/OlympiadMathAI/MTAI/tree/main/lessons) · O‘zbek tilida yozishingiz mumkin.
+        Bu sahifa hammaga ochiq. Ism, maktab, telefon raqami yoki boshqa shaxsiy ma’lumotlarni kiritmang.
+  - type: dropdown
+    id: mavzu
+    attributes:
+      label: Qaysi dars yoki mavzu?
+      options:
+        - 01 · Algebra
+        - 02 · Sonlar nazariyasi
+        - 03 · Kombinatorika
+        - 04 · Geometriya
+        - O‘qituvchilar uchun qo‘llanma
+        - Yangi mavzu yoki boshqa taklif
+    validations:
+      required: true
+  - type: textarea
+    id: savol
+    attributes:
+      label: Savolingiz yoki taklifingiz
+      description: Qaysi qadamda qiynaldingiz? Nima haqida ko‘proq bilishni istaysiz?
+      placeholder: 3-darsdagi birinchi mashqda nega 8 raqamli karta alohida guruhga kiradi?
+    validations:
+      required: true

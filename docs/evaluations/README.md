@@ -1,4 +1,9 @@
-# Evaluation reports
+# EMTAI · Evaluation reports
+
+[Research overview](../EMTAI.md) · [Research agenda](../EMTAI-ROADMAP.md) · [MTAI darslari](../../lessons/README.md)
+
+EMTAI publishes the technical experiments previously reported under MTAI.
+These results measure model or tool behavior. We track feedback on the Uzbek lessons separately.
 
 Each evaluation has a separate report identifier and an explicit status. Earlier results retain their
 model versions, questions, settings and grading method.

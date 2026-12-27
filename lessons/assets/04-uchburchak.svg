@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 470" width="472" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">Teng yonli uchburchak va bissektrisa</title>
+  <desc id="desc">AB va AC teng. A burchagi 36°. BD kesma ABC burchagini teng ikkiga bo‘ladi. D nuqta AC tomonda yotadi.</desc>
+  <rect width="472" height="470" rx="20" fill="#f6f9ff"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M236 46 L116 415.322 L310.164 274.254 Z" fill="#e0ebfe"/>
+    <path d="M116 415.322 L310.164 274.254 L356 415.322 Z" fill="#cdf5ee"/>
+    <path d="M236 46 L116 415.322 L356 415.322 Z" fill="none" stroke="#142e55" stroke-width="3"/>
+    <path d="M116 415.322 L310.164 274.254" stroke="#087968" stroke-width="3"/>
+    <path d="M189.839 213.956 L174.623 209.012 M297.377 209.012 L282.161 213.956" stroke="#142e55" stroke-width="3"/>
+    <path d="M252.996 98.308 A55 55 0 0 1 219.004 98.308" fill="none" stroke="#315fb4" stroke-width="2.5"/>
+    <path d="M131.76 366.818 A51 51 0 0 1 167 415.322 M142.741 371.711 L149.213 376.413 M163.268 395.758 L165.74 403.366" fill="none" stroke="#087968" stroke-width="2.3"/>
+  </g>
+  <g fill="#142e55">
+    <circle cx="236" cy="46" r="4.2"/>
+    <circle cx="116" cy="415.322" r="4.2"/>
+    <circle cx="356" cy="415.322" r="4.2"/>
+    <circle cx="310.164" cy="274.254" r="4.2"/>
+  </g>
+  <g font-family="Georgia,serif" font-style="italic" fill="#142e55" text-anchor="middle" font-size="25">
+    <text x="236" y="32">A</text>
+    <text x="101" y="443">B</text>
+    <text x="371" y="443">C</text>
+    <text x="333" y="280">D</text>
+    <text x="236" y="131" font-size="21" font-style="normal" fill="#234988">36°</text>
+  </g>
+</svg>

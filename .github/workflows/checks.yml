@@ -2,9 +2,9 @@ name: Checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, MTAI, EMTAI]
   pull_request:
-    branches: [main]
+    branches: [main, MTAI, EMTAI]
 
 permissions:
   contents: read

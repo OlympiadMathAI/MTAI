@@ -1,6 +1,6 @@
-name: Share a mathematical idea
+name: EMTAI · Share a mathematical idea
 description: Show how changing one hypothesis changes a proof step in Step 001.
-title: "[Step 001] "
+title: "[EMTAI · Step 001] "
 body:
   - type: markdown
     attributes:

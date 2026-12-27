@@ -1,4 +1,8 @@
-# MTAI training and local model guide
+# EMTAI · Training and local model guide
+
+[Research overview](EMTAI.md) · [Research plan](EMTAI-ROADMAP.md) · [MTAI darslari](../lessons/README.md)
+
+This guide covers the experimental solver. The lessons run directly on GitHub. The existing scripts, Python package and artifact paths keep their original names.
 
 **Current base model:** [Qwen/Qwen2.5-Math-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct),
 an instruction-tuned math model with approximately **1.5 billion parameters**.

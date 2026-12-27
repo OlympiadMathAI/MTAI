@@ -1,8 +1,26 @@
-# Contributing to MTAI
+# MTAI va EMTAI · Hissa qo‘shish
 
-Useful contributions include reproducible solver failures, small Lean proof
-examples, better evaluation references, and carefully documented dataset filters.
-Keep model generation and proof verification separate in code and reporting.
+## MTAI · Darslar uchun
+
+[Dars bo‘yicha savol yoki taklif yuboring](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
+Qaysi qadam tushunarsiz bo‘lganini ayting. Boshqa yechim topsangiz,
+uning nima uchun ishlashini yozing. Xabarlar hammaga ko‘rinadi. Shaxsiy
+ma’lumotlarni kiritmang.
+
+Yangi dars uchun [darslar ro‘yxati](lessons/README.md)dagi biror misolni
+namuna sifatida oling. Masala shartini o‘zbek tilida aniq yozing, asosiy
+g‘oyani tushuntiring va har bir qadamni asoslang. O‘quvchi o‘zi urinib
+ko‘rishi uchun mashqlarni ishora va to‘liq yechimdan alohida bering.
+O‘zingiz tuzgan yoki ulashish huquqiga ega bo‘lgan materiallarni yuboring.
+Foydalanilgan manbalarni ko‘rsating.
+
+## EMTAI · Research and implementation
+
+[EMTAI](docs/EMTAI.md) welcomes reproducible solver failures, small
+Lean examples, improved references and careful evaluation design.
+Keep model generation and proof checking separate. Published lessons
+and teaching examples must stay outside held-out evaluations. Never
+copy a student’s private submission into a research dataset.
 
 ## Share an Olympiad idea
 
@@ -24,6 +42,19 @@ Issues are public. Credit any inspiration and share only material you
 have permission to post. Label invented mistakes as examples. Keep
 private problems and model responses out of issues. Public examples
 stay out of the study's training and evaluation sets.
+
+## Working branches
+
+| Branch | Purpose | Start here |
+| --- | --- | --- |
+| [MTAI](https://github.com/OlympiadMathAI/MTAI/tree/MTAI) | Uzbek lessons, exercises and teaching materials | [Darslar](lessons/README.md) |
+| [EMTAI](https://github.com/OlympiadMathAI/MTAI/tree/EMTAI) | Solver implementation, experimental methods and reports | [Research guide](docs/EMTAI.md) |
+| [main](https://github.com/OlympiadMathAI/MTAI) | Shared public homepage and reviewed releases | [Roadmap](docs/ROADMAP.md) |
+
+Submit teaching changes against `MTAI` and technical changes against
+`EMTAI`. Publish reviewed changes to `main` through a pull request, keeping
+the teaching homepage on `main` and the technical introduction on `EMTAI`.
+Training scripts still use the package name `mtai`.
 
 ## Development
 

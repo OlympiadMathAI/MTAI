@@ -1,155 +1,72 @@
 <div align="center">
 
-# MTAI · Mathematical reasoning research
+# MTAI · Olimpiada matematikasi
 
-**Can a small language model learn when a proof step is valid?**
+**Masalani qanday yechamiz? Har bir qadamni qanday asoslaymiz?**
 
-[Current study](docs/evaluations/step-001.md) · [Findings](#where-the-project-stands) · [Run history](#measured-progress) · [Research agenda](docs/ROADMAP.md) · [Quick start](#quick-start) · [Contribute](CONTRIBUTING.md)
+[Ilk dars](lessons/01-algebra.md) · [Barcha darslar](lessons/README.md) · [O‘qituvchilar uchun](lessons/oqituvchi.md) · [Yo‘l xaritasi](docs/ROADMAP.md) · [EMTAI research](docs/EMTAI.md)
 
 </div>
 
-MTAI studies how small language models write mathematical proofs in algebra,
-combinatorics, geometry and number theory. We use
-[Qwen2.5-Math-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/tree/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35)
-to test training methods that could later be repeated on larger models.
-The primary measure is **how many unfamiliar problems the model solves
-unaided with a complete, valid proof**.
+**MTAI** matematika olimpiadalariga tayyorlanayotgan o‘quvchilar va ularning
+ustozlari uchun o‘zbek tilida bepul darslar tayyorlaydi. Darslarni shu yerda
+o‘qishingiz mumkin. Mashqlar uchun qog‘oz va qalam yetarli.
 
-## Current study · One changed hypothesis
+## Birinchi masala
 
-In triangle $ABC$ with $AB > AC$, an angle bisector through $A$ meets
-the line $BC$ at $D$. For either bisector, the angle bisector theorem gives
-$BD/CD = AB/AC$. What follows?
-
-| Hypothesis | Where is $D$? | Valid next step |
-| --- | --- | --- |
-| Internal bisector | Between $B$ and $C$ | $BD + CD = BC$ |
-| External bisector | Beyond $C$, since $BD > CD$ | $BD - CD = BC$ |
-
-The same deduction can be right in one proof and wrong in the other.
-[Step 001](docs/evaluations/step-001.md) asks whether learning this distinction
-at the first mistake helps Qwen finish a new proof. We plan to compare the
-original model, a model trained on correct next steps, and a model trained
-to prefer a valid step over a specific mistake using
-[Step-DPO](https://arxiv.org/abs/2406.18629).
-
-**In preparation.** We have 12 proposed ideas across 24 training questions.
-The next step is to collect Qwen’s own attempts. The example above illustrates
-the method. We have no Step 001 training or evaluation results yet.
-
-[Read the design](docs/evaluations/step-001.md#proposed-comparison) ·
-[Explore eight worked examples](examples/step001.jsonl) ·
-[Propose a mathematical idea](https://github.com/OlympiadMathAI/MTAI/issues/new?template=math-idea.yml)
-
-## Where the project stands
-
-Compare each adapter with the original Qwen **within its row**.
-The two studies used different problems. A win means only the adapter
-completed the proof. A loss means only the base did.
-
-| Study | Panel | Base | Adapter | Wins / losses | Decision |
-| --- | --- | ---: | ---: | ---: | --- |
-| [Proof 001](docs/evaluations/proof-001.md#locked-results) · 116 training proofs | Locked test | 2/100 | 3/100 | 2 / 1 | Missed the promotion threshold, paired $p = 0.50$ |
-| [Proof 002](docs/evaluations/proof-002.md#development-results) · 2,240 training proofs | Development | 25/100 | 1/100 | 0 / 24 | Stopped before the locked test |
-
-Neither adapter earned promotion. **Run 001 remains the default solver.**
-In Proof 002, 21 of the 24 lost proofs ended with tokens left in the budget.
-Of 2,240 training problems, 2,112 came from 60 synthetic families. The [failure analysis](docs/evaluations/proof-002.md#what-broke)
-explains why these observations leave the cause open.
-
-AI reviewers graded English proofs with model identities hidden. Reviewers
-from the same model family may share blind spots. We score conclusions
-and style separately. Lean checks formal proofs against the statement provided to it.
-
-### What changes when tools help?
-
-On a small set of integer steps, the [finite checker](docs/evaluations/mixed-030.md)
-blocked 19 wrong values and kept all five correct ones. It needed explicit
-constraints for each problem. In [a separate comparison](docs/evaluations/mixed-033.md),
-writing an expression for a calculator recovered 8 of 18 errors. Guessing another
-integer recovered none. These measurements cover individual steps and stay
-separate from the unaided proof totals.
-
-## Quick start
-
-### Check the published results
-
-From a checkout with Python 3.11–3.13, run the following offline check.
-It uses the standard library and the public aggregate tables.
-
-```sh
-python scripts/check_proof_results.py
-```
-
-The command checks paired counts, checkpoint choices and the decisions above.
-Regrading individual proofs would require the private questions, generations
-and reviews. The reports document the scoring rules and their limitations.
-
-[Proof 001 protocol](docs/evaluations/proof-001-protocol.md) ·
-[Locked counts](docs/evaluations/proof-001-locked-aggregate.json) ·
-[Proof 002 protocol](docs/evaluations/proof-002-protocol.md) ·
-[Development counts](docs/evaluations/proof-002-dev-aggregate.json)
-
-### Run the solver
-
-[Get started locally](docs/getting-started.md) with a small Lean proof,
-run Qwen without an API key or add optional Gemini ideas. The default
-adapter was trained on 405 examples using Soup 0.78 and rank-16 LoRA on
-a free Kaggle T4. We keep weights, private panels and run archives out of Git.
-
-## Three components, distinct jobs
-
-```mermaid
-flowchart LR
-    P[Problem] --> Q[Qwen drafts a solution]
-    P -. optional .-> G[Gemini suggests an idea]
-    G --> Q
-    S[Reviewed Lean statement] --> F[Qwen proposes a formal proof]
-    Q --> F
-    F --> L[Lean kernel and axiom audit]
-    L --> R[Check result]
-    L -. bounded repair .-> F
-    L -. optional replan .-> G
-```
-
-A person must check that the Lean statement matches the original problem.
-The [formal demonstration](docs/formal-demo.md) distinguishes the verifier’s
-performance on supplied examples from Qwen’s ability to generate Lean proofs.
-
-[Architecture](docs/architecture.md) · [Lean verifier](docs/lean-verifier.md) ·
-[Model and training](docs/training.md) · [Project status](docs/STATUS.md)
-
-## Measured progress
-
-![Matched comparisons from MTAI studies, with changes relative to each baseline](docs/assets/run-history.svg)
-
-The charts group comparable runs. For example, [Pilot 004](docs/evaluations/report-005.md)
-gained 13 complete solutions on a broader set of 173 questions, while its
-level-5 score fell from 22/40 to 19/40. This is a separate task from the
-proof trials above.
-
-[All reports](docs/evaluations/README.md) · [Run names and exact scores](docs/evaluations/run-history.md) ·
-[How charts update](docs/evaluations/progress.md#run-history)
+Ikki haqiqiy sonning yig‘indisi 10 ga teng. Ularning ko‘paytmasi 25 dan
+katta bo‘lishi mumkinmi?
 
 <details>
-<summary>Training sizes, individual runs and diagnostic charts</summary>
+<summary>Ishora</summary>
 
-![Run register with training sizes, comparisons and a worked example](docs/assets/run-register.svg)
-
-![Complete solutions grouped by test](docs/assets/evaluation-progress.svg)
-
-![Reference and candidate scores for individual diagnostic tasks](docs/assets/training-diagnostics.svg)
-
-[Original model and pilot scores](docs/evaluations/progress-table.md)
+Sonlarni $5+t$ va $5-t$ ko‘rinishida yozing. Ularning ko‘paytmasi $t$
+o‘zgarganda qanday o‘zgaradi?
 
 </details>
 
-## Contribute and cite
+<details>
+<summary>Isbotni ko‘rish</summary>
 
-An especially useful contribution is a tempting deduction and the exact
-condition it needs. [Share an Olympiad idea](CONTRIBUTING.md#share-an-olympiad-idea)
-or [report a reproducibility issue](CONTRIBUTING.md#report-a-reproducibility-issue).
-Public examples stay outside the held-out panels.
+Birinchi son $5+t$ bo‘lsa, ikkinchisi $10-(5+t)=5-t$ bo‘ladi. Demak,
 
-For software citations, use [CITATION.cff](CITATION.cff). When quoting a result,
-also link the study report at the commit you used and identify the panel and metric.
+$$
+(5+t)(5-t)=25-t^2\leq 25.
+$$
+
+Har qanday haqiqiy sonning kvadrati manfiy bo‘lmaydi. Shuning uchun
+ko‘paytma 25 dan katta bo‘la olmaydi. U faqat $t=0$ bo‘lganda, ya’ni
+ikkala son ham 5 ga teng bo‘lganda 25 ga teng bo‘ladi.
+
+</details>
+
+[1-darsda](lessons/01-algebra.md) shu g‘oyani boshqa tengsizliklarda ham sinab ko‘ring.
+
+## Darslar
+
+| Dars | Asosiy savol |
+| --- | --- |
+| [01 · Algebra](lessons/01-algebra.md) | Kvadrat yordamida tengsizlikni qanday isbotlaymiz? |
+| [02 · Sonlar nazariyasi](lessons/02-sonlar-nazariyasi.md) | Qoldiqlar yordamida nimani aniqlay olamiz? |
+| [03 · Kombinatorika](lessons/03-kombinatorika.md) | Qanday qilib barcha imkoniyatlarni sanamasdan xulosa chiqaramiz? |
+| [04 · Geometriya](lessons/04-geometriya.md) | Teng burchaklardan teng kesmalarga qanday o‘tamiz? |
+
+Darsda tushunarsiz joy bormi? [Savol bering yoki mavzu taklif qiling](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
+
+## Ikki yo‘nalish
+
+**[MTAI](lessons/README.md)** — o‘zbek tilida darslar, mustaqil mashqlar
+va matematika to‘garaklari uchun qo‘llanmalar.
+
+**[EMTAI](docs/EMTAI.md)** — loyihaning tajriba va tadqiqot yo‘nalishi.
+Bu yerda **E** harfi *Experimental* so‘zini bildiradi. Kichik til modeli
+isbotning qaysi qadami qachon to‘g‘ri ekanini o‘rgana oladimi?
+
+### EMTAI · Experimental MTAI
+
+EMTAI develops and tests methods for mathematical reasoning. The current
+study asks whether learning from a first incorrect deduction helps Qwen
+write complete proofs on unfamiliar problems. The technical work includes
+model training, controlled comparisons, and formal proof checking with Lean 4.
+
+[Research question](docs/EMTAI.md) · [Experiments and results](docs/evaluations/README.md) · [Run the solver](docs/getting-started.md) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
