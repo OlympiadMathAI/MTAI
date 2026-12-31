@@ -21,6 +21,11 @@ contains 128 proof problems with two hints each. The 32 mixed papers
 reuse those same problems. The [IMO practice list](../lessons/hard/imo.md)
 links to official papers for additional practice.
 
+The [math circle packet](../lessons/handouts/README.md) adds 36 linked
+questions across four classes and two projects. The
+[archive guide](../lessons/handouts/archive.md) credits the source
+problems and offers four additional worked follow-ups.
+
 Next, we’ll use [questions and suggestions](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)
 from students and teachers in the Uzbek community to improve the explanations
 and choose the next topics.

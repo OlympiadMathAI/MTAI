@@ -1,4 +1,4 @@
-[All lessons](README.md) · [Topic library](library/README.md) · [Hard problems](hard/README.md) · [Teacher guide](practice-guide.md)
+[All lessons](README.md) · [Topic library](library/README.md) · [Hard problems](hard/README.md) · [Camp handouts](handouts/README.md) · [Teacher guide](practice-guide.md)
 
 # Proof workshops
 

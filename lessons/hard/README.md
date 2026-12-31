@@ -27,6 +27,10 @@ Later problems ask for classifications, sharp bounds, constructions and
 proofs that rule out hidden exceptions. The levels are editorial estimates.
 Some techniques and results are classical.
 
+For a longer investigation, try [six linked problems on reflections](../handouts/geometry.md)
+or [a project on zero sums](../handouts/zero-sums.md). The
+[student packet](../handouts/MTAI-camp.pdf) keeps the proofs separate.
+
 ## Three ways to use the collection
 
 - **Independent practice.** Spend the first attempt on a single problem.

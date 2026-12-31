@@ -46,6 +46,14 @@ combinatorics and geometry. Each has two optional hints and a full solution.
 The [offline challenge book](lessons/hard/MTAI-hard.html) lets you hide the
 help and print the questions separately.
 
+## Run a math circle
+
+[Print six English handouts](lessons/handouts/MTAI-camp.pdf) or
+[open the hints and proofs](lessons/handouts/README.md). Four classes
+and two longer investigations build from an example to a general result.
+The [archive guide](lessons/handouts/archive.md) connects them to Sirius
+worksheets and Tournament of the Towns summer conference projects.
+
 ## Explore the practice library
 
 [Choose from 100 topics](lessons/library/README.md) or start with the
