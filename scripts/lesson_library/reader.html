@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MTAI · Olympiad practice</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152c32;--dim:#496165;--teal:#075948;--light:#e4f2e9;--rule:#d1dad5;--bg:#f8f8f3;--gold:#edb557}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+header{background:#103a37;color:white}
+.top,main{max-width:1220px;margin:auto;padding:0 32px}
+.top,.brand,.bar,.row,.trail,.mode,.tools,.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{min-height:80px;justify-content:space-between;padding-block:15px}
+.brand{font-weight:760;font-size:22px;letter-spacing:.03em}
+.brand small{font-size:14px;font-weight:500;color:#c2ded6;border-left:1px solid #678784;padding-left:14px;letter-spacing:0}
+button,input,select{color:inherit;font:inherit;font-size:14px;padding:9px 12px;border-radius:7px;border:1px solid #b9c9c3;background:#fff;min-height:42px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-weight:650;color:var(--teal)}
+button:hover,summary:hover{background:#edf6ef}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bb6600;outline-offset:3px}
+.mode{gap:4px;padding:4px;background:#082c2a;border-radius:10px}
+.mode button{background:transparent;border:none;color:#cbe1da;padding:7px 16px;min-height:35px}
+.mode button[aria-pressed=true]{background:#fbfcf5;color:#143d37}
+main{display:grid;grid-template-columns:290px minmax(0,1fr);gap:42px;padding-block:34px 56px}
+aside{min-width:0}
+h1,.question,h2,.paper h3{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(31px,3.3vw,46px);line-height:1.12;margin:10px 0 12px}
+h2{font-size:28px;line-height:1.3}
+aside h2{font-size:24px}
+.heading,.bar,.trail{justify-content:space-between}
+small,.sub{color:var(--dim);font-size:14px}
+.kicker{font-size:12px;letter-spacing:.12em;color:var(--teal);font-weight:750;text-transform:uppercase}
+.search{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px}
+.search input{grid-column:1/-1;min-width:0}
+.search select{min-width:0;width:100%;padding-left:8px}
+.list{max-height:calc(100vh - 302px);min-height:270px;overflow-y:auto;scrollbar-width:thin}
+.list button{display:flex;align-items:baseline;text-align:left;gap:11px;background:none;border:0;margin:2px 0;width:100%;color:var(--ink);font-weight:500;line-height:1.45}
+.list button:hover{background:#eef0e9}
+.list button[aria-current]{color:var(--teal);font-weight:700;background:#dceee5}
+.code{font:600 12px ui-monospace,monospace;color:var(--teal);letter-spacing:.01em}
+.list h3{margin:12px 0 4px;padding:9px 12px 6px;border-top:1px solid var(--rule)}
+.bar{border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:24px}
+.row,.tools{gap:7px}
+.bar label{font-size:14px;font-weight:650}
+input[type=number]{width:76px;font-variant-numeric:tabular-nums}
+#jump{color:#fff;background:var(--teal);border-color:var(--teal)}
+#jump:hover{background:#17423c}
+#page{min-width:0;overflow-wrap:anywhere}
+#page:focus{outline:0}
+#page .sub{line-height:1.6}
+.paper{margin-top:24px;border-radius:12px;background:#fff;border:1px solid var(--rule);padding:clamp(18px,2.5vw,32px)}
+.question{font-size:clamp(20px,2vw,25px);line-height:1.45;margin:8px 0 20px;letter-spacing:0}
+.paper.lead{border-top:4px solid var(--teal)}
+.paper h3{font-size:25px}
+details{border-top:1px solid var(--rule)}
+summary{min-height:44px;color:var(--teal);padding:12px 2px;font-size:15px;font-weight:650}
+details p,.answer p{font-size:17px;line-height:1.7;margin:4px 0 16px;white-space:pre-line}
+.idea,.pitfall{padding:14px 18px;background:var(--light);border-left:3px solid var(--teal);margin:6px 0 14px}
+.pitfall{background:#fff3da;border-color:var(--gold);margin-top:18px}
+.practice{margin-top:36px}
+.trail{margin-top:30px;border-top:1px solid var(--rule);padding-top:20px}
+#message{background:#fff3da;padding:16px;margin-bottom:14px}
+#message:empty{display:none}
+#key{display:none}
+#listToggle{display:none}
+.foot{font-size:13px;margin-top:22px;color:var(--dim)}
+#tips{margin-top:16px}
+#tips p{font-size:14px}
+#tips summary{font-size:14px}
+body.mixed aside,body.mixed #listToggle{display:none}
+body.mixed main{max-width:930px;grid-template-columns:1fr}
+@media(max-width:850px){
+main{grid-template-columns:1fr;gap:16px;padding-block:20px}.top,main{padding-inline:18px}
+#listToggle{display:block;width:100%;text-align:left}
+aside:not(.opened){display:none}.list{max-height:300px}
+.brand small{font-size:13px}.top{gap:13px}.mode button{padding:8px 14px}
+.bar{margin-bottom:16px;gap:10px}.bar button,.bar input{padding:8px 10px}
+.paper{margin-top:16px}
+}
+@media print{
+@page{margin:15mm}
+body{background:white;color:black;font:11pt/1.4 Georgia,serif}
+body main,body.mixed main{padding:0;display:block;max-width:none}
+header,aside,button,#listToggle,.bar,.trail,.foot,details,.pitfall,#message,#tips,.practice .sub{display:none!important}
+h1{font-size:19pt}h2{font-size:16pt}
+.paper,.paper.lead{margin:0;padding:10px 0 36px;border:0;border-radius:0;border-bottom:1px solid #ccc;break-inside:avoid}
+.question{font-size:12pt;margin:5px 0}
+body.answers #page{display:none}
+body.answers #key{display:block}
+.answer{break-inside:avoid;border-top:1px solid #bbb;margin:12px 0}
+.answer p{font-size:11pt;line-height:1.45;margin:5px 0}
+}
+</style>
+<header>
+<div class="top">
+ <div class="brand">
+ <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#f1c577" stroke-width="2.3" stroke-linejoin="round">
+ <path d="M3 34 20 5 37 34Z M3 34 28.5 19.5H11.5L37 34 M20 5V34"/><circle cx="20" cy="24.3" r="2.8" fill="#f1c577"/>
+ </svg>
+ MTAI <small>Olympiad practice</small>
+ </div>
+ <nav class="mode" aria-label="Practice mode">
+  <button id="study" aria-pressed="true">Topic lessons</button><button id="mix" aria-pressed="false">Mixed sheets</button>
+ </nav>
+</div>
+</header>
+<main>
+<button id="listToggle" aria-controls="sidebar" aria-expanded="false">Browse the 100 topics ↓</button>
+<aside id="sidebar">
+ <div class="heading"><h2>Topics</h2><small id="count" aria-live="polite"></small></div>
+ <div class="search">
+  <input type="search" id="q" aria-label="Search by topic or code" placeholder="Find a topic or code">
+  <select id="subject" aria-label="Subject"><option value="">All subjects</option></select>
+  <select id="level" aria-label="Difficulty"><option value="">All levels</option></select>
+ </div>
+ <nav class="list" id="list" aria-label="Choose a lesson"></nav>
+</aside>
+<div>
+ <div class="bar">
+  <div class="row">
+   <label for="number" id="numberLabel">Version</label>
+   <input type="number" min="1" max="100" id="number" value="1" required>
+   <small id="total">of 100</small><button id="jump">Go</button><button id="random">Shuffle</button>
+  </div>
+  <div class="tools"><button id="sheet">Print questions</button><button id="solutions">Print key</button></div>
+ </div>
+ <div id="message" role="alert"></div>
+ <noscript>This book needs JavaScript. You can also read one version of each topic in the MTAI library on GitHub.</noscript>
+ <article id="page" tabindex="-1" aria-live="polite"></article>
+ <div id="key"></div>
+ <div class="trail"><button id="prev">← Previous</button><button id="next">Next version →</button></div>
+ <details id="tips"><summary>How to study and print</summary>
+  <p>Try each problem on paper before opening the hint. Write down why each step follows. Compare your proof with the solution and circle the first place where the arguments differ.</p>
+  <p>Use the code and version to return to a lesson. Each topic has 100 variations of the same method. The 5,000 mixed sheets reuse the 40,000 exercises. A sheet includes two problems from each subject.</p>
+  <p>Print questions for students and a separate key for yourself. The book works offline and keeps your answers on paper.</p>
+ </details>
+ <p class="foot">MTAI · English edition for the Uzbek community · 100 topics</p>
+</div>
+</main>
+<script type="application/json" id="course">@@DATA@@</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const course = JSON.parse(byId("course").textContent);
+const levels = ["Foundations","Developing","Intermediate","Challenge"];
+const pad = (n,k=3) => String(n).padStart(k,"0");
+const cache = new Map();
+function element(tag, text="", cls=""){
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+async function unpack(pack){
+  const bytes = Uint8Array.from(atob(pack),c=>c.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return JSON.parse(await new Response(stream).text());
+}
+async function rows(t){
+  if (!cache.has(t)){
+    if (cache.size >= 12) cache.delete(cache.keys().next().value);
+    cache.set(t,unpack(course[t].pack));
+  }
+  return cache.get(t);
+}
+// Two neighbouring skills per subject. The last three form a cycle.
+function mixedPlan(index){
+  const group = Math.floor(index/25);
+  const a = index%25;
+  const b = a<22 ? a^1 : 22+(a-21)%3;
+  const plan=[];
+  for (let s=0;s<4;s++){
+    for (let j=0;j<2;j++){
+      const t = s*25 + (j===0 ? a : b);
+      const version = (group + 23*s + 41*j)%100;
+      const slot = 1 + 2*j + Math.floor(group/100);
+      plan.push([t,version,slot]);
+    }
+  }
+  let state=index+71;
+  for (let i=plan.length-1;i>0;i--){
+    state=(Math.imul(1664525,state)+1013904223)>>>0;
+    const j=Math.floor(state/4294967296*(i+1));
+    [plan[i],plan[j]]=[plan[j],plan[i]];
+  }
+  return plan;
+}
+const lessonId=(t,v)=>course[t].code+"."+pad(v+1);
+let current=0, version=0, sheet=0, mixed=false, renderId=0;
+const locationCode=()=>mixed ? "M"+pad(sheet+1,4) : lessonId(current,version);
+const selected=()=>mixed?sheet:version;
+const limit=()=>mixed?5000:100;
+function browse(){
+  const list=byId("list");
+  const query=byId("q").value.toLowerCase().trim();
+  let n=0, last="";
+  list.replaceChildren();
+  course.forEach((t,i)=>{
+    if(byId("subject").value && t.subject!==byId("subject").value) return;
+    if(byId("level").value && t.level!==Number(byId("level").value)) return;
+    if(query && ![t.title,t.code,t.subject,t.prereq,t.idea].join(" ").toLowerCase().includes(query)) return;
+    if(last!==t.subject) list.append(element("h3",last=t.subject,"kicker"));
+    const item=element("button");
+    item.append(element("span",t.code,"code"),element("span",t.title));
+    if(i===current) item.setAttribute("aria-current","page");
+    item.onclick=()=>{
+      byId("sidebar").classList.remove("opened");
+      byId("listToggle").setAttribute("aria-expanded","false");
+      navigate(lessonId(i,0));
+    };
+    list.append(item);
+    n++;
+  });
+  byId("count").textContent=n+" of 100";
+  if(!n){
+    list.append(element("p","No topics match these filters.","sub"));
+    const reset=element("button","Clear filters");
+    reset.onclick=()=>{for(const id of ["subject","level","q"]) byId(id).value="";browse()};
+    list.append(reset);
+  }
+}
+function fold(title,body,idea){
+  const d=element("details");
+  d.append(element("summary",title));
+  if(idea) d.append(element("p",idea,"idea"));
+  d.append(element("p",body));
+  return d;
+}
+function card(page,key,title,row,t,isLead,source){
+  const card=element("section","",isLead?"paper lead":"paper");
+  const [prompt,hint,answer]=row;
+  const solution=fold(isLead?"See the idea and solution":"Read the solution",answer,isLead?t.idea:null);
+  if(source){
+    const link=element("a","Study "+source+" · "+t.title);
+    link.href="#"+source;
+    solution.append(link);
+  }
+  card.append(element("div",title,"kicker"),element("p",prompt,"question"),fold("Show a hint",hint),solution);
+  if(isLead){
+    const warning=element("div","","pitfall");
+    warning.append(element("strong","Common mistake"),element("p",t.pitfall));
+    card.append(warning);
+  }
+  const item=element("div","","answer");
+  item.append(element("h3",title+(source?" · "+source:"")),element("p",prompt),element("p",answer));
+  key.append(item);
+  page.append(card);
+}
+async function render(move){
+  const request=++renderId;
+  const code=locationCode();
+  const t=course[current];
+  const head=mixed ? "Mixed practice" : t.title;
+  const page=document.createDocumentFragment(), key=document.createDocumentFragment();
+  const label=code+" · "+(mixed?"Four subjects":t.subject+" · "+levels[t.level-1]);
+  page.append(element("p",label,"kicker"),element("h1",head));
+  key.append(element("h1",code+" · "+head+" · Answer key"));
+  byId("message").textContent="";
+  document.body.classList.toggle("mixed",mixed);
+  byId("study").setAttribute("aria-pressed",String(!mixed));
+  byId("mix").setAttribute("aria-pressed",String(mixed));
+  byId("numberLabel").textContent=mixed?"Sheet":"Version";
+  byId("number").max=limit();
+  byId("number").value=selected()+1;
+  byId("total").textContent="of "+limit().toLocaleString("en-US");
+  byId("prev").disabled=selected()===0;
+  byId("next").disabled=selected()===limit()-1;
+  byId("next").textContent=mixed?"Next sheet →":"Next version →";
+  byId("sheet").disabled=byId("solutions").disabled=true;
+  byId("page").replaceChildren();
+  byId("key").replaceChildren();
+  if(!mixed) browse();
+  try {
+    if(mixed){
+      const plan=mixedPlan(sheet);
+      const data=await Promise.all(plan.map(([i])=>rows(i)));
+      page.append(element("p","Choose a method before opening a hint. Explain why it applies.","sub"));
+      plan.forEach(([i,v,j],p)=>card(page,key,"Problem "+(p+1),data[p][5*v+j],course[i],false,lessonId(i,v)));
+    }else{
+      page.append(element("p","Before you start · "+t.prereq,"sub"));
+      const data=await rows(current);
+      if(request!==renderId) return;
+      card(page,key,"Try it first",data[version*5],t,true);
+      page.append(element("h2","Your turn","practice"),element("p","Write down why each step follows. Compare your reasoning with the solution.","sub"));
+      for(let j=1;j<=4;j++) card(page,key,"Exercise "+j,data[version*5+j],t,false);
+    }
+    if(request!==renderId) return;
+    document.title=code+" · "+head+" · MTAI";
+    byId("page").replaceChildren(page);
+    byId("key").replaceChildren(key);
+    byId("sheet").disabled=byId("solutions").disabled=false;
+    if(move){
+      byId("page").focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }catch(error){
+    if(request!==renderId) return;
+    byId("message").textContent="The book could not open this lesson. Use a recent browser with DecompressionStream support or download the book again.";
+  }
+}
+function route(move){
+  const token=location.hash.slice(1).toUpperCase();
+  const id=/^([ANCG]\d\d)\.(\d{1,3})$/.exec(token);
+  const mix=/^M(\d{1,4})$/.exec(token);
+  const target=id?course.findIndex(t=>t.code===id[1]):-1;
+  if(mix && +mix[1]>=1 && +mix[1]<=5000){mixed=true;sheet=Number(mix[1])-1}
+  else if(target>=0 && +id[2]>=1 && +id[2]<=100){
+    mixed=false;current=target;version=Number(id[2])-1;
+  }else{mixed=false;current=0;version=0}
+  render(move);
+}
+function navigate(code){
+  if(location.hash==="#"+code) route(true);
+  else location.hash=code;
+}
+function change(n){
+  if(Number.isInteger(n) && n>=0 && n<limit()) navigate(mixed?"M"+pad(n+1,4):lessonId(current,n));
+}
+function printPage(answers){
+  document.body.classList.toggle("answers",answers);
+  window.print();
+}
+for(const s of new Set(course.map(t=>t.subject))) byId("subject").add(new Option(s,s));
+levels.forEach((s,i)=>byId("level").add(new Option(s,i+1)));
+for(const id of ["subject","level","q"]) byId(id).oninput=browse;
+byId("listToggle").onclick=()=>{
+  const open=byId("sidebar").classList.toggle("opened");
+  byId("listToggle").setAttribute("aria-expanded",String(open));
+};
+byId("jump").onclick=()=>{
+  if(byId("number").reportValidity()) change(byId("number").valueAsNumber-1);
+};
+byId("number").onkeydown=e=>{if(e.key==="Enter") byId("jump").click()};
+byId("prev").onclick=()=>change(selected()-1);
+byId("next").onclick=()=>change(selected()+1);
+byId("random").onclick=()=>change((selected()+1+Math.floor(Math.random()*(limit()-1)))%limit());
+byId("study").onclick=()=>navigate(lessonId(current,version));
+byId("mix").onclick=()=>navigate("M"+pad(sheet+1,4));
+byId("sheet").onclick=()=>printPage(false);
+byId("solutions").onclick=()=>printPage(true);
+window.addEventListener("afterprint",()=>document.body.classList.remove("answers"));
+window.addEventListener("hashchange",()=>route(true));
+route(false);
+</script>
+</html>
