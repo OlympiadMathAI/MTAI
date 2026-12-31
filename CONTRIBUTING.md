@@ -15,6 +15,11 @@ community. Use an [existing lesson](lessons/README.md) as a guide.
 - Explain a common mistake. Give two exercises with hints and solutions that readers can open separately.
 - Credit your sources. Share only original work or material you have permission to publish.
 
+For a [practice library](lessons/library/README.md) correction, name the
+assignment code and question number. Follow the [build instructions](scripts/lesson_library/README.md)
+to update the source and regenerate the book. Keep the public exercises
+separate from research and evaluation data.
+
 ## EMTAI · Research and implementation
 
 [EMTAI](docs/EMTAI.md) welcomes reproducible solver failures, small

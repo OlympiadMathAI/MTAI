@@ -13,6 +13,18 @@ students in the Uzbek community preparing for Olympiads. Start anywhere.
 | [03 · The pigeonhole principle](03-kombinatorika.md) | Counting and grouping objects | How many cards guarantee a pattern and why one fewer can fail |
 | [04 · Angles in an isosceles triangle](04-geometriya.md) | Triangle angle sums, angle bisectors and the link between sides and opposite angles | Which lengths must be equal and how the conclusion changes with the angle |
 
+## Keep practicing
+
+| Choose a path | What you’ll find |
+| --- | --- |
+| [100 topics](library/README.md) | 25 topics per subject, each with a complete lesson and four exercises on GitHub |
+| [Offline practice book](MTAI-practice.html) | 100 versions of each topic, totaling 10,000 worked examples and 40,000 exercises |
+| [Four proof workshops](workshops.md) | 12 further problems about balancing, divisors, chains and midpoints |
+| [Classroom guide](practice-guide.md) | Download instructions, 5,000 mixed sheets drawn from the same exercises and separate printable keys |
+
+To start, try [balancing a quadratic](library/A07.md), [counting divisors](library/N07.md),
+[recognizing an invariant](library/C15.md) or [using a circle and a chord](library/G08.md).
+
 ## How to practice
 
 1. Restate the problem in your own words. Which facts are given? What do you have to show?

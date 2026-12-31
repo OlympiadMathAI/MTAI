@@ -2,7 +2,7 @@
 
 # MTAI · Math Olympiad lessons
 
-[First lesson](lessons/01-algebra.md) · [All lessons](lessons/README.md) · [Teacher guide](lessons/oqituvchi.md) · [Roadmap](docs/ROADMAP.md) · [EMTAI research](docs/EMTAI.md)
+[First lesson](lessons/01-algebra.md) · [All lessons](lessons/README.md) · [Practice library](lessons/library/README.md) · [Teacher guide](lessons/practice-guide.md) · [Roadmap](docs/ROADMAP.md) · [EMTAI research](docs/EMTAI.md)
 
 </div>
 
@@ -38,7 +38,18 @@ exceed 25. It reaches 25 exactly when $t=0$, which means $x=y=5$.
 [Lesson 1](lessons/01-algebra.md) uses the same idea to find the largest
 rectangular garden you can enclose with a fixed length of fencing.
 
-## Choose a lesson
+## Explore the practice library
+
+[Choose from 100 topics](lessons/library/README.md) or start with the
+[four proof workshops](lessons/workshops.md). Each workshop takes one
+idea and asks you to adapt it as the problem changes.
+
+The [offline practice book](lessons/MTAI-practice.html) contains 100 versions
+of each topic, with **10,000 worked examples and 40,000 exercises**.
+The 5,000 mixed sheets reuse those exercises without naming the method.
+[See how to download, study and print](lessons/practice-guide.md).
+
+## Choose an introductory lesson
 
 | Topic | Question |
 | --- | --- |
@@ -47,7 +58,7 @@ rectangular garden you can enclose with a fixed length of fencing.
 | [03 · Combinatorics](lessons/03-kombinatorika.md) | How many cards from 1 through 14 guarantee a pair that adds up to 15? |
 | [04 · Geometry](lessons/04-geometriya.md) | How can equal angles reveal three equal lengths? |
 
-Each lesson includes a worked proof, a common mistake and two exercises
+Each introductory lesson includes a worked proof, a common mistake and two exercises
 with separate hints and solutions. For a math club, try the
 [45-minute card activity](lessons/oqituvchi.md).
 
