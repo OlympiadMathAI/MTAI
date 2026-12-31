@@ -129,7 +129,7 @@ def entry(topic, previous, following):
 
 def index(topics):
     parts = [
-        "[Introductory lessons](../README.md) · [Classroom guide](../practice-guide.md) · [Proof workshops](../workshops.md)",
+        "[Introductory lessons](../README.md) · [Classroom guide](../practice-guide.md) · [Proof workshops](../workshops.md) · [Hard problems](../hard/README.md)",
         "# Olympiad practice library",
         "Choose a topic below to study a worked example and solve four exercises here on GitHub. "
         "Open the hints only when you need them. The four difficulty labels are suggestions for study.",

@@ -20,6 +20,11 @@ assignment code and question number. Follow the [build instructions](scripts/les
 to update the source and regenerate the book. Keep the public exercises
 separate from research and evaluation data.
 
+For [hard problems](lessons/hard/README.md), use the problem code and
+identify the first step that needs attention. Check edge cases, equality
+conditions and both directions of any classification. Follow the
+[book build notes](scripts/lesson_library/hard-book.md) after a correction.
+
 ## EMTAI · Research and implementation
 
 [EMTAI](docs/EMTAI.md) welcomes reproducible solver failures, small

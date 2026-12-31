@@ -1,4 +1,4 @@
-[Introductory lessons](../README.md) · [Classroom guide](../practice-guide.md) · [Proof workshops](../workshops.md)
+[Introductory lessons](../README.md) · [Classroom guide](../practice-guide.md) · [Proof workshops](../workshops.md) · [Hard problems](../hard/README.md)
 
 # Olympiad practice library
 
