@@ -13,6 +13,14 @@ students in the Uzbek community preparing for Olympiads. Start anywhere.
 | [03 · The pigeonhole principle](03-kombinatorika.md) | Counting and grouping objects | How many cards guarantee a pattern and why one fewer can fail |
 | [04 · Angles in an isosceles triangle](04-geometriya.md) | Triangle angle sums, angle bisectors and the link between sides and opposite angles | Which lengths must be equal and how the conclusion changes with the angle |
 
+## Try a camp handout
+
+[Print the six student pages](handouts/MTAI-camp.pdf) or use the
+[handouts with hints and proofs](handouts/README.md). Each class
+connects six questions. For a two-meeting project, start with
+[how many meeting points](handouts/intersections.md) or
+[one slot short](handouts/zero-sums.md).
+
 ## Ready for harder problems?
 
 [Start with a mixed paper](hard/papers.md#paper-25) or
