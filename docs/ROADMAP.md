@@ -14,6 +14,7 @@ and math clubs.
 | Published | [Four introductory lessons](../lessons/README.md) and a [45-minute club activity](../lessons/oqituvchi.md) | Each lesson includes a worked proof, a common mistake and two exercises with separate hints and solutions. |
 | Published | [100 practice topics](../lessons/library/README.md) across four subjects and [four proof workshops](../lessons/workshops.md) | Check the topic prerequisites, hints, worked solutions and common mistakes. Each workshop asks students to adapt an idea across three problems. |
 | Published | [Offline practice book and classroom guide](../lessons/practice-guide.md) | Each of the 40,000 exercises appears once among 5,000 mixed sheets. Teachers can print questions and keys separately. |
+| Published | [128 hard proof problems](../lessons/hard/README.md) with hints and complete solutions | The 32 mixed papers each include one problem per subject. Use them to practice choosing a method independently. |
 | Next | Ask students which steps were unclear and teachers which topics need more explanation. | Review feedback by assignment code and correct the source lesson before regenerating its versions. |
 | Further lessons | Use that feedback to choose new proof techniques and illustrated geometry activities. | Ask whether students can justify each step after one assumption changes. |
 

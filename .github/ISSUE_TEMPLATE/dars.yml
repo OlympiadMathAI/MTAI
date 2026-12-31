@@ -19,6 +19,7 @@ body:
         - 04 · Geometry
         - Practice library or mixed sheet
         - Proof workshop
+        - Hard problem or mixed proof paper
         - Teacher guide
         - New topic or other suggestion
     validations:
@@ -27,7 +28,7 @@ body:
     id: feedback
     attributes:
       label: Your question or suggestion
-      description: For the practice book, include the topic and version or sheet code, the exercise number and the first unclear step.
+      description: Give the problem code, lesson version or paper and question number. Point to the first step that needs attention.
       placeholder: In lesson 3, exercise 1, why does the card numbered 8 need its own group?
     validations:
       required: true

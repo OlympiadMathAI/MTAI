@@ -38,6 +38,14 @@ exceed 25. It reaches 25 exactly when $t=0$, which means $x=y=5$.
 [Lesson 1](lessons/01-algebra.md) uses the same idea to find the largest
 rectangular garden you can enclose with a fixed length of fencing.
 
+## Ready for a hard proof?
+
+[Try Paper 25](lessons/hard/papers.md#paper-25) or choose from
+[128 proof problems](lessons/hard/README.md) in algebra, number theory,
+combinatorics and geometry. Each has two optional hints and a full solution.
+The [offline challenge book](lessons/hard/MTAI-hard.html) lets you hide the
+help and print the questions separately.
+
 ## Explore the practice library
 
 [Choose from 100 topics](lessons/library/README.md) or start with the

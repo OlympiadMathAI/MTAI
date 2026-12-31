@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MTAI · Hard problems</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#123c37;--pine:#075948;--fg:#172f34;--paper:#f8f8f4;--line:#d3dcd4;--muted:#4a6364;--gold:#f2c473}
+body{background:var(--paper);margin:0;color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+header{background:var(--green);color:white}
+.head,.wrap{max-width:1180px;margin:auto;padding:0 28px}
+.head,.brand,.tools,.controls,.choices,.status,.paging{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head,.paging,.controls{justify-content:space-between}
+.head{min-height:78px;padding-block:14px}
+.brand{font-weight:760;letter-spacing:.04em;font-size:21px}
+.brand span{border-left:1px solid #77958b;padding-left:12px;margin-left:2px;font-size:14px;font-weight:500;letter-spacing:0;color:#e0f0e7}
+.head .total{font-size:14px;color:#e0f0e7}
+.wrap{display:grid;grid-template-columns:275px minmax(0,1fr);gap:40px;padding-block:34px 65px}
+aside,main{min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2,.display{font-family:Georgia,'Times New Roman',serif;line-height:1.12;letter-spacing:-.015em;font-weight:500}
+h1{font-size:clamp(34px,4vw,49px);margin:6px 0 20px}
+h2{font-size:27px;margin-bottom:16px}
+p{margin:10px 0 14px}
+button,select{font:600 14px/1.4 system-ui,sans-serif;color:var(--pine);max-width:100%;background:white;border:1px solid #b6cac2;border-radius:7px;padding:10px 13px;cursor:pointer}
+button:hover,summary:hover,select:hover{background:#edf7ef}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ac6204;outline-offset:3px}
+[hidden]{display:none!important}
+.panes{background:#e4ebe5;display:flex;gap:3px;border-radius:9px;padding:4px;margin-bottom:22px}
+.panes button{border:1px solid transparent;background:transparent;flex-grow:1;padding:8px}
+.panes button[aria-pressed=true]{background:white;border-color:#d8e0da;box-shadow:0 1px 3px #192d2422}
+#subject{width:100%;margin-bottom:20px}
+.mini,.stage,.flag{font-weight:750;text-transform:uppercase;letter-spacing:.11em;font-size:11.5px;color:var(--pine)}
+.stage{display:flex;align-items:center;margin:18px 0 8px;gap:12px}
+.stage:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.grid button{padding:9px 3px;min-height:40px;font-variant-numeric:tabular-nums;font-weight:500}
+.grid button[aria-current=true]{background:var(--green);color:white;font-weight:700;border-color:var(--green)}
+.grid button:before{display:none}
+#jump{margin-top:16px;border-color:#f0d19c;background:#fff2d8;color:#673d0a;width:100%}
+#jump:hover{background:#ffe6b6}
+.help{border-top:1px solid var(--line);margin-top:22px;font-size:14px;color:var(--muted)}
+.help summary{font-size:14px}
+.controls{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:17px}
+.status{gap:9px}
+.status,.extra{font-size:14px;color:var(--muted)}
+.status input{width:18px;height:18px;accent-color:var(--green);margin:0}
+.status label{cursor:pointer}
+.tools{gap:7px}
+article{background:white;border:1px solid var(--line);border-radius:12px;margin:18px 0;padding:clamp(18px,2.5vw,30px);overflow-wrap:anywhere}
+article>p,article details p{font-family:Georgia,'Times New Roman',serif;line-height:1.63;font-size:clamp(18px,1.6vw,21px)}
+article>p:last-of-type{margin-bottom:21px}
+article details p{font-size:18px}
+article h2{display:flex;gap:13px;align-items:center}
+article h2:before{content:"";display:block;background:var(--gold);width:5px;height:24px;border-radius:3px}
+details{border-top:1px solid var(--line)}
+details[open]{padding-bottom:8px}
+summary{color:var(--pine);font:650 15px/1.6 system-ui,sans-serif;cursor:pointer;padding:12px 0}
+details[open] summary{color:var(--green)}
+details[open] p{margin:0 0 15px}
+article details:last-of-type p{padding-left:14px;border-left:2px solid #dfebe6}
+.katex{display:inline-block;vertical-align:baseline;max-width:100%}
+math{font-size:1.04em;font-family:"Cambria Math","STIX Two Math",math}
+.wide{display:block;overflow-x:auto;padding:5px 0;max-width:100%}
+.paging{margin-top:26px}
+.paging button:last-child{background:var(--pine);color:#fff;border-color:var(--pine)}
+.extra{margin-top:16px}
+#chooser{display:none}
+body.quiet article details{display:none}
+body.quiet article>p:last-of-type{margin-bottom:0}
+article:focus,main:focus{outline:none}
+@media(max-width:820px){
+.wrap{display:block;padding-block:18px}
+.head,.wrap{padding-inline:17px}
+.head .total{font-size:12px}
+.head{gap:7px}
+#chooser{display:block;width:100%;text-align:left;margin-bottom:14px}
+.js aside:not(.open){display:none}
+aside{padding:8px 0 18px}
+.help{margin-top:16px}
+.controls{gap:12px;padding-bottom:14px;margin-bottom:15px}
+.tools button{font-size:13px}
+article{margin:13px 0}
+}
+@media print{
+@page{margin:15mm}
+:root{--fg:#000}
+body{background:white;font-size:11pt}
+.wrap{display:block;padding:0}
+header,aside,#chooser,.controls,.paging,.extra,summary,noscript{display:none!important}
+h1{font-size:21pt}
+h2{font-size:14pt;margin-bottom:5px}
+article{border:0;padding:0;margin:10px 0 28px;border-radius:0;break-inside:avoid}
+article h2:before{display:none}
+article>p,article details p{font-size:11pt;line-height:1.48}
+article details{display:none!important}
+article>p:last-of-type{margin-bottom:10px}
+body.key article{break-inside:auto}
+body.key article details:last-of-type{display:block!important;padding:12px 0 0;border-top:1px dotted #777}
+body.key article details p{padding:0;border:none}
+h2{break-after:avoid}
+.wide{overflow:visible}
+section+section{break-before:page}
+}
+</style>
+</head>
+<body>
+<header><div class="head">
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#f1c577" stroke-width="2.3" stroke-linejoin="round"><path d="M3 34 20 5 37 34Z M3 34 28.5 19.5H11.5L37 34 M20 5V34"/><circle cx="20" cy="24.3" r="2.8" fill="#f1c577"/></svg>
+ MTAI <span>Hard problems</span></div>
+ <div class="total">128 problems · 32 mixed papers</div>
+</div></header>
+<div class="wrap">
+ <button id="chooser" aria-expanded="false" aria-controls="nav">Choose a paper or subject ↓</button>
+ <aside id="nav">
+  <div class="panes">
+   <button id="byPaper" aria-pressed="true">Mixed papers</button>
+   <button id="byTopic" aria-pressed="false">By subject</button>
+  </div>
+  <select id="subject" aria-label="Choose a subject" hidden>
+   <option value="A">Algebra</option><option value="N">Number theory</option>
+   <option value="C">Combinatorics</option><option value="G">Geometry</option>
+  </select>
+  <nav id="numbers" aria-label="Choose a paper or problem"></nav>
+  <button id="jump">Start the hardest set →</button>
+  <details class="help"><summary>How to practice</summary>
+   <p>Try the problem on paper. Write down one useful observation and one obstacle before opening a hint.</p>
+   <p>After a proof, change one assumption. Which line stops working? Check equality, exceptional configurations and whether a claimed bound is attainable.</p>
+   <p>Mixed papers and subject lists contain the same problems. Difficulty is an estimate. This book stores no answers or personal information.</p>
+  </details>
+ </aside>
+ <main id="main" tabindex="-1">
+  <div class="controls">
+   <div class="status"><input id="quiet" type="checkbox"><label for="quiet">Hide hints and solutions</label></div>
+   <div class="tools"><button id="questions">Print questions</button><button id="answers">Print with proofs</button></div>
+  </div>
+  <noscript>JavaScript is off. All 32 papers follow in order. You can still open the hints and solutions.</noscript>
+  <div class="mini" id="tag"></div>
+  <div id="pages">
+@@PAPERS@@
+  </div>
+  <div class="paging"><button id="back">← Previous</button><button id="next">Next paper →</button></div>
+  <div class="extra">English edition · MTAI Olympiad mathematics · Use a recent browser with MathML support.</div>
+ </main>
+</div>
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+const $=id=>document.getElementById(id);
+const pages=[...$("pages").children];
+const items=[...document.querySelectorAll("article")];
+const pad=n=>String(n).padStart(2,"0");
+const groups=["Hard","Advanced","Deep challenge"];
+const subjects={A:"Algebra",N:"Number theory",C:"Combinatorics",G:"Geometry"};
+let which=1, topic="", restore=[];
+const idFor=n=>topic?"H"+topic+pad(n):"paper-"+pad(n);
+function go(id){
+ if(location.hash==="#"+id) render(true);
+ else location.hash=id;
+}
+function fit(){
+ for(const span of document.querySelectorAll("section:not([hidden]) article:not([hidden]) .katex")){
+   span.classList.remove("wide");
+   if(span.scrollWidth>span.parentNode.clientWidth+1) span.classList.add("wide");
+ }
+}
+function render(move){
+ const match=/^#(paper-|H[ANCG])(\d{2})$/.exec(location.hash);
+ const valid=match && +match[2]>0 && +match[2]<=32;
+ which=valid?Number(match[2]):1;
+ topic=valid && match[1][0]==="H"?match[1][1]:"";
+ const target=$(idFor(which));
+ const page=topic ? target.parentNode : target;
+ for(const note of document.querySelectorAll("article details[open]")) note.open=false;
+ for(const section of pages){
+   section.hidden=section!==page;
+   section.querySelector("h1").textContent=topic?subjects[topic]+" · "+target.id:"Paper "+pad(which);
+ }
+ for(const article of items){
+   article.hidden=Boolean(topic && article!==target);
+   const heading=article.querySelector("h2");
+   if(!heading.dataset.name) heading.dataset.name=heading.textContent;
+   heading.textContent=topic?"Prove your answer":heading.dataset.name;
+ }
+ const title=page.querySelector("h1").textContent;
+ document.title=title+" · MTAI";
+ $("tag").textContent="MTAI  /  "+groups[which<=8?0:which<=24?1:2]+"  ·  "+(topic?"Individual problem":"Four problems");
+ $("numbers").replaceChildren();
+ let grid;
+ for(let n=1;n<=32;n++){
+   if(n===1||n===9||n===25){
+     const label=document.createElement("div");
+     label.className="stage";
+     label.textContent=groups[n===1?0:n===9?1:2];
+     grid=document.createElement("div");
+     grid.className="grid";
+     $("numbers").append(label,grid);
+   }
+   const b=document.createElement("button");
+   b.textContent=topic?idFor(n):pad(n);
+   if(n===which)b.setAttribute("aria-current","true");
+   b.onclick=()=>go(idFor(n));
+   grid.append(b);
+ }
+ $("subject").hidden=!topic;
+ if(topic)$("subject").value=topic;
+ $("byPaper").setAttribute("aria-pressed",String(!topic));
+ $("byTopic").setAttribute("aria-pressed",String(Boolean(topic)));
+ $("next").textContent=topic?"Next problem →":"Next paper →";
+ $("jump").textContent=topic?"Start the hardest problems →":"Start the hardest set →";
+ $("back").disabled=which===1;
+ $("next").disabled=which===32;
+ $("chooser").textContent=title+" · Change selection ↓";
+ if(move){
+   $("nav").classList.remove("open");
+   $("chooser").setAttribute("aria-expanded","false");
+   $("main").focus({preventScroll:true});
+   window.scrollTo(0,0);
+ }
+ requestAnimationFrame(fit);
+}
+$("chooser").onclick=()=> $("chooser").setAttribute("aria-expanded",String($("nav").classList.toggle("open")));
+$("subject").onchange=()=>go("H"+$("subject").value+pad(which));
+$("byTopic").onclick=()=>{if(!topic)go("H"+$("subject").value+pad(which))};
+$("byPaper").onclick=()=>{if(topic)go($(idFor(which)).parentNode.id)};
+$("jump").onclick=()=>go(idFor(25));
+$("back").onclick=()=>go(idFor(which-1));
+$("next").onclick=()=>go(idFor(which+1));
+$("quiet").onchange=()=>{
+ document.body.classList.toggle("quiet",$("quiet").checked);
+ if($("quiet").checked)for(const note of document.querySelectorAll("article details[open]"))note.open=false;
+};
+function restorePage(){
+ for(const note of restore) note.open=false;
+ restore=[];
+ document.body.classList.remove("key");
+}
+$("questions").onclick=()=>{restorePage();window.print()};
+$("answers").onclick=()=>{
+ restore=[...document.querySelectorAll("section:not([hidden]) article:not([hidden]) details:last-of-type:not([open])")];
+ for(const note of restore)note.open=true;
+ document.body.classList.add("key");
+ window.print();
+};
+window.addEventListener("afterprint",restorePage);
+window.addEventListener("hashchange",()=>render(true));
+window.addEventListener("resize",()=>requestAnimationFrame(fit));
+$("pages").addEventListener("toggle",e=>{if(e.target.open)requestAnimationFrame(fit)},true);
+render(false);
+</script>
+</body>
+</html>

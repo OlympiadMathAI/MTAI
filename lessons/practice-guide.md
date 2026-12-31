@@ -59,6 +59,15 @@ opens the solutions separately for the teacher. Each mixed sheet uses
 eight different topics. Open the solution on screen to jump back to its
 source lesson.
 
+## Once the method is familiar
+
+Choose one [hard problem](hard/README.md) without naming the technique.
+The [mixed papers](hard/papers.md) place four different subjects together.
+Ask students to record their first useful observation before opening a
+hint. In the [offline challenge book](hard/MTAI-hard.html), select
+**Hide hints and solutions** or print a clean question sheet. Review one
+problem in depth before assigning the rest.
+
 ## Reviewing student work
 
 Check the conclusion, the justification of every step and the treatment
