@@ -15,6 +15,15 @@ community. Use an [existing lesson](lessons/README.md) as a guide.
 - Explain a common mistake. Give two exercises with hints and solutions that readers can open separately.
 - Credit your sources. Share only original work or material you have permission to publish.
 
+For a [camp handout](lessons/handouts/README.md), edit the chapter first.
+Keep each numbered question with its own hint and proof. Update
+[the source guide](lessons/handouts/archive.md) when changing the connection
+to a historical problem. Rebuild with `python scripts/build_camp_handouts.py`
+using the charts environment and Matplotlib 3.11.2. Run the same command
+with `--check` to compare the PDF in that environment. Inspect the six
+A4 pages, including figures, line breaks and both footer links.
+The classroom PDF should contain the questions only.
+
 For a [practice library](lessons/library/README.md) correction, name the
 assignment code and question number. Follow the [build instructions](scripts/lesson_library/README.md)
 to update the source and regenerate the book. Keep the public exercises

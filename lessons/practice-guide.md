@@ -68,6 +68,19 @@ hint. In the [offline challenge book](hard/MTAI-hard.html), select
 **Hide hints and solutions** or print a clean question sheet. Review one
 problem in depth before assigning the rest.
 
+## Teach a camp session
+
+[Print one page](handouts/MTAI-camp.pdf) for each student and keep the
+[proofs](handouts/README.md) for discussion. Ask each group for a conjecture
+after the first two questions. Before sharing a hint, ask which example
+made them believe it. Reserve time to present a proof at the board.
+
+For pages 5 and 6, pause after question 3. Give each group another
+group's argument and ask them to test the hardest step. At the second
+meeting, start with revisions, then tackle the last three questions.
+The [archive guide](handouts/archive.md) gives a further problem from
+each source and explains which ideas carry over.
+
 ## Reviewing student work
 
 Check the conclusion, the justification of every step and the treatment
