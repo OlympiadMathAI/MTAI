@@ -860,7 +860,7 @@ Suppose a minimizing list has largest entry $a$ and smallest entry $b$ with $a>b
 
 For a sufficiently small $h>0$, the product ratio at $t+h$ relative to $t$ is $(1+h/(d+t))^{n-1}/(1+h/t)$. Its numerator has linear coefficient $(n-1)/(d+t)<1/t$. The higher powers of $h$, divided by $h$, tend to zero, so this ratio is strictly less than one for all sufficiently small positive $h$.
 
-Replacing $a,b$ by $a-\epsilon,b+\epsilon$ realizes $h=\epsilon(a-b-\epsilon)>0$ as small as desired while respecting the lower bound. This contradicts minimality. Thus the constant list uniquely minimizes $R$. Evaluating there and taking the positive $(n-1)$st root gives the claimed inequality, with equality only when each entry is $1/n$.
+Replacing $a,b$ by $a-\epsilon,b+\epsilon$ realizes $h=\epsilon(a-b-\epsilon)>0$ as small as desired while respecting the lower bound. This contradicts minimality. Thus the constant list uniquely minimizes $R$. Evaluating there and raising both sides to the power $1/(n-1)$ gives the claimed inequality, with equality only when each entry is $1/n$.
 
 Finally take $x_1=1-(n-1)u$ and the remaining entries equal to $u>0$. As $u$ tends to zero, the left side divided by $u$ tends to $n-1$. With exponent $p<1/(n-1)$ the right side divided by $u$ is a factor tending to the positive number $(1-1/n)^n n^{np}$ times $u^{(n-1)p-1}$, which grows without bound. This disproves every smaller exponent.
 
@@ -924,7 +924,7 @@ At the decreasing points $t_i=\cos(i\pi/n)$ for $0\le i\le n$, the values are $T
 
 All numerator factors in $L_i(3)$ are positive and exactly $i$ denominator factors are negative. Thus $P(3)\le\sum_i |L_i(3)|=\sum_i T_n(t_i)L_i(3)=T_n(3)$. Equality requires every $P(t_i)=(-1)^i$, since no weight vanishes. The interpolation identity then forces $P=T_n$.
 
-At $x=3$ the recurrence is $T_{k+1}(3)=6T_k(3)-T_{k-1}(3)$. Both $3+2\sqrt2$ and $3-2\sqrt2$ solve $t^2-6t+1=0$, so averaging their $k$th powers gives this recurrence and the initial values $1,3$. The maximum is $((3+2\sqrt2)^n+(3-2\sqrt2)^n)/2$.
+At $x=3$ the recurrence is $T_{k+1}(3)=6T_k(3)-T_{k-1}(3)$. Both $3+2\sqrt2$ and $3-2\sqrt2$ solve $t^2-6t+1=0$, so the sequence $((3+2\sqrt2)^k+(3-2\sqrt2)^k)/2$ has this recurrence and the initial values $1,3$. The maximum is $((3+2\sqrt2)^n+(3-2\sqrt2)^n)/2$.
 
 </details>
 
@@ -972,7 +972,7 @@ A list of $n\ge2$ real numbers is erased. You are given the multiset of all sums
 <details>
 <summary>Hint 1</summary>
 
-The $k$th powers of the known sums give an expression in the power sums $p_r=\sum_i x_i^r$. Include the diagonal pairs first, then subtract them. When does the coefficient of $p_k$ vanish?
+Raise each known sum to the power $k$ and add. Express the result in terms of the power sums $p_r=\sum_i x_i^r$. Include the diagonal pairs first, then subtract them. When does the coefficient of $p_k$ vanish?
 
 </details>
 
@@ -986,7 +986,7 @@ For the exceptional sizes, divide the subset sums of $1,2,4,\ldots,2^{m-1}$ into
 <details>
 <summary>Solution</summary>
 
-For $k\ge1$ put $p_k=\sum_i x_i^k$ and set $p_0=n$. Let $s_k$ be the known sum of the $k$th powers of all pair sums. Expand over all ordered pairs and remove the diagonal terms to get $2s_k=(2n-2^k)p_k+\sum_{r=1}^{k-1}\binom{k}{r}p_r p_{k-r}$. Indeed the two extreme binomial terms each give $np_k$, and the diagonal contributes $2^k p_k$.
+For $k\ge1$ put $p_k=\sum_i x_i^k$ and set $p_0=n$. Let $s_k=\sum_{i<j}(x_i+x_j)^k$, which we can compute from the given multiset. Expand over all ordered pairs and remove the diagonal terms to get $2s_k=(2n-2^k)p_k+\sum_{r=1}^{k-1}\binom{k}{r}p_r p_{k-r}$. Indeed the two extreme binomial terms each give $np_k$, and the diagonal contributes $2^k p_k$.
 
 If $n$ is not a power of two, the coefficient of $p_k$ never vanishes. Starting at $k=1$, the data therefore determine all power sums.
 

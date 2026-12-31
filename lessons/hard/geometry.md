@@ -667,9 +667,9 @@ Use directed angles. If the reflections of $H$ in $BC,CA$ are $U,V$, compare the
 
 Use directed line angles modulo $180^\circ$. Write $U,V,W$ for the reflections of $H$ in $BC,CA,AB$. The equality $\angle BHC=180^\circ-\angle BAC$ follows from the two altitudes through $B,C$. As $A,U$ lie on opposite sides of $BC$, the quadrilateral $ABUC$ is cyclic. Similarly $V,W$ lie on the same circumcircle.
 
-Let the directions of $BC,CA$ be $s,t$. Since reflection in a line of direction $s$ changes a direction $d$ into $2s-d$, the directions of $HX,HY$ are $2s-\operatorname{dir}(UP)$ and $2t-\operatorname{dir}(VP)$ respectively.
+Let the directions of $BC,CA$ be $s,t$ and those of $UP,VP$ be $u,v$. Since reflection in a line of direction $s$ changes a direction $d$ into $2s-d$, the directions of $HX,HY$ are $2s-u$ and $2t-v$ respectively.
 
-Now $\angle UPV=\angle UCV$ by the circumcircle. The lines $CU,CV$ are the reflections of $CH$ in lines $CB,CA$, so $\angle UCV=2(t-s)$. This means $\operatorname{dir}(VP)-\operatorname{dir}(UP)=2(t-s)$, exactly what is needed for $HX$ and $HY$ to coincide. Repeating the argument at $A$ with $V,W$ gives the result for $Z$.
+Now $\angle UPV=\angle UCV$ by the circumcircle. The lines $CU,CV$ are the reflections of $CH$ in lines $CB,CA$, so $\angle UCV=2(t-s)$. This means $v-u=2(t-s)$, exactly what is needed for $HX$ and $HY$ to coincide. Repeating the argument at $A$ with $V,W$ gives the result for $Z$.
 
 </details>
 

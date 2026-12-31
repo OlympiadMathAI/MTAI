@@ -32,6 +32,9 @@ function paragraphs(text, id) {
     assert(parts.length % 2 === 1, id+' has an unclosed equation');
     for (let i = 1; i < parts.length; i += 2) {
       assert(parts[i] && parts[i].trim() === parts[i], id+' has blank or padded math');
+      // GitHub rejects this macro and treats adjacent word suffixes as plain text.
+      assert(!parts[i].includes('\\operatorname') && !/^[a-zA-Z0-9]/.test(parts[i+1]),
+        id+' has math that may not render on GitHub: '+parts[i]);
       tex.add(parts[i]);
     }
     return line;
