@@ -1,0 +1,29 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=16mm,right=16mm,top=12mm,bottom=14mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={MTAI},pdftitle={@@TITLE@@}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\frenchspacing
+\newcommand{\sheet}[3]{%
+  \clearpage
+  {\fontsize{13}{15}\selectfont\itshape
+  MTAI Mathematics Circle\hfill #1\par}
+  \vspace{1.8pt}\hrule height 0.45pt
+  \vspace{8pt}
+  {\centering\bfseries\fontsize{16.5}{19}\selectfont #2\par}
+  \vspace{12pt}
+  \fontsize{#3}{\dimexpr #3pt*6/5\relax}\selectfont
+}
+\newcommand{\task}[1]{\par\vspace{.43\baselineskip}\hspace*{.55em}\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\reading}[4]{%
+  \par\vspace{12pt}
+  {\fontsize{11.5}{14}\selectfont\itshape
+    \href{#1}{#2}\hfill\href{#3}{#4}\par}
+}
+\begin{document}

@@ -18,11 +18,13 @@ community. Use an [existing lesson](lessons/README.md) as a guide.
 For a [camp handout](lessons/handouts/README.md), edit the chapter first.
 Keep each numbered question with its own hint and proof. Update
 [the source guide](lessons/handouts/archive.md) when changing the connection
-to a historical problem. Rebuild with `python scripts/build_camp_handouts.py`
-using the charts environment and Matplotlib 3.11.2. Run the same command
-with `--check` to compare the PDF in that environment. Inspect the six
-A4 pages, including figures, line breaks and both footer links.
-The classroom PDF should contain the questions only.
+to a historical problem, or the [graph references](lessons/handouts/graphs/README.md)
+for a graph sheet. Run `python scripts/build_camp_handouts.py` in the project
+environment with Tectonic 0.17.0 and Poppler's `pdfinfo` on PATH. The first
+build downloads TeX resources to `.cache/tectonic`. Use `--offline --check`
+to compare a cached rebuild with the committed PDFs and `print.json`.
+Inspect the page breaks, formulas and links. Each student sheet needs
+one side of A4. Keep worked solutions in the separate two-pages-per-sheet key.
 
 For a [practice library](lessons/library/README.md) correction, name the
 assignment code and question number. Follow the [build instructions](scripts/lesson_library/README.md)

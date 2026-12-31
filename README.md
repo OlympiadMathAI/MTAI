@@ -48,7 +48,13 @@ help and print the questions separately.
 
 ## Run a math circle
 
-[Print six English handouts](lessons/handouts/MTAI-camp.pdf) or
+[Graph theory](lessons/handouts/graphs/README.md) has eight one-page
+sheets and 64 problems. Start with a town where every switch controls
+two lamps. Finish by proving how many triangles one extra road forces.
+[Print the questions](lessons/handouts/graphs/MTAI-graphs.pdf) or
+[read the solutions](lessons/handouts/graphs/MTAI-graph-solutions.pdf).
+
+For a mix of topics, [print six more sheets](lessons/handouts/MTAI-camp.pdf) or
 [open the hints and proofs](lessons/handouts/README.md). Four classes
 and two longer investigations build from an example to a general result.
 The [archive guide](lessons/handouts/archive.md) connects them to Sirius

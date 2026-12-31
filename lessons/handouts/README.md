@@ -2,7 +2,17 @@
 
 # Math circle handouts
 
-**[Open the six-page student packet](MTAI-camp.pdf)** · [Try the source problems](archive.md)
+## Graph theory
+
+[Print eight sheets](graphs/MTAI-graphs.pdf) · [Open hints by problem](graphs/README.md) · [Print the solutions](graphs/MTAI-graph-solutions.pdf)
+
+One sheet per meeting, eight problems per sheet. The first question
+asks how many games Kamola could have played in a chess tournament.
+The last asks how many triangles are forced by a single extra edge.
+
+## Mixed topics
+
+[Print six sheets](MTAI-camp.pdf) · [Try the source problems](archive.md)
 
 Start with five numbers and a missing card. By the end of the first sheet,
 you'll be able to decide a question about a billion entries without listing
@@ -11,11 +21,11 @@ questions ask for a general result, a construction or a classification.
 
 Print one A4 page per group. The PDF contains the 36 questions and no
 solutions. The links below give the same questions with separate hints
-and complete written arguments. On a downloaded PDF, the left footer
-opens a companion problem from the archive and the right footer opens
-the MTAI solutions when you are online.
+and complete written arguments. The italic line beneath the questions
+links to a companion problem on the left and the MTAI solutions on the
+right. Both links need an internet connection.
 
-## Four classes
+### Four classes
 
 | Page | Handout with hints and proofs | What to bring to the board |
 | --- | --- | --- |
@@ -30,7 +40,7 @@ Save problems 5–6 for a longer session if needed. In geometry, draw the
 first rectangle on squared paper and keep the original corner labels on
 every reflected copy.
 
-## Two projects
+### Two projects
 
 | Page | Handout with hints and proofs | Question to return to |
 | --- | --- | --- |
@@ -49,7 +59,7 @@ For another test, try the corresponding [summer conference task](archive.md#summ
 
 Use the [archive guide](archive.md) to connect the sheets to specific
 Sirius classes and Tournament of the Towns summer conference projects.
-The English wording, figures and solution notes are MTAI's. Several
+The English wording and solution notes are MTAI's. Several
 questions revisit mathematical results from those sources. The archive
 guide identifies them. It also gives four worked follow-ups, which are
 outside the 36-question count.
