@@ -21,8 +21,10 @@ contains 128 proof problems with two hints each. The 32 mixed papers
 reuse those same problems. The [IMO practice list](../lessons/hard/imo.md)
 links to official papers for additional practice.
 
-The [math circle packet](../lessons/handouts/README.md) adds 36 linked
-questions across four classes and two projects. The
+The [math circle handouts](../lessons/handouts/README.md) include 100
+problems on 14 printable sheets. The [graph theory course](../lessons/handouts/graphs/README.md)
+has eight sheets, 64 problems and a separate solution book. Four classes
+and two projects cover 36 more problems across several topics. The
 [archive guide](../lessons/handouts/archive.md) credits the source
 problems and offers four additional worked follow-ups.
 
