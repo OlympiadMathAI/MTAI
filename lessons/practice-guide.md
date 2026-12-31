@@ -70,7 +70,14 @@ problem in depth before assigning the rest.
 
 ## Teach a camp session
 
-[Print one page](handouts/MTAI-camp.pdf) for each student and keep the
+For [graph theory](handouts/graphs/README.md), print one of the
+[eight sheets](handouts/graphs/MTAI-graphs.pdf) per meeting. Print the
+[solutions](handouts/graphs/MTAI-graph-solutions.pdf) double-sided so
+each meeting's proofs fit on the front and back of one page.
+On sheet 1, ask a group to draw a network on which the number of lamps
+lit is even but the pattern is impossible. Have another group explain why.
+
+For a mix of topics, [print one page](handouts/MTAI-camp.pdf) for each student and keep the
 [proofs](handouts/README.md) for discussion. Ask each group for a conjecture
 after the first two questions. Before sharing a hint, ask which example
 made them believe it. Reserve time to present a proof at the board.

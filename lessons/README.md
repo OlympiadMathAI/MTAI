@@ -15,7 +15,12 @@ students in the Uzbek community preparing for Olympiads. Start anywhere.
 
 ## Try a camp handout
 
-[Print the six student pages](handouts/MTAI-camp.pdf) or use the
+[Graph theory](handouts/graphs/README.md) covers one subject in eight
+meetings. Each page has eight problems. Try [degrees and parity](handouts/graphs/01.md)
+first or start with [the extremal problems](handouts/graphs/08.md)
+if you already know the basics.
+
+For a mix of subjects, [print the six student pages](handouts/MTAI-camp.pdf) or use the
 [handouts with hints and proofs](handouts/README.md). Each class
 connects six questions. For a two-meeting project, start with
 [how many meeting points](handouts/intersections.md) or
