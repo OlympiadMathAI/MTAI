@@ -12,9 +12,10 @@ and math clubs.
 | Stage | Work | How we’ll check it |
 | --- | --- | --- |
 | Published | [Four introductory lessons](../lessons/README.md) and a [45-minute club activity](../lessons/oqituvchi.md) | Each lesson includes a worked proof, a common mistake and two exercises with separate hints and solutions. |
-| Next | Ask students where they got stuck and teachers which examples would help. | Group feedback by lesson. Revisit each disputed step and explain any correction. |
-| Proposed lessons | Explore algebraic bounds, divisibility, invariants and inscribed angles. | For each topic, list prerequisites, explain how to find the key idea and give a complete proof with independent practice. |
-| Mixed practice | Give students a set of problems without naming the method in advance. | Include optional hints, worked solutions and discussion questions about how to choose a method. |
+| Published | [100 practice topics](../lessons/library/README.md) across four subjects and [four proof workshops](../lessons/workshops.md) | Check the topic prerequisites, hints, worked solutions and common mistakes. Each workshop asks students to adapt an idea across three problems. |
+| Published | [Offline practice book and classroom guide](../lessons/practice-guide.md) | Each of the 40,000 exercises appears once among 5,000 mixed sheets. Teachers can print questions and keys separately. |
+| Next | Ask students which steps were unclear and teachers which topics need more explanation. | Review feedback by assignment code and correct the source lesson before regenerating its versions. |
+| Further lessons | Use that feedback to choose new proof techniques and illustrated geometry activities. | Ask whether students can justify each step after one assumption changes. |
 
 [Point out an unclear step or suggest a topic](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml).
 Issues are public. Please leave out personal details.

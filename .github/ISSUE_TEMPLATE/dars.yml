@@ -17,6 +17,8 @@ body:
         - 02 · Number theory
         - 03 · Combinatorics
         - 04 · Geometry
+        - Practice library or mixed sheet
+        - Proof workshop
         - Teacher guide
         - New topic or other suggestion
     validations:
@@ -25,7 +27,7 @@ body:
     id: feedback
     attributes:
       label: Your question or suggestion
-      description: Which step was unclear? What would you like to see explained?
+      description: For the practice book, include the topic and version or sheet code, the exercise number and the first unclear step.
       placeholder: In lesson 3, exercise 1, why does the card numbered 8 need its own group?
     validations:
       required: true

@@ -9,6 +9,13 @@ combinatorics and geometry. Students can try eight exercises with separate
 hints and solutions. Teachers can use the [45-minute card activity](../lessons/oqituvchi.md)
 to explore the pigeonhole principle. All materials are in English for now.
 
+The [practice library](../lessons/library/README.md) adds 25 topics per subject.
+Each has 100 generated versions with one worked example and four exercises.
+The [offline book](../lessons/practice-guide.md) also organizes those same
+40,000 exercises into 5,000 printable mixed sheets. The [proof workshops](../lessons/workshops.md)
+add twelve separate problems. These counts describe teaching materials.
+They provide no evidence about learning outcomes or solver accuracy.
+
 Next, we’ll use [questions and suggestions](https://github.com/OlympiadMathAI/MTAI/issues/new?template=dars.yml)
 from students and teachers in the Uzbek community to improve the explanations
 and choose the next topics.
