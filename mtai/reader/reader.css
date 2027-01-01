@@ -195,3 +195,63 @@ dialog .actions {justify-content:flex-end}
   #pages {font-size:11px}
 }
 @media(prefers-reduced-motion:reduce) {.busy #scanLabel:before{animation:none}}
+
+/* Keep the source and draft paired as a single reading surface. */
+#sections {
+  width:min(1110px,96vw);max-width:96vw;max-height:92vh;max-height:92dvh;
+  padding:0;overflow:hidden;font-size:14px
+}
+#sections[open] {display:flex;flex-direction:column}
+#sections .row {flex-wrap:wrap;gap:7px 16px}
+.sectionHead,.sectionFoot {padding:14px 24px}
+.sectionHead {border-bottom:1px solid var(--rule)}
+.sectionHead p {color:var(--muted);margin:4px 0}
+.sectionFoot {border-top:1px solid var(--rule)}
+.sectionFoot>div+div {margin-top:6px}
+.sectionFoot label {display:flex;align-items:center;gap:7px}
+.sectionFoot input {margin:0;accent-color:var(--green)}
+#sectionList {overflow:auto;overscroll-behavior:contain;padding:0 24px;background:var(--paper)}
+.sectionPage {padding-top:12px}
+.sectionPage h3 {font:normal 20px/1.4 var(--serif);margin:0}
+.scanPart {
+  display:grid;grid-template-columns:1.15fr 1fr;gap:12px 20px;
+  padding:10px 0 16px;border-bottom:1px solid var(--rule)
+}
+.scanPart>div {min-width:0;display:flex;flex-direction:column}
+.scanPart .row {min-height:42px;font-size:13px;color:var(--muted);padding-bottom:6px}
+.scanPart canvas {display:block;width:100%;max-height:50vh;object-fit:contain;background:white}
+.scanPart select {height:32px;min-width:100px}
+.scanPart .inkZoom {margin-left:auto;font-size:13px}
+.scanPart.wide {grid-template-columns:1fr}
+.scanPart.wide>div:first-child {overflow:auto}
+.scanPart.wide canvas {width:100%;min-width:760px;max-height:none}
+.scanPart details {margin-top:6px;min-width:0}
+.scanPart summary {color:var(--green);font-size:13px;cursor:pointer}
+.scanPart .content {font:17px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+.scanPart .unparsed {color:#913f22}
+.scanPart textarea {
+  display:block;font:17px/1.4 var(--serif);color:var(--ink);width:100%;flex:1;
+  resize:vertical;min-height:108px;max-height:48vh;border:1px solid #c6cec7;padding:10px;border-radius:4px
+}
+.otherDraft {border-left:2px solid var(--rule);padding-left:12px;margin-top:10px}
+.otherDraft span {font-size:13px;color:var(--muted)}
+.otherDraft div {font:16px/1.5 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.scanPart textarea:disabled {background:#f0f2ed}
+.scanPart .error {color:#913f22;flex:1}
+#sectionInfo {font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#sections .actions {flex-wrap:wrap;gap:8px}
+@media(max-width:730px) {
+  .scanPart {grid-template-columns:1fr;gap:4px}
+  .sectionHead,.sectionFoot {padding:9px 14px}
+  #sectionList {padding:0 14px}
+  #sections .actions button {white-space:normal;padding:8px}
+  #sections .actions {justify-content:start}
+  #prompt:has(+ #alternateScan:not([hidden])) {display:none}
+  #sections .sectionFoot .actions {width:100%;flex-wrap:nowrap}
+  #sections .sectionFoot .actions button {flex:1;font-size:13px}
+  #scan {white-space:normal;font-size:13px}
+}
+@media(max-height:530px) {
+  .sectionHead p {display:none}
+  .sectionHead,.sectionFoot {padding-block:4px}
+}

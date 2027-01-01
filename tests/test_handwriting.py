@@ -96,6 +96,37 @@ class ImageInput(unittest.TestCase):
 
 
 class Recognition(unittest.TestCase):
+    def test_section_limits_and_repetition_leave_partial_text_for_review(self):
+        torch, processor, model = Mock(), Mock(), Mock()
+        torch.inference_mode.side_effect = nullcontext
+        processor.apply_chat_template.return_value = {"input_ids": Mock(shape=(1, 100))}
+        processor.decode.return_value = "partial OCR"
+        transformers = Mock(StoppingCriteria=object, StoppingCriteriaList=list)
+
+        def generate(*, input_ids, max_new_tokens, do_sample, stopping_criteria, use_cache):
+            self.assertTrue(use_cache)
+            self.assertEqual(max_new_tokens, 224)
+            self.assertFalse(do_sample)
+            output = MagicMock()
+            output.__getitem__.return_value.tolist.return_value = tokens
+            output.__getitem__.return_value.__len__.return_value = len(tokens)
+            stopping_criteria[0](output, None)
+            output.__getitem__.assert_called_once_with((0, slice(100, None)))
+            return output
+
+        model.generate.side_effect = generate
+        with (patch.dict("sys.modules", transformers=transformers),
+              patch.object(hw, "decode_image", return_value=object()),
+              patch.object(hw.Reader, "_load", return_value=(torch, processor, model))):
+            reader = hw.Reader()
+            phrase = list(range(7))
+            for tokens, truncated in [([5] * 24, True), ([5] * 23, False),
+                                      ([1, 2] + phrase * 5, True), (phrase * 4, False),
+                                      (list(range(224)), True), (list(range(223)), False)]:
+                with self.subTest(tokens=len(tokens)):
+                    self.assertEqual(reader.read(b"x", "section"), {"text": "partial OCR", "truncated": truncated})
+            self.assertEqual(processor.apply_chat_template.call_args.args[0][0]["content"][1]["text"], "OCR:")
+
     def test_invalid_request_never_loads_weights(self):
         with patch.object(hw.Reader, "_load") as load, patch.object(hw, "MAX_BYTES", 4):
             reader = hw.Reader()
@@ -120,6 +151,7 @@ class Recognition(unittest.TestCase):
             output.__getitem__.assert_called_once_with((0, slice(3, None)))
             processor.decode.assert_called_once_with([7, 8], skip_special_tokens=True)
             self.assertFalse(model.generate.call_args.kwargs["do_sample"])
+            self.assertNotIn("stopping_criteria", model.generate.call_args.kwargs)
             self.assertEqual(model.generate.call_args.kwargs["max_new_tokens"], 4)
             self.assertEqual(reader.read(b"b", "formula"), {"text": r"\frac{a}{b}", "truncated": True})
             prompts = [call.args[0][0]["content"][1]["text"] for call in processor.apply_chat_template.call_args_list]

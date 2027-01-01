@@ -55,9 +55,10 @@ To start, try [balancing a quadratic](library/A07.md), [counting divisors](libra
 ## Read your handwritten solution
 
 [Open the handwriting guide](handwriting.md) to read a photo or a PDF on your
-computer. Choose **Oʻzbekcha** for Uzbek letter keys and Cyrillic-to-Latin
-conversion. Place drawings and equations together on blank paper, then save
-a read-only copy that includes the figures.
+computer. Use **Read in sections** to check a long argument against your
+handwriting. Keep drawings and grids as images. Choose **Oʻzbekcha** for
+Uzbek letter keys and Cyrillic-to-Latin conversion. Arrange the solution
+on blank paper and save a read-only copy with the figures.
 
 ## Check your reasoning
 

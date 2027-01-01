@@ -43,7 +43,11 @@ function controls() {
   $("discard").hidden = !loaded;
   $("undoCrop").hidden = !selection;
   $("scan").disabled = !loaded || blocked;
-  $("scanLabel").textContent = label(busy ? "scanning" : paper.hasWork() ? "append" : "read");
+  const single = paper.hasWork() ? "append" : "read";
+  $("scanLabel").textContent = label(busy ? "scanning" : preferSections() ? "inSections" : single);
+  $("alternateScan").hidden = !loaded || $("mode").value !== "text";
+  $("alternateScan").disabled = blocked;
+  $("alternateScan").textContent = label(preferSections() ? "read" : "inSections");
   $("placeFigure").disabled = !loaded || blocked;
   $("language").disabled = blocked;
   $("pageNav").hidden = !pdf;
@@ -136,19 +140,26 @@ $("zoomPage").onclick = () => {
   zoomPage(!$("photograph").classList.contains("enlarged"));
 };
 
-function showImage(source, w, h, turns = 0) {
+function orient(canvas, source, w, h, turns) {
   const rotate = turns % 2 !== 0;
   const scale = Math.min(1, 2400 / Math.max(w, h));
-  preview.width = original.width = Math.round((rotate ? h : w) * scale);
-  preview.height = original.height = Math.round((rotate ? w : h) * scale);
-  const ctx = original.getContext("2d");
+  canvas.width = Math.round((rotate ? h : w) * scale);
+  canvas.height = Math.round((rotate ? w : h) * scale);
+  const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, original.width, original.height);
-  ctx.translate(original.width / 2, original.height / 2);
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.translate(canvas.width / 2, canvas.height / 2);
   ctx.rotate(turns * Math.PI / 2);
-  ctx.translate(-(rotate ? original.height : original.width) / 2,
-                -(rotate ? original.width : original.height) / 2);
+  ctx.translate(-(rotate ? canvas.height : canvas.width) / 2,
+                -(rotate ? canvas.width : canvas.height) / 2);
   ctx.drawImage(source, 0, 0, Math.round(w * scale), Math.round(h * scale));
+  return canvas;
+}
+
+function showImage(source, w, h, turns = 0) {
+  orient(original, source, w, h, turns);
+  preview.width = original.width;
+  preview.height = original.height;
   preview.classList.toggle("landscape", preview.width >= preview.height);
   zoomPage(false);
   loaded = true;
@@ -310,6 +321,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function renderMath(output, text) {
+  output.replaceChildren();
   // Text around equations always becomes plain text nodes. Treat all OCR as untrusted.
   const markers = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g;
   let offset = 0;
@@ -384,13 +396,51 @@ $("placeFigure").onclick = () => {
   message("placed");
 };
 
-function crop() {
-  const cut = cropCanvas();
-  const photo = cut.width * cut.height > 2000000;
-  return new Promise(resolve => cut.toBlob(resolve, photo ? "image/jpeg" : "image/png", 0.96));
+function preferSections() {
+  return !selection && $("mode").value === "text" && original.height > original.width * 0.60;
 }
-$("scan").onclick = async () => {
+
+async function recognize(cut, mode) {
+  const photo = cut.width * cut.height > 2000000;
+  const body = await new Promise(resolve => cut.toBlob(resolve, photo ? "image/jpeg" : "image/png", 0.96));
+  if (!body) throw new Error(label("scanFailed"));
+  let response, result;
+  try {
+    response = await fetch("/api/read?mode=" + mode, {method:"POST",body});
+    result = await response.json();
+  } catch {
+    throw new Error(label("lost"));
+  }
+  if (!response.ok) throw new Error(ReaderLanguage.apiError(response.status, result.error));
+  return result;
+}
+
+const reviewSections = SectionReview({
+  $, label, recognize, typeset:renderMath,
+  setBusy(value) { busy = value; controls(); },
+  async getPage(number) {
+    const {canvas} = await pdf.render(number);
+    if (!pdfTurns) return canvas;
+    return orient(document.createElement("canvas"), canvas, canvas.width, canvas.height, pdfTurns);
+  },
+  append(items) {
+    paper.addBatch(items);
+    message("sectionsAdded");
+  },
+});
+
+$("mode").onchange = controls;
+$("scan").onclick = () => scan(preferSections());
+$("alternateScan").onclick = () => scan(!preferSections());
+async function scan(sections) {
   if (!loaded || busy || loading || startPoint) return;
+  if (sections) {
+    try {
+      const cut = cropCanvas();
+      reviewSections(cut, pageNumber || 1, selection ? pageNumber : pdf?.count || 1, cut.width / original.width);
+    } catch { message("scanFailed", true); }
+    return;
+  }
   busy = true;
   controls();
   const mode = $("mode").value;
@@ -402,11 +452,7 @@ $("scan").onclick = async () => {
   update();
   const timer = setInterval(update, 1000);
   try {
-    const body = await crop();
-    if (!body) throw new Error();
-    const response = await fetch("/api/read?mode=" + mode, {method:"POST",body});
-    const result = await response.json();
-    if (!response.ok) { statusText(ReaderLanguage.apiError(response.status, result.error), true); return; }
+    const result = await recognize(cropCanvas(), mode);
     let text = result.text;
     if (mode === "formula" && !/^(?:\\\[|\\\(|\$)/.test(text)) text = "\\[" + text + "\\]";
     paper.addText(text);
@@ -416,14 +462,14 @@ $("scan").onclick = async () => {
     } else {
       message("check");
     }
-  } catch {
-    message("lost", true);
+  } catch (error) {
+    statusText(error.message || label("lost"), true);
   } finally {
     clearInterval(timer);
     busy = false;
     controls();
   }
-};
+}
 $("undo").onclick = () => {
   paper.restore();
   message("undo");
