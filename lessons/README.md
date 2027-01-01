@@ -54,8 +54,9 @@ To start, try [balancing a quadratic](library/A07.md), [counting divisors](libra
 
 ## Read your handwritten solution
 
-[Open the handwriting guide](handwriting.md) to turn a photo into editable
-text or LaTeX on your computer. Compare every symbol with your notebook.
+[Open the handwriting guide](handwriting.md) to read a photo or a PDF on your
+computer. Choose **Oʻzbekcha** for Uzbek letter keys and Cyrillic-to-Latin
+conversion. Compare each line with your notebook before copying it.
 
 ## Check your reasoning
 

@@ -1,11 +1,15 @@
 """Exercise the local HTTP boundary without opening a port or loading a model."""
 
+from hashlib import sha256
 from http.client import HTTPResponse
 from io import BytesIO
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
+from mtai import handwriting as hw
 from mtai import handwriting_web as web
 
 
@@ -47,13 +51,14 @@ class HandwritingWebTests(unittest.TestCase):
         return response.status, response.headers, response.read()
 
     def test_only_explicit_assets_are_served(self):
-        for path, name in [("/", "index.html"), ("/reader.css", "reader.css"), ("/reader.js", "reader.js")]:
+        files = ("reader.css", "reader.js", "uzbek.js", "language.js", "document.js")
+        for path, name in [("/", "index.html")] + [("/" + f, f) for f in files]:
             status, headers, body = self.request(path, b"", method="GET")
             self.assertEqual(status, 200)
             self.assertEqual(body, (web.ASSETS / name).read_bytes())
             self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
             self.assertIn("camera=(self)", headers["Permissions-Policy"])
-        for path in ("/../handwriting.py", "/api/read", "/index.html", "/%2e%2e/private"):
+        for path in ("/../handwriting.py", "/api/read", "/index.html", "/%2e%2e/private", "/pdf.min.mjs", "/pdf.mjs?url=x"):
             self.assertEqual(self.request(path, method="GET")[0], 404)
 
     def test_idle_model_released_once_and_never_during_a_scan(self):
@@ -79,6 +84,46 @@ class HandwritingWebTests(unittest.TestCase):
             script.read_bytes.side_effect = FileNotFoundError()
             self.assertEqual(self.request("/math.js", method="GET")[2], b"")
 
+    def test_pdf_modules_are_offline_and_pinned_at_setup_and_request_time(self):
+        root = Path(self.enterContext(TemporaryDirectory())) / "pdfjs"
+        self.enterContext(patch.object(hw, "PDFJS_DIR", root))
+        self.enterContext(patch.object(web, "PDFJS_DIR", root))
+        self.assertEqual(set(web.PDFJS), {"/pdf.mjs", "/pdf.worker.mjs"})
+        fixtures = {path: name.encode() for path, (name, _) in hw.PDFJS.items()}
+        pins = {path: (data.decode(), sha256(data).hexdigest()) for path, data in fixtures.items()}
+        self.enterContext(patch.dict(hw.PDFJS, pins))
+        fetch = self.enterContext(patch("urllib.request.urlopen"))
+        for path in fixtures:
+            self.assertEqual(self.request(path, method="GET")[0], 503)
+        fetch.assert_not_called()
+        fetch.side_effect = [BytesIO(data) for data in fixtures.values()]
+        hw.setup_pdf()
+        hw.setup_pdf()
+        self.assertEqual([call.args[0] for call in fetch.call_args_list],
+                         [hw.PDFJS_URL + name for name, _ in pins.values()])
+        fetch.reset_mock()
+
+        for path, data in fixtures.items():
+            status, headers, body = self.request(path, method="GET")
+            self.assertEqual((status, body), (200, data))
+            self.assertEqual(headers.get_content_type(), "text/javascript")
+            policy = headers["Content-Security-Policy"]
+            self.assertIn("worker-src 'self';", policy)
+            self.assertIn("font-src 'self' data: blob:;", policy)
+            self.assertNotIn("unsafe-", policy)
+            cached = root / pins[path][0]
+            cached.write_bytes(b"modified script")
+            status, _, body = self.request(path, method="GET")
+            self.assertEqual(status, 503)
+            self.assertNotIn(b"modified script", body)
+
+        fetch.assert_not_called()
+        fetch.side_effect = [BytesIO(b"bad download")]
+        with self.assertRaises(hw.ModelError):
+            hw.setup_pdf()
+        for name, _ in pins.values():
+            self.assertEqual((root / name).read_bytes(), b"modified script")
+
     def test_cross_origin_and_rebinding_blocked(self):
         self.assertEqual(self.request("/", method="GET", Host="example.org")[0], 403)
         for changes in ({"Origin": None}, {"Origin": "null"}, {"Origin": "http://127.0.0.1:9999"},
@@ -101,6 +146,7 @@ class HandwritingWebTests(unittest.TestCase):
             (413, {"Content-Length": str(10 * 1024 * 1024 + 1)}),
             (413, {"Content-Length": "9" * 5000}),
             (415, {"Content-Type": "image/svg+xml"}),
+            (415, {"Content-Type": "application/pdf", "body": b"%PDF-1.7"}),
             (415, {"body": JPEG}),
             (415, {"extra": "Content-Type: image/png\r\n"}),
         ]:
