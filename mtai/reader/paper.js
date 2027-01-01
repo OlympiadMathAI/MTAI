@@ -285,6 +285,32 @@ globalThis.PaperEditor = function(surface, editor, typeset, label, changed) {
     updateLabels();
   }
 
+  function figureWidth(fraction = 1) {
+    return Math.round(width() * Math.min(1, Math.max(0.46, fraction)));
+  }
+
+  function addBatch(sections) {
+    const blocks = sections.filter(section => section.canvas || section.text?.trim());
+    if (!blocks.length) return 0;
+    review(false);
+    surface.style.width = width() + "px";
+    remember();
+    activate(null);
+    // The scan has a reading order. Filling earlier gaps could put a small
+    // figure above the paragraph it belongs to, so append below the draft.
+    let y = items.reduce((top, b) => Math.max(top, b.y + b.el.offsetHeight + 14), 0);
+    let last;
+    for (const {text, canvas, fraction} of blocks) {
+      const w = canvas ? figureWidth(fraction) : width();
+      last = build({text:canvas ? "" : text, figure:canvas || null, x:0, y, w});
+      y += last.el.offsetHeight + 14;
+    }
+    activate(last);
+    updateLabels();
+    reveal(last);
+    return blocks.length;
+  }
+
   // Keep a blank sheet responsive. Once started, retain its logical width
   // so moving to a narrow window doesn't change the relative positions.
   new ResizeObserver(() => {
@@ -301,14 +327,13 @@ globalThis.PaperEditor = function(surface, editor, typeset, label, changed) {
   };
 
   return {
-    hasWork, text, restore, remove, review, addText, updateLabels,
+    hasWork, text, restore, remove, review, addText, addBatch, updateLabels,
     get canUndo() { return !!undo; },
     get reviewing() { return preview; },
     get selected() { return !!active && !!hasContent(active) && !preview; },
     get hasFigures() { return items.some(b => b.figure); },
     addFigure(canvas, fraction) {
-      const w = Math.round(width() * Math.min(1, Math.max(0.46, fraction)));
-      insert("", canvas, {w});
+      insert("", canvas, {w:figureWidth(fraction)});
       updateLabels();
     },
     edit(change) {

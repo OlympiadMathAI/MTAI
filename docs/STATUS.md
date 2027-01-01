@@ -23,8 +23,12 @@ links to official papers for additional practice.
 
 The [local handwriting reader](../lessons/handwriting.md) opens images and
 multi-page PDFs in English or Uzbek. It can extract a page’s text or
-transcribe a crop. Students can arrange figures, text and formulas on blank
-paper and save an offline HTML copy. The reader preserves diagrams as images.
+transcribe a crop. **Read in sections** proposes horizontal cuts for a
+long solution. Students can bring consecutive pages into one review,
+keep a drawing intact, and compare the draft with the original ink before
+adding it to blank paper. A colored-ink reading can recover labels but may
+also change symbols. Compare drafts before choosing one. The offline HTML
+copy includes saved figures.
 A printed Uzbek Latin sample matched after apostrophe
 cleanup. A Cyrillic sample had letter errors. Check handwriting, symbols
 and script conversions by eye. The reader does not grade proofs.

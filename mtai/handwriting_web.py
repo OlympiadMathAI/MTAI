@@ -25,8 +25,10 @@ PAGES = {
     "/layout.js": ("layout.js", "text/javascript"),
     "/snapshot.js": ("snapshot.js", "text/javascript"),
     "/paper.js": ("paper.js", "text/javascript"),
+    "/regions.js": ("regions.js", "text/javascript"),
+    "/sections.js": ("sections.js", "text/javascript"),
 }
-MODES = {"/api/read?mode=text": "text", "/api/read?mode=formula": "formula"}
+MODES = {f"/api/read?mode={name}": name for name in ("text", "formula", "section")}
 MAGIC = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff"}
 CSP = (
     "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; "
@@ -100,7 +102,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get_all("Origin") != [self.server.origin]:
             return self._error(403, "Submit this image from the local reader.")
         if self.path not in MODES:
-            return self._error(400, "Choose text or formula mode.")
+            return self._error(400, "Choose text, formula or section mode.")
         if "Transfer-Encoding" in self.headers:
             return self._error(400, "Send a single image with a known size.")
         lengths = self.headers.get_all("Content-Length")
