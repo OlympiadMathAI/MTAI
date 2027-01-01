@@ -52,6 +52,11 @@ To start, try [balancing a quadratic](library/A07.md), [counting divisors](libra
 3. Write a reason beside each step before opening the solution.
 4. Compare the arguments. If you found another method, check that it covers every case.
 
+## Read your handwritten solution
+
+[Open the handwriting guide](handwriting.md) to turn a photo into editable
+text or LaTeX on your computer. Compare every symbol with your notebook.
+
 ## Check your reasoning
 
 - Does your example settle the question, or could a different example change the answer?
