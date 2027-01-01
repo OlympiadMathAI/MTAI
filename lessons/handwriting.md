@@ -33,6 +33,46 @@ put a displayed equation below them.
 Figures preserve the marks you selected. The reader cannot infer a right
 angle, count grid entries or check an argument from their appearance.
 
+## Review a long solution
+
+Suppose your first page is a drawing and the next page is an angle chase.
+
+1. Open the file, select the first page of the solution and turn it upright.
+   Choose **Written steps** and **Read in sections** (**Qismlab oʻqish**).
+   Without a crop, **Include page** brings in the next PDF page in the same
+   orientation. Include up to five consecutive pages at a time.
+2. Check the cuts before reading. Choose **Keep page as image** for a
+   diagram, **Split into sections** for prose, and **Skip** for an unwanted
+   heading. You can also select **Keep image** for an individual region.
+   The suggestions use horizontal gaps in the ink. They can mistake dense
+   text for a figure or divide a formula. For columns or a diagram alongside
+   prose, close the review and select a smaller rectangle first.
+3. Choose **Start reading**. The computer reads one section at a time.
+   **Stop after this section** lets the current request finish. Start again
+   to read only the waiting sections, or add the rest as images.
+4. Check each draft, including the very last line. Correct the text beside
+   the original or choose **Retry** for one section. **Enlarge** shows
+   more detail. **Preview** typesets marked equations. Unexpected letters
+   outside Latin, Greek or Cyrillic may trigger a warning. A draft can omit a
+   whole step without showing a warning. Compare labels, subscripts, signs
+   and the words connecting the equations.
+   On pages with colored writing, **Compare colored ink** makes a second
+   draft from a high-contrast copy that suppresses gray ruling. This can
+   also hide pencil, black ink and printed text. Use **Swap readings** to
+   move the better draft into the editor. You can swap back. Only the
+   editable text and its original image go onto the paper.
+5. Choose **Add to solution**. By default each original appears just before
+   its text. Even if you turn off **Include original ink with text**, the
+   reader keeps images for unread, failed, short or interrupted sections
+   as well as suspected cuts, unexpected letters or unfinished equations.
+   **Skip** excludes that part entirely.
+   **Undo** removes the batch in one step. Save the paper before closing
+   or reloading the tab.
+
+Each section has its own 224-token limit. Long repetitions also stop the
+reader and flag the draft. Splitting a page creates more room for later
+steps. It cannot guarantee a correct transcription or a valid argument.
+
 ## From a notebook to text
 
 1. Choose **Camera** or **Choose file**. You can also drag a JPEG or PNG onto
@@ -63,8 +103,8 @@ Click twice for an upside-down scan. Changing pages resets the crop and
 zoom but keeps the rotation and everything on your paper. Opening another
 file resets rotation.
 
-- For a scan, drag around a few lines and choose **Read image**. Repeat for
-  the next passage. A long page can exceed the model's 512-token limit.
+- For a scan, use **Read in sections** or drag around a few lines and
+  choose **Read image**. A single pass has a 512-token limit.
 - For selectable text, **Use page text** appends the entire current page
   without running OCR. It appears only if there is a usable text layer and
   no crop is selected. **Full page** clears the crop. The text layer can
@@ -160,6 +200,21 @@ In a separate printed Cyrillic image, OCR read `Тўғри` as `Тӱҥри` and
 word. The second error still required a human reader.
 [PaddleOCR lists Uzbek Latin](https://www.paddleocr.ai/v3.4.1/en/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL.html#6-faq)
 among its supported languages. These examples used a typeset italic font.
+
+One two-page handwriting check kept the drawing intact and divided the
+next page into six regions including the header. The ordinary reading
+returned text in all six regions in about 275 seconds of CPU wall time.
+It missed a side equation and changed several letters and subscripts,
+including the conclusion. A second pass on colored ink recovered some
+point names but introduced another symbol error. This check used a local
+PDF rasterizer. Rendering the same page with the browser's PDF.js produced
+different character substitutions. Compare both drafts against the ink.
+
+On one identical region, enabling the generation cache for that request
+reduced elapsed time from 612 to 68 seconds with the same 324 characters
+of output. The slower pass was stopped after recording that region. This
+single comparison includes model startup and does not predict timings on
+other computers. No complete single-pass transcription was scored.
 
 These checks exercise the software. They give no reliable accuracy estimate
 for photographed proofs. A useful next check is to compare a student's

@@ -22,10 +22,11 @@ PDFJS = {
     "/pdf.mjs": ("pdf.min.mjs", "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b"),
     "/pdf.worker.mjs": ("pdf.worker.min.mjs", "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5"),
 }
-PROMPTS = {"text": "OCR:", "formula": "Formula Recognition:"}
+PROMPTS = {"text": "OCR:", "section": "OCR:", "formula": "Formula Recognition:"}
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 24_000_000
 TOKEN_LIMIT = 512
+SECTION_TOKEN_LIMIT = 224
 DIGESTS = {
     "LICENSE": "b8c4d7deccd236af023af1c88c4d4e8f0fc2f41914e0fb23a3ec9678fb5a8456",
     "config.json": "84821ebfdaf43b9ecf3d0839546dcc03f9dbbac655ad5700b67c7accf6179e02",
@@ -142,6 +143,27 @@ def decode_image(data: bytes):
     return image
 
 
+def _section_stopping(prompt_length, torch):
+    """Stop a single greedy crop if the OCR decoder gets stuck repeating itself."""
+    from transformers import StoppingCriteria, StoppingCriteriaList
+
+    class RepetitionStop(StoppingCriteria):
+        triggered = False
+
+        def __call__(self, input_ids, scores, **kwargs):
+            # Only inspect generated tokens. Image placeholders repeat in the prompt.
+            ids = input_ids[0, prompt_length:].tolist()
+            self.triggered = (
+                len(ids) >= 24 and len(set(ids[-24:])) == 1
+            ) or any(
+                ids[-5 * width:] == ids[-width:] * 5
+                for width in range(6, min(32, len(ids) // 5) + 1)
+            )
+            return input_ids.new_tensor([self.triggered], dtype=torch.bool)
+
+    return StoppingCriteriaList([RepetitionStop()])
+
+
 class Reader:
     """Load once per process. The HTTP service serializes access on CPU."""
 
@@ -171,7 +193,7 @@ class Reader:
 
     def read(self, data: bytes, mode: str) -> dict:
         if mode not in PROMPTS:
-            raise InputError("Choose text or formula mode.")
+            raise InputError("Choose text, section or formula mode.")
         image = decode_image(data)
         if self._engine is None:
             self._engine = self._load()
@@ -184,12 +206,21 @@ class Reader:
                 messages, tokenize=True, add_generation_prompt=True, return_dict=True,
                 return_tensors="pt", processor_kwargs={"images_kwargs": {"size": {"shortest_edge": 112896, "longest_edge": 501760}}},
             )
-            output = model.generate(**inputs, max_new_tokens=TOKEN_LIMIT, do_sample=False)
-            tokens = output[0, inputs["input_ids"].shape[-1]:]
+            prompt_length = inputs["input_ids"].shape[-1]
+            limit = SECTION_TOKEN_LIMIT if mode == "section" else TOKEN_LIMIT
+            options = {}
+            if mode == "section":
+                # The pinned snapshot disables caching. Reuse the image and
+                # prefix states only inside this call, never across requests.
+                options["use_cache"] = True
+                options["stopping_criteria"] = _section_stopping(prompt_length, torch)
+            output = model.generate(**inputs, max_new_tokens=limit, do_sample=False, **options)
+            tokens = output[0, prompt_length:]
             result = processor.decode(tokens, skip_special_tokens=True).strip()
         if not result:
             raise InputError("No writing recognized. Crop one step and try again.")
-        return {"text": result, "truncated": len(tokens) >= TOKEN_LIMIT}
+        repeated = mode == "section" and options["stopping_criteria"][0].triggered
+        return {"text": result, "truncated": len(tokens) >= limit or repeated}
 
 
 def main():

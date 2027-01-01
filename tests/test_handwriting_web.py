@@ -52,7 +52,7 @@ class HandwritingWebTests(unittest.TestCase):
 
     def test_only_explicit_assets_are_served(self):
         files = ("reader.css", "reader.js", "uzbek.js", "language.js", "document.js",
-                 "layout.js", "snapshot.js", "paper.js")
+                 "layout.js", "snapshot.js", "paper.js", "regions.js", "sections.js")
         for path, name in [("/", "index.html")] + [("/" + f, f) for f in files]:
             status, headers, body = self.request(path, b"", method="GET")
             self.assertEqual(status, 200)
@@ -157,7 +157,7 @@ class HandwritingWebTests(unittest.TestCase):
                 self.assertTrue(json.loads(body)["error"])
         self.reader.read.assert_not_called()
 
-    def test_both_modes_and_unicode_transcript(self):
+    def test_all_modes_and_unicode_transcript(self):
         status, headers, data = self.request()
         self.reader.read.assert_called_once_with(PNG, "text")
         self.assertEqual(status, 200)
@@ -168,6 +168,10 @@ class HandwritingWebTests(unittest.TestCase):
         self.reader.read.assert_called_with(JPEG, "formula")
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(data), {"text": "x", "truncated": True})
+        status, headers, data = self.request("/api/read?mode=section")
+        self.reader.read.assert_called_with(PNG, "section")
+        self.assertEqual((status, headers["Cache-Control"]), (200, "no-store"))
+        self.assertEqual(json.loads(data), self.reader.read.return_value)
 
     def test_busy_and_failures_release_lock_without_leaking_details(self):
         with self.server.busy:
