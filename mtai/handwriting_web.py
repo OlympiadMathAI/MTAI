@@ -22,6 +22,9 @@ PAGES = {
     "/uzbek.js": ("uzbek.js", "text/javascript"),
     "/language.js": ("language.js", "text/javascript"),
     "/document.js": ("document.js", "text/javascript"),
+    "/layout.js": ("layout.js", "text/javascript"),
+    "/snapshot.js": ("snapshot.js", "text/javascript"),
+    "/paper.js": ("paper.js", "text/javascript"),
 }
 MODES = {"/api/read?mode=text": "text", "/api/read?mode=formula": "formula"}
 MAGIC = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff"}

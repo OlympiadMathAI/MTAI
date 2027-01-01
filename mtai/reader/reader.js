@@ -6,7 +6,8 @@ let pdf = null, pageNumber = 0, embedded = "";
 const letterKeys = document.querySelectorAll("#uzTools .tools button");
 const original = document.createElement("canvas");
 let loaded = false, busy = false, stream = null, selection = null, startPoint = null;
-let undoText = null, loading = false, cameraRequest = 0;
+let pdfTurns = 0, loading = false, cameraRequest = 0;
+const paper = PaperEditor($("paper"), writing, renderMath, label, controls);
 
 function message(key, error = false) {
   statusText(label(key), error);
@@ -42,7 +43,8 @@ function controls() {
   $("discard").hidden = !loaded;
   $("undoCrop").hidden = !selection;
   $("scan").disabled = !loaded || blocked;
-  $("scanLabel").textContent = label(busy ? "scanning" : writing.value.trim() ? "append" : "read");
+  $("scanLabel").textContent = label(busy ? "scanning" : paper.hasWork() ? "append" : "read");
+  $("placeFigure").disabled = !loaded || blocked;
   $("language").disabled = blocked;
   $("pageNav").hidden = !pdf;
   $("previousPage").disabled = blocked || pageNumber <= 1;
@@ -62,19 +64,20 @@ function controls() {
   $("reviewLetters").hidden = !odd.length;
   $("reviewLetters").textContent = odd.length ?
     "Boshqa alifbodagi harflarni tekshiring (" + odd.slice(0, 6).join(", ") + ")." : "";
-  $("togglePreview").textContent = label(writing.hidden ? "edit" : "preview");
+  $("togglePreview").textContent = label(paper.reviewing ? "edit" : "preview");
   $("prompt").textContent = stream ? label("steady") :
     loaded ? label(selection ? "cropped" : "select") : "JPEG, PNG ≤ 10 MiB · PDF ≤ 32 MiB";
   for (const id of ["zoomPage","rotatePage","replace","undoCrop","discard","mode","useExample","uploadFile","useCamera"]) {
     $(id).disabled = blocked;
   }
-  const empty = !writing.value.trim();
-  $("copyText").disabled = empty;
-  $("reset").disabled = busy || !writing.value;
-  $("togglePreview").hidden = empty || !window.katex;
-  $("undo").hidden = undoText === null || busy;
-  const lines = empty ? 0 : writing.value.split("\n").length;
-  $("count").textContent = lines + (isUzbek() ? " qator" : lines === 1 ? " line" : " lines");
+  const empty = !paper.hasWork();
+  $("copyText").disabled = !paper.text();
+  $("savePaper").disabled = busy || empty;
+  $("reset").disabled = busy || empty;
+  $("togglePreview").hidden = empty;
+  $("deleteBlock").hidden = !paper.selected;
+  $("deleteBlock").disabled = $("newText").disabled = busy;
+  $("undo").hidden = !paper.canUndo || busy;
   document.body.classList.toggle("busy", busy);
 }
 
@@ -133,14 +136,18 @@ $("zoomPage").onclick = () => {
   zoomPage(!$("photograph").classList.contains("enlarged"));
 };
 
-function showImage(source, w, h, rotate = false) {
+function showImage(source, w, h, turns = 0) {
+  const rotate = turns % 2 !== 0;
   const scale = Math.min(1, 2400 / Math.max(w, h));
   preview.width = original.width = Math.round((rotate ? h : w) * scale);
   preview.height = original.height = Math.round((rotate ? w : h) * scale);
   const ctx = original.getContext("2d");
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, original.width, original.height);
-  if (rotate) { ctx.translate(original.width, 0); ctx.rotate(Math.PI / 2); }
+  ctx.translate(original.width / 2, original.height / 2);
+  ctx.rotate(turns * Math.PI / 2);
+  ctx.translate(-(rotate ? original.height : original.width) / 2,
+                -(rotate ? original.width : original.height) / 2);
   ctx.drawImage(source, 0, 0, Math.round(w * scale), Math.round(h * scale));
   preview.classList.toggle("landscape", preview.width >= preview.height);
   zoomPage(false);
@@ -157,7 +164,8 @@ $("rotatePage").onclick = () => {
   tmp.width = original.width;
   tmp.height = original.height;
   tmp.getContext("2d").drawImage(original, 0, 0);
-  showImage(tmp, tmp.width, tmp.height, true);
+  if (pdf) pdfTurns = (pdfTurns + 1) % 4;
+  showImage(tmp, tmp.width, tmp.height, 1);
 };
 $("discard").onclick = () => {
   closePDF();
@@ -179,6 +187,7 @@ $("useExample").onclick = () => {
 function closePDF() {
   if (pdf) pdf.close();
   pdf = null;
+  pdfTurns = 0;
   embedded = "";
   pageNumber = 0;
   $("page").replaceChildren();
@@ -196,7 +205,7 @@ function displayPage(doc, number, page) {
   pageNumber = number;
   $("page").value = String(number);
   embedded = page.text;
-  showImage(page.canvas, page.canvas.width, page.canvas.height);
+  showImage(page.canvas, page.canvas.width, page.canvas.height, pdfTurns);
 }
 
 async function openPage(number, file = null) {
@@ -226,7 +235,7 @@ $("previousPage").onclick = () => openPage(pageNumber - 1);
 $("nextPage").onclick = () => openPage(pageNumber + 1);
 $("extract").onclick = () => {
   if (!embedded || selection || busy || loading) return;
-  appendText(embedded);
+  paper.addText(embedded);
   message("imported");
 };
 
@@ -300,21 +309,12 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && !$("cameraBox").hidden) stopCamera();
 });
 
-function edit() {
-  $("rendered").replaceChildren();
-  $("rendered").hidden = true;
-  writing.hidden = false;
-  controls();
-}
-
-function previewMath() {
-  const output = $("rendered");
-  output.replaceChildren();
+function renderMath(output, text) {
   // Text around equations always becomes plain text nodes. Treat all OCR as untrusted.
   const markers = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g;
   let offset = 0;
-  for (const match of writing.value.matchAll(markers)) {
-    output.append(writing.value.slice(offset, match.index));
+  for (const match of text.matchAll(markers)) {
+    output.append(text.slice(offset, match.index));
     const part = document.createElement("span");
     const math = match[1] ?? match[2] ?? match[3] ?? match[4];
     try {
@@ -326,30 +326,35 @@ function previewMath() {
     output.append(part);
     offset = match.index + match[0].length;
   }
-  output.append(writing.value.slice(offset));
-  writing.hidden = true;
-  output.hidden = false;
-  controls();
+  output.append(text.slice(offset));
+  // Keep long expressions within a side note. Very long ones can scroll
+  // independently instead of obscuring an adjacent figure.
+  for (const part of output.children) {
+    if (part.scrollWidth > part.clientWidth + 1) part.classList.add("compact");
+  }
 }
-$("togglePreview").onclick = () => {
-  if (!writing.hidden) previewMath();
-  else { edit(); writing.focus(); }
+
+$("togglePreview").onclick = () => paper.review(!paper.reviewing);
+$("newText").onclick = () => paper.addText();
+$("deleteBlock").onclick = () => {
+  paper.remove();
+  message("deleted");
 };
-function appendText(text) {
-  undoText = writing.value;
-  writing.value += (writing.value && !writing.value.endsWith("\n") ? "\n" : "") + text;
-  edit();
-  writing.scrollTop = writing.scrollHeight;
-}
+$("savePaper").onclick = () => {
+  const wasReviewing = paper.reviewing;
+  try {
+    paper.review(true);
+    PaperSnapshot.download($("paper"), document.documentElement.lang);
+    message("saved");
+  } catch {
+    message("saveFailed", true);
+  } finally { paper.review(wasReviewing); }
+};
 
 function uzbekEdit(transform) {
   const text = transform(writing.value);
   if (text === writing.value) return message("unchanged");
-  undoText = writing.value;
-  const top = writing.scrollTop;
-  writing.value = text;
-  writing.scrollTop = top;
-  controls();
+  paper.edit(editor => { editor.value = text; });
   message("adjusted");
 }
 
@@ -357,20 +362,31 @@ $("latin").onclick = () => uzbekEdit(UzbekText.toLatin);
 $("normalize").onclick = () => uzbekEdit(UzbekText.normalize);
 for (const key of letterKeys) {
   key.onclick = () => {
-    undoText = writing.value;
-    writing.setRangeText(key.textContent, writing.selectionStart, writing.selectionEnd, "end");
-    writing.focus();
-    controls();
+    paper.edit(editor => {
+      editor.setRangeText(key.textContent, editor.selectionStart, editor.selectionEnd, "end");
+      editor.focus();
+    });
   };
 }
 
-function crop() {
+function cropCanvas() {
   const {x,y,w,h} = selection || {x:0, y:0, w:original.width, h:original.height};
   const cut = document.createElement("canvas");
   cut.width = w;
   cut.height = h;
   cut.getContext("2d").drawImage(original, x, y, w, h, 0, 0, w, h);
-  const photo = w * h > 2000000;
+  return cut;
+}
+$("placeFigure").onclick = () => {
+  if (!loaded || busy || loading || startPoint) return;
+  const cut = cropCanvas();
+  paper.addFigure(cut, cut.width / original.width);
+  message("placed");
+};
+
+function crop() {
+  const cut = cropCanvas();
+  const photo = cut.width * cut.height > 2000000;
   return new Promise(resolve => cut.toBlob(resolve, photo ? "image/jpeg" : "image/png", 0.96));
 }
 $("scan").onclick = async () => {
@@ -393,11 +409,8 @@ $("scan").onclick = async () => {
     if (!response.ok) { statusText(ReaderLanguage.apiError(response.status, result.error), true); return; }
     let text = result.text;
     if (mode === "formula" && !/^(?:\\\[|\\\(|\$)/.test(text)) text = "\\[" + text + "\\]";
-    appendText(text);
-    if (window.katex && mode === "formula") {
-      previewMath();
-      $("rendered").scrollTop = $("rendered").scrollHeight;
-    }
+    paper.addText(text);
+    if (window.katex && mode === "formula") paper.review(true);
     if (result.truncated) {
       message("truncated", true);
     } else {
@@ -411,22 +424,18 @@ $("scan").onclick = async () => {
     controls();
   }
 };
-writing.oninput = () => { undoText = null; controls(); };
 $("undo").onclick = () => {
-  writing.value = undoText;
-  undoText = null;
-  edit();
+  paper.restore();
   message("undo");
 };
 $("copyText").onclick = async () => {
   try {
-    await navigator.clipboard.writeText(writing.value);
+    await navigator.clipboard.writeText(paper.text());
     $("copyLabel").textContent = label("copied");
+    if (paper.hasFigures) message("onlyText");
     setTimeout(() => { $("copyLabel").textContent = label("copy"); }, 1800);
   } catch {
-    edit();
-    writing.select();
-    message("selected");
+    message("selected", true);
   }
 };
 $("guide").onclick = () => $("help").showModal();
@@ -435,17 +444,17 @@ $("reset").onclick = () => $("confirm").showModal();
 $("keep").onclick = () => $("confirm").close();
 $("clear").onclick = () => {
   $("confirm").close();
-  writing.value = "";
-  undoText = null;
-  edit();
+  paper.reset();
   message("cleared");
 };
 
 function updateLanguage() {
   ReaderLanguage.apply();
+  paper.updateLabels();
   $("copyLabel").textContent = label("copy");
   controls();
   message("check");
 }
 $("language").onchange = updateLanguage;
+paper.reset();
 updateLanguage();

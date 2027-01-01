@@ -51,7 +51,8 @@ class HandwritingWebTests(unittest.TestCase):
         return response.status, response.headers, response.read()
 
     def test_only_explicit_assets_are_served(self):
-        files = ("reader.css", "reader.js", "uzbek.js", "language.js", "document.js")
+        files = ("reader.css", "reader.js", "uzbek.js", "language.js", "document.js",
+                 "layout.js", "snapshot.js", "paper.js")
         for path, name in [("/", "index.html")] + [("/" + f, f) for f in files]:
             status, headers, body = self.request(path, b"", method="GET")
             self.assertEqual(status, 200)

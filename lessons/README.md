@@ -56,7 +56,8 @@ To start, try [balancing a quadratic](library/A07.md), [counting divisors](libra
 
 [Open the handwriting guide](handwriting.md) to read a photo or a PDF on your
 computer. Choose **Oʻzbekcha** for Uzbek letter keys and Cyrillic-to-Latin
-conversion. Compare each line with your notebook before copying it.
+conversion. Place drawings and equations together on blank paper, then save
+a read-only copy that includes the figures.
 
 ## Check your reasoning
 
