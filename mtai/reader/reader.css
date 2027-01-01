@@ -85,23 +85,44 @@ video {width:100%;height:calc(100% - 64px);object-fit:contain;background:#212c28
 .base {border-top:1px solid var(--rule)}
 .mode {gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}
 select {min-width:120px;max-width:150px;height:40px;font-size:14px;padding:0 4px;border-radius:4px;color:var(--ink);background:white;border:1px solid #ced4ce}
-#scan {min-width:144px}
+#scan {min-width:126px}
+#placeFigure {gap:6px}
 .sheet {
-  overflow:hidden;position:relative;
-  border-top:1px solid var(--rule);
-  background:linear-gradient(90deg,transparent 17px,#dbab9c99 17px 18px,transparent 18px)
+  position:relative;overflow:auto;overflow-anchor:none;padding:20px 19px 24px;
+  border:1px solid var(--rule);border-radius:3px;background:white;
+  scrollbar-gutter:stable;min-width:0
 }
-textarea,#rendered {
-  display:block;width:100%;height:100%;resize:none;overflow:auto;border:0;
-  background:repeating-linear-gradient(transparent 0 31px,#dce4e3 31px 32px) local;
-  font:18px/32px var(--serif);padding:3px 10px 20px 33px;border-radius:0
+#paper {position:relative;min-height:100%;cursor:text}
+#paper.reviewing {cursor:auto}
+.piece {position:absolute}
+.piece:not(.empty).chosen {outline:1px dashed #92b1a7;outline-offset:4px;z-index:1}
+.piece .content,#writing {
+  display:block;width:100%;border:0;padding:0;margin:0;background:white;
+  font:18px/1.5 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere
 }
-textarea:focus {outline:1px solid #92b1a7;outline-offset:-1px}
-textarea::placeholder {color:#818d89;font-style:italic}
-#rendered {background:white;padding:14px 6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
-#rendered math {font-size:1.2em}
-#rendered math[display="block"] {margin:16px auto;font-size:1.55em}
-#rendered .unparsed {color:#9d4727}
+#writing {resize:none;overflow:hidden;min-height:27px;outline:none}
+#writing::placeholder {color:#778680;font-style:italic}
+#writing:focus::placeholder {opacity:.55}
+.piece .content {cursor:text}
+.piece .content math {font-size:1.2em}
+.piece .content math[display="block"] {margin:16px auto;font-size:1.55em}
+.content>span:has(math){display:inline-block;vertical-align:middle;max-width:100%;overflow:auto}
+.content>span:has(math[display="block"]){display:block}
+.content>span.compact{zoom:.68}
+.piece .content .unparsed {color:#9d4727}
+.figure {display:block;width:100%;height:auto;touch-action:none;cursor:move}
+.reviewing .figure {cursor:auto;touch-action:auto}
+.piece button {
+  position:absolute;padding:0;width:23px;height:23px;min-height:0;touch-action:none;
+  font:15px/1 "Segoe UI Symbol",sans-serif;color:var(--green);opacity:0;
+  background:white;border:1px solid #b6c7bd;border-radius:5px;z-index:2
+}
+.piece.chosen button,.piece:focus-within button,.piece:hover button {opacity:1}
+.piece.empty button,.reviewing .piece button {display:none}
+.piece .moveBlock {top:-16px;left:-16px;cursor:move}
+.piece .resizeBlock {right:-15px;bottom:-15px;font-size:12px;cursor:ew-resize}
+#newText {margin-right:auto;font-weight:600}
+#savePaper {color:var(--green)}
 .note {padding:10px 0;font-size:14px;line-height:1.4;color:var(--muted)}
 .note .error {color:#99381e}
 .busy #scanLabel:before {content:"";display:inline-block;width:10px;height:10px;border:2px solid white;border-top-color:transparent;border-radius:50%;margin-right:9px;animation:spin 1s linear infinite}
@@ -119,6 +140,9 @@ dialog .actions {justify-content:flex-end}
   section {padding:0 16px}
   .desk {gap:14px}
   .mode span {display:none}
+  #placeFigure {font-size:13px}
+  #scan {min-width:0;padding:10px}
+  #placeFigure svg,#copyText svg,#savePaper svg {display:none}
   .start p {font-size:17px}
 }
 @media(max-width:790px) {
@@ -130,7 +154,7 @@ dialog .actions {justify-content:flex-end}
   .intro button {font-size:13px}
   .desk {grid-template-columns:1fr}
   section {grid-template-rows:54px 320px 44px 66px;padding:0 14px}
-  section+section {grid-template-rows:54px 245px 42px minmax(65px,auto)}
+  section+section {grid-template-rows:54px 355px 42px minmax(65px,auto)}
   .strip .tools {gap:5px}
   .strip .link {font-size:12px}
   #example {width:210px}
@@ -150,6 +174,9 @@ dialog .actions {justify-content:flex-end}
   .strip .link {font-size:11.5px}
   .start {padding:0 7px}
   .tools button {font-size:13px}
+  .mode select {width:107px}
+  #placeFigure {font-size:12px}
+  #scan svg {display:none}
   button {padding:10px}
   #scan {min-width:0}
   h2 {font-size:21px}
@@ -157,6 +184,11 @@ dialog .actions {justify-content:flex-end}
 }
 @media(max-width:355px) {
   .local span {display:none}
+  section .row.base {gap:4px}
+  #placeFigure,#scan {font-size:11px}
+  #scan {padding:7px}
+  .mode select {width:96px;font-size:12px}
+  .tools button {font-size:12px}
   #rotatePage svg,#copyText svg {display:none}
   .start p {margin:4px 0 12px}
   #uzTools {justify-content:space-around}

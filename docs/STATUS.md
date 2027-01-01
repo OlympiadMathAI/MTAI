@@ -23,7 +23,9 @@ links to official papers for additional practice.
 
 The [local handwriting reader](../lessons/handwriting.md) opens images and
 multi-page PDFs in English or Uzbek. It can extract a page’s text or
-transcribe a crop. A printed Uzbek Latin sample matched after apostrophe
+transcribe a crop. Students can arrange figures, text and formulas on blank
+paper and save an offline HTML copy. The reader preserves diagrams as images.
+A printed Uzbek Latin sample matched after apostrophe
 cleanup. A Cyrillic sample had letter errors. Check handwriting, symbols
 and script conversions by eye. The reader does not grade proofs.
 
