@@ -2,13 +2,13 @@
 
 [Back to the lessons](README.md) · [Graph theory handouts](handouts/graphs/README.md)
 
-Open a photo beside an editable copy of your work. The reader runs on your
-computer. It can misread a letter or drop a hypothesis. Compare the two
+Open a photo or PDF beside an editable copy of your work. The reader runs
+on your computer. It can misread a letter or drop a hypothesis. Compare the two
 versions before copying the text.
 
 ## From a notebook to text
 
-1. Choose **Camera** or **Choose image**. You can also drag a JPEG or PNG onto
+1. Choose **Camera** or **Choose file**. You can also drag a JPEG or PNG onto
    the page or paste one from the clipboard. Use a still image up to 10 MiB
    and 24 megapixels. The camera opens only on request.
 2. Rotate the image if needed. Drag a rectangle around a few lines. A narrow
@@ -19,18 +19,58 @@ versions before copying the text.
    **Preview** typesets delimited math, and **Copy** copies the source text.
    Check minus signs, fraction bars, subscripts and similar letters carefully.
 5. Drag around the next step or change the image. **Append scan** preserves
-   the text you have already corrected. **Undo scan** is available until
+   the text you have already corrected. **Undo** is available until
    you edit the result. If the reader reaches its limit, undo that scan
    and select a smaller area.
 
 For a quick demonstration, choose **Try the example above** and then
 **Read image**. The sketch passes through the same local model as a photo.
 
+## Read a PDF
+
+Choose a PDF in **Choose file** or drop it onto the page. Use an unlocked
+file up to 32 MiB and 1,000 pages. The reader displays one page at a time.
+Jump to a page by number or use the arrows. The magnifying glass enlarges a
+page for cropping. Moving to another page resets the crop and rotation
+and keeps your transcript.
+
+- For a scan, drag around a few lines and choose **Read image**. Repeat for
+  the next passage. A long page can exceed the model's 512-token limit.
+- For selectable text, **Use page text** appends the entire current page
+  without running OCR. It appears only if there is a usable text layer and
+  no crop is selected. **Full page** clears the crop. The text layer can
+  omit handwritten annotations or scramble formulas and column order.
+  Check the original before copying. **Undo** reverses the latest import.
+- If an unusual font, image or annotation is missing in the preview, try a
+  screenshot of the relevant lines. PDF import is a browser feature. The
+  command-line image reader still takes JPEG and PNG only.
+
+## Read Uzbek notes
+
+Use the language menu to switch between **English** and **Oʻzbekcha**.
+The same multilingual model reads your original writing in either interface.
+Switching languages keeps the transcript intact. In Uzbek, choose
+**Fayl tanlash** to open a file, **Matn** for prose and **Oʻqish** to read it.
+For a formula, choose **Bitta formula**. **Nusxalash** copies your work.
+
+- **Oʻ va Gʻ ni tuzatish** standardizes common apostrophe variants in words.
+  For example, `to'g'ri` becomes `toʻgʻri`. Use the letter buttons to insert
+  a missing letter or replace selected text.
+- Cyrillic recognition is experimental. Check **ў**, **ғ**, **қ** and **ҳ**
+  against the page. The reader flags unfamiliar Cyrillic letters and leaves
+  those words intact during conversion. It cannot catch every substitution.
+- **Lotinga oʻtkazish** converts Uzbek Cyrillic prose to Latin script. For
+  example, `Тўғри тўртбурчак` becomes `Toʻgʻri toʻrtburchak`. Check names,
+  special spellings and unmarked equations. Both editing tools skip math
+  enclosed in `$…$`, `$$…$$`, `\(…\)` or `\[…\]`. Use **Qaytarish** to
+  reverse the latest change before further edits.
+
 The app keeps the editor in the current tab. Copy your work before closing
 or reloading. The server accepts requests on the loopback interface and
-does not save photos or transcripts. Only the selected area goes from the
-browser to the local model. Your clipboard and any files you choose to
-save remain under your control. Do not expose the local server to a network.
+does not save photos or transcripts. PDF.js opens the file inside the browser.
+Only the page or crop you ask to scan goes to the local model as an image.
+Your clipboard and any files you choose to save remain under your control.
+Do not expose the local server to a network.
 
 ## Run on a computer
 
@@ -48,7 +88,8 @@ for single formulas. Longer passages can take minutes.
 ```
 
 The first command is a one-time setup. It retrieves about 1.9 GB from
-[the pinned PaddleOCR-VL-1.5 snapshot](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5/tree/c58f4eb0888f3eef2be7a5e9b093476b27f4af51)
+[the pinned PaddleOCR-VL-1.5 snapshot](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5/tree/c58f4eb0888f3eef2be7a5e9b093476b27f4af51),
+[PDF.js 5.4.624](https://github.com/mozilla/pdf.js/releases/tag/v5.4.624)
 and the [KaTeX renderer](https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js).
 SHA-256 checks cover the files in the project cache. Inference uses the
 built-in Transformers implementation and runs offline. If the renderer is
@@ -75,6 +116,15 @@ and one scanned English line from [IAM](https://huggingface.co/datasets/Teklia/I
 The reader reproduced the square-root expression and the English line.
 It read a handwritten omega as a Latin w in the other formula.
 The built-in sketch and a selected part of it also rendered in the browser.
+
+A two-page image-only PDF and an eight-page typeset handout exercised
+page selection, cropping and text import. On two lines of printed Uzbek
+Latin, the PDF scan matched the reference after apostrophe cleanup.
+In a separate printed Cyrillic image, OCR read `Тўғри` as `Тӱҥри` and
+`бўйи` as `буйи`. The warning caught the unfamiliar letters in the first
+word. The second error still required a human reader.
+[PaddleOCR lists Uzbek Latin](https://www.paddleocr.ai/v3.4.1/en/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL.html#6-faq)
+among its supported languages. These examples used a typeset italic font.
 
 These checks exercise the software. They give no reliable accuracy estimate
 for photographed proofs. A useful next check is to compare a student's

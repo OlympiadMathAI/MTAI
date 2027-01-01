@@ -9,7 +9,7 @@ from pathlib import Path
 from threading import Lock
 import webbrowser
 
-from .handwriting import InputError, KATEX, KATEX_HASH, ModelError, Reader
+from .handwriting import InputError, KATEX, KATEX_HASH, ModelError, PDFJS, PDFJS_DIR, Reader
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -19,11 +19,15 @@ PAGES = {
     "/": ("index.html", "text/html"),
     "/reader.css": ("reader.css", "text/css"),
     "/reader.js": ("reader.js", "text/javascript"),
+    "/uzbek.js": ("uzbek.js", "text/javascript"),
+    "/language.js": ("language.js", "text/javascript"),
+    "/document.js": ("document.js", "text/javascript"),
 }
 MODES = {"/api/read?mode=text": "text", "/api/read?mode=formula": "formula"}
 MAGIC = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff"}
 CSP = (
     "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; "
+    "worker-src 'self'; font-src 'self' data: blob:; "
     "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 )
 
@@ -63,14 +67,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._local():
             return
-        if self.path == "/math.js":
-            # Reuse the pinned lesson renderer offline, or fall back to plain text.
+        if self.path in PDFJS or self.path == "/math.js":
+            # Hash the same bytes we serve. Never fall back to a network source.
+            path, expected = KATEX, KATEX_HASH
+            if self.path in PDFJS:
+                name, expected = PDFJS[self.path]
+                path = PDFJS_DIR / name
             try:
-                script = KATEX.read_bytes()
+                script = path.read_bytes()
             except OSError:
                 script = b""
-            if hashlib.sha256(script).hexdigest() != KATEX_HASH:
-                script = b""
+            if hashlib.sha256(script).hexdigest() != expected:
+                if self.path in PDFJS:
+                    return self._error(503, "PDF support is unavailable. Run reader setup again.")
+                script = b""  # The editor works without a math preview.
             return self._reply(200, "text/javascript", script)
         if self.path not in PAGES:
             return self._error(404, "Page not found.")
