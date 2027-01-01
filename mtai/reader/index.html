@@ -9,6 +9,9 @@
 <script src="/document.js" defer></script>
 <script src="/uzbek.js" defer></script>
 <script src="/language.js" defer></script>
+<script src="/layout.js" defer></script>
+<script src="/snapshot.js" defer></script>
+<script src="/paper.js" defer></script>
 <script src="/reader.js" defer></script>
 </head>
 <body>
@@ -20,6 +23,8 @@
   <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
   <symbol id="shrink" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-1-1H4q-1 0-1 1v10q0 1 1 1h1"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m7 20 9-9 5 5"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v13m5-5-5 5-5-5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 </svg>
 <header>
@@ -92,21 +97,24 @@
           <span data-uz="Oʻqish turi">Read as</span>
           <select id="mode" aria-label="Read as" data-uz-label="Oʻqish turi"><option value="text" data-uz="Matn">Written steps</option><option value="formula" data-uz="Bitta formula">One formula</option></select>
         </label>
+        <button id="placeFigure" class="muted" disabled><svg><use href="#picture"/></svg><span data-uz="Chizma qoʻshish">Place figure</span></button>
         <button id="scan" class="primary" disabled><span id="scanLabel">Read image</span><svg><use href="#arrow"/></svg></button>
       </div>
     </section>
     <section aria-labelledby="transcript">
       <div class="row bar">
-        <h2 id="transcript" data-uz="Matn">Transcript</h2>
+        <h2 id="transcript" data-uz="Yechim">Solution</h2>
         <div class="tools">
           <button id="togglePreview" class="link" hidden>Preview</button>
-          <button id="copyText" class="muted" disabled><svg><use href="#copy"/></svg><span id="copyLabel">Copy</span></button>
+          <button id="copyText" class="muted" title="Copy text only" data-uz-title="Faqat matnni nusxalash" disabled><svg><use href="#copy"/></svg><span id="copyLabel">Copy</span></button>
+          <button id="savePaper" class="muted" title="Save a read-only HTML copy with figures" data-uz-title="Chizmalar bilan HTML nusxasini saqlash" disabled><svg><use href="#save"/></svg><span data-uz="Saqlash">Save</span></button>
         </div>
       </div>
       <div class="stage">
         <div class="sheet">
-          <textarea id="writing" aria-labelledby="transcript" spellcheck="false" autocomplete="off" autocapitalize="off" data-uz-placeholder="Oʻqilgan matnni shu yerda tahrirlang." placeholder="Your editable text will appear here."></textarea>
-          <div id="rendered" tabindex="0" aria-label="Math preview" data-uz-label="Formulalarni koʻrish" hidden></div>
+          <div id="paper">
+            <textarea id="writing" aria-label="Solution text" data-uz-label="Yechim matni" spellcheck="false" autocomplete="off" autocapitalize="off" data-uz-placeholder="Matn yozing yoki chizma qoʻshing." placeholder="Write here or place a figure from the original."></textarea>
+          </div>
         </div>
         <div class="row strip" id="uzTools" lang="uz" hidden>
           <div class="tools" id="latinKeys">
@@ -124,7 +132,8 @@
         </div>
       </div>
       <div class="row hint">
-        <span id="count">0 lines</span>
+        <button class="muted" id="newText" data-uz="+ Matn">+ Text</button>
+        <button class="link" id="deleteBlock" data-uz="Oʻchirish" hidden>Remove block</button>
         <button class="link" id="undo" hidden data-uz="Qaytarish">Undo</button>
         <button class="link" id="reset" disabled data-uz="Tozalash">Clear</button>
       </div>
@@ -136,22 +145,24 @@
       </div>
     </section>
   </div>
-  <footer><span data-uz="Fayl va matn shu qurilmada qoladi. Sahifani yopishdan oldin matnni nusxalang.">Files and text stay on this computer. Copy your work before closing the page.</span><span>PaddleOCR-VL 1.5</span></footer>
+  <footer><span data-uz="Fayl va matn shu qurilmada qoladi. Sahifani yopishdan oldin yechimni saqlang.">Files stay on this computer. Save your solution before closing the page.</span><span>PaddleOCR-VL 1.5</span></footer>
   <dialog id="help" aria-labelledby="helpTitle">
     <h2 id="helpTitle" data-uz="Isbotni oʻqish">Reading a proof</h2>
     <ol>
       <li data-uz="Sahifani yaxshi yorugʻlikda toʻgʻri suratga oling yoki PDF oching. Sahifani raqam yoki strelkalar bilan tanlang.">Photograph a page in even light, or open a PDF. Pick a page by number or use the arrows.</li>
+      <li data-uz="Burish tugmasi PDF faylining barcha sahifalariga taʼsir qiladi. Chizma yoki jadvalni belgilang va Chizma qoʻshish tugmasini bosing.">Rotate applies to all pages of a PDF. Select a grid or diagram and choose Place figure to keep its original marks. Without a selection, this places the whole page.</li>
       <li data-uz="Bir necha qatorni belgilang va Matn rejimini tanlang. LaTeX uchun Bitta formula rejimidan foydalaning.">Drag a box around a few lines for Written steps. Use One formula for LaTeX.</li>
       <li data-uz="PDF ichida matn boʻlsa, Sahifa matnini olish butun sahifadagi matnni qoʻshadi. Formulalarni asl nusxa bilan solishtiring.">Use page text imports a full page of selectable PDF text without OCR. Compare formulas with the original.</li>
       <li data-uz="Oʻ va Gʻ belgilarini tekshiring. Kirill yozuvini lotinga oʻtkazish ixtiyoriy. Qaytarish tugmasi oxirgi amalni bekor qiladi.">Choose Oʻzbekcha for Uzbek letter keys, apostrophe cleanup and optional Cyrillic-to-Latin conversion. Undo reverses the latest change.</li>
-      <li data-uz="Har bir parcha matn oxiriga qoʻshiladi. Dastur isbotni tekshirmaydi. Sahifani yopishdan oldin matnni nusxalang.">New scans append to your work. The reader does not grade proofs. Check each step and copy your text before closing.</li>
+      <li data-uz="Boʻsh joyni bosib matn qoʻshing. Yuqori chap burchakdan suring, pastki oʻng burchakdan oʻlchamini oʻzgartiring.">Click blank paper to write. Drag the upper left handle to move a block and the lower right corner to resize it. You can also use the arrow keys on a handle.</li>
+      <li data-uz="Nusxalash faqat matnni oladi. Saqlash chizmalar bilan birga HTML nusxasini yuklaydi. Dastur isbotni tekshirmaydi.">Copy takes text only. Save downloads a read-only HTML copy with the figures. The reader does not interpret figures or grade proofs.</li>
     </ol>
     <button id="closeHelp" class="primary" data-uz="Tushunarli">Got it</button>
   </dialog>
   <dialog id="confirm" aria-labelledby="clearTitle">
-    <h2 id="clearTitle" data-uz="Matn tozalansinmi?">Clear the transcript?</h2>
-    <p data-uz="Barcha matn va tuzatishlar oʻchiriladi.">This removes all text and corrections from the editor.</p>
-    <div class="actions"><button id="keep" data-uz="Saqlab qolish">Keep text</button><button class="primary" id="clear" data-uz="Tozalash">Clear text</button></div>
+    <h2 id="clearTitle" data-uz="Yechim tozalansinmi?">Clear the solution?</h2>
+    <p data-uz="Barcha matn va chizmalar oʻchiriladi.">This removes all text and figures from the paper.</p>
+    <div class="actions"><button id="keep" data-uz="Saqlab qolish">Keep work</button><button class="primary" id="clear" data-uz="Tozalash">Clear paper</button></div>
   </dialog>
 </main>
 </body></html>

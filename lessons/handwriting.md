@@ -6,6 +6,33 @@ Open a photo or PDF beside an editable copy of your work. The reader runs
 on your computer. It can misread a letter or drop a hypothesis. Compare the two
 versions before copying the text.
 
+## Build a solution on blank paper
+
+Use the **Solution** area like an unruled page. Click a blank spot to write
+there, or use **+ Text** for a new block. The paper grows down as you work.
+For example, keep a counting grid on the left, type the case beside it and
+put a displayed equation below them.
+
+1. Drag a box on the original around a diagram, grid or handwritten note.
+   Choose **Place figure** to keep the crop as an image, without OCR.
+   With no crop, it places the whole visible source page. Include the labels,
+   arrowheads and any notes needed to read the drawing.
+2. Drag the figure or a block’s upper left handle to move it. Drag the
+   lower right corner horizontally to change its width. Figures retain
+   their proportions. On a focused handle, use the arrow keys for small
+   changes and hold Shift for larger steps.
+3. Click a text block to edit it. Choose **Preview** to typeset equations
+   and hide handles. Use **Edit** to return. **Undo** reverses the latest
+   placement, adjustment or removal. Use normal text undo while typing.
+4. **Copy** copies text in top-to-bottom, then left-to-right order.
+   **Save** downloads a read-only `mtai-paper.html` with the text, math and
+   embedded figures in place. Open it in a modern browser. To keep editing,
+   leave the original tab open. Check the crops for private details before
+   sharing. Clearing the paper removes all blocks.
+
+Figures preserve the marks you selected. The reader cannot infer a right
+angle, count grid entries or check an argument from their appearance.
+
 ## From a notebook to text
 
 1. Choose **Camera** or **Choose file**. You can also drag a JPEG or PNG onto
@@ -15,10 +42,10 @@ versions before copying the text.
    crop helps when a page has several columns, corrections or diagrams.
 3. Select **Written steps** for a short passage or **One formula** for LaTeX.
    Choose **Read image**. Wait for the first scan to load the model.
-4. Compare the result with your notebook. **Edit text** opens the source,
+4. Compare the result with your notebook. **Edit** opens the source,
    **Preview** typesets delimited math, and **Copy** copies the source text.
    Check minus signs, fraction bars, subscripts and similar letters carefully.
-5. Drag around the next step or change the image. **Append scan** preserves
+5. Drag around the next step or change the image. **Add scan** preserves
    the text you have already corrected. **Undo** is available until
    you edit the result. If the reader reaches its limit, undo that scan
    and select a smaller area.
@@ -31,8 +58,10 @@ For a quick demonstration, choose **Try the example above** and then
 Choose a PDF in **Choose file** or drop it onto the page. Use an unlocked
 file up to 32 MiB and 1,000 pages. The reader displays one page at a time.
 Jump to a page by number or use the arrows. The magnifying glass enlarges a
-page for cropping. Moving to another page resets the crop and rotation
-and keeps your transcript.
+page for cropping. **Rotate** turns the entire document a quarter-turn.
+Click twice for an upside-down scan. Changing pages resets the crop and
+zoom but keeps the rotation and everything on your paper. Opening another
+file resets rotation.
 
 - For a scan, drag around a few lines and choose **Read image**. Repeat for
   the next passage. A long page can exceed the model's 512-token limit.
@@ -49,9 +78,10 @@ and keeps your transcript.
 
 Use the language menu to switch between **English** and **Oʻzbekcha**.
 The same multilingual model reads your original writing in either interface.
-Switching languages keeps the transcript intact. In Uzbek, choose
+Switching languages keeps your layout intact. In Uzbek, choose
 **Fayl tanlash** to open a file, **Matn** for prose and **Oʻqish** to read it.
-For a formula, choose **Bitta formula**. **Nusxalash** copies your work.
+For a formula, choose **Bitta formula**. **Chizma qoʻshish** places a figure.
+**Saqlash** saves the layout. Letter tools edit the selected text block.
 
 - **Oʻ va Gʻ ni tuzatish** standardizes common apostrophe variants in words.
   For example, `to'g'ri` becomes `toʻgʻri`. Use the letter buttons to insert
@@ -65,7 +95,7 @@ For a formula, choose **Bitta formula**. **Nusxalash** copies your work.
   enclosed in `$…$`, `$$…$$`, `\(…\)` or `\[…\]`. Use **Qaytarish** to
   reverse the latest change before further edits.
 
-The app keeps the editor in the current tab. Copy your work before closing
+The app keeps the editor in the current tab. Save your work before closing
 or reloading. The server accepts requests on the loopback interface and
 does not save photos or transcripts. PDF.js opens the file inside the browser.
 Only the page or crop you ask to scan goes to the local model as an image.
@@ -109,6 +139,11 @@ limit was reached.
 ```
 
 ## What has been tried
+
+Browser checks covered moving, resizing and restoring a cropped grid,
+carrying a drawing over to another PDF page, and using Uzbek text and math
+alongside an illustration. The export test checks the inert HTML and
+embedded image data with synthetic inputs.
 
 The first local checks used two human pen traces from the
 [Google MathWriting excerpt](https://github.com/google-research/google-research/tree/master/mathwriting)
