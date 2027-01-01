@@ -14,6 +14,14 @@ DIRECTORY = Path(__file__).resolve().parents[1] / ".cache" / "handwriting" / "pa
 KATEX = DIRECTORY.parents[2] / "lesson-tools" / "katex-0.19.6.cjs"
 KATEX_HASH = "44911655bc66ff7c0e5c0b9b60b6cc9a8f53aafee64c7e3398da672d306c5cf8"
 KATEX_URL = "https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js"
+PDFJS_VERSION = "5.4.624"
+PDFJS_DIR = DIRECTORY.parents[1] / f"pdfjs-{PDFJS_VERSION}"
+PDFJS_URL = f"https://cdn.jsdelivr.net/npm/pdfjs-dist@{PDFJS_VERSION}/build/"
+# Exact bytes from the npm package, including the license notices.
+PDFJS = {
+    "/pdf.mjs": ("pdf.min.mjs", "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b"),
+    "/pdf.worker.mjs": ("pdf.worker.min.mjs", "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5"),
+}
 PROMPTS = {"text": "OCR:", "formula": "Formula Recognition:"}
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 24_000_000
@@ -76,17 +84,30 @@ def setup():
     print("All handwriting model files match their pinned SHA-256 hashes.")
 
 
-def setup_preview():
+def _setup_script(path, expected, url):
+    from tempfile import TemporaryDirectory
     from urllib.request import urlopen
 
-    if KATEX.is_file() and digest(KATEX) == KATEX_HASH:
+    if path.is_file() and digest(path) == expected:
         return
-    with urlopen(KATEX_URL, timeout=60) as src:
-        bundle = src.read(400000)
-    if hashlib.sha256(bundle).hexdigest() != KATEX_HASH:
-        raise ModelError("The optional math preview script failed its checksum. Text mode is available.")
-    KATEX.parent.mkdir(parents=True, exist_ok=True)
-    KATEX.write_bytes(bundle)
+    with urlopen(url, timeout=60) as src:
+        bundle = src.read(2 * 1024 * 1024)
+    if hashlib.sha256(bundle).hexdigest() != expected:
+        raise ModelError(f"Checksum mismatch for {path.name}. Check the connection and retry setup.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=path.parent) as work:
+        temp = Path(work) / path.name
+        temp.write_bytes(bundle)
+        temp.replace(path)
+
+
+def setup_preview():
+    _setup_script(KATEX, KATEX_HASH, KATEX_URL)
+
+
+def setup_pdf():
+    for name, expected in PDFJS.values():
+        _setup_script(PDFJS_DIR / name, expected, PDFJS_URL + name)
 
 
 def decode_image(data: bytes):
@@ -174,13 +195,14 @@ class Reader:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument("--setup", action="store_true", help="Fetch and check the pinned model")
+    action.add_argument("--setup", action="store_true", help="Fetch and check the model, PDF reader and math preview")
     action.add_argument("--image", type=Path, help="Read a local JPEG or PNG into JSON")
     parser.add_argument("--mode", choices=PROMPTS, default="text")
     args = parser.parse_args()
     try:
         if args.setup:
             setup()
+            setup_pdf()
             setup_preview()
         else:
             with args.image.open("rb") as f:

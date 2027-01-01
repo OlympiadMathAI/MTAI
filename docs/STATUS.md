@@ -21,10 +21,11 @@ contains 128 proof problems with two hints each. The 32 mixed papers
 reuse those same problems. The [IMO practice list](../lessons/hard/imo.md)
 links to official papers for additional practice.
 
-The [local handwriting reader](../lessons/handwriting.md) transcribes selected
-lines or an equation into an editable draft. Initial software checks caught
-a handwritten omega being read as a Latin w. Photo accuracy and proof
-grading remain unmeasured.
+The [local handwriting reader](../lessons/handwriting.md) opens images and
+multi-page PDFs in English or Uzbek. It can extract a page’s text or
+transcribe a crop. A printed Uzbek Latin sample matched after apostrophe
+cleanup. A Cyrillic sample had letter errors. Check handwriting, symbols
+and script conversions by eye. The reader does not grade proofs.
 
 The [math circle handouts](../lessons/handouts/README.md) include 100
 problems on 14 printable sheets. The [graph theory course](../lessons/handouts/graphs/README.md)

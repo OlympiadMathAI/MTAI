@@ -1,11 +1,18 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const board = $("board"), preview = $("preview"), writing = $("writing");
+const {label, isUzbek} = ReaderLanguage;
+let pdf = null, pageNumber = 0, embedded = "";
+const letterKeys = document.querySelectorAll("#uzTools .tools button");
 const original = document.createElement("canvas");
 let loaded = false, busy = false, stream = null, selection = null, startPoint = null;
 let undoText = null, loading = false, cameraRequest = 0;
 
-function message(text, error = false) {
+function message(key, error = false) {
+  statusText(label(key), error);
+}
+
+function statusText(text, error = false) {
   $("status").classList.toggle("error", error);
   $("status").textContent = text;
 }
@@ -35,10 +42,30 @@ function controls() {
   $("discard").hidden = !loaded;
   $("undoCrop").hidden = !selection;
   $("scan").disabled = !loaded || blocked;
-  $("scanLabel").textContent = busy ? "Reading…" : writing.value.trim() ? "Append scan" : "Read image";
-  $("prompt").textContent = stream ? "Use even light and hold still." :
-    loaded ? (selection ? "Reading the selection" : "Drag to select a few lines") : "JPEG or PNG · Up to 10 MiB";
-  for (const id of ["rotatePage","replace","undoCrop","discard","mode","useExample","uploadFile","useCamera"]) {
+  $("scanLabel").textContent = label(busy ? "scanning" : writing.value.trim() ? "append" : "read");
+  $("language").disabled = blocked;
+  $("pageNav").hidden = !pdf;
+  $("previousPage").disabled = blocked || pageNumber <= 1;
+  $("nextPage").disabled = blocked || !pdf || pageNumber >= pdf.count;
+  $("page").disabled = blocked;
+  $("extract").hidden = !embedded || !!selection;
+  $("extract").disabled = blocked;
+  $("uzTools").hidden = !isUzbek() || writing.hidden;
+  const cyrillic = isUzbek() && /\p{Script=Cyrillic}/u.test(writing.value);
+  $("latinKeys").hidden = cyrillic;
+  $("cyrillicKeys").hidden = !cyrillic;
+  $("normalize").hidden = cyrillic && !/[oOgG]/.test(writing.value);
+  $("normalize").disabled = busy || !writing.value.trim();
+  $("latin").disabled = busy || !cyrillic;
+  for (const key of letterKeys) key.disabled = busy;
+  const odd = cyrillic ? UzbekText.unfamiliar(writing.value) : [];
+  $("reviewLetters").hidden = !odd.length;
+  $("reviewLetters").textContent = odd.length ?
+    "Boshqa alifbodagi harflarni tekshiring (" + odd.slice(0, 6).join(", ") + ")." : "";
+  $("togglePreview").textContent = label(writing.hidden ? "edit" : "preview");
+  $("prompt").textContent = stream ? label("steady") :
+    loaded ? label(selection ? "cropped" : "select") : "JPEG, PNG ≤ 10 MiB · PDF ≤ 32 MiB";
+  for (const id of ["zoomPage","rotatePage","replace","undoCrop","discard","mode","useExample","uploadFile","useCamera"]) {
     $(id).disabled = blocked;
   }
   const empty = !writing.value.trim();
@@ -47,7 +74,7 @@ function controls() {
   $("togglePreview").hidden = empty || !window.katex;
   $("undo").hidden = undoText === null || busy;
   const lines = empty ? 0 : writing.value.split("\n").length;
-  $("count").textContent = lines + (lines === 1 ? " line" : " lines");
+  $("count").textContent = lines + (isUzbek() ? " qator" : lines === 1 ? " line" : " lines");
   document.body.classList.toggle("busy", busy);
 }
 
@@ -97,6 +124,15 @@ function stopCamera() {
   $("start").hidden = loaded;
   controls();
 }
+function zoomPage(enlarge) {
+  $("zoomPage").setAttribute("aria-pressed", String(enlarge));
+  $("photograph").classList.toggle("enlarged", enlarge);
+  $("photograph").scrollTo(0, 0);
+}
+$("zoomPage").onclick = () => {
+  zoomPage(!$("photograph").classList.contains("enlarged"));
+};
+
 function showImage(source, w, h, rotate = false) {
   const scale = Math.min(1, 2400 / Math.max(w, h));
   preview.width = original.width = Math.round((rotate ? h : w) * scale);
@@ -106,13 +142,15 @@ function showImage(source, w, h, rotate = false) {
   ctx.fillRect(0, 0, original.width, original.height);
   if (rotate) { ctx.translate(original.width, 0); ctx.rotate(Math.PI / 2); }
   ctx.drawImage(source, 0, 0, Math.round(w * scale), Math.round(h * scale));
+  preview.classList.toggle("landscape", preview.width >= preview.height);
+  zoomPage(false);
   loaded = true;
-  selection = null;
+  startPoint = selection = null;
   stopCamera();
   $("photograph").hidden = false;
   renderPhoto();
   controls();
-  message("For a single equation, choose One formula. For a paragraph, select a few lines at a time.");
+  message(embedded ? "pageReady" : "tip");
 }
 $("rotatePage").onclick = () => {
   const tmp = document.createElement("canvas");
@@ -122,6 +160,7 @@ $("rotatePage").onclick = () => {
   showImage(tmp, tmp.width, tmp.height, true);
 };
 $("discard").onclick = () => {
+  closePDF();
   loaded = false;
   selection = null;
   original.width = preview.width = 0;
@@ -129,18 +168,74 @@ $("discard").onclick = () => {
   $("photograph").hidden = true;
   $("start").hidden = false;
   controls();
-  message("Photo removed. Any transcribed text stays in the editor.");
+  message("removed");
 };
 $("useExample").onclick = () => {
   $("mode").value = "formula";
   showImage($("example"), $("example").width, $("example").height);
-  message("Select Read image to transcribe the example. The first scan loads the model.");
+  message("example");
+};
+
+function closePDF() {
+  if (pdf) pdf.close();
+  pdf = null;
+  embedded = "";
+  pageNumber = 0;
+  $("page").replaceChildren();
+}
+
+function displayPage(doc, number, page) {
+  // Switch only after a successful render, so a bad page never replaces a good one.
+  if (doc !== pdf) {
+    closePDF();
+    pdf = doc;
+    const options = Array.from({length:doc.count}, (_, i) => new Option(i + 1, i + 1));
+    $("page").replaceChildren(...options);
+    $("pages").textContent = "/ " + doc.count;
+  }
+  pageNumber = number;
+  $("page").value = String(number);
+  embedded = page.text;
+  showImage(page.canvas, page.canvas.width, page.canvas.height);
+}
+
+async function openPage(number, file = null) {
+  if (loading || busy) return;
+  if (!file && (!pdf || number < 1 || number > pdf.count || number === pageNumber)) return;
+  loading = true;
+  controls();
+  message("opening");
+  let doc;
+  try {
+    doc = file ? await ReaderPDF.open(file) : pdf;
+    const page = await doc.render(number);
+    displayPage(doc, number, page);
+  } catch (err) {
+    if (doc && doc !== pdf) await doc.close();
+    $("page").value = String(pageNumber);
+    const known = ["pdfSize", "pageSize", "pdfLocked", "pdfSetup"];
+    message(known.includes(err.message) ? err.message : "badPDF", true);
+  } finally {
+    loading = false;
+    controls();
+  }
+}
+
+$("page").onchange = () => openPage(Number($("page").value));
+$("previousPage").onclick = () => openPage(pageNumber - 1);
+$("nextPage").onclick = () => openPage(pageNumber + 1);
+$("extract").onclick = () => {
+  if (!embedded || selection || busy || loading) return;
+  appendText(embedded);
+  message("imported");
 };
 
 async function loadFile(file) {
   if (!file || loading || busy) return;
+  if (!$("cameraBox").hidden) stopCamera();
+  if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) return openPage(1, file);
   if (!["image/jpeg","image/png"].includes(file.type) || file.size > 10485760) {
-    message("Choose a JPEG or PNG no larger than 10 MiB.", true);
+    message("upload", true);
     return;
   }
   loading = true;
@@ -149,13 +244,14 @@ async function loadFile(file) {
     const image = await createImageBitmap(file, {imageOrientation:"from-image"});
     try {
       if (image.width * image.height > 24000000 || Math.min(image.width, image.height) < 20) {
-        message("Crop your image to 24 megapixels or less. Each side must be at least 20 pixels.", true);
+        message("imageSize", true);
         return;
       }
+      closePDF();
       showImage(image, image.width, image.height);
     } finally { image.close(); }
   } catch {
-    message("This image could not be opened. Try a different JPEG or PNG.", true);
+    message("badImage", true);
   } finally { loading = false; controls(); }
 }
 $("file").onchange = event => { loadFile(event.target.files[0]); event.target.value = ""; };
@@ -191,7 +287,7 @@ $("useCamera").onclick = async () => {
   } catch {
     if (request !== cameraRequest) return;
     stopCamera();
-    message("Camera unavailable. Allow camera access or choose an image instead.", true);
+    message("camera", true);
   }
 };
 $("capture").onclick = () => {
@@ -208,7 +304,7 @@ function edit() {
   $("rendered").replaceChildren();
   $("rendered").hidden = true;
   writing.hidden = false;
-  $("togglePreview").textContent = "Preview";
+  controls();
 }
 
 function previewMath() {
@@ -233,12 +329,41 @@ function previewMath() {
   output.append(writing.value.slice(offset));
   writing.hidden = true;
   output.hidden = false;
-  $("togglePreview").textContent = "Edit text";
+  controls();
 }
 $("togglePreview").onclick = () => {
   if (!writing.hidden) previewMath();
   else { edit(); writing.focus(); }
 };
+function appendText(text) {
+  undoText = writing.value;
+  writing.value += (writing.value && !writing.value.endsWith("\n") ? "\n" : "") + text;
+  edit();
+  writing.scrollTop = writing.scrollHeight;
+}
+
+function uzbekEdit(transform) {
+  const text = transform(writing.value);
+  if (text === writing.value) return message("unchanged");
+  undoText = writing.value;
+  const top = writing.scrollTop;
+  writing.value = text;
+  writing.scrollTop = top;
+  controls();
+  message("adjusted");
+}
+
+$("latin").onclick = () => uzbekEdit(UzbekText.toLatin);
+$("normalize").onclick = () => uzbekEdit(UzbekText.normalize);
+for (const key of letterKeys) {
+  key.onclick = () => {
+    undoText = writing.value;
+    writing.setRangeText(key.textContent, writing.selectionStart, writing.selectionEnd, "end");
+    writing.focus();
+    controls();
+  };
+}
+
 function crop() {
   const {x,y,w,h} = selection || {x:0, y:0, w:original.width, h:original.height};
   const cut = document.createElement("canvas");
@@ -256,8 +381,7 @@ $("scan").onclick = async () => {
   const start = Date.now();
   const update = () => {
     const seconds = Math.floor((Date.now() - start) / 1000);
-    message("Reading on this computer · " + seconds + " s. " +
-      (seconds < 40 ? "The first scan loads the model." : "Long passages can take several minutes."));
+    statusText(label("time") + " · " + seconds + " s. " + label(seconds < 40 ? "first" : "long"));
   };
   update();
   const timer = setInterval(update, 1000);
@@ -266,24 +390,21 @@ $("scan").onclick = async () => {
     if (!body) throw new Error();
     const response = await fetch("/api/read?mode=" + mode, {method:"POST",body});
     const result = await response.json();
-    if (!response.ok) { message(result.error, true); return; }
-    undoText = writing.value;
+    if (!response.ok) { statusText(ReaderLanguage.apiError(response.status, result.error), true); return; }
     let text = result.text;
     if (mode === "formula" && !/^(?:\\\[|\\\(|\$)/.test(text)) text = "\\[" + text + "\\]";
-    writing.value += (writing.value && !writing.value.endsWith("\n") ? "\n" : "") + text;
-    edit();
-    writing.scrollTop = writing.scrollHeight;
+    appendText(text);
     if (window.katex && mode === "formula") {
       previewMath();
       $("rendered").scrollTop = $("rendered").scrollHeight;
     }
     if (result.truncated) {
-      message("The reader reached its limit. The last line may be cut off. Undo and select a smaller area.", true);
+      message("truncated", true);
     } else {
-      message("Review the symbols against the image. In particular, check minus signs, exponents and similar letters.");
+      message("check");
     }
   } catch {
-    message("The local reader did not respond. Check the terminal and try again.", true);
+    message("lost", true);
   } finally {
     clearInterval(timer);
     busy = false;
@@ -295,18 +416,17 @@ $("undo").onclick = () => {
   writing.value = undoText;
   undoText = null;
   edit();
-  controls();
-  message("Last scan removed.");
+  message("undo");
 };
 $("copyText").onclick = async () => {
   try {
     await navigator.clipboard.writeText(writing.value);
-    $("copyLabel").textContent = "Copied";
-    setTimeout(() => { $("copyLabel").textContent = "Copy"; }, 1800);
+    $("copyLabel").textContent = label("copied");
+    setTimeout(() => { $("copyLabel").textContent = label("copy"); }, 1800);
   } catch {
     edit();
     writing.select();
-    message("Text selected. Use your keyboard's copy command.");
+    message("selected");
   }
 };
 $("guide").onclick = () => $("help").showModal();
@@ -318,7 +438,14 @@ $("clear").onclick = () => {
   writing.value = "";
   undoText = null;
   edit();
-  controls();
-  message("Transcript cleared.");
+  message("cleared");
 };
-controls();
+
+function updateLanguage() {
+  ReaderLanguage.apply();
+  $("copyLabel").textContent = label("copy");
+  controls();
+  message("check");
+}
+$("language").onchange = updateLanguage;
+updateLanguage();
